@@ -4,7 +4,7 @@ Self-made games that measure how fast an emulator runs. Each one plays by itself
 frames and shows the results on its own screen. So you can compare emulators, settings, firmwares and devices without any other
 tool. They work with any emulator for the system that can load them.
 
-All of them are free to use, share and change. **They contain no parts of commercial games and no BIOS files.**
+All of them are freeware: anyone may use, share and change them for free, but **not sell them or make money with them**. **They contain no parts of commercial games and no BIOS files.**
 
 | System | Game | What it loads | Time |
 |---|---|---|---|
@@ -38,6 +38,7 @@ Each folder has the full source and a `build.sh`. Its page lists the tools it ne
 
 ## License
 
-Code, pictures, sounds and letters: [MIT](LICENSE). Each game's page names what else is in it.
+Code, pictures, sounds and letters: [PolyForm Noncommercial 1.0.0](LICENSE). It allows using, sharing and changing for any noncommercial
+purpose. If you pass a game on, pass on the license or its link too. Each game's page names what else is in it.
 
 The names of the consoles belong to their makers. This project isn't connected to them.

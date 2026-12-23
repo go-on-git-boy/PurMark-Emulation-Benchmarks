@@ -54,12 +54,12 @@ It can't show pictures that the emulator leaves out (frame skip), or how much sp
 ## Build
 
 `bash source/build.sh` on Ubuntu 24.04 with the packages `gcc-sh4-linux-gnu` (13.3.0), `binutils-sh4-linux-gnu` and `python3`.
-This makes the folder `Dreamcast Benchmark` with exactly the files of the download.
+This makes the folder `Dreamcast Benchmark` with exactly the game files of the download.
 `bash source/build.sh "../Scene 2" -DPART=2` repeats one scene (0 to 3) without an end, for measuring.
 
 ## License
 
-[MIT](../LICENSE). The program, start code, disc image, pictures, fighters, sounds and letters were all made for this game. No
+[PolyForm Noncommercial 1.0.0](../LICENSE): free for any noncommercial use, not for sale. The program, start code, disc image, pictures, fighters, sounds and letters were all made for this game. No
 libraries are used. The compiler adds a few arithmetic helpers from libgcc (GPL with the runtime library exception, which sets no
 conditions for the result). The disc header carries the two short identification texts that the console asks for. It has no logo
 and no code of the console's maker.

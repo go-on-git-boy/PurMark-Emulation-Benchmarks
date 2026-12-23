@@ -61,5 +61,5 @@ for measuring.
 
 ## License
 
-[MIT](../LICENSE). The program, disc image, pictures, models, sounds and letters were all made for this game. No libraries are used,
+[PolyForm Noncommercial 1.0.0](../LICENSE): free for any noncommercial use, not for sale. The program, disc image, pictures, models, sounds and letters were all made for this game. No libraries are used,
 and nothing from the PSP development kits.
