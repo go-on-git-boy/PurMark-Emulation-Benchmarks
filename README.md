@@ -6,7 +6,11 @@ tool. They work with any emulator for the system that can load them.
 
 All of them are free to use, share and change. **They contain no parts of commercial games and no BIOS files.**
 
-**No game is ready to download yet.** The first ones, for the Dreamcast and the Nintendo 64, are being finished.
+| System | Game | What it loads | Time |
+|---|---|---|---|
+| Nintendo 64 | [N64 Benchmark](n64/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/n64/N64%20Benchmark.z64)) | landscape, many figures, see-through effects, four views at once, 24 voices of sound | 46 seconds |
+
+One for the Dreamcast is being finished.
 
 ## How to run a benchmark
 
@@ -18,9 +22,11 @@ Turn off fast forward, and note the emulator's version and settings with your re
 
 ## What the results can't show
 
-A game only sees the emulated console. If an emulator runs the whole console too slowly, the console's clock is slow as well,
-and the game may not notice. It also can't see pictures that the emulator leaves out. So time the run with a watch too: each
-game's page says how long it takes at full speed. If it takes longer, the emulator is too slow by that much.
+Some games can read the device's own clock, such as the one for the N64. Their results also show when the emulator runs the whole
+console too slowly. Other games only see the console's clock, which is slow as well in that case, so time those runs with a watch:
+each game's page says which kind it is and how long a run takes at full speed.
+
+No game can see pictures that the emulator leaves out.
 
 ## Share your results
 
