@@ -56,7 +56,7 @@ This gives exactly the file above. `bash source/build.sh test.z64 -DPART=2` repe
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](../LICENSE): free for any noncommercial use, not for sale. The program, start code, pictures, models, sounds and letters were all made for this game. No libraries are used.
+[PolyForm Noncommercial 1.0.0](../LICENSE): free for any noncommercial use, not for sale. [Bundling](../BUNDLING.md) with consoles and games is allowed. The program, start code, pictures, models, sounds and letters were all made for this game. No libraries are used.
 The compiler adds a few arithmetic helpers from libgcc (GPL with the runtime library exception, which sets no conditions for the
 result). The text "RSP Gfx ucode F3DEX fifo 2.08" is in the program because emulators recognise the kind of drawing commands by
 it. Only the text is there, no code.
