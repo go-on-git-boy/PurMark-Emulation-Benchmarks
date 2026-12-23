@@ -8,10 +8,9 @@ All of them are free to use, share and change. **They contain no parts of commer
 
 | System | Game | What it loads | Time |
 |---|---|---|---|
+| Dreamcast | [Dreamcast Benchmark](dreamcast/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/dreamcast/Dreamcast%20Benchmark.zip)) | 3D stage, large fighters unpacked for every move, see-through effects over the whole screen, music | 46 seconds |
 | Nintendo 64 | [N64 Benchmark](n64/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/n64/N64%20Benchmark.z64)) | landscape, many figures, see-through effects, four views at once, 24 voices of sound | 46 seconds |
 | PSP | [PSP Benchmark](psp/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/psp/PSP%20Benchmark.iso)) | landscape, many figures, see-through effects, colliding balls, 28 voices of sound | 46 seconds |
-
-One for the Dreamcast is being finished.
 
 ## How to run a benchmark
 
@@ -23,9 +22,9 @@ Turn off fast forward, and note the emulator's version and settings with your re
 
 ## What the results can't show
 
-Some games can read the device's own clock, such as those for the N64 and the PSP. Their results also show when the emulator runs the whole
-console too slowly. Other games only see the console's clock, which is slow as well in that case, so time those runs with a watch:
-each game's page says which kind it is and how long a run takes at full speed.
+All three games read the device's own clock through the emulator, so their results also show when the whole emulated console runs
+too slowly. If a result page says NO CLOCK, the emulator doesn't pass that clock on. Then time the run with a watch: each game's
+page says how long it takes at full speed.
 
 No game can see pictures that the emulator leaves out.
 
@@ -39,7 +38,6 @@ Each folder has the full source and a `build.sh`. Its page lists the tools it ne
 
 ## License
 
-Our code, pictures and sounds: [MIT](LICENSE). Parts by others are named on each game's page, with their licenses in
-[licenses/](licenses/).
+Code, pictures, sounds and letters: [MIT](LICENSE). Each game's page names what else is in it.
 
 The names of the consoles belong to their makers. This project isn't connected to them.
