@@ -1,0 +1,17 @@
+# systems.py : what each console's screen can take
+def planes4(t): return b"".join(bytes(sum((t[y*8+x]>>k&1)<<(7-x) for x in range(8)) for k in range(4)) for y in range(8))
+def tall(t): return planes4(t[:64])+planes4(t[64:])
+le=lambda v:bytes((v&255,v>>8))
+SMS=dict(table=1,name="MASTER SYSTEM",title=("MASTER","SYSTEM"),W=256,H=192,LAND=96,LH=88,bgcol=16,bgpal=2,flip=1,sprcol=16,sprpal="shared",sprflip=0,cell=(8,16),maxbg=256,maxfg=64,period=128,wallplain=1,bank=16384,landrow=12,bands=(40,88,152),floors=(70,98,126,150),
+    enc=dict(tile=planes4,sprite=tall,ent=lambda n,f,p:n|((f&1)<<9)|((f&2)<<9)|p<<11,entb=le,pal=lambda p:bytes(((c[0]+42)//85|(c[1]+42)//85<<2|(c[2]+42)//85<<4) for c in (list(p)+[(0,0,0)]*16)[:16])),
+    freq=lambda f:3579545/32/(f*2),freqmax=1023)
+def ggp(p): return b"".join(le((c[0]+8)//17|(c[1]+8)//17<<4|(c[2]+8)//17<<8) for c in (list(p)+[(0,0,0)]*16)[:16])
+GG=dict(SMS,name="GAME GEAR",title=("GAME GEAR","BENCHMARK"),W=160,H=144,LAND=72,LH=64,landrow=9,bands=(32,64,112),floors=(48,70,92,110),enc=dict(SMS["enc"],pal=ggp))
+SYS=dict(sms=SMS,gg=GG)
+def planes22(t): p=[bytes(sum((t[y*8+x]>>k&1)<<(7-x) for x in range(8)) for y in range(8)) for k in range(4)]; return b"".join(bytes((p[a][y],p[a+1][y])) for a in (0,2) for y in range(8))
+def spr16(t): # 16 by 16, four planes of 16 words, the left half in the high byte
+    return b"".join(le(sum((t[y*16+x]>>k&1)<<(15-x) for x in range(16))) for k in range(4) for y in range(16))
+q3=lambda v:(v*7+127)//255
+pcep=lambda p:b"".join(le(q3(c[1])<<6|q3(c[0])<<3|q3(c[2])) for c in (list(p)+[(0,0,0)]*16)[:16])
+SYS["pce"]=dict(squares=1,film=1,detail=512,name="TURBOGRAFX-CD",title=("TURBO CD","BENCHMARK"),W=256,H=224,LAND=112,LH=104,bgcol=16,bgpal=16,flip=0,sprcol=16,sprpal="one",sprflip=1,cell=(16,16),maxbg=768,maxfg=240,bank=8192,landrow=14,bands=(72,112,176),floors=(82,116,146,174),wallplain=1,
+    enc=dict(tile=planes22,sprite=spr16,ent=lambda n,f,p:(n+256)|p<<12,entb=le,pal=pcep),freq=lambda f:3579545/32/f,freqmax=4095)
