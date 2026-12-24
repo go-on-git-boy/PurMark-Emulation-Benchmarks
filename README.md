@@ -20,6 +20,7 @@ They may come along with consoles and games, also with ones that are sold ([deta
 | Commodore 128 | [C128 Benchmark](c64-c128/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/c64-c128/C128%20Benchmark.prg)) | hills and ships made of lines, bending road, crowd of sprites, a maze drawn ray by ray, tune on three voices | 46 seconds, timed with a watch |
 | Dreamcast | [Dreamcast Benchmark](dreamcast/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/dreamcast/Dreamcast%20Benchmark.zip)) | 3D stage, large fighters unpacked for every move, see-through effects over the whole screen, music | 46 seconds |
 | Game Boy Advance | [GBA Benchmark](gba/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/gba/GBA%20Benchmark.gba)) | turned and tilted land with turning ships, road with haze, crowd of figures over moving layers, a maze with textured walls, floor and ceiling, 8 to 12 mixed voices, two levels | 46 seconds a level, timed with a watch |
+| Genesis / Mega Drive | [Genesis Benchmark](genesis/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/genesis/Genesis%20Benchmark.gen)) | land and a maze with textured walls drawn by the processor, road with an interrupt on every line, crowd of figures, FM music, two levels | 46 seconds a level, timed with a watch |
 | Nintendo 64 | [N64 Benchmark](n64/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/n64/N64%20Benchmark.z64)) | landscape, many figures, see-through effects, four views at once, 24 voices of sound | 46 seconds |
 | PC-FX | [PC-FX Benchmark](pcfx/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/pcfx/PC-FX%20Benchmark.zip)) | turned and tilted landscape, road, crowd of figures in front of a film, a maze drawn ray by ray, 8 voices of sound | 46 seconds, timed with a watch |
 | PlayStation 1 | [PlayStation Benchmark](ps1/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/ps1/PlayStation%20Benchmark.zip)) | landscape with ships and clouds, race with a mirror, crowd of jointed figures, machines in front of a film, about 20 voices of sound, two levels | 46 seconds a level, timed with a watch |
@@ -38,8 +39,8 @@ Turn off fast forward, and note the emulator's version and settings with your re
 
 The games for the Dreamcast, the N64 and the PSP read the device's own clock through the emulator, so their results also show when
 the whole emulated console runs too slowly. The games for the Apple II, the Jaguar, the Arduboy, the BBC Micro, the
-Commander X16, the Commodore 64 and 128, the Game Boy Advance, the PC-FX, the PlayStation 1
-and the Super Nintendo don't have such a clock, so time their runs with a watch.
+Commander X16, the Commodore 64 and 128, the Game Boy Advance, the Genesis, the PC-FX,
+the PlayStation 1 and the Super Nintendo don't have such a clock, so time their runs with a watch.
 Do the same if a result page says NO CLOCK, because then the emulator doesn't pass the clock on. Each game's page says how long a
 run takes at full speed.
 
