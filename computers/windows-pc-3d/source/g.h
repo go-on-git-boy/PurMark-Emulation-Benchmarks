@@ -1,0 +1,14 @@
+/* what the game and its two stages (Windows with OpenGL, DOS with a Voodoo card) know of each other */
+typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16; typedef unsigned int u32; typedef int s32;
+typedef struct { float x,y,z,s,t; u32 c; } V; /* as the eye sees it: right, up, forward. Colour: red lowest, then green, blue, how solid */
+#define FOCUS 420.f
+#define NEAR .3f
+enum { SOLID=0, HOLES=1, GLASS=2, GLOW=4, NOFOG=8, NODEPTH=16, BOTHSIDES=32, NOWRITE=64 };
+#define TEXTURES 11
+/* the stage does this */
+void stage_texture(int id,int kind,const u16* p); /* 256 by 256 and all halves down to 1: kind 0 is red 5 green 6 blue 5, 1 is 4 bits each, solid on top */
+void stage_state(int id,int how); void stage_draw(const V* v,int nv,const u16* i,int ni); void stage_clear(u32 c); void stage_fog(u32 c,float from,float to);
+void stage_finish(void); void stage_show(void); u32 stage_time(void); /* millionths of a second */ void stage_idle(void); const char* stage_name(void);
+/* the game does this */
+void game(void); void game_sound(s16* p,int n); /* 22050 pairs a second */
+void* memset(void* d,int c,unsigned n); void* memcpy(void* d,const void* s,unsigned n);
