@@ -12,6 +12,7 @@ They may come along with consoles and games, also with ones that are sold ([deta
 | System | Game | What it loads | Time |
 |---|---|---|---|
 | Apple II | [Apple II Benchmark](apple2/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/apple2/Apple%20II%20Benchmark.do)) | hills and ships made of lines, bending road, crowd of figures, a maze drawn ray by ray, clicks from the loudspeaker | 46 seconds, timed with a watch |
+| Arcade (CPS-1) | [Arcade Benchmark](arcade/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/Arcade%20Benchmark.zip)) | land tilted line by line with many ships, bending road, crowd of figures, a robot as large as the screen with up to 160 shots, 8 voices of FM sound and drums | 46 seconds, timed with a watch |
 | Arduboy | [Arduboy Benchmark](arduboy/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arduboy/Arduboy%20Benchmark.zip)) | shaded landscape, road, crowd of figures, a room drawn ray by ray, two voices of sound | 46 seconds, timed with a watch |
 | Atari Jaguar | [Jaguar Benchmark](jaguar/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/jaguar/Jaguar%20Benchmark.j64)) | shaded 3D landscape, turning road, crowd of figures over moving layers, explosions, 12 voices of sound | 46 seconds, timed with a watch |
 | BBC Micro | [BBC Micro Benchmark](bbc/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/bbc/BBC%20Micro%20Benchmark.ssd)) | hills and ships made of lines, road, crowd in teletext, a maze drawn ray by ray, tune on the sound chip | 46 seconds, timed with a watch |
@@ -24,7 +25,7 @@ They may come along with consoles and games, also with ones that are sold ([deta
 | Game Boy Color | [Game Boy Color Benchmark](gbc/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/gbc/Game%20Boy%20Color%20Benchmark.gbc)) | land and road moved and coloured line by line, crowd of figures over water, a maze with coloured walls drawn ray by ray, changing light | 46 seconds, timed with a watch |
 | Genesis / Mega Drive | [Genesis Benchmark](genesis/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/genesis/Genesis%20Benchmark.gen)) | land and a maze with textured walls drawn by the processor, road with an interrupt on every line, crowd of figures, FM music | 46 seconds, timed with a watch |
 | NES / Famicom | [NES Benchmark](nes/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/nes/NES%20Benchmark.nes)) | land and road moved line by line, crowd of figures over water, a maze drawn ray by ray, tune with recorded drums | 46 seconds, timed with a watch |
-| Nintendo 64 | [N64 Benchmark](n64/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/n64/N64%20Benchmark.z64)) | landscape, many figures, see-through effects, four views at once, 24 voices of sound | 46 seconds |
+| Nintendo 64 | [N64 Benchmark](n64/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/n64/N64%20Benchmark.z64)) | landscape with a forest, crowd of figures, see-through flames, four views at once, 24 voices of sound | 46 seconds |
 | PC-FX | [PC-FX Benchmark](pcfx/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/pcfx/PC-FX%20Benchmark.zip)) | turned and tilted landscape, road, crowd of figures in front of a film, a maze drawn ray by ray, 8 voices of sound | 46 seconds, timed with a watch |
 | PlayStation 1 | [PlayStation Benchmark](ps1/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/ps1/PlayStation%20Benchmark.zip)) | landscape with ships and clouds, race with a mirror, crowd of jointed figures, machines in front of a film, about 20 voices of sound | 46 seconds, timed with a watch |
 | PSP | [PSP Benchmark](psp/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/psp/PSP%20Benchmark.iso)) | landscape, many figures, see-through effects, colliding balls, 28 voices of sound | 46 seconds |
@@ -43,7 +44,7 @@ Turn off fast forward, and note the emulator's version and settings with your re
 ## What the results can't show
 
 The games for the Dreamcast, the N64 and the PSP read the device's own clock through the emulator, so their results also show when
-the whole emulated console runs too slowly. The games for the Apple II, the Jaguar, the Arduboy, the BBC Micro, the
+the whole emulated console runs too slowly. The games for the Apple II, the arcade board, the Jaguar, the Arduboy, the BBC Micro, the
 Commander X16, the Commodore 64 and 128, the Game Boy, the Game Boy Advance, the Game Boy Color, the Genesis, the NES,
 the PC-FX, the PlayStation 1 and the Super Nintendo don't have such a clock, so time their runs with a watch.
 Do the same if a result page says NO CLOCK, because then the emulator doesn't pass the clock on. Each game's page says how long a

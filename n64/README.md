@@ -1,13 +1,18 @@
-# N64 Benchmark, version 2
+# N64 Benchmark, version 3
 
 **[Download N64 Benchmark.z64](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/n64/N64%20Benchmark.z64)** (1 MB, NTSC)
 
 It starts by itself, needs no button and stays on its result screen. A run takes **46 seconds** at full speed, from the title page
 to the results.
 
-![The scenes Crowd, Effects and Split, and the result screen](pictures.png)
+![The title page, the four scenes and the result screen](pictures.png)
 
-*The numbers in this picture are from a computer without a speed limit, not from a handheld.*
+*The numbers in this picture are from a busy computer, not from a handheld.*
+
+## New in version 3
+
+It has about twice as much of everything as version 2: view distance, trees, figures, cloths, flames and sparks, and larger pictures on cloth and water.
+**Scores of versions 1 and 2 can't be compared with these.**
 
 ## The scenes
 
@@ -16,10 +21,10 @@ the scene stands still for half a second.
 
 | Scene | What it loads |
 |---|---|
-| WORLD | a large textured landscape with fog, 160 trees with cut-out leaves, 6 figures that follow the ground, 6 cloths |
-| CROWD | 17 figures of 10 parts each that chase and hit each other and look for ways over a grid, sparks, cloths |
-| EFFECTS | 26 large see-through flames over each other, 160 glowing sparks, 8 figures |
-| SPLIT | the world drawn four times a picture, in four small views |
+| WORLD | a large textured landscape with fog, seen about twice as far as before, 900 trees with cut-out leaves, 12 figures that follow the ground, 12 cloths |
+| CROWD | 34 figures of 15 parts each that chase and hit each other and look for ways over a grid, 80 sparks, 12 cloths, 420 trees |
+| EFFECTS | 52 large see-through flames over each other, 320 glowing sparks, 16 figures, 240 trees |
+| SPLIT | the world drawn four times a picture, in four small views, 240 trees, 8 figures |
 
 All scenes play 24 voices of packed sound, and draw lit, textured triangles with a depth buffer.
 
@@ -33,10 +38,10 @@ All scenes play 24 voices of packed sound, and draw lit, textured triangles with
 | GAME FPS | Pictures a second in the console's time. 30.0, unless the emulated console itself is too slow for the scene. |
 | SCORE | 1000 x the geometric mean of REAL FPS / 30 over the four scenes. 1000 is full speed. More is only possible without the emulator's speed limit. |
 | LAST TIME, BEST SCORE | Kept in the cartridge's save memory, and also shown on the title page of the next run. |
-| SAME RUN CHECK | A number made from the positions of all figures and sparks at the end of every scene. **Versions 1 and 2 have to show `2FB0369B`.** Another number means that the emulator calculated something differently. |
+| SAME RUN CHECK | A number made from the positions of all figures and sparks at the end of every scene. **Version 3 has to show `EA819064`.** Another number means that the emulator calculated something differently. |
 | NO CLOCK | The emulator doesn't have the cartridge clock. Then only GAME FPS is known, so time the run with a watch. |
 
-The scenes stay the same within a version, so compare only results of the same version.
+The scenes stay the same within a version, so **compare only results of the same version.**
 
 It can't show pictures that the emulator leaves out, or how much speed is to spare while the speed limit is on.
 
@@ -46,11 +51,13 @@ It can't show pictures that the emulator leaves out, or how much speed is to spa
   and on a real console there is no picture, because the game has no microcode of its own.
 - Run on computers in Mupen64Plus-Next (RetroArch's N64 core): the official x86 build with its default settings, and
   builds of commit 8623e49 for x86 and arm64. All full runs gave the right SAME RUN CHECK.
-- Run on one handheld, an Anbernic RG35XX SP, with a test build of the emulator that isn't released. The check number was right. Other emulators may show different lighting or have no clock.
+- Version 3 has not been run on a handheld yet. Version 2 ran on an Anbernic RG35XX SP with a test build of the emulator that isn't released.
+- Other emulators may show different lighting or have no clock.
 - At some moments a black corner shows in the sky. That is a small flaw of the game, not of the emulator.
 
 ## Versions
 
+- **3:** about twice as heavy. Old saved scores are ignored.
 - **2:** the picture is announced as not interlaced, which it always was. Version 1 announced it wrongly. The scenes are the same.
 - **1:** first version.
 

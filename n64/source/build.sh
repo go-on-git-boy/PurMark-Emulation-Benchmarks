@@ -1,7 +1,7 @@
 #!/bin/bash
 # build.sh [OUT.z64] [-DPART=n] : needs gcc-mips-linux-gnu, binutils-mips-linux-gnu and python3. PART=0 to 3 repeats one scene without end
 set -e; cd "$(dirname "$0")"; T=$(mktemp -d); O=$(realpath -m "${1:-../N64 Benchmark.z64}"); [ $# = 0 ] || shift; P=mips-linux-gnu-
-${P}gcc -march=vr4300 -mfix4300 -mabi=32 -mno-abicalls -fno-pic -G0 -mhard-float -mfp32 -mno-odd-spreg -ffreestanding -fno-builtin -nostdlib -static -O2 -ffast-math -w "$@" -Wl,-T,n.ld -Wl,--build-id=none benchmark.c -o $T/s.elf -lgcc
+${P}gcc -march=vr4300 -mfix4300 -mabi=32 -mno-abicalls -fno-pic -G0 -mhard-float -mfp32 -mno-odd-spreg -ffreestanding -fno-builtin -nostdlib -static -O3 -ffast-math -w "$@" -Wl,-T,n.ld -Wl,--build-id=none benchmark.c -o $T/s.elf -lgcc
 ${P}objcopy -O binary $T/s.elf $T/s.bin; S=$(( ($(stat -c %s $T/s.bin)+15)&~15 ))
 ${P}gcc -march=vr4300 -mabi=32 -mno-abicalls -fno-pic -DSIZE=$S -c boot.S -o $T/b.o; ${P}objcopy -O binary -j .text $T/b.o $T/b.bin
 python3 - $T/b.bin $T/s.bin "$O" <<'P'
