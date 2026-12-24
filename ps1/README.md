@@ -73,7 +73,7 @@ All these full runs of both levels were made on computers and gave the right SAM
 
 | Emulator | Started from |
 |---|---|
-| PCSX-ReARMed r26 (e18c574), RetroArch's official x86 core, without a BIOS file | disc and .exe |
+| PCSX-ReARMed r26 (e18c574), RetroArch's official x86 core, without a BIOS file | disc, and .exe for level 2 |
 | PCSX-ReARMed r26 (e18c574), arm64 build, without a BIOS file | disc |
 | SwanStation, RetroArch's official x86 core, with OpenBIOS | disc |
 | Beetle PSX 0.9.44.1 (82d96a3), RetroArch's official x86 core, with OpenBIOS | .exe |
