@@ -1,0 +1,1 @@
+SECTIONS { . = 0; .text : { start.o(.text) *(.text*) *(.rodata*) . = ALIGN(16); _from = .; } .data 0x500000 : AT (LOADADDR(.text)+SIZEOF(.text)) { _data = .; *(.data*) . = ALIGN(16); _to = .; } .bss : { *(.bss*) *(COMMON) . = ALIGN(16); _end = .; } ASSERT(_end <= 0x600000, "memory full") /DISCARD/ : { *(.comment) *(.note*) } }
