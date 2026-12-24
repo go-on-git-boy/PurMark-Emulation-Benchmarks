@@ -45,7 +45,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
   commit 9b49298 (based on emulator release r50). All full runs gave the right SAME RUN CHECK.
 - It ran with the computer's official ROM (release r49) and with a small start ROM made for the tests, with the same SAME RUN CHECK.
   The game uses no routine of the official ROM. It only relies on that ROM starting the program and passing interrupts on through address `$0314`.
-- Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of the emulator: 97 to 100 % speed, and the right check number.
+- Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of the emulator, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack): 97 to 100 % speed, and the right check number.
 - It needs a VERA with the FX functions (firmware 0.3.1 or later), and an emulator that has them.
 
 ## Build

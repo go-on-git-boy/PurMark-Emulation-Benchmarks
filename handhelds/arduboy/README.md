@@ -43,7 +43,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 - Run on computers in Arduous: RetroArch's official x86 core of 2026-12-24 with its default settings, and builds of
   commit 831b83e for x86. All full runs gave the right CHECK.
-- Run on one handheld, an Anbernic RG35XX SP, with a test build of the emulator that isn't released. The check number was right.
+- Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of the emulator, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack). The check number was right.
 - It has not been run on a real Arduboy yet.
 
 ## Build

@@ -43,7 +43,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 - Run on computers in Virtual Jaguar: RetroArch's official x86 core v3.16.0 972d654 with its default settings, and
   builds of the same commit for x86 and arm64. All full runs gave the right SAME RUN CHECK.
-- Run on one handheld, an Anbernic RG35XX SP, with a test build of the emulator that isn't released. The check number was right.
+- Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of the emulator, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack). The check number was right.
 - It doesn't have the start block of the console's maker. A real console refuses it, and so does an emulator that checks for it.
 
 ## Versions

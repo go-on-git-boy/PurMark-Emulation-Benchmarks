@@ -50,7 +50,7 @@ pictures either, so compare them with the ones above.
   builds of the same commit for x86 and arm64.
 - All of these runs used `pcfx.rom` from this download, which holds the game. Starting the game from the disc itself is untested.
 - The disc doesn't have the start text of the console's makers, so a real console may refuse it.
-- Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of the emulator: 97 to 99 % speed in every scene, and the right check number.
+- Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of the emulator, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack): 97 to 99 % speed in every scene, and the right check number.
 
 ## Versions
 

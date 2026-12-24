@@ -21,6 +21,29 @@ all scenes, the result page and how long a run takes (45 to 51 seconds at full s
 
 **Untested:** none at the moment. A new game that couldn't be run yet would be listed here, and moves up after its first test.
 
+## Results on the RG35XX SP
+
+Measured with these games on an Anbernic RG35XX SP (Allwinner H700 at 1512 MHz, our own system). "Sped-up core" means a core from our
+[H700 core pack](https://github.com/go-on-git-boy/h700-core-pack), which also has the numbers of every scene. Compare only results of the same version.
+
+| Game | Version | Core | Result | Load of one processor core |
+|---|---|---|---|---|
+| [Dreamcast](consoles/dreamcast/) | 1 | Flycast, sped-up | score 993 of 1000, 59.5 of 60 pictures a second | 41 % of one, 38 % of another |
+| [Nintendo 64](consoles/n64/) | 1 | Mupen64Plus-Next, original | score 639, 18 to 20 of 30 pictures a second | 41 to 53 % |
+| [Nintendo 64](consoles/n64/) | 2, same scenes as 1 | Mupen64Plus-Next, sped-up | score 993, 29.7 of 30 pictures a second | 52 to 75 % |
+| [PSP](handhelds/psp/) | 1 | PPSSPP, original | score 995, 59.2 to 60 of 60 pictures a second | 57 to 72 % of one, 36 to 46 % of another |
+| [PlayStation](consoles/ps1/) | 1 | PCSX ReARMed, original | full speed | 36 % of one, 26 % of another |
+| [PC-FX](consoles/pcfx/) | 2 | Beetle PC-FX, sped-up | 97 to 99 % speed | 57 to 95 % |
+| [Atari Jaguar](consoles/jaguar/) | 2 | Virtual Jaguar, sped-up | about 91 % speed: FLIGHT 80, RACE and CROWD 99, BATTLE 84 to 86 % | 68 to 99 % |
+| [Arduboy](handhelds/arduboy/) | 1 | Arduous, sped-up | 99 % speed | at most 21 % |
+| [Commander X16](computers/x16/) | 1 | x16emu, sped-up | 97 to 100 % speed | 49 to 99 % |
+| [Apple II](computers/apple2/) | 1 | AppleWin, sped-up | 99 % speed | 53 to 55 % |
+| [BBC Micro](computers/bbc/) | 1 | b2, sped-up | 100 % speed | 51 to 56 % |
+| [Commodore 64](computers/c64-c128/) | 1 | VICE, original | full speed | 45 to 56 % |
+| [Commodore 128](computers/c64-c128/) | 1 | VICE, original | full speed | 80 to 90 % |
+
+Every check number was right. The other games haven't been run on the handheld yet.
+
 ## Home consoles
 
 <a href="consoles/n64/"><img src="consoles/n64/preview.png" height="105" alt="A scene of the N64 Benchmark"></a> <a href="consoles/ps1/"><img src="consoles/ps1/preview.png" height="105" alt="A scene of the PlayStation Benchmark"></a> <a href="consoles/snes/"><img src="consoles/snes/preview.png" height="105" alt="A scene of the SNES Benchmark"></a> <a href="consoles/dreamcast/"><img src="consoles/dreamcast/preview.png" height="105" alt="A scene of the Dreamcast Benchmark"></a>
@@ -128,7 +151,7 @@ all scenes, the result page and how long a run takes (45 to 51 seconds at full s
 <a href="computers/amiga/"><img src="computers/amiga/preview.png" height="105" alt="A scene of the Amiga Benchmark"></a> <a href="computers/x68000/"><img src="computers/x68000/preview.png" height="105" alt="A scene of the X68000 Benchmark"></a> <a href="computers/c64-c128/"><img src="computers/c64-c128/preview.png" height="105" alt="A scene of the C64 Benchmark"></a> <a href="computers/dos/"><img src="computers/dos/preview.png" height="105" alt="A scene of the DOS Benchmark"></a>
 
 <details>
-<summary><b>All 54 games</b> (folder <a href="computers/">computers/</a>)</summary>
+<summary><b>All 55 games</b> (folder <a href="computers/">computers/</a>)</summary>
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Game | Tested on |
 |---|---|---|
@@ -165,6 +188,7 @@ all scenes, the result page and how long a run takes (45 to 51 seconds at full s
 | [<img src="computers/pc6001/preview.png" width="110" alt="A scene of the PC-6001 Benchmark">](computers/pc6001/) | **NEC PC-6001**<br>[PC-6001 Benchmark](computers/pc6001/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pc6001/NEC%20PC-6001%20Benchmark.bin)<br>a land of lines, a bending road, 24 figures on floors, a maze with robots | PC |
 | [<img src="computers/pc8001/preview.png" width="110" alt="A scene of the PC-8001 Benchmark">](computers/pc8001/) | **NEC PC-8001**<br>[PC-8001 Benchmark](computers/pc8001/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pc8001/NEC%20PC-8001%20Benchmark.cmt)<br>a land of lines, a bending road, 24 figures on floors, a maze with robots | PC |
 | [<img src="computers/pc88/preview.png" width="110" alt="A scene of the PC-88 Benchmark">](computers/pc88/) | **NEC PC-88**<br>[PC-88 Benchmark](computers/pc88/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pc88/PC-88%20Benchmark.d88)<br>hills and ships made of lines, bending road, crowd of figures, a maze drawn ray by ray, three voices | PC |
+| [<img src="computers/pc88va/preview.png" width="110" alt="A scene of the PC-88 VA Benchmark">](computers/pc88va/) | **NEC PC-88 VA**<br>[PC-88 VA Benchmark](computers/pc88va/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pc88va/PC-88%20VA%20Benchmark.zip)<br>mountains with 36 ships, road with 10 cars and 26 trees, 64 figures and crystals, a textured maze with robots, in 65536 colours | PC |
 | [<img src="computers/pc98/preview.png" width="110" alt="A scene of the PC-98 Benchmark">](computers/pc98/) | **NEC PC-98**<br>[PC-98 Benchmark](computers/pc98/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pc98/PC-98%20Benchmark.hdm)<br>filled hills, bending road, crowd of figures, a maze drawn ray by ray, three voices | PC |
 | [<img src="computers/pc9821/preview.png" width="110" alt="A scene of the PC-9821 Benchmark">](computers/pc9821/) | **NEC PC-9821**<br>[PC-9821 Benchmark](computers/pc9821/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pc9821/PC-9821%20Benchmark.hdm)<br>mountains with 60 ships, road with 18 cars and 40 trees, a crowd in a garden, a textured maze, in 256 colours | PC |
 | [<img src="computers/oric/preview.png" width="110" alt="A scene of the Oric Benchmark">](computers/oric/) | **Oric**<br>[Oric Benchmark](computers/oric/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/oric/Oric%20Benchmark.tap)<br>a land of lines, a bending road, 24 figures on floors, a maze with robots | PC |
