@@ -61,8 +61,8 @@ All these full runs were made on computers, without a BIOS file, and gave the ri
 ## Build
 
 `bash source/build.sh "GBA Benchmark.gba"` on Ubuntu 24.04 with the packages `gcc-arm-none-eabi` (13.2.1), `python3` and `python3-pil`.
-This gives exactly the file above. The new file goes to the folder where you start the command. Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring, or
-`-DLEVEL=2` to start at level 2.
+This gives exactly the file above, in the folder `source`. Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring,
+or `-DLEVEL=2` to start at level 2.
 
 ## License
 

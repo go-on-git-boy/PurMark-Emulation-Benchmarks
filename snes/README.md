@@ -48,7 +48,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 ## Build
 
 `LLVM_MOS=/path/to/llvm-mos bash source/build.sh "SNES Benchmark.sfc"` on Ubuntu 24.04 with the packages `python3` and `python3-pil`.
-`LLVM_MOS` has to be the folder of the llvm-mos compiler, from a release of the llvm-mos SDK (used: clang 24.0.0git, commit a40207a).
+The new file is put into the folder `source`. `LLVM_MOS` has to be the folder of the llvm-mos compiler, from a release of the llvm-mos SDK (used: clang 24.0.0git, commit a40207a).
 With another version of the compiler the file can come out a little different. Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
 
 ## License
