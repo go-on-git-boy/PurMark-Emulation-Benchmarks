@@ -1,0 +1,1 @@
+SECTIONS { . = 0x06000000; .text : { *(.head) *(.text*) *(.rodata*) *(.data*) . = ALIGN(16); } _shend = .; __bss_start = .; _bss_ = .; .bss : { *(.bss*) *(COMMON) . = ALIGN(4); } _bss_end = .; /DISCARD/ : { *(.comment) *(.eh_frame*) } }
