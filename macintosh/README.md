@@ -45,7 +45,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 A full run in RetroArch's official x86 core on a computer gave the right CHECK: Mini vMac (libretro, b36), with our own start file.
 
 In RetroArch switch on **Settings > Video > Synchronization > Sync to Exact Content Framerate (G-Sync, FreeSync)**. This core passes on no steady sound, so without the
-setting the game can run faster than the real computer. In our run without it, it did.
+setting the game can run faster than the real computer. In our run without it, and without screen synchronization (VSync), it did.
 
 It has not been run on a handheld or on a real computer yet.
 

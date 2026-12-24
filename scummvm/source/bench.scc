@@ -1,0 +1,231 @@
+// bench.scc : the program of the ScummVM engine benchmark
+#include <scummVars6.s>
+
+int chk, seed, pics, scene, clock, secs, speed, wait;
+int *sn;
+int* px;
+int* py;
+int* pd;
+
+verb vPanel @ 1, vScene @ 2, vCheck @ 3, vPics @ 4, vA @ 5, vB @ 6, vC @ 7, vD @ 8, vE @ 9, vF @ 10, vG @ 11;
+
+room Title  { image = "title.bmp"; local script entry() { VAR_ROOM_FLAG = 0; } }
+room Result { image = "result.bmp"; local script entry() { VAR_ROOM_FLAG = 0; } }
+room Flight { image = "flight.bmp"; zplane = { "flight_z.bmp" }; local script entry() { VAR_ROOM_FLAG = 0; } }
+room Race   {
+    image = "race.bmp";
+    cycle cGround @ 1 = { 2, 0, 232, 239 };
+    cycle cLine @ 2 = { 2, 0, 240, 247 };
+    cycle cKerb @ 3 = { 2, 0, 248, 255 };
+}
+room Crowd  { image = "crowd.bmp"; zplane = { "crowd_z.bmp" }; boxd = "crowd.boxd"; boxm = "crowd.boxm"; scal = "crowd.scal"; local script entry() { VAR_ROOM_FLAG = 0; } }
+room Battle {
+    image = "battle.bmp"; zplane = { "battle_z.bmp" };
+    object gate0 @ 40 { x =  56; y = 16; w = 48; h = 56; name = "gate"; states = { { 0, 0, "gate_open.bmp", { "" } } }; state = 0; }
+    object gate1 @ 41 { x = 216; y = 16; w = 48; h = 56; name = "gate"; states = { { 0, 0, "gate_open.bmp", { "" } } }; state = 0; }
+    object gate2 @ 42 { x = 376; y = 16; w = 48; h = 56; name = "gate"; states = { { 0, 0, "gate_open.bmp", { "" } } }; state = 0; }
+    object gate3 @ 43 { x = 536; y = 16; w = 48; h = 56; name = "gate"; states = { { 0, 0, "gate_open.bmp", { "" } } }; state = 0; }
+}
+
+room Parts {
+    chset letters @ 1 = "letters.char";
+    cost cRed = "red.cost";      cost cBlue = "blue.cost";     cost cBeast = "beast.cost";  cost cRobot = "robot.cost";
+    cost cShip = "ship.cost";    cost cEnemy = "enemy.cost";   cost cSaucer = "saucer.cost";
+    cost cCarR = "carred.cost";  cost cCarB = "carblue.cost";  cost cCarG = "cargold.cost";
+    cost cTree = "tree.cost";    cost cTree2 = "tree2.cost";   cost cLamp = "lamp.cost";
+    cost cShot = "shot.cost";    cost cBall = "ball.cost";     cost cBoom = "boom.cost";
+    sound tune = "tune.soun";    sound sShot = "shot.soun";    sound sBoom = "boom.soun";   sound sCry = "cry.soun";
+    sound sZap = "zap.soun";     sound sGate = "gate.soun";    sound sGet = "get.soun";
+
+    // own numbers by chance, the same on every run
+    script rnd(int n) { seed = MOD(seed * 109 + 853, 8191); return MOD(seed, n); }
+
+    script line(int v, int x, int y, int c) {
+        setCurrentVerb(v); initVerb(); setVerbXY(x, y); setVerbColor(c); setVerbHiColor(c); setVerbDimColor(c);
+    }
+
+    // a figure gets its looks. free: 1 = goes where the program puts it, 0 = finds its way over the floor
+    script dress(int a, int c, int free) {
+        setCurrentActor(a); initActor(); setActorCostume(c); setActorAnimSpeed(1); setActorWidth(8);
+        if(free) setActorIgnoreBoxes(); else setActorFollowBoxes();
+        setActorIgnoreTurnsOn(); setActorDirection(180);
+    }
+
+    script clearAll() {
+        int i;
+        for(i = 1; i < 30; i++) { setCurrentActor(i); initActor(); putActorAt(i, 0, 0, 0); }
+    }
+
+    // end of a picture: count it, take the places of all figures into the check number, show both
+    script tick() {
+        int i;
+        for(i = 1; i < 30; i++) chk = MOD(chk * 3 + 2000 + getObjectX(i) + getObjectY(i) * 7, 32749);
+        pics++;
+        if(MOD(pics, 10) == 0) { setCurrentVerb(vCheck); redrawVerb(); }
+    }
+
+    script begin(int k) {
+        scene = k;
+        line(vScene, 10, 168, @CY@);
+        if(k == 1) setVerbName("SCENE 1 OF 4: FLIGHT");
+        if(k == 2) setVerbName("SCENE 2 OF 4: RACE");
+        if(k == 3) setVerbName("SCENE 3 OF 4: CROWD");
+        if(k == 4) setVerbName("SCENE 4 OF 4: BATTLE");
+        setVerbOn(); redrawVerb();
+        line(vCheck, 10, 184, @CY@); setVerbName("PICTURE %i{pics}   CHECK NUMBER %i{chk}"); setVerbOn(); redrawVerb();
+    }
+
+    script flight() {
+        int t, i, x, y, cam;
+        clearAll(); startRoom(Flight); setCameraAt(160);
+        dress(1, cShip, 1); 
+        for(i = 2; i < 10; i++) dress(i, cSaucer, 1);
+        for(i = 10; i < 17; i++) dress(i, cEnemy, 1);
+        for(i = 17; i < 25; i++) dress(i, cShot, 1);
+        for(i = 25; i < 30; i++) dress(i, cBoom, 1);
+        for(i = 2; i < 17; i++) { setCurrentActor(i); if(i & 1) setActorZClip(1); else actorNeverZClip(); }
+        setCurrentActor(1); setActorZClip(1);
+        for(t = 0; t < @STEPS@; t++) {
+            cam = 160 + MOD(t, 160) * 8;
+            setCameraAt(cam);
+            y = 74 + sn[(t * 2) & 63] * 34 / 100;
+            putActorAt(1, cam - 90 + sn[t & 63] / 4, y, Flight);
+            for(i = 2; i < 10; i++) {
+                setCurrentActor(i); setActorScale(110 + (MOD(i * 53 + t * 2, 146)));
+                putActorAt(i, cam + 40 + sn[(t + i * 9) & 63], 66 + sn[(t * 2 + i * 13) & 63] * 46 / 100, Flight);
+            }
+            for(i = 10; i < 17; i++)
+                putActorAt(i, cam + 200 - (MOD(t * 5 + i * 71, 420)), 30 + (MOD(i * 47, 100)) + sn[(t * 3 + i * 11) & 63] / 8, Flight);
+            for(i = 17; i < 25; i++) {
+                if(MOD(t + i * 5, 40) == 0) { px[i] = -60; py[i] = y; if(i & 1) startSound(sShot); }
+                px[i] = px[i] + 9;
+                putActorAt(i, cam + px[i], py[i], Flight);
+            }
+            for(i = 25; i < 30; i++) {
+                if(MOD(t + i * 10, 50) == 0) { px[i] = rnd(140) - 10; py[i] = 24 + rnd(100); animateActor(i, 0x3ea); setCurrentActor(i); setActorCostume(cBoom); if(i & 1) startSound(sBoom); }
+                if(MOD(t + i * 10, 50) < 12) putActorAt(i, cam + px[i], py[i], Flight); else putActorAt(i, 0, -90, Flight);
+            }
+            tick(); breakScript();
+        }
+    }
+
+    script race() {
+        int t, i, d, s, lane;
+        clearAll(); startRoom(Race); setCameraAt(160);
+        dress(1, cCarR, 1);
+        for(i = 2; i < 11; i++) { if(i & 1) dress(i, cCarB, 1); else dress(i, cCarG, 1); }
+        for(i = 11; i < 30; i++) { if(MOD(i, 5) == 0) dress(i, cLamp, 1); else if(i & 1) dress(i, cTree, 1); else dress(i, cTree2, 1); }
+        for(i = 1; i < 30; i++) { setCurrentActor(i); actorNeverZClip(); setActorIgnoreTurnsOn(); }
+        for(t = 0; t < @STEPS@; t++) {
+            putActorAt(1, 160 + sn[(t * 2) & 63] / 2, 154, Race);
+            for(i = 2; i < 30; i++) {
+                if(i < 11) { d = 400 - (MOD(t * (2 + MOD(i, 3)) + i * 97, 364)); lane = (MOD(i, 3) - 1) * 96; }
+                else { d = 400 - (MOD(t * 4 + (i - 11) * 19, 364)); if(i & 1) lane = 230 + (MOD(i, 4)) * 30; else lane = -230 - (MOD(i, 3)) * 30; }
+                s = 9180 / d; if(s > 255) s = 255;
+                setCurrentActor(i); setActorScale(s);
+                putActorAt(i, 160 + lane * s / 210, @HOR@ + 104 * s / 255, Race);
+            }
+            if(MOD(t, 25) == 0) startSound(sZap);
+            tick(); breakScript();
+        }
+    }
+
+    script crowd() {
+        int t, i, k, cam;
+        clearAll(); startRoom(Crowd); createBoxMatrix(); setCameraAt(160);
+        for(i = 1; i < 29; i++) {
+            if(MOD(i, 3) == 0) dress(i, cRed, 0); else if(MOD(i, 3) == 1) dress(i, cBlue, 0); else dress(i, cBeast, 0);
+            setCurrentActor(i); setActorWalkSpeed(3 + MOD(i, 3), 2); setActorIgnoreTurnsOff(); setActorTalkColor(@CY@); setActorTalkPos(0, -62); setActorZClip(1);
+            actorPrintBegin(i); actorPrintOverhead(); actorPrintEnd();
+            putActorAt(i, 20 + rnd(600), 80 + rnd(70), Crowd);
+        }
+        dress(29, cBoom, 1);
+        for(t = 0; t < @STEPS@; t++) {
+            cam = t * 2; if(cam > 320) cam = 640 - cam;
+            setCameraAt(160 + cam);
+            for(i = 1; i < 29; i++) if(MOD(t + i, 4) == 0) unless(isActorMoving(i)) walkActorTo(i, 12 + rnd(616), 76 + rnd(78));
+            if(MOD(t, 45) == 5) {
+                i = 1 + rnd(28); for(k = 0; k < 28; k++) if(abs(getObjectX(i) - 160 - cam) > 110) i = 1 + MOD(i + k, 28);
+                if(MOD(t, 2)) actorSay(i, "HELLO THERE!"); else actorSay(i, "WHICH WAY IS IT?");
+                startSound(sCry);
+            }
+            tick(); breakScript();
+        }
+        stopTalking();
+    }
+
+    script battle() {
+        int t, i, cam, x, y;
+        clearAll(); startRoom(Battle); setCameraAt(160);
+        for(i = 1; i < 11; i++) { dress(i, cRobot, 1); setActorIgnoreTurnsOff(); }
+        for(i = 11; i < 17; i++) { if(i & 1) dress(i, cRed, 1); else dress(i, cBlue, 1); setCurrentActor(i); setActorIgnoreTurnsOff(); }
+        for(i = 1; i < 17; i++) { setCurrentActor(i); setActorWalkSpeed(3 + (i & 1), 2); setActorZClip(1); putActorAt(i, 20 + rnd(600), 90 + rnd(64), Battle); }
+        for(i = 17; i < 25; i++) { dress(i, cBall, 1); setActorElevation(26); }
+        for(i = 25; i < 30; i++) { dress(i, cBoom, 1); actorNeverZClip(); }
+        for(t = 0; t < @STEPS@; t++) {
+            cam = t * 2; if(cam > 320) cam = 640 - cam;
+            setCameraAt(160 + cam);
+            for(i = 1; i < 17; i++) {
+                if(MOD(t + i, 4) == 0) unless(isActorMoving(i)) walkActorTo(i, 20 + rnd(600), 88 + rnd(66));
+                setCurrentActor(i); setActorScale(150 + getObjectY(i) * 2 / 3);
+            }
+            for(i = 17; i < 25; i++) {
+                if(MOD(t + i * 4, 32) == 0) { x = 1 + rnd(10); px[i] = getObjectX(x); py[i] = getObjectY(x); pd[i] = 1 - 2 * rnd(2); if(i & 1) startSound(sZap); }
+                px[i] = px[i] + pd[i] * 8;
+                putActorAt(i, px[i], py[i], Battle);
+            }
+            for(i = 25; i < 30; i++) {
+                if(MOD(t + i * 8, 40) == 0) { px[i] = cam + rnd(320); py[i] = 60 + rnd(90); setCurrentActor(i); setActorCostume(cBoom); if(i & 1) startSound(sBoom); }
+                if(MOD(t + i * 8, 40) < 12) putActorAt(i, px[i], py[i], Battle); else putActorAt(i, 0, -90, Battle);
+            }
+            if(MOD(t, 20) == 10) {
+                i = Battle::gate0 + MOD(t / 20, 4);
+                setObjectState(i, 1 - getObjectState(i)); startSound(sGate);
+            }
+            if(MOD(t, 80) == 40) setShakeOn();
+            if(MOD(t, 80) == 60) setShakeOff();
+            setRoomIntensity(200 + sn[(t * 4) & 63] / 2, 16, 231);
+            tick(); breakScript();
+        }
+        setShakeOff();
+    }
+
+    script main(int bootParam) {
+        int i;
+        VAR_TIMER_NEXT = 2; VAR_CHARINC = 1; VAR_GAME_VERSION = 0; VAR_FADE_DELAY = 1;
+        cursorOff(); userPutOff();
+        initCharset(letters);
+        dimInt(sn, 64); dimInt(px, 32); dimInt(py, 32); dimInt(pd, 32);
+        sn[0] = [ @SINE@ ];
+        setScreen(0, 200);
+        startRoom(Title);
+        for(i = cRed; i <= cBoom; i++) { loadCostume(i); lockCostume(i); }
+        for(i = tune; i <= sGet; i++) { loadSound(i); lockSound(i); }
+        breakXTimes(118);
+        setScreen(0, 160);
+        seed = 77; chk = 1; pics = 0;
+        startSound(tune);
+        begin(1); flight(); do breakScript() while(isScriptRunning(flight));
+        begin(2); race(); do breakScript() while(isScriptRunning(race));
+        begin(3); crowd(); do breakScript() while(isScriptRunning(crowd));
+        begin(4); battle(); do breakScript() while(isScriptRunning(battle));
+        clock = VAR_MUSIC_TIMER;
+        stopSound(tune);
+        for(i = vScene; i <= vCheck; i++) { setCurrentVerb(i); setVerbOff(); redrawVerb(); }
+        clearAll(); setScreen(0, 64); startRoom(Result);
+        // the tune counts 52.8 *  1.0 marks a second
+        secs = clock * 100 / 528;
+        line(vA, 20, 66, @CW@); setVerbName("CHECK NUMBER %i{chk}"); setVerbOn(); redrawVerb();
+        line(vB, 20, 80, @CC@); setVerbName("SAME RUN: IT HAS TO BE @CHECKNR@"); setVerbOn(); redrawVerb();
+        line(vC, 20, 100, @CW@); setVerbName("PICTURES %i{pics}"); setVerbOn(); redrawVerb();
+        if(clock > 20) {
+            speed = 421; speed = speed * 100 / secs; wait = MOD(secs, 10); secs = secs / 10; pics = pics / secs;
+            line(vD, 20, 114, @CW@); setVerbName("SECONDS %i{secs}.%i{wait}"); setVerbOn(); redrawVerb();
+            line(vE, 20, 128, @CW@); setVerbName("PICTURES A SECOND %i{pics}"); setVerbOn(); redrawVerb();
+            line(vF, 20, 142, @CY@); setVerbName("SPEED %i{speed} PER CENT"); setVerbOn(); redrawVerb();
+        }
+        line(vG, 20, 170, @CC@); setVerbName("AT FULL SPEED: 42.1 SECONDS, 30 PICTURES"); setVerbOn(); redrawVerb();
+        startSound(sGet);
+        while(1) breakScript();
+    }
+}
