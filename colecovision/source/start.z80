@@ -1,0 +1,300 @@
+; ColecoVision: header, start and the fast drawing. No interrupts: the picture counter reads the video chip's status register.
+	.module start
+	.globl _main,_tick,_poll,_vaddr,_vcopy,_vfill,_land,_roadrow,_rb,_ray,_wallrow,_vput,_note,_sound
+	.globl s__INITIALIZER,s__INITIALIZED,l__INITIALIZER,_rh,_rt
+	.area _HEADER (ABS)
+	.org 0x8000
+	.db 0x55,0xAA		; start at once, without the console's own title
+	.dw 0,0,0,0,go
+	jp r08
+	jp r08
+	jp r08
+	jp r08
+	jp r08
+	jp r08
+	jp r08
+	jp nmi
+	.org 0x8030
+r08:	ei
+	ret
+nmi:	push af
+	in a,(0xBF)
+	pop af
+	retn
+go:	di
+	ld sp,#0x7400
+	ld hl,#0x7000
+	ld de,#0x7001
+	ld bc,#0x03FF
+	ld (hl),#0
+	ldir
+	ld bc,#l__INITIALIZER
+	ld a,b
+	or a,c
+	jr z,1$
+	ld de,#s__INITIALIZED
+	ld hl,#s__INITIALIZER
+	ldir
+1$:	ld hl,#regs
+	ld bc,#0x10BF
+	otir
+	call _main
+2$:	jr 2$
+regs:	.db 0x02,0x80,0xC2,0x81,0x06,0x82,0xFF,0x83,0x03,0x84,0x36,0x85,0x07,0x86,0x01,0x87
+	.org 0x8100
+_maze::
+	.include "maze.inc"
+	.area _CODE
+	.area _INITIALIZER
+	.area _GSINIT
+	.area _GSFINAL
+	.area _DATA
+_tick:: .ds 2
+_va::	.ds 2
+_vn::	.ds 1
+_vp::	.ds 2
+_b8::	.ds 8
+_dx::	.ds 2
+_dy::	.ds 2
+_rx::	.ds 2
+_ry::	.ds 2
+_rdep::	.ds 1
+_rtyp::	.ds 1
+_cl::	.ds 4
+_cr::	.ds 4
+_cm::	.ds 4
+_cg::	.ds 4
+_ck8::	.ds 4
+_wrow::	.ds 1
+	.area _INITIALIZED
+	.area _BSS
+_rh::	.ds 32
+_rt::	.ds 32
+_rb::	.ds 129
+pair:	.ds 1
+kerb:	.ds 1
+grass:	.ds 1
+right:	.ds 1
+	.area _HEAP
+	.area _CODE
+_poll::	in a,(0xBF)
+	rlca
+	ret nc
+	push hl
+	ld hl,(_tick)
+	inc hl
+	ld (_tick),hl
+	pop hl
+	push bc
+	push de
+	push hl
+	call _sound
+	pop hl
+	pop de
+	pop bc
+	ret
+_vaddr::call _poll
+_vad2:	ld hl,(_va)
+	ld a,l
+	out (0xBF),a
+	ld a,h
+	out (0xBF),a
+	ret
+_vput::	ld hl,(_va)
+	ld a,l
+	out (0xBF),a
+	ld a,h
+	out (0xBF),a
+	ld a,(_b8)
+	nop
+	out (0xBE),a
+	ret
+_vcopy::ld hl,(_vp)
+	ld a,(_vn)
+	ld b,a
+	ld c,#0xBE
+1$:	outi
+	nop
+	jp nz,1$
+	ret
+_vfill::ld a,(_vn)
+	ld b,a
+	ld a,(_b8)
+1$:	out (0xBE),a
+	nop
+	nop
+	djnz 1$
+	ret
+_land::	ld e,#32
+	ld c,#0xBE
+1$:	ld hl,#_b8
+	ld b,#8
+2$:	outi
+	nop
+	jp nz,2$
+	dec e
+	jr nz,1$
+	ret
+; one row of the road: first the colours of 4 pairs of lines in 32 columns, then out
+_roadrow::
+	xor a,a
+1$:	ld (pair),a
+	ld e,a
+	ld d,#0
+	ld hl,#_rb
+	add hl,de
+	push hl
+	ld hl,#_cl
+	add hl,de
+	ld a,(hl)		; left edge
+	inc a
+	ld c,a
+	ld de,#4
+	add hl,de
+	ld b,(hl)		; right edge
+	push bc
+	add hl,de
+	add hl,de
+	ld c,(hl)		; grass
+	add hl,de
+	ld a,(hl)		; kerb
+	ld (kerb),a
+	ld a,c
+	ld (grass),a
+	pop bc
+	ld a,b
+	ld (right),a
+	pop hl			; the buffer
+	ld b,c
+	dec b
+	jr z,3$
+	ld a,(grass)
+2$:	ld (hl),a
+	add hl,de
+	djnz 2$
+3$:	ld a,c
+	or a,a
+	jr z,4$			; edge outside
+	ld a,(kerb)
+	ld (hl),a
+	add hl,de
+4$:	ld a,(right)		; road up to the right edge
+	sub a,c
+	jr c,6$
+	jr z,6$
+	ld b,a
+	ld a,#0xFE
+5$:	ld (hl),a
+	add hl,de
+	djnz 5$
+6$:	ld a,(right)
+	cp a,#31
+	jr nc,8$
+	ld c,a
+	ld a,(kerb)
+	ld (hl),a
+	add hl,de
+	ld a,#31
+	sub a,c
+	ld b,a
+	ld a,(grass)
+7$:	ld (hl),a
+	add hl,de
+	djnz 7$
+	jr 9$
+8$:	jr nz,9$
+	ld a,(kerb)
+	ld (hl),a
+9$:	ld a,(pair)
+	inc a
+	cp a,#4
+	jp nz,1$
+	call _poll
+	ld hl,#_rb
+	ld bc,#0x80BE
+10$:	ld a,(hl)
+	out (0xBE),a
+	inc hl
+	nop
+	nop
+	nop
+	out (0xBE),a
+	djnz 10$
+	ret
+; a ray: steps of an eighth of a field until a wall. x in hl, y in de
+_ray::	ld hl,(_rx)
+	ld de,(_ry)
+	ld b,#0
+1$:	inc b
+	push bc
+	ld bc,(_dx)
+	add hl,bc
+	pop bc
+	call cell
+	jr nz,2$
+	push bc
+	ld bc,(_dy)
+	ex de,hl
+	add hl,bc
+	ex de,hl
+	pop bc
+	call cell
+	jr z,1$
+	ld c,#0x90		; hit on a side that looks along y
+	jr 3$
+2$:	ld c,#0x80
+3$:	cp a,#1
+	jr z,4$
+	set 5,c
+4$:	ld a,c
+	ld (_rtyp),a
+	ld a,b
+	ld (_rdep),a
+	ret
+cell:	ld a,d
+	add a,a
+	add a,a
+	add a,a
+	add a,a
+	or a,h
+	push hl
+	ld l,a
+	ld h,#0x81
+	ld a,(hl)
+	pop hl
+	or a,a
+	ret
+; one row of the maze: from the height of the wall in every column
+_wallrow::
+	ld hl,#_rh
+	ld de,#32
+	ld a,(_wrow)
+	ld c,a
+	ld b,#32
+1$:	ld a,(hl)
+	sub a,c
+	jr z,4$
+	jr c,4$
+	cp a,#8
+	jr c,2$
+	ld a,#8
+2$:	dec a
+	push hl
+	add hl,de
+	add a,(hl)
+	pop hl
+	push hl
+	ld hl,#_rdep
+	bit 0,(hl)
+	pop hl
+	jr z,3$
+	add a,#8
+3$:	out (0xBE),a
+	inc hl
+	djnz 1$
+	ret
+4$:	ld a,(_rdep)
+	add a,#192
+	jr 3$
+_note::	out (0xFF),a
+	ret

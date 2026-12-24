@@ -1,0 +1,8 @@
+; Atari 5200
+GTIA=$C000
+POKEY=$E800
+VBIV=$0202
+DLIV=$0206
+SAVE=1
+ZPFREE=$20
+	.include "chips.inc"

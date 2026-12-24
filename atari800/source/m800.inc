@@ -1,0 +1,8 @@
+; Atari 400/800/XL/XE
+GTIA=$D000
+POKEY=$D200
+VBIV=$0222
+DLIV=$0200
+SAVE=0
+ZPFREE=$80
+	.include "chips.inc"

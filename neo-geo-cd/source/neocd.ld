@@ -1,0 +1,2 @@
+SECTIONS { . = 0; .text : { *(.text.start) *(.text*) *(.rodata*) *(.data*) } . = ALIGN(4); .bss : { _bss = .; *(.bss*) *(COMMON) . = ALIGN(4); _ebss = .; } /DISCARD/ : { *(.comment) *(.eh_frame*) *(.note*) } }
+ASSERT(_ebss < 0x100000, "too large")
