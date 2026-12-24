@@ -11,6 +11,7 @@ They may come along with consoles and games, also with ones that are sold ([deta
 
 | System | Game | What it loads | Time |
 |---|---|---|---|
+| Apple II | [Apple II Benchmark](apple2/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/apple2/Apple%20II%20Benchmark.do)) | hills and ships made of lines, bending road, crowd of figures, a maze drawn ray by ray, clicks from the loudspeaker | 46 seconds, timed with a watch |
 | Arduboy | [Arduboy Benchmark](arduboy/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arduboy/Arduboy%20Benchmark.zip)) | shaded landscape, road, crowd of figures, a room drawn ray by ray, two voices of sound | 46 seconds, timed with a watch |
 | Atari Jaguar | [Jaguar Benchmark](jaguar/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/jaguar/Jaguar%20Benchmark.j64)) | shaded 3D landscape, turning road, crowd of figures over moving layers, explosions, 12 voices of sound | 46 seconds, timed with a watch |
 | BBC Micro | [BBC Micro Benchmark](bbc/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/bbc/BBC%20Micro%20Benchmark.ssd)) | hills and ships made of lines, road, crowd in teletext, a maze drawn ray by ray, tune on the sound chip | 46 seconds, timed with a watch |
@@ -34,7 +35,7 @@ Turn off fast forward, and note the emulator's version and settings with your re
 ## What the results can't show
 
 The games for the Dreamcast, the N64 and the PSP read the device's own clock through the emulator, so their results also show when
-the whole emulated console runs too slowly. The games for the Jaguar, the Arduboy, the BBC Micro, the
+the whole emulated console runs too slowly. The games for the Apple II, the Jaguar, the Arduboy, the BBC Micro, the
 Commander X16, the Commodore 64 and 128, the PC-FX and the PlayStation 1 don't have such a clock, so time their runs with a watch.
 Do the same if a result page says NO CLOCK, because then the emulator doesn't pass the clock on. Each game's page says how long a
 run takes at full speed.
