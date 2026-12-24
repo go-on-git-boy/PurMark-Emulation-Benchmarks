@@ -1,0 +1,1 @@
+SECTIONS { . = BASE; .text : { *(.start) *(.text*) *(.rodata*) . = ALIGN(16); *(.assets) *(.data*) . = ALIGN(16); _end_image = .; } .bss ALIGN(16) (NOLOAD) : { __bss = .; *(.bss*) *(COMMON) . = ALIGN(16); __bss_end = .; . += 16384; stack_top = .; } __bss_n = (__bss_end - __bss) / 4; /DISCARD/ : { *(.comment) *(.eh_frame*) *(.note*) } }

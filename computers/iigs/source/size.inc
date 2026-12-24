@@ -1,0 +1,3 @@
+PICT = 160
+LINES = 172
+STRIDE = 32
