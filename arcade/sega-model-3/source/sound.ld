@@ -1,0 +1,1 @@
+SECTIONS { . = 0; .text : { *(.head) *(.text*) *(.rodata*) } _t = .; ASSERT(_t <= 0x1800, "too long") . = 0x1800; .bss : { *(.data*) *(.bss*) *(COMMON) } /DISCARD/ : { *(.comment) *(.eh_frame*) *(.note*) } }

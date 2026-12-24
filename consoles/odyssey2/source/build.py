@@ -467,9 +467,11 @@ irq:	sel rb1
 	mov r0,#$41
 	mov r2,#4
 @5:	movx a,@r1
+	orl p1,#$10		; the memory must not take this value as well
 	anl p1,#$F7
 	movx @r0,a
 	orl p1,#8
+	anl p1,#$EF
 	inc r1
 	mov a,r0
 	add a,#16

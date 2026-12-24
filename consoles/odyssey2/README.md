@@ -54,7 +54,10 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 ## Where it runs
 
-Full runs in RetroArch's official x86 cores on a computer gave the right check number: O2EM 1.18, with our own start program.
+Full runs on a computer gave the right check number in the core O2EM 1.18 (official x86 version) and in MAME 0.264, both with our own start program.
+
+**The file was repaired on 24 December 2026.** The first file of version 2 showed a wrong check number and doubled letters in MAME, because it wrote four values into the wrong memory. O2EM
+hides that fault. The scenes and the right number are the same, so results stay comparable. If your file shows another number, get the new one.
 
 It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
 

@@ -1,0 +1,124 @@
+; vu.vsm : the program of vector unit 1. It turns, lights and projects strips of points and sends them to the picture chip.
+; Unit memory: 0-3 matrix to the clip space, 4 scale and 5 offset to the screen, 6-8 directions of three lamps, 9-11 their colours, 12 the light
+; everywhere (w: how solid), 13 limits, 14-17 how a shining surface looks up its mirror picture,
+; 18 kind: 0 textured, 1 shining (the picture is looked up by the normal), 2 the brightness of a point says how solid it is. From 20 on two halves for the points:
+; how many, the tag for the picture chip, then position, normal, place in the texture for every point; the result goes behind them.
+.vu
+.align 4
+.global vu_start
+.global vu_end
+vu_start:
+enter:
+	NOP                                  ILW.x VI10, 18(VI00)
+	NOP                                  LQ VF01, 0(VI00)
+	NOP                                  LQ VF02, 1(VI00)
+	NOP                                  LQ VF03, 2(VI00)
+	NOP                                  LQ VF04, 3(VI00)
+	NOP                                  LQ VF05, 4(VI00)
+	NOP                                  LQ VF06, 5(VI00)
+	NOP                                  LQ VF07, 6(VI00)
+	NOP                                  LQ VF08, 7(VI00)
+	NOP                                  LQ VF09, 8(VI00)
+	NOP                                  LQ VF10, 9(VI00)
+	NOP                                  LQ VF11, 10(VI00)
+	NOP                                  LQ VF12, 11(VI00)
+	NOP                                  LQ VF13, 12(VI00)
+	NOP                                  LQ VF14, 13(VI00)
+	NOP                                  LQ VF15, 14(VI00)
+	NOP                                  LQ VF16, 15(VI00)
+	NOP                                  LQ VF17, 16(VI00)
+	NOP                                  LQ VF18, 17(VI00)
+	NOP                                  IADDIU VI11, VI00, 0x7FFF
+	NOP                                  IADDIU VI11, VI11, 1
+	NOP                                  XTOP VI02
+	NOP                                  ILW.x VI03, 0(VI02)
+	NOP                                  LQ VF20, 1(VI02)
+	NOP                                  NOP
+	NOP                                  IADD VI04, VI03, VI03
+	NOP                                  IADD VI04, VI04, VI03
+	NOP                                  IADDIU VI02, VI02, 2
+	NOP                                  IADD VI04, VI04, VI02
+	NOP                                  IADD VI06, VI04, VI00
+	NOP                                  SQI VF20, (VI04++)
+loop:
+	NOP                                  LQ VF21, 0(VI02)
+	NOP                                  LQ VF22, 1(VI02)
+	NOP                                  LQ VF23, 2(VI02)
+	ITOF0 VF21, VF21                     ILW.w VI05, 0(VI02)
+	ITOF0 VF22, VF22                     NOP
+	ITOF12 VF23, VF23                    NOP
+	MULAx ACC, VF01, VF21x               NOP
+	MADDAy ACC, VF02, VF21y              NOP
+	MADDAz ACC, VF03, VF21z              NOP
+	MADDw VF24, VF04, VF00w              NOP
+	MULAx.xyz ACC, VF07, VF22x           NOP
+	MADDAy.xyz ACC, VF08, VF22y          NOP
+	MADDz.xyz VF27, VF09, VF22z          DIV Q, VF00w, VF24w
+	MUL.xyz VF25, VF24, VF14             NOP
+	MAXx.xyz VF27, VF27, VF00x           NOP
+	MULAw.xyz ACC, VF13, VF00w           NOP
+	CLIPw.xyz VF25, VF24w                NOP
+	MADDAx.xyz ACC, VF10, VF27x          NOP
+	MADDAy.xyz ACC, VF11, VF27y          NOP
+	MADDz.xyz VF28, VF12, VF27z          NOP
+	ADDw.z VF23, VF00, VF00w             NOP
+	NOP                                  FCAND VI01, 0x3FFFF
+	NOP                                  IADDIU VI01, VI01, 0x7FFF
+	NOP                                  IAND VI01, VI01, VI11
+	NOP                                  IOR VI05, VI05, VI01
+	MULw.xyz VF28, VF28, VF22w           IADDIU VI07, VI00, 1
+	NOP                                  NOP
+	NOP                                  IBEQ VI10, VI07, shine
+	NOP                                  NOP
+	NOP                                  IBNE VI10, VI00, layer
+	NOP                                  NOP
+plain:
+	MINIw.xyz VF28, VF28, VF14w          WAITQ
+	MULq.xyz VF24, VF24, Q               NOP
+	MULq.xyz VF23, VF23, Q               NOP
+	ADD.w VF28, VF00, VF13               NOP
+colour:
+	MULAw.xyzw ACC, VF06, VF00w          NOP
+	MADD.xyzw VF26, VF24, VF05           NOP
+	FTOI0.xyzw VF28, VF28                NOP
+	MINIw.w VF26, VF26, VF14w            NOP
+	MAXx.w VF26, VF26, VF00x             NOP
+	NOP                                  SQ.xyz VF23, 0(VI04)
+	NOP                                  SQ VF28, 1(VI04)
+	FTOI4 VF26, VF26                     NOP
+	NOP                                  NOP
+	NOP                                  NOP
+	NOP                                  NOP
+	NOP                                  MTIR VI08, VF26w
+	NOP                                  SQ.xyz VF26, 2(VI04)
+	NOP                                  IOR VI08, VI08, VI05
+	NOP                                  ISW.w VI08, 2(VI04)
+	NOP                                  IADDIU VI02, VI02, 3
+	NOP                                  IADDI VI03, VI03, -1
+	NOP                                  IADDIU VI04, VI04, 3
+	NOP                                  IBNE VI03, VI00, loop
+	NOP                                  NOP
+	NOP                                  XGKICK VI06
+	NOP[E]                               NOP
+	NOP                                  NOP
+	NOP                                  B enter
+	NOP                                  NOP
+shine:
+	MULAx.xy ACC, VF15, VF22x            NOP
+	MADDAy.xy ACC, VF16, VF22y           NOP
+	MADDAz.xy ACC, VF17, VF22z           NOP
+	MADDw.xy VF23, VF18, VF00w           B plain
+	NOP                                  NOP
+layer:
+	MULw.w VF29, VF13, VF22w             NOP
+	MULAw.xyz ACC, VF13, VF00w           NOP
+	MADDAx.xyz ACC, VF10, VF27x          NOP
+	MADDAy.xyz ACC, VF11, VF27y          NOP
+	MADDz.xyz VF28, VF12, VF27z          NOP
+	MINIw.xyz VF28, VF28, VF14w          WAITQ
+	MULq.xyz VF24, VF24, Q               NOP
+	MULq.xyz VF23, VF23, Q               NOP
+	NOP                                  B colour
+	ADD.w VF28, VF00, VF29               NOP
+.align 4
+vu_end:
