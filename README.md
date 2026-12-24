@@ -15,6 +15,8 @@ They may come along with consoles and games, also with ones that are sold ([deta
 | Atari Jaguar | [Jaguar Benchmark](jaguar/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/jaguar/Jaguar%20Benchmark.j64)) | shaded 3D landscape, turning road, crowd of figures over moving layers, explosions, 12 voices of sound | 46 seconds, timed with a watch |
 | BBC Micro | [BBC Micro Benchmark](bbc/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/bbc/BBC%20Micro%20Benchmark.ssd)) | hills and ships made of lines, road, crowd in teletext, a maze drawn ray by ray, tune on the sound chip | 46 seconds, timed with a watch |
 | Commander X16 | [X16 Benchmark](x16/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/x16/X16%20Benchmark.prg)) | turned and tilted ground, road, crowd of figures, a maze drawn ray by ray, music on two chips | 46 seconds, timed with a watch |
+| Commodore 64 | [C64 Benchmark](c64-c128/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/c64-c128/C64%20Benchmark.prg)) | hills and ships made of lines, bending road, crowd of sprites, a maze drawn ray by ray, tune on three voices | 46 seconds, timed with a watch |
+| Commodore 128 | [C128 Benchmark](c64-c128/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/c64-c128/C128%20Benchmark.prg)) | hills and ships made of lines, bending road, crowd of sprites, a maze drawn ray by ray, tune on three voices | 46 seconds, timed with a watch |
 | Dreamcast | [Dreamcast Benchmark](dreamcast/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/dreamcast/Dreamcast%20Benchmark.zip)) | 3D stage, large fighters unpacked for every move, see-through effects over the whole screen, music | 46 seconds |
 | Nintendo 64 | [N64 Benchmark](n64/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/n64/N64%20Benchmark.z64)) | landscape, many figures, see-through effects, four views at once, 24 voices of sound | 46 seconds |
 | PC-FX | [PC-FX Benchmark](pcfx/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/pcfx/PC-FX%20Benchmark.zip)) | turned and tilted landscape, road, crowd of figures in front of a film, a maze drawn ray by ray, 8 voices of sound | 46 seconds, timed with a watch |
@@ -32,7 +34,7 @@ Turn off fast forward, and note the emulator's version and settings with your re
 
 The games for the Dreamcast, the N64 and the PSP read the device's own clock through the emulator, so their results also show when
 the whole emulated console runs too slowly. The games for the Jaguar, the Arduboy, the BBC Micro, the
-Commander X16 and the PC-FX don't have such a clock, so time their runs with a watch.
+Commander X16, the Commodore 64 and 128 and the PC-FX don't have such a clock, so time their runs with a watch.
 Do the same if a result page says NO CLOCK, because then the emulator doesn't pass the clock on. Each game's page says how long a
 run takes at full speed.
 
