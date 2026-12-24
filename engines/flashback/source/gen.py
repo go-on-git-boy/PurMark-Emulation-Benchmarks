@@ -162,7 +162,7 @@ def mountains(o,seed,hor,amp,dark,lit,snow=None,step=30):
 def sprite(f,key,x,y,z): # leave out what can't be seen
     f.scaled(f.sk[key],x,y,z)
 def head(f,name,n): f.text(0,-2,name); f.text(23,-2,'%03d/%d'%(n+1,N),WHITE)
-FOOT='FLASHBACK ENGINE BENCHMARK V1'
+FOOT='FLASHBACK ENGINE BENCHMARK V2'
 VX=(-70,-60,W+70,H+60) # what is drawn around the picture, for turning
 # ==== film 1: title page and FLIGHT
 f=Film()
@@ -175,7 +175,7 @@ back=f.shape(bg); big=f.shape(word('FLASHBACK ENGINE',2.2,YELLOW)); big2=f.shape
 def title(f,back,k):
     f.begin(); f.draw(back)
     f.things(); f.draw(f.sk['ship',k//3%8],44,92+round(3*sin(k*.4))); f.draw(f.sk['rob',k//3%8],120,120); f.draw(f.sk['tcar',k//3%8],196,114); f.draw(big,120,8); f.draw(big2,120,28)
-    f.center(-3,'VERSION 1',WHITE); f.center(17,'FOUR SCENES, ALWAYS THE SAME',WHITE); f.center(19,'STARTS BY ITSELF, NO BUTTONS',LGREY); f.end()
+    f.center(-3,'VERSION 2',WHITE); f.center(17,'FOUR SCENES, ALWAYS THE SAME',WHITE); f.center(19,'STARTS BY ITSELF, NO BUTTONS',LGREY); f.end()
 f.palette(SKY)
 for k in range(53): title(f,back,k)
 cam=Cam(46,50); P=28; CELL=70.; SP=2*CELL*4/P/2 # 28 pictures until the ground repeats
@@ -204,7 +204,7 @@ for k in range(4): f.shape(flat(art.saucer(k/2.,'violet' if k&1 else 'green'),0,
 for k in range(7): f.shape(flat(art.ship('red',k&1),pi+(k-3)*.10,.30,1.4,(k-3)*.22),('me',k))
 f.shape(ring(),'ring')
 rs=np.random.RandomState(12); OBJ=[]
-for i in range(26): OBJ.append((rs.choice([-1,1])*(62+rs.rand()*190),rs.randint(0,280),('tree',rs.randint(3)) if i%4 else ('house',rs.randint(2))))
+for i in range(72): OBJ.append((rs.choice([-1,1])*(62+rs.rand()*(190 if i<26 else 420)),rs.randint(0,280),('tree',rs.randint(3)) if i%4 else ('house',rs.randint(2))))
 for n in range(N):
     t=n; sw=sin(n*2*pi/70); bank=-13*cos(n*2*pi/70); f.begin(); f.turned(G[n%P],-sw*10,3*sin(n*.09),bank)
     a=bank*pi/180
@@ -212,14 +212,14 @@ for n in range(N):
         X,Y=cam.at(x,y,z); X-=sw*10; Y+=3*sin(n*.09); dx,dy=X-W/2,Y-H/2; X,Y=W/2+dx*cos(a)-dy*sin(a),H/2+dx*sin(a)+dy*cos(a); s=cam.f/z*size
         if -60*s*2<X<W+60*s*2 and s>.02: f.scaled(f.sk[key],X,Y,s)
     f.things(); D=[]
-    for i in range(4): D.append((900+i,('cloud',i&1),-330+i*220,190+i*20,900,1.4))
+    for i in range(9): D.append((900+i,('cloud',i&1),-440+i*110,170+i*37%90,900,1.4))
     for x,z,k in OBJ:
-        for r in range(0,3):
+        for r in range(0,4):
             Z=(z-t*SP)%280+r*280+20
-            if Z<560: D.append((Z,k if Z<230 else (('far',k[1]&1) if k[0]=='tree' else k),x,0,Z,.42))
-    for i in range(6):
-        Z=(i*130-t*7.)%780+30; D.append((Z,'ring',34*sin(i*2.1),46+16*sin(i*1.3),Z,.42))
-    for i in range(7): Z=90+i*46+30*sin(n*.05+i); D.append((Z,('sau',(n//3+i)%4),(i-3)*34+46*sin(n*.045+i*1.7),52+20*sin(n*.06+i*2.2),Z,.42))
+            if Z<840: D.append((Z,k if Z<230 else (('far',k[1]&1) if k[0]=='tree' else k),x,0,Z,.42))
+    for i in range(12):
+        Z=(i*65-t*7.)%780+30; D.append((Z,'ring',34*sin(i*2.1),46+16*sin(i*1.3),Z,.42))
+    for i in range(24): Z=90+i*24+30*sin(n*.05+i); D.append((Z,('sau',(n//3+i)%4),(i*7%24-11.5)*(14+i*.5)+46*sin(n*.045+i*1.7),52+20*sin(n*.06+i*2.2),Z,.42))
     D.sort(key=lambda d:-d[0])
     for _,k,x,y,z,s in D: put(k,x,y,z,s)
     b=int(np.clip(round(3+3*cos(n*2*pi/70)),0,6)); f.draw(f.sk['me',b],round(W/2+46*sw),round(92+5*sin(n*.13))); head(f,'FLIGHT',n); f.end()
@@ -259,10 +259,10 @@ for n in range(N):
         a,b=max(z+2*ST,15),max(z+3*ST,15)
         if b>a+1 and a<300: strip(-1,1,a,b,4)
     f.draw(f.shape(o)); D=[]
-    for i in range(22):
-        z=(i*40-s*1.)%880+16; k=i*7%11
-        if z<620: D.append((z,(('house',i&1) if k==3 else ('lamp',0) if k%4==2 else ('tree' if z<180 else 'far',k%3)),(1 if i&1 else -1)*(46+k*6),.42))
-    for i in range(6): z=40+((i*97+n*(1.6-.5*(i%3)))%430); D.append((z,('car',1+i%3,1),(-15,15)[i&1],.36))
+    for i in range(88):
+        z=(i*10-s*1.)%880+16; k=i*7%11
+        if z<620: D.append((z,(('house',i&1) if k==3 else ('lamp',0) if k%4==2 else ('tree' if z<180 else 'far',k%3)),(1 if i&1 else -1)*(46+k*6+(i//22)*34),.42))
+    for i in range(16): z=62+((i*61+n*(1.6-.5*(i%3)))%466); D.append((z,('car',1+i%3,1),(-15,15)[i&1],.36))
     D.sort(key=lambda d:-d[0])
     f.things()
     for z,k,x,sz in D:
@@ -287,7 +287,7 @@ for k in range(6):
     for i,c in enumerate(C): f.shape(flat(art.walker(k/6.,c),.25,.12,1.6),('wa',i,k))
     for i in(0,1): f.shape(flat(art.beast(k/6.,C[1+i*3]),.8,.12,1.6),('be',i,k))
 sh=f.shape([('e',0,0,34,9,1,1)],'shadow'); r=np.random.RandomState(7)
-M=[((j-3.5)*30+r.randint(-7,8),i*46+r.randint(-8,9),r.randint(6),r.randint(7)) for i in range(9) for j in range(8)]
+M=[((j-5.5)*25+r.randint(-6,7),i*32+r.randint(-7,8),r.randint(6),r.randint(7)) for i in range(13) for j in range(12)]
 for n in range(N):
     f.begin(); f.draw(PL[n%PC]); D=[]
     for x,z,ph,c in M:
@@ -342,11 +342,11 @@ f.shape(flat(art.drum(),0,.2,2.),'drum'); f.shape(flat(art.crystal(),0,.2,2.),'c
 f.shape([('e',0,0,20,20,DBLUE),('e',0,0,15,15,BLUE),('e',0,0,8,8,WHITE)],'shot'); f.shape([('e',0,0,18,18,RED),('e',0,0,12,12,ORANGE),('e',0,0,6,6,WHITE)],'foe'); f.shape([('e',0,0,34,8,3,1)],'shadow')
 gun=f.shape([('p',[(-9,0),(-6,-40),(6,-40),(9,0)],DGREY),('p',[(-5,0),(-3,-40),(1,-40),(0,0)],LGREY),('p',[(-13,4),(-11,-14),(11,-14),(13,4)],GREY),('e',0,-40,6,3,BLUE),('e',0,-18,5,4,ORANGE)])
 flash=f.shape([('p',[(20*(1 if i&1 else .45)*cos(i*pi/6),20*(1 if i&1 else .45)*sin(i*pi/6)) for i in range(12)],YELLOW),('e',0,0,7,7,WHITE)])
-r=np.random.RandomState(9); E=[((r.rand()-.5)*84,i*13+20,i%5,r.randint(6)) for i in range(34)] # x, picture in which it is shot, kind
+r=np.random.RandomState(9); E=[((r.rand()-.5)*96,i*5+20,i%5,r.randint(6)) for i in range(88)] # x, picture in which it is shot, kind
 for n in range(N):
     dx,dy=round(9*sin(n*.07)),round(3*sin(n*.21)); f.begin(); f.draw(HL[n%PH],dx,dy); D=[]
     def put(z,k,x,y,s): D.append((z,k,x,y,s))
-    for i in range(5): z=(i*128-n*SV+30)%640+18; put(z,'drum' if i&1 else 'cry',(-46,46)[i%2],0,.42)
+    for i in range(20): z=(i*32-n*SV+30)%640+18; put(z,'drum' if i&1 else 'cry',(-46,46)[i%2],0,.42)
     for x,t,k,ph in E:
         z=60+(t-n)*4.2+(t%7)*9
         if n<t and z<520:

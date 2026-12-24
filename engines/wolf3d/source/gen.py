@@ -25,7 +25,7 @@ def words(w,h,lines,bg=None,sh=(20,16,14)):
 Y,WH,CY=(255,214,80),(244,244,236),(110,220,240)
 # ---------------------------------------------------------------- names and pictures that the engine asks for
 F['benchpal.lmp']=PAL.round().astype(np.uint8).tobytes()
-S=sky(320,200,5,.72); t,_=words(320,200,[(None,18,'WOLF ENGINE',Y,3),(None,46,'BENCHMARK',Y,3),(None,84,'PRESS A UNTIL THE FIRST PICTURE',WH,1),(None,98,'OF THE GAME COMES (3 TIMES A).',WH,1),(None,112,'THEN IT PLAYS BY ITSELF.',WH,1),(None,184,'VERSION 1',CY,1)],S)
+S=sky(320,200,5,.72); t,_=words(320,200,[(None,18,'WOLF ENGINE',Y,3),(None,46,'BENCHMARK',Y,3),(None,84,'PRESS A UNTIL THE FIRST PICTURE',WH,1),(None,98,'OF THE GAME COMES (3 TIMES A).',WH,1),(None,112,'THEN IT PLAYS BY ITSELF.',WH,1),(None,184,'VERSION 2',CY,1)],S)
 for i,(m,yw,sc) in enumerate(((walker(.1,'red',.6),.5,.9),(beast(.2),-.8,.9),(car('red'),-.6,.8),(robot(.2,.5),.4,.8))):
     q,z=pic(m,64,64,yw,sc,foot=60); t[116:180,32+i*64:96+i*64]=np.where(z[...,None],q,t[116:180,32+i*64:96+i*64])
 F['graphics/titlepic.png']=png(index(t,dither=6)); blank=np.zeros((8,8),np.uint8)
@@ -33,7 +33,7 @@ hd=lambda s:(lambda q:png(index(q[0]),q[1]))(words(len(s)*12+4,18,[(2,2,s,Y,2)])
 F['graphics/m_option.png']=hd('MENU'); F['graphics/m_howtgh.png']=hd('BENCHMARK'); F['graphics/m_normal.png']=png(blank,np.zeros((8,8),bool))
 a,z=words(24,16,[(2,1,'>',Y,2)]); F['graphics/m_curs1.png']=png(index(a),z); a,z=words(24,16,[(4,1,'>',WH,2)]); F['graphics/m_curs2.png']=png(index(a),z)
 F['graphics/backdrop.png']=png(index(sky(320,200,5,.9)*.35))
-b=surface('metal',64,64,3)*.45; b=np.tile(b,(1,5,1))[:40]; b[:2]=160; b[-2:]=30; bar,_=words(320,40,[(14,6,'SCORE',CY,1),(104,6,'THE SAME RUN MAKES %d POINTS'%EXPECT,CY,1),(104,22,'WOLF ENGINE BENCHMARK, VERSION 1',WH,1)],b); F['graphics/stbar.png']=png(index(bar,dither=6)); F['graphics/stback.png']=F['graphics/stbar.png']
+b=surface('metal',64,64,3)*.45; b=np.tile(b,(1,5,1))[:40]; b[:2]=160; b[-2:]=30; bar,_=words(320,40,[(14,6,'SCORE',CY,1),(104,6,'THE SAME RUN MAKES %d POINTS'%EXPECT,CY,1),(104,22,'WOLF ENGINE BENCHMARK, VERSION 2',WH,1)],b); F['graphics/stbar.png']=png(index(bar,dither=6)); F['graphics/stback.png']=F['graphics/stbar.png']
 F['graphics/getpsych.png']=png(index(words(224,48,[(None,16,'GET READY',Y,2)],np.full((48,224,3),40.))[0]))
 for n in('knife','pistol'): F['graphics/%s.png'%n]=png(blank,np.zeros((8,8),bool))
 for c in range(32,96):
@@ -87,7 +87,8 @@ h=noise(32,32,8,24,3)
 for y in range(1,29):
     for x in range(1,31):
         v=h[y,x]; T[y][x]=-1; SEC[y][x]=1 if v<.47 else 2 if v<.52 else 3
-        if v>.55 and rnd.random()<.32: put(x+.5,y+.5,rnd.choice(('Tree','Tree','Tree2','Crystal')))
+        if v>.50:
+            for k in range(rnd.choice((0,0,1,2))): put(x+.1+.8*rnd.random(),y+.1+.8*rnd.random(),rnd.choice(('Tree','Tree','Tree2','Crystal')))
 FP=lambda u:(15.8+10.5*cos(2*pi*u*1.1+.4),14.8+9.6*sin(2*pi*u*2.2+.3))        # way of the flight
 RP=lambda u:(lambda a:(47.5+11.5*np.sign(cos(a))*abs(cos(a))**.7,15+10*np.sign(sin(a))*abs(sin(a))**.7))(2*pi*u)
 for x,y in((5,5),(6,5),(15,14),(16,14),(15,15),(16,15),(26,6),(26,24),(5,23),(6,24),(27,14)): T[y][x]=W('ROCK'); 
@@ -101,7 +102,8 @@ for i in range(2000):
 for y in range(1,29):
     for x in range(33,63):
         T[y][x]=-1; SEC[y][x]=4 if (x,y) in road else 3
-        if (x,y) not in road and rnd.random()<.3: put(x+.5,y+.5,rnd.choice(('Tree','Tree2','Lamp','Tree')))
+        if (x,y) not in road:
+            for k in range(rnd.choice((0,0,1,2))): put(x+.1+.8*rnd.random(),y+.1+.8*rnd.random(),rnd.choice(('Tree','Tree2','Lamp','Tree')))
 for i in range(400): x,y=RP(i/400); d=RP((i+1)/400); SEC[int(y)][int(x)]=5 if abs(d[0]-x)>abs(d[1]-y)*2 else 6 if abs(d[1]-y)>abs(d[0]-x)*2 else SEC[int(y)][int(x)]
 for x,y in((44,13),(45,13),(50,16),(51,16),(47,18)): T[y][x]=W('STONE')
 for y in range(31,63):
@@ -112,9 +114,9 @@ for y in(41,47,52):
     for x in(4,28): T[y][x]=W('MARBLE')
 for x,y in((15,46),(16,46),(15,47),(16,47)): T[y][x]=W('BRICK')
 k=0
-for y in range(37,57,2):
-    for x in range(6,27,2):
-        if T[y][x]==-1 and abs(x-15.5)+abs(y-46.5)>3 and k<90: put(x+.5,y+.5,('WalkRed','WalkBlue','Beast')[k%3],rnd.randrange(4)*90); k+=1
+for y in range(35,59):
+    for x in range(3+(y%3),29,3):
+        if T[y][x]==-1 and abs(x-15.5)+abs(y-46.5)>3 and k<110: put(x+.5,y+.5,('WalkRed','WalkBlue','Beast')[k%3],rnd.randrange(4)*90); k+=1
 # maze
 MX,MY,MW,MH=33,31,29,21; g=[[1]*MW for _ in range(MH)]; s=[(1,1)]; g[1][1]=0
 while s:
@@ -144,8 +146,9 @@ def go(a,b):
 way=[(1,1)]
 for t in((6,5),(15,5),(23,6),(23,15),(14,14),(6,15)): way+=go(way[-1],t)[1:]
 way=way[:44]; free=[(x,y) for y in range(MH) for x in range(MW) if not g[y][x] and (x,y) not in way[:4]]; rnd.shuffle(free)
-for x,y in free[:34]: put(MX+x+.5,MY+y+.5,'Robot',rnd.randrange(4)*90)
-for x,y in free[34:60]: put(MX+x+.5,MY+y+.5,rnd.choice(('Drum','Lamp','Crystal')))
+for x,y in free[:52]: put(MX+x+.5,MY+y+.5,'Robot',rnd.randrange(4)*90)
+for x,y in free[52:]:
+    for k in range(1): put(MX+x+.15+.7*rnd.random(),MY+y+.15+.7*rnd.random(),rnd.choice(('Drum','Lamp','Crystal')))
 # two rooms with boards
 def room(x0,y0,n):
     for y in range(y0+1,y0+5):
@@ -157,8 +160,8 @@ for i in tl: n=tn[i] if i<100 else ('TITLE%d'%(i-100) if i<105 else 'RESU%d'%(i-
 for f,c in secs: o.append('sector { texturefloor = "%s"; textureceiling = "%s"; }'%(f,c))
 o.append('zone { } plane { depth = 64; }'); START=(37,58)
 put(START[0]+.5,START[1]+.5,'$Player1Start',90)
-for i in range(14): put(HOME[0]+.5,HOME[1]+.5,'Car%d'%i)
-for i in range(16): put(HOME[0]+.5,HOME[1]+.5,'Ship%d'%i)
+for i in range(28): put(HOME[0]+.5,HOME[1]+.5,'Car%d'%i)
+for i in range(32): put(HOME[0]+.5,HOME[1]+.5,'Ship%d'%i)
 for x,y,c,an in things: o.append('thing { type = "%s"; x = %.1f; y = %.1f; z = 0.0; angle = %d; ambush = false; patrol = false; skill1 = true; skill2 = true; skill3 = true; skill4 = true; skill5 = true; }'%(c,x,y,an))
 o.append('planemap {'+','.join('{%d,%d,%d%s}'%((tl.index(T[y][x]) if T[y][x]>=0 else -1) if (T[y][x]!=0 or (x,y)) else 0,SEC[y][x],0,',1' if (x,y)==PIT else '') for y in range(N) for x in range(N))+'}')
 def wad(ls):
@@ -185,6 +188,7 @@ for i in range(ST): u=i/ST; a=2*pi*u*.9+pi*.7; r=9.6-2*sin(u*9); x,y=15.9+r*1.15
 def wayp(u): v=max(0,min(len(way)-1.001,u*(len(way)-1))); i=int(v); f=v-i; return MX+way[i][0]+.5+(way[i+1][0]-way[i][0])*f,MY+way[i][1]+.5+(way[i+1][1]-way[i][1])*f
 sm=lambda u:tuple(sum(wayp(u+d*.004)[k] for d in range(-3,4))/7 for k in(0,1))
 pl+=[look(sm,i,.03,ST) for i in range(ST)]
+if 'FIRST' in os.environ: k=280+ST*(int(os.environ['FIRST'])-1); pl=pl[:20]+pl[k:]   # for measuring: start with another scene
 dec=['''actor BenchPlayer : PlayerPawn
 {
 	health 100
@@ -274,10 +278,10 @@ def riders(cls,cnt,names,f,n,tt):
         off=int(n*k/cnt); q=pts[off:]+pts[:off]; lane=((k%3)-1)*.45; w=[]
         for x,y,a in q: b=a/128*pi; w.append((x+lane*sin(b)*1.2,y+lane*cos(b)*1.2,a))
         dec.append('actor %s%d\n{\n\tstates\n\t{\n\tSpawn:\n%s\n\t\tloop\n\t}\n}'%(cls,k,'\n'.join(chain(names[k%len(names)],w,HOME,tt,4))))
-riders('Car',14,('CARR A','CARB A','CARG A'),RP,360,'1')
+riders('Car',28,('CARR A','CARB A','CARG A'),RP,360,'1')
 SP=lambda k:(lambda u:(15.8+(11-k*1.5)*cos(2*pi*u+k*2.1),14.8+(10-k)*sin(2*pi*u*(1 if k%2 else 2)+k)))
-for k in range(16):
-    f=SP(k%5); n=240; pts=[look(f,i,.01,n) for i in range(n)]; off=k*n//16; p='SHIP A' if k%3 else 'SAUC %s'%'AB'[k%2]
+for k in range(32):
+    f=SP(k%5); n=240; pts=[look(f,i,.01,n) for i in range(n)]; off=k*n//32; p='SHIP A' if k%3 else 'SAUC %s'%'AB'[k%2]
     dec.append('actor Ship%d\n{\n\tstates\n\t{\n\tSpawn:\n%s\n\t\tloop\n\t}\n}'%(k,'\n'.join(chain(p,pts[off:]+pts[:off],HOME,'1.5',4))))
 NM=r'\b(Tree2|Tree|Lamp|Crystal|Drum|WalkRed|WalkBlue|Beast|Robot|Car|Ship|Shot|Spit)(\d*)\b(?=["\n]| : )'
 F['decorate.txt']=re.sub(NM,r'Bench\1\2','\n'.join(dec)).encode()

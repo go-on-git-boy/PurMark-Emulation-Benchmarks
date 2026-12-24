@@ -1,34 +1,40 @@
-# Doom Engine Benchmark, version 1
+# Doom Engine Benchmark, version 2
 
-**[Download Doom Engine Benchmark.wad](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/doom/Doom%20Engine%20Benchmark.wad)** (2.6 MB, for engines that play Doom)
+**[Download Doom Engine Benchmark.wad](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/doom/Doom%20Engine%20Benchmark.wad)** (13.5 MB, for engines that play Doom)
 
 It is a complete game file (IWAD). **It needs no file of Doom, and nothing of Doom is in it.**
 
-It plays by itself, needs no button, and stays on its result page. At full speed it takes about **48 seconds** from the title page to the results.
+It plays by itself, needs no button, and stays on its result page. At full speed it takes about **50 seconds** from the title page to the results.
 
 **Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game can't see the real time, so it can't know how
-long a run really took. At full speed it is 43.2 seconds.
+long a run really took. At full speed it is 45.3 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
+
+## New in version 2
+
+The one run is heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+Land and squares cut into much smaller pieces with their own height and light, longer road, more ships, trees and figures; the result page has new numbers.
 
 ## The scenes
 
 | Scene | Seconds | What it loads |
 |---|---|---|
-| FLIGHT | 10.7 | a high path over a wide land of 437 squares of different height with water, about 100 trees and 62 flying saucers and ships that shoot |
-| RACE | 11.0 | a road with bends and hills, 21 cars that come towards you, trees and lamps |
-| CROWD | 10.3 | a square with 150 figures of four kinds that fight each other, water, lava, stairs |
-| BATTLE | 11.2 | a maze with five kinds of walls, moving light, water and lava, about 100 robots and figures, barrels |
+| FLIGHT | 10.2 | a high path over a wide land of 1,015 squares, most of them cut into four pieces of different height and light, with water, trees and 124 flying saucers and ships that shoot |
+| RACE | 12.4 | a road of 90 pieces with bends and hills between land cut into narrow strips, 16 cars that come towards you, trees and lamps |
+| CROWD | 10.9 | a square with 230 figures of four kinds that fight each other, water, lava, stairs |
+| BATTLE | 11.8 | a maze with five kinds of walls and floors of small steps, moving light, water and lava, robots and figures, barrels |
 
-The run is a recorded demo in the file: 1,511 steps of the game, 35 a second. The engine calculates every figure, shot and hit again, so the steps are
+The run is a recorded demo in the file: 1,585 steps of the game, 35 a second. The engine calculates every figure, shot and hit again, so the steps are
 always the same, whatever the speed. The tune uses the engine's FM sound.
 
 PrBoom draws 60 pictures a second and fills in between the steps ("Uncapped framerate" in its options). That option and the size of the picture change the load.
 
 ## The result page
 
-- **Speed in per cent = 4320 / your measured seconds.**
-- **HITS, CRYSTALS, PLACES, GAME TIME:** counted by the engine during the run. **Version 1 has to show 24 %, 47 %, 40 % and 43.** The number that each one has to be
+- **Speed in per cent = 4530 / your measured seconds.**
+- **HITS, CRYSTALS, PLACES, GAME TIME:** counted by the engine during the run. **Version 2 has to show 18 %, 38 %, 50 % and 45.** The number that each one has to be
   stands beside it. Others mean that the engine calculated something differently. The numbers appear one after the other within a few seconds.
 - It shows no pictures a second, because a game file for Doom can't count them.
 
@@ -39,6 +45,8 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 ## Where it runs
 
 A full run in RetroArch's official x86 core of PrBoom (commit 7a34800) on a computer gave the right numbers. The official arm64 core did so too, on a computer.
+
+We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 59 %, RACE 53 %, CROWD 44 %, BATTLE 30 %. Single pictures of FLIGHT may need a whole core. That is a calculation, not a measurement.
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 

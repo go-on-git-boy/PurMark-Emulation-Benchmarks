@@ -181,7 +181,7 @@ def page(kind):
     if kind=='title':
         mid(20,'CAVE STORY ENGINE',G,3); mid(48,'BENCHMARK',G,3)
         for k,(m,ya,sc,X,Yy) in enumerate(((art.ship('blue',1.),SIDE[0],1.5,10,84),(art.car('red'),SIDE[0],1.25,112,96),(art.walker(.25,'gold'),.5,1.,204,84),(art.saucer(.3,'violet'),.3,1.2,238,84))): paste(b,X,Yy,pic(m,100,76,ya,sc,(38,60,70,44)[k]))
-        mid(168,'A TEST FOR NXENGINE. ALL PARTS ARE OUR OWN:',W); mid(180,'NOTHING OF THE ORIGINAL GAME IS IN IT.',W); mid(198,'PRESS NOTHING. IT STARTS BY ITSELF',W); mid(210,'AND STAYS ON ITS LAST PAGE.',W); mid(226,'VERSION 1',(170,200,230))
+        mid(168,'A TEST FOR NXENGINE. ALL PARTS ARE OUR OWN:',W); mid(180,'NOTHING OF THE ORIGINAL GAME IS IN IT.',W); mid(198,'PRESS NOTHING. IT STARTS BY ITSELF',W); mid(210,'AND STAYS ON ITS LAST PAGE.',W); mid(226,'VERSION 2',(170,200,230))
     else:
         mid(16,'RUN FINISHED',G,3); T=['THE RUN HAD 4 SCENES OF 630 STEPS:','FLIGHT, RACE, CROWD, BATTLE.','','AT FULL SPEED THEY LAST 42 SECONDS','(60 STEPS A SECOND).','','SPEED IN PER CENT = 4200 / SECONDS','FROM THE START OF FLIGHT TO THIS PAGE,','TAKEN WITH A WATCH.','','THIS ENGINE CAN NOT COUNT PICTURES OR','SHOW A CHECK NUMBER FROM ITS SCRIPTS.','','TO RUN IT AGAIN, RESET THE GAME.']
         b[44:226,24:296]=b[44:226,24:296]*.35
@@ -229,19 +229,19 @@ put('data/npc.tbl',struct.pack('<361H',*fl)+struct.pack('<361H',*[1]*361)+bytes(
 # title page
 stage(72,'Kings','0','bk0',0,EMPTY,[],'#0100\n<HMC<CMU0024<FAI0000<WAI%04d<TRA0001:0100:0000:0000\n'%(240-34))
 # FLIGHT
-p=Play(); E=[(8,7,0,200,KIND['SHIP'],0),(22,5,0,0,KIND['CLOUDS'],RIGHT),(0,1,0,210,KIND['DRONES'],0)]
+p=Play(); E=[(8,7,0,200,KIND['SHIP'],0)]+[(22+i,5+i%3,0,0,KIND['CLOUDS'],RIGHT) for i in range(2)]+[(0,1+i,0,210,KIND['DRONES'],0) for i in range(3)]
 p.at(2,'<ANP0200:0020:0000'); r=R(3)
-for i,(x,y) in enumerate(((15,3),(17,5),(15,9),(18,8),(3,3),(2,10),(12,11),(19,11),(11,2),(5,12))): E.append((x,y,0,220+i,KIND['DRAGON'],0)); p.at(1+i*9,'<ANP%04d:0010:0002'%(220+i)); p.at(470+i*12,'<ANP%04d:0020:0002'%(220+i))
+for i,(x,y) in enumerate(((15,3),(17,5),(15,9),(18,8),(3,3),(2,10),(12,11),(19,11),(11,2),(5,12))+tuple((1+(i*7)%19,1+(i*5)%13) for i in range(76))): E.append((x,y,0,220+i,KIND['DRAGON'],0)); p.at(1+i*2,'<ANP%04d:0010:0002'%(220+i)); p.at(470+i,'<ANP%04d:0020:0002'%(220+i))
 p.at(210,'<ANP0210:0010:0002'); p.at(560,'<ANP0210:0001:0002')
 stage(1,'Pens1','0','bkMoon',6,EMPTY,E,p.text(LABEL('FLIGHT'),N,'<TRA0002:0100:0000:0000'))
 # RACE
 T=Tiles(); c,m=pic(art.car('blue'),112,64,SIDE[0],1.68,52); H=[(16,32),(80,32)]; yy,xx=np.mgrid[0:64,0:112]; m=m.copy()
 for a,b in H: m&=np.hypot(xx-a-7.5,yy-b-7.5)>8.2
-M=EMPTY.copy(); M[11:15,4:11]=T.add(c,m,0x40); p=Play(); E=[]
-for i in range(14): E.append((22,10,0,300+i,KIND['BIKE'],0)); p.at(0,'<ANP%04d:0010:0000'%(300+i))
+M=EMPTY.copy(); M[11:15,4:11]=T.add(c,m,0x40); p=Play(); E=[(22+i,1+i,0,0,KIND['CLOUDS'],RIGHT) for i in range(2)]
+for i in range(60): E.append((22,10,0,300+i,KIND['BIKE'],0)); p.at(0,'<ANP%04d:0010:0000'%(300+i))
 r=R(5)
-for k in range(60):
-    t=4+k*10; i=k%14; lane=(11,12,13)[(k*2+k//3)%3]; x=(22,12,8,17,5,14)[k%6]
+for k in range(300):
+    t=4+k*2; i=k%60; lane=(11,12,13)[(k*2+k//3)%3]; x=(22,12,8,17,5,14)[k%6]
     if t<N-30: p.at(t,'<MNP%04d:%04d:%04d:0000<ANP%04d:0030:0000'%(300+i,x if t>40 or x>20 else 22,lane,300+i))
 # the wheels lie on whole tiles, the car is drawn to fit them
 E+=[(5,13,0,0,KIND['WHEEL'],0),(9,13,0,0,KIND['WHEEL'],0)]
@@ -268,30 +268,30 @@ for row,off in((11,0),(8,7),(5,3)):
         w=r.randint(6,12)
         for a in range(x,min(wm,x+w)): M[row,a]=ts[0,a%4]
         PLAT.append((x,min(wm,x+w),row)); x+=w+r.randint(2,5)
-E=[(11,8,0,900,KIND['PAN'],0)]; p=Play(); p.at(0,'<FON0900:0001<ANP0900:0020:0002')
+E=[(11,8,0,900,KIND['PAN'],0)]+[(24+i*22,1+i%2,0,0,KIND['CLOUDS'],RIGHT) for i in range(4)]; p=Play(); p.at(0,'<FON0900:0001<ANP0900:0020:0002')
 for x in range(1,wm-1):
     E.append((x,13,0,0,KIND['FARMER'],RIGHT if x&1 else 0))
-    if x%2: E.append((x,12,0,0,KIND['FARMER'],0))
+    E+=[(x,12-k,0,0,KIND['FARMER'],RIGHT*(k&1)) for k in range(3)]
     if x%3==0: E.append((x,12,0,0,KIND['BEHEMOTH'],RIGHT if x&2 else 0))
 for a,b,row in PLAT:
     for x in range(a,b-1):
-        for k in range(2): E.append((x,row-1,0,0,KIND['FARMER'],RIGHT if x&1 else 0))
+        for k in range(5): E.append((x,row-1,0,0,KIND['FARMER'],RIGHT if x&1 else 0))
     if b-a>7: E.append((a+2,row-2,0,0,KIND['BEHEMOTH'],RIGHT))
-for x in range(6,wm-4): E+=[(x,1+(x*7+k*5)%10,0,0,KIND['BIRD'],0) for k in range(2)]
+for x in range(6,wm-4): E+=[(x,1+(x*7+k*5)%10,0,0,KIND['BIRD'],0) for k in range(6)]
 stage(3,'Weed','Weed','bkGreen',1,M,E,p.text(LABEL('CROWD'),N,'<TRA0004:0100:0062:0000'))
 # BATTLE
 D=Tiles(); st=art.surface('metal',64,64,2); td=D.add(st[:32],None,0x41); yb,xb=np.mgrid[0:32,0:64]; gun,gm=pic(art.robot(0,1.),48,64,SIDE[0],.86,64); tgun=D.add(gun,gm)
 wm=84; M=np.zeros((20,wm),int)
 for x in range(wm): M[15,x]=td[0,x%4]; M[16,x]=td[1,x%4]; M[17:,x]=td[1,x%4]
 for x in(62,66,72): M[11:15,x:x+3]=tgun
-p=Play(); E=[(72,8,0,900,0,0)]; p.at(0,'<FON0900:0001<BOA0200')
-for i in range(26): E.append((61+(i&1),3+i%11,0,0,KIND['SPAWN'],RIGHT))
+p=Play(); E=[(72,8,0,900,0,0),(84,3,0,0,KIND['CLOUDS'],RIGHT)]; p.at(0,'<FON0900:0001<BOA0200')
+for i in range(52): E.append((61+i%4,3+i%11,0,0,KIND['SPAWN'],RIGHT))
 r=R(8); k=0
-for t in range(20,N-30,12): # turning balls of fire that leave a trail, from both sides
+for t in range(20,N-30,3): # turning balls of fire that leave a trail, from both sides
     E.append((62 if k%3 else 82,2+r.randint(12),0,400+k,0,0)); p.at(t,'<CNP%04d:%04d:%04d'%(400+k,KIND['BLAST'],2 if k%3 else 0)); k+=1
-for t in range(60,N-6,16): # explosions, more and more
+for t in range(60,N-6,8): # explosions, more and more
     for j in range(1+(t>250)+(t>540)*2):
-        x,y=r.randint(63,81),r.randint(2,14); E+=[(x+a,y+b,0,500+k,0,0) for a,b in((0,0),(1,0),(0,1),(1,1),(-1,0),(0,-1))]; p.at(t+j*3,'<CNP%04d:0004:0000'%(500+k)+('<SOU0035' if j==0 and (t//16)%2 else '')); k+=1
+        x,y=r.randint(63,81),r.randint(2,14); E+=[(x+a,y+b,0,500+k,0,0) for a,b in((0,0),(1,0),(0,1),(1,1),(-1,0),(0,-1))]; p.at(t+j*3,'<CNP%04d:0004:0000'%(500+k)+('<SOU0035' if j==0 and (t//8)%4==1 else '')); k+=1
 # the mouth opens at step 235 and shuts at 401. state 211: open, but without the ghosts, whose places differ between builds of the engine
 p.at(150,'<SOU0044'); p.at(235,'<BOA0211'); p.at(440,'<SOU0044')
 stage(4,'Sand','Almond','bkRed',5,M,E,p.text(LABEL('BATTLE'),N,'<TRA0005:0100:0000:0000'),4)

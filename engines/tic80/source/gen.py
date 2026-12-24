@@ -16,7 +16,7 @@ def tiles(a): return b''.join(bytes(int(a[y+j,x+i])|int(a[y+j,x+i+1])<<4 for j i
 mp=np.zeros((136,240),int)
 for y in range(136):
     for x in range(240):
-        g=x<3 or y<4 or x>=132 or y>=102; k=3 if g else (x//4+y//4)&1; mp[y,x]=64+k*4+x%4+(y%4)*16
+        g=x<3 or y<4 or x>=132 or y>=102; k=3 if g else (x//4+y//4)&1; mp[y,x]=64+k*4+x%4+(y%4)*16 if x<136 else ((x//8+y//8)&1)*8+4+x%4+(y%4)*16 # right part: ceiling of BATTLE
 n=noise(32,32,8,21,4); L_=np.clip((n-.42)*760,0,255).astype(int); M=15; g=[[1]*M for _ in range(M)]; s=[(1,1)]; g[1][1]=0
 while s:
     x,y=s[-1]; z=[(a,b) for a,b in((2,0),(-2,0),(0,2),(0,-2)) if 0<x+a<M and 0<y+b<M and g[y+b][x+a]]
@@ -44,7 +44,7 @@ way=[(1,1)]
 for t in((4,4),(7,7),(10,4),(13,7),(10,10),(4,10)): way+=go(way[-1],t)[1:]
 way=way[:30]; free=[(x,y) for y in range(M) for x in range(M) if not g[y][x] and (x,y) not in way[:4]]; rnd.shuffle(free)
 j=lambda n,v:'%s={%s}\n'%(n,','.join(str(int(i)) for i in v)); e=here+'/expected.txt'
-code=open(here+'/game.lua').read()+'-- made by gen.py\n'+j('LAND',L_.ravel())+'MN=%d\n'%M+j('MAZE',[(1+(x//3+y//3*2)%4) if g[y][x] else 0 for y in range(M) for x in range(M)])+j('WAY',sum(map(list,way),[]))+j('BOTS',sum(map(list,free[:30]),[]))+'CHECK=0x%s\n'%(open(e).read().strip() if os.path.exists(e) else '0')
+code=open(here+'/game.lua').read()+'-- made by gen.py\n'+j('LAND',L_.ravel())+'MN=%d\n'%M+j('MAZE',[(1+(x//3+y//3*2)%4) if g[y][x] else 0 for y in range(M) for x in range(M)])+j('WAY',sum(map(list,way),[]))+j('BOTS',sum(map(list,free[:64]),[]))+('MEASURE=%s\n'%os.environ['FIRST'] if 'FIRST' in os.environ else '')+'CHECK=0x%s\n'%(open(e).read().strip() if os.path.exists(e) else '0')
 def wave(f): v=[int(np.clip(round(7.5+7.5*f(i/32)),0,15)) for i in range(32)]; return bytes(v[i]|v[i+1]<<4 for i in range(0,32,2))
 wv=wave(lambda t:1 if t<.5 else -1)+wave(lambda t:1-2*t)+wave(lambda t:sin(2*pi*t)*.8+.3*sin(6*pi*t))+bytes(16)
 def smp(w,dec,pitch=0): b=b''; 

@@ -61,8 +61,8 @@ for t in((4,4),(7,7),(10,4),(13,7),(10,10),(4,10)): way+=go(way[-1],t)[1:]
 way=way[:30]; free=[(x,y) for y in range(M) for x in range(M) if not g[y][x] and (x,y) not in way[:4]]; rnd.shuffle(free); bots=free[:34]
 o.append('static const u8 MAZE[%d][%d]={%s};'%(M,M,','.join('{%s}'%','.join(str((1+(x//3+y//3*2)%5) if g[y][x] else 0) for x in range(M)) for y in range(M)))); o.append('static const u8 WAY[%d][2]={%s};'%(len(way),','.join('{%d,%d}'%p for p in way))); o.append('static const u8 BOTS[%d][2]={%s};'%(len(bots),','.join('{%d,%d}'%p for p in bots)))
 c1=lambda r,g_,b:int(ix(np.array([[r,g_,b]],float))[0]); c=lambda *a:c1(*a)
-df(MN=M,WAYN=len(way),BOTN=len(bots),LN=N,FN=FN,FSH=10 if W4 else 9,WALKN=wn,BEASTN=bn,ROBN=rn,CROWDN=48 if W4 else 70,LAYERS=44 if W4 else 64,FOC=160 if W4 else 320,RK=64000//2 if W4 else 96000)
-df(GRAS0=c(76,150,60),GRAS1=c(64,130,52),KERB0=c(230,60,50),KERB1=c(240,240,240),ROAD0=c(104,106,116),ROAD1=c(96,98,108),LINE=c(236,236,224),HILL0=c(70,96,110),HILL1=c(104,132,140),YEL=60 if W4 else c(255,214,90),WHITE=60 if W4 else c(255,255,255),BLACK=1 if W4 else c(12,12,18))
+df(MN=M,WAYN=len(way),BOTN=len(bots),LN=N,FN=FN,FSH=10 if W4 else 9,WALKN=wn,BEASTN=bn,ROBN=rn,CROWDN=112 if W4 else 70,LAYERS=120 if W4 else 64,FOC=160 if W4 else 320,RK=64000//2 if W4 else 96000)
+df(GRAS0=c(76,150,60),GRAS1=c(64,130,52),KERB0=c(230,60,50),KERB1=c(240,240,240),ROAD0=c(104,106,116),ROAD1=c(96,98,108),LINE=c(236,236,224),HILL0=c(70,96,110),HILL1=c(104,132,140),HILL2=c(48,84,60),HILL3=c(70,116,76),YEL=60 if W4 else c(255,214,90),WHITE=60 if W4 else c(255,255,255),BLACK=1 if W4 else c(12,12,18))
 if W4: df(SKY0=30,SKYN=24,FOGN=30,FOGR=20,DIM=34)
 else: df(SKY0=9*16+5,SKYN=10,FOGN=9,FOGR=6,DIM=6)
 df(SHIPH=150,SAUCH=130,REL=3,LAMPH=110,TREEH=150,CARH=46,WALKH=150,BEASTH=110,FALLH=70,ROBH=170,FALLH2=70,GUNH=110)

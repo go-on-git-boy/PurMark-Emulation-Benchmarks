@@ -2,7 +2,7 @@
 import sys,os,struct,subprocess,tempfile
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../common')) if not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'art.py')) else None
 from art import *; from art import PAL; import tune as tu, map as mp
-VERSION=1; EXPECT=(0,0,0,0)
+VERSION=2; EXPECT=(0,0,0,0)
 if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'expected.txt')): EXPECT=tuple(map(int,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'expected.txt')).read().split()))
 L_=[]; SEEN={}
 def lump(n,d=b''): L_.append((n.upper(),bytes(d)))

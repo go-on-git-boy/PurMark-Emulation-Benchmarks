@@ -46,7 +46,7 @@ room Parts {
 
     // a figure gets its looks. free: 1 = goes where the program puts it, 0 = finds its way over the floor
     script dress(int a, int c, int free) {
-        setCurrentActor(a); initActor(); setActorCostume(c); setActorAnimSpeed(1); setActorWidth(8);
+        setCurrentActor(a); initActor(); setActorCostume(c); setActorAnimSpeed(2); setActorWidth(8);
         if(free) setActorIgnoreBoxes(); else setActorFollowBoxes();
         setActorIgnoreTurnsOn(); setActorDirection(180);
     }
@@ -61,7 +61,7 @@ room Parts {
         int i;
         for(i = 1; i < 30; i++) chk = MOD(chk * 3 + 2000 + getObjectX(i) + getObjectY(i) * 7, 32749);
         pics++;
-        if(MOD(pics, 10) == 0) { setCurrentVerb(vCheck); redrawVerb(); }
+        if(MOD(pics, 20) == 0) { setCurrentVerb(vCheck); redrawVerb(); }
     }
 
     script begin(int k) {
@@ -86,24 +86,24 @@ room Parts {
         for(i = 2; i < 17; i++) { setCurrentActor(i); if(i & 1) setActorZClip(1); else actorNeverZClip(); }
         setCurrentActor(1); setActorZClip(1);
         for(t = 0; t < @STEPS@; t++) {
-            cam = 160 + MOD(t, 160) * 8;
+            cam = 160 + MOD(t, 320) * 4;
             setCameraAt(cam);
-            y = 74 + sn[(t * 2) & 63] * 34 / 100;
-            putActorAt(1, cam - 90 + sn[t & 63] / 4, y, Flight);
+            y = 74 + sn[t & 63] * 34 / 100;
+            putActorAt(1, cam - 90 + sn[(t / 2) & 63] / 4, y, Flight);
             for(i = 2; i < 10; i++) {
-                setCurrentActor(i); setActorScale(110 + (MOD(i * 53 + t * 2, 146)));
-                putActorAt(i, cam + 40 + sn[(t + i * 9) & 63], 66 + sn[(t * 2 + i * 13) & 63] * 46 / 100, Flight);
+                setCurrentActor(i); setActorScale(110 + (MOD(i * 53 + t, 146)));
+                putActorAt(i, cam + 40 + sn[(t / 2 + i * 9) & 63], 66 + sn[(t + i * 13) & 63] * 46 / 100, Flight);
             }
             for(i = 10; i < 17; i++)
-                putActorAt(i, cam + 200 - (MOD(t * 5 + i * 71, 420)), 30 + (MOD(i * 47, 100)) + sn[(t * 3 + i * 11) & 63] / 8, Flight);
+                putActorAt(i, cam + 200 - (MOD(t * 5 / 2 + i * 71, 420)), 30 + (MOD(i * 47, 100)) + sn[(t * 3 / 2 + i * 11) & 63] / 8, Flight);
             for(i = 17; i < 25; i++) {
-                if(MOD(t + i * 5, 40) == 0) { px[i] = -60; py[i] = y; if(i & 1) startSound(sShot); }
-                px[i] = px[i] + 9;
+                if(MOD(t + i * 10, 80) == 0) { px[i] = -60; py[i] = y; if(i & 1) startSound(sShot); }
+                px[i] = px[i] + 4 + (t & 1);
                 putActorAt(i, cam + px[i], py[i], Flight);
             }
             for(i = 25; i < 30; i++) {
-                if(MOD(t + i * 10, 50) == 0) { px[i] = rnd(140) - 10; py[i] = 24 + rnd(100); animateActor(i, 0x3ea); setCurrentActor(i); setActorCostume(cBoom); if(i & 1) startSound(sBoom); }
-                if(MOD(t + i * 10, 50) < 12) putActorAt(i, cam + px[i], py[i], Flight); else putActorAt(i, 0, -90, Flight);
+                if(MOD(t + i * 20, 100) == 0) { px[i] = rnd(140) - 10; py[i] = 24 + rnd(100); animateActor(i, 0x3ea); setCurrentActor(i); setActorCostume(cBoom); if(i & 1) startSound(sBoom); }
+                if(MOD(t + i * 20, 100) < 24) putActorAt(i, cam + px[i], py[i], Flight); else putActorAt(i, 0, -90, Flight);
             }
             tick(); breakScript();
         }
@@ -117,15 +117,15 @@ room Parts {
         for(i = 11; i < 30; i++) { if(MOD(i, 5) == 0) dress(i, cLamp, 1); else if(i & 1) dress(i, cTree, 1); else dress(i, cTree2, 1); }
         for(i = 1; i < 30; i++) { setCurrentActor(i); actorNeverZClip(); setActorIgnoreTurnsOn(); }
         for(t = 0; t < @STEPS@; t++) {
-            putActorAt(1, 160 + sn[(t * 2) & 63] / 2, 154, Race);
+            putActorAt(1, 160 + sn[t & 63] / 2, 154, Race);
             for(i = 2; i < 30; i++) {
-                if(i < 11) { d = 400 - (MOD(t * (2 + MOD(i, 3)) + i * 97, 364)); lane = (MOD(i, 3) - 1) * 96; }
-                else { d = 400 - (MOD(t * 4 + (i - 11) * 19, 364)); if(i & 1) lane = 230 + (MOD(i, 4)) * 30; else lane = -230 - (MOD(i, 3)) * 30; }
+                if(i < 11) { d = 400 - (MOD(t * (2 + MOD(i, 3)) / 2 + i * 97, 364)); lane = (MOD(i, 3) - 1) * 96; }
+                else { d = 400 - (MOD(t * 2 + (i - 11) * 19, 364)); if(i & 1) lane = 230 + (MOD(i, 4)) * 30; else lane = -230 - (MOD(i, 3)) * 30; }
                 s = 9180 / d; if(s > 255) s = 255;
                 setCurrentActor(i); setActorScale(s);
                 putActorAt(i, 160 + lane * s / 210, @HOR@ + 104 * s / 255, Race);
             }
-            if(MOD(t, 25) == 0) startSound(sZap);
+            if(MOD(t, 50) == 0) startSound(sZap);
             tick(); breakScript();
         }
     }
@@ -135,18 +135,18 @@ room Parts {
         clearAll(); startRoom(Crowd); createBoxMatrix(); setCameraAt(160);
         for(i = 1; i < 29; i++) {
             if(MOD(i, 3) == 0) dress(i, cRed, 0); else if(MOD(i, 3) == 1) dress(i, cBlue, 0); else dress(i, cBeast, 0);
-            setCurrentActor(i); setActorWalkSpeed(3 + MOD(i, 3), 2); setActorIgnoreTurnsOff(); setActorTalkColor(@CY@); setActorTalkPos(0, -62); setActorZClip(1);
+            setCurrentActor(i); setActorWalkSpeed(2 + (i & 1), 1); setActorIgnoreTurnsOff(); setActorTalkColor(@CY@); setActorTalkPos(0, -62); setActorZClip(1);
             actorPrintBegin(i); actorPrintOverhead(); actorPrintEnd();
             putActorAt(i, 20 + rnd(600), 80 + rnd(70), Crowd);
         }
         dress(29, cBoom, 1);
         for(t = 0; t < @STEPS@; t++) {
-            cam = t * 2; if(cam > 320) cam = 640 - cam;
+            cam = t; if(cam > 320) cam = 640 - cam;
             setCameraAt(160 + cam);
-            for(i = 1; i < 29; i++) if(MOD(t + i, 4) == 0) unless(isActorMoving(i)) walkActorTo(i, 12 + rnd(616), 76 + rnd(78));
-            if(MOD(t, 45) == 5) {
+            for(i = 1; i < 29; i++) if(MOD(t + i, 8) == 0) unless(isActorMoving(i)) walkActorTo(i, 12 + rnd(616), 76 + rnd(78));
+            if(MOD(t, 90) == 5) {
                 i = 1 + rnd(28); for(k = 0; k < 28; k++) if(abs(getObjectX(i) - 160 - cam) > 110) i = 1 + MOD(i + k, 28);
-                if(MOD(t, 2)) actorSay(i, "HELLO THERE!"); else actorSay(i, "WHICH WAY IS IT?");
+                if(MOD(t / 90, 2)) actorSay(i, "HELLO THERE!"); else actorSay(i, "WHICH WAY IS IT?");
                 startSound(sCry);
             }
             tick(); breakScript();
@@ -159,32 +159,32 @@ room Parts {
         clearAll(); startRoom(Battle); setCameraAt(160);
         for(i = 1; i < 11; i++) { dress(i, cRobot, 1); setActorIgnoreTurnsOff(); }
         for(i = 11; i < 17; i++) { if(i & 1) dress(i, cRed, 1); else dress(i, cBlue, 1); setCurrentActor(i); setActorIgnoreTurnsOff(); }
-        for(i = 1; i < 17; i++) { setCurrentActor(i); setActorWalkSpeed(3 + (i & 1), 2); setActorZClip(1); putActorAt(i, 20 + rnd(600), 90 + rnd(64), Battle); }
+        for(i = 1; i < 17; i++) { setCurrentActor(i); setActorWalkSpeed(2 + (i & 1), 1); setActorZClip(1); putActorAt(i, 20 + rnd(600), 90 + rnd(64), Battle); }
         for(i = 17; i < 25; i++) { dress(i, cBall, 1); setActorElevation(26); }
         for(i = 25; i < 30; i++) { dress(i, cBoom, 1); actorNeverZClip(); }
         for(t = 0; t < @STEPS@; t++) {
-            cam = t * 2; if(cam > 320) cam = 640 - cam;
+            cam = t; if(cam > 320) cam = 640 - cam;
             setCameraAt(160 + cam);
             for(i = 1; i < 17; i++) {
-                if(MOD(t + i, 4) == 0) unless(isActorMoving(i)) walkActorTo(i, 20 + rnd(600), 88 + rnd(66));
+                if(MOD(t + i, 8) == 0) unless(isActorMoving(i)) walkActorTo(i, 20 + rnd(600), 88 + rnd(66));
                 setCurrentActor(i); setActorScale(150 + getObjectY(i) * 2 / 3);
             }
             for(i = 17; i < 25; i++) {
-                if(MOD(t + i * 4, 32) == 0) { x = 1 + rnd(10); px[i] = getObjectX(x); py[i] = getObjectY(x); pd[i] = 1 - 2 * rnd(2); if(i & 1) startSound(sZap); }
-                px[i] = px[i] + pd[i] * 8;
+                if(MOD(t + i * 8, 64) == 0) { x = 1 + rnd(10); px[i] = getObjectX(x); py[i] = getObjectY(x); pd[i] = 1 - 2 * rnd(2); if(i & 1) startSound(sZap); }
+                px[i] = px[i] + pd[i] * 4;
                 putActorAt(i, px[i], py[i], Battle);
             }
             for(i = 25; i < 30; i++) {
-                if(MOD(t + i * 8, 40) == 0) { px[i] = cam + rnd(320); py[i] = 60 + rnd(90); setCurrentActor(i); setActorCostume(cBoom); if(i & 1) startSound(sBoom); }
-                if(MOD(t + i * 8, 40) < 12) putActorAt(i, px[i], py[i], Battle); else putActorAt(i, 0, -90, Battle);
+                if(MOD(t + i * 16, 80) == 0) { px[i] = cam + rnd(320); py[i] = 60 + rnd(90); setCurrentActor(i); setActorCostume(cBoom); if(i & 1) startSound(sBoom); }
+                if(MOD(t + i * 16, 80) < 24) putActorAt(i, px[i], py[i], Battle); else putActorAt(i, 0, -90, Battle);
             }
-            if(MOD(t, 20) == 10) {
-                i = Battle::gate0 + MOD(t / 20, 4);
+            if(MOD(t, 40) == 20) {
+                i = Battle::gate0 + MOD(t / 40, 4);
                 setObjectState(i, 1 - getObjectState(i)); startSound(sGate);
             }
-            if(MOD(t, 80) == 40) setShakeOn();
-            if(MOD(t, 80) == 60) setShakeOff();
-            setRoomIntensity(200 + sn[(t * 4) & 63] / 2, 16, 231);
+            if(MOD(t, 160) == 80) setShakeOn();
+            if(MOD(t, 160) == 120) setShakeOff();
+            setRoomIntensity(200 + sn[(t * 2) & 63] / 2, 16, 231);
             tick(); breakScript();
         }
         setShakeOff();
@@ -192,7 +192,7 @@ room Parts {
 
     script main(int bootParam) {
         int i;
-        VAR_TIMER_NEXT = 2; VAR_CHARINC = 1; VAR_GAME_VERSION = 0; VAR_FADE_DELAY = 1;
+        VAR_TIMER_NEXT = 1; VAR_CHARINC = 1; VAR_GAME_VERSION = 0; VAR_FADE_DELAY = 1;
         cursorOff(); userPutOff();
         initCharset(letters);
         dimInt(sn, 64); dimInt(px, 32); dimInt(py, 32); dimInt(pd, 32);
@@ -201,7 +201,7 @@ room Parts {
         startRoom(Title);
         for(i = cRed; i <= cBoom; i++) { loadCostume(i); lockCostume(i); }
         for(i = tune; i <= sGet; i++) { loadSound(i); lockSound(i); }
-        breakXTimes(118);
+        breakXTimes(236);
         setScreen(0, 160);
         seed = 77; chk = 1; pics = 0;
         startSound(tune);
@@ -224,7 +224,7 @@ room Parts {
             line(vE, 20, 128, @CW@); setVerbName("PICTURES A SECOND %i{pics}"); setVerbOn(); redrawVerb();
             line(vF, 20, 142, @CY@); setVerbName("SPEED %i{speed} PER CENT"); setVerbOn(); redrawVerb();
         }
-        line(vG, 20, 170, @CC@); setVerbName("AT FULL SPEED: 42.1 SECONDS, 30 PICTURES"); setVerbOn(); redrawVerb();
+        line(vG, 20, 170, @CC@); setVerbName("AT FULL SPEED: 42.1 SECONDS, 60 PICTURES"); setVerbOn(); redrawVerb();
         startSound(sGet);
         while(1) breakScript();
     }

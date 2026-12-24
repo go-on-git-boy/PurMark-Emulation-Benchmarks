@@ -1,4 +1,4 @@
-# ScummVM Engine Benchmark, version 1
+# ScummVM Engine Benchmark, version 2
 
 **[Download ScummVM Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/scummvm/ScummVM%20Engine%20Benchmark.zip)** (170 KB, for ScummVM)
 
@@ -14,27 +14,33 @@ It plays by itself, needs no button, and stays on its result page. At full speed
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+60 pictures a second instead of 30, the most this engine can give; every figure moves, and the screen is worked out, twice as often. The number of figures was already the most the engine allows.
+
 ## The scenes
 
 | Scene | What it loads |
 |---|---|
-| FLIGHT | a land that scrolls sideways with towers and trees in front, 15 ships and saucers, 8 shots, 5 explosions |
-| RACE | a road that moves by changing colours, 10 cars, 19 trees and lamps that grow while they come nearer |
-| CROWD | a square with 28 figures that find their way, walk and talk |
+| FLIGHT | a land that scrolls 4 points a picture, with towers and trees in front; own ship, 15 ships and saucers (8 of them change size), 8 shots, 5 explosions |
+| RACE | a road that moves by changing colours; 10 cars and 19 trees and lamps that grow while they come nearer |
+| CROWD | a square with 28 figures that find their way over seven floor areas, walk and talk, lamps in front |
 | BATTLE | a hall with 10 robots, 6 figures, 8 balls, 5 explosions, gates that open, shaking screen, changing light |
 
-Each scene has 315 pictures, 30 a second, two to three times as many as most games of this engine. No picture is left out: a processor that is too slow makes the run
+Each scene has 630 pictures, 60 a second, about five times as many as most games of this engine. No picture is left out: a processor that is too slow makes the run
 longer.
 
 BATTLE changes the light of the whole screen, the text line below it too.
 
 ## The result page
 
-- **CHECK NUMBER:** made from the places of all figures in all 1,260 pictures. **Version 1 has to show `16953`.** Another number means that the engine calculated
+- **CHECK NUMBER:** made from the places of all figures in all 2,520 pictures. **Version 2 has to show `16116`.** Another number means that the engine calculated
   something differently.
 - **SECONDS, SPEED:** real time for all four scenes together. The tune is the clock, because it goes on by itself when pictures are late. If ScummVM is set to "no music",
   the time is left out.
-- **PICTURES A SECOND:** 30 at full speed.
+- **PICTURES A SECOND:** 60 at full speed.
 
 The scenes stay the same within a version. **Compare only results of the same version**, and with the same settings of the emulator.
 

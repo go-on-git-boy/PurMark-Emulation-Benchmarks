@@ -1,6 +1,6 @@
-# Cave Story Engine Benchmark, version 1
+# Cave Story Engine Benchmark, version 2
 
-**[Download Cave Story Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/cavestory/Cave%20Story%20Engine%20Benchmark.zip)** (319 KB, for the engine NXEngine)
+**[Download Cave Story Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/cavestory/Cave%20Story%20Engine%20Benchmark.zip)** (324 KB, for the engine NXEngine)
 
 Unpack it and open `Doukutsu.exe` in the folder `Cave Story Engine Benchmark`. Keep all files of the folder together and don't rename them.
 
@@ -16,14 +16,20 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+More saucers, ships, clouds, cars, figures, birds, balls of fire and explosions.
+
 ## The scenes
 
 | Scene | What it loads |
 |---|---|
-| FLIGHT | five layers of land at different speeds, clouds in four sizes, 10 saucers, up to about 90 small ships |
-| RACE | a town at night in five layers, 14 cars with exhaust smoke |
-| CROWD | a wide map that slides past, almost 800 walking figures, beasts and birds that run into walls and fall off ledges |
-| BATTLE | a great machine with five guards that shoot, waves of ships, fire balls with trails, explosions |
+| FLIGHT | five layers of land at different speeds, clouds in four sizes, 86 saucers, three groups of small ships |
+| RACE | a town at night in five layers, 60 cars with exhaust smoke, clouds |
+| CROWD | a map 1,664 dots wide that slides past, about 2,000 walking figures, beasts and birds; the figures and beasts run into walls and fall off ledges |
+| BATTLE | the great machine of the engine's "Core" fight with five guards that shoot, waves of ships, fire balls with trails, explosions |
 
 Each scene has 630 steps, 60 a second.
 
@@ -45,6 +51,8 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 ## Where it runs
 
 A full run in RetroArch's official x86 core of NXEngine 1.0.0.6 on a computer went as it should. The official arm64 core showed the same pictures, on a computer.
+
+We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 20 %, RACE 17 %, CROWD 23 %, BATTLE 21 %. That is a calculation, not a measurement.
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 

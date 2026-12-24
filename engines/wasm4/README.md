@@ -1,6 +1,6 @@
-# WASM-4 Engine Benchmark, version 1
+# WASM-4 Engine Benchmark, version 2
 
-**[Download WASM-4 Engine Benchmark.wasm](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/wasm4/WASM-4%20Engine%20Benchmark.wasm)** (48 KB, a cartridge for WASM-4)
+**[Download WASM-4 Engine Benchmark.wasm](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/wasm4/WASM-4%20Engine%20Benchmark.wasm)** (51 KB, a cartridge for WASM-4)
 
 No other file is needed.
 
@@ -11,13 +11,19 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+Land, road and halls worked out with more points and a longer view, clouds, two rows of hills, more ships, cars, trees, figures and robots.
+
 ## The scenes
 
 | Scene | What it loads |
 |---|---|
 | FLIGHT | a land of heights seen from above with ships, saucers and shots |
 | RACE | a road with bends and hills, cars, trees |
-| CROWD | 72 figures and beasts on a square, shots, blasts |
+| CROWD | 112 figures and beasts on a square, shots, blasts |
 | BATTLE | a maze with textured walls, floor and ceiling, robots, shots, blasts |
 
 The cartridge draws every point by itself, 160 by 160 of them in 4 colours. Each scene lasts 10.5 seconds at full speed.
@@ -25,7 +31,7 @@ The cartridge draws every point by itself, 160 by 160 of them in 4 colours. Each
 ## The result page
 
 - **Speed in per cent = 4200 / your measured seconds.**
-- **CHECK:** made from everything that moves. **Version 1 has to show `F3F65EA4`**, and "as it should be". Another number means that the engine calculated something
+- **CHECK:** made from everything that moves. **Version 2 has to show `1EAA5705`**, and "as it should be". Another number means that the engine calculated something
   differently.
 
 The scenes stay the same within a version. **Compare only results of the same version**, and with the same settings of the emulator.
@@ -39,6 +45,8 @@ A full run in RetroArch's official x86 core of WASM-4 on a computer gave the rig
 - **It can run much too fast.** This core passes on no steady sound, and the emulator then has only the screen to go by. In our run without screen synchronization it
   ran about 28 times too fast. In RetroArch switch on **Settings > Video > Synchronization > Sync to Exact Content Framerate (G-Sync, FreeSync)**. With it the run took 42 seconds.
 - Players other than RetroArch may refuse to load the official core, because it doesn't name the mathematics library that it needs.
+
+We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 60 %, RACE 78 %, CROWD 65 %, BATTLE 90 %. That is a calculation, not a measurement.
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 

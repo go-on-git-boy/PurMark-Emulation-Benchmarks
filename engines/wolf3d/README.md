@@ -1,6 +1,6 @@
-# Wolf Engine Benchmark, version 1
+# Wolf Engine Benchmark, version 2
 
-**[Download Wolf Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/wolf3d/Wolf%20Engine%20Benchmark.zip)** (440 KB, for the engine ECWolf)
+**[Download Wolf Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/wolf3d/Wolf%20Engine%20Benchmark.zip)** (514 KB, for the engine ECWolf)
 
 1. Unpack it into a folder of its own. `Wolf Engine Benchmark.pk3` and `wolf3d.bin` have to lie side by side.
 2. Open `Wolf Engine Benchmark.pk3`.
@@ -16,23 +16,29 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+Twice as many trees and things, cars, ships, figures and robots.
+
 ## The scenes
 
 | Scene | What it loads |
 |---|---|
-| FLIGHT | a wide land with water, sand, trees and crystals, 16 ships and saucers, own shots |
-| RACE | a round road with 14 cars, trees and lamps |
-| CROWD | a square with 90 figures of three kinds that walk about, shoot and fall |
-| BATTLE | a maze with five kinds of walls, 34 robots that shoot, drums, lamps |
+| FLIGHT | a wide land with water, sand, trees and crystals, 32 ships and saucers, own shots |
+| RACE | a round road with 28 cars, trees and lamps |
+| CROWD | a square with up to 110 figures of three kinds that walk about, shoot and fall |
+| BATTLE | a maze with five kinds of walls, 52 robots that shoot, drums, lamps |
 
-Each scene lasts 10.5 seconds at full speed. The steps are always the same, whatever the speed, and also when A is pressed at another moment.
+Each scene lasts 10.5 seconds at full speed. The steps are always the same, whatever the speed. In version 1 it also made no difference when A was pressed.
 
 In the default settings the engine draws 320 x 200 points, 35 pictures a second. Other settings change the load.
 
 ## The result page
 
 - **Speed in per cent = 4200 / your measured seconds.**
-- **SCORE:** counted by the engine, at the bottom left. Every figure that is hit adds to it. **Version 1 has to show 4130.** Another score means that the engine calculated something
+- **SCORE:** counted by the engine, at the bottom left. Every figure that is hit adds to it. **Version 2 has to show 3590.** Another score means that the engine calculated something
   differently.
 - It shows no pictures a second, because a game file for this engine can't count them.
 
@@ -43,6 +49,8 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 ## Where it runs
 
 A full run in RetroArch's official x86 core of ECWolf on a computer gave the right score.
+
+We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 39 %, RACE 37 %, CROWD 37 %, BATTLE 37 %. That is a calculation, not a measurement.
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 

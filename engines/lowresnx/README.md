@@ -1,4 +1,4 @@
-# LowRes NX Engine Benchmark, version 1
+# LowRes NX Engine Benchmark, version 2
 
 **[Download LowRes NX Engine Benchmark.nx](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/lowresnx/LowRes%20NX%20Engine%20Benchmark.nx)** (47 KB, a program for LowRes NX)
 
@@ -10,6 +10,12 @@ It plays by itself, needs no button, and stays on its result page. At full speed
 long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
+
+## New in version 2
+
+The one run is heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+Every scene is worked out anew for every picture (60 a second) instead of every second one, and 16 shots instead of 8 in FLIGHT.
 
 ## The scenes
 
@@ -26,7 +32,7 @@ the game stays inside it.
 ## The result page
 
 - **Speed in per cent = 4200 / your measured seconds.**
-- **CHECK:** made from everything that moves. **Version 1 has to show `35DACABE`**, and "as it should be". Another number means that the engine calculated something
+- **CHECK:** made from everything that moves. **Version 2 has to show `4C432BD8`**, and "as it should be". Another number means that the engine calculated something
   differently.
 
 The scenes stay the same within a version. **Compare only results of the same version**, and with the same settings of the emulator.
@@ -36,6 +42,8 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 ## Where it runs
 
 A full run in RetroArch's official x86 core of LowRes NX 1.2 on a computer gave the right number. The official arm64 core did so too, on a computer.
+
+We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 25 %, RACE 25 %, CROWD 22 %, BATTLE 26 %. That is a calculation, not a measurement.
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 

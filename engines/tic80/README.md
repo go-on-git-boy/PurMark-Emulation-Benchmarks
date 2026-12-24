@@ -1,6 +1,6 @@
-# TIC-80 Engine Benchmark, version 1
+# TIC-80 Engine Benchmark, version 2
 
-**[Download TIC-80 Engine Benchmark.tic](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/tic80/TIC-80%20Engine%20Benchmark.tic)** (64 KB, a cartridge for TIC-80)
+**[Download TIC-80 Engine Benchmark.tic](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/tic80/TIC-80%20Engine%20Benchmark.tic)** (65 KB, a cartridge for TIC-80)
 
 No other file is needed.
 
@@ -11,14 +11,20 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+Finer and wider land, longer view on the road, more cars, ships, figures and robots, pictures on floor and ceiling in BATTLE.
+
 ## The scenes
 
 | Scene | What it loads |
 |---|---|
-| FLIGHT | land of 22 x 27 cells in perspective with sea, trees, 26 ships and saucers, shots |
-| RACE | a road with bends and hills, 24 cars, trees and lamps on both sides |
-| CROWD | 130 figures and beasts on a tiled square, shots that hit, blasts |
-| BATTLE | a maze with textured walls, robots and figures, shots, blasts |
+| FLIGHT | land of 33 x 41 cells in perspective with sea, trees, 56 ships and saucers, shots |
+| RACE | a road of 150 pieces with bends, two rows of hills, 48 cars, trees and lamps on both sides, two textured triangles for each near piece of road |
+| CROWD | 400 figures and beasts on a tiled square, shots that hit, blasts |
+| BATTLE | a maze with textured walls, floor and ceiling, up to 64 robots and figures, shots, blasts |
 
 The game is written in Lua, so it mostly measures how fast the emulator runs that language. Each scene lasts 10.5 seconds at full speed.
 
@@ -27,7 +33,7 @@ The noise of shots and blasts differs a little from run to run. That comes from 
 ## The result page
 
 - **Speed in per cent = 4200 / your measured seconds.**
-- **CHECK:** made from everything that moves. **Version 1 has to show `85EEB1A6`**, and "as it should be". Another number means that the engine calculated something
+- **CHECK:** made from everything that moves. **Version 2 has to show `C37E5E47`**, and "as it should be". Another number means that the engine calculated something
   differently.
 
 The scenes stay the same within a version. **Compare only results of the same version**, and with the same settings of the emulator.
@@ -37,6 +43,8 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 ## Where it runs
 
 A full run in RetroArch's official x86 core of TIC-80 on a computer gave the right number. The official arm64 core did so too, on a computer.
+
+We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 104 %, RACE 110 %, CROWD 76 %, BATTLE 75 %. So FLIGHT and RACE may run a little below full speed there. That is a calculation, not a measurement.
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 

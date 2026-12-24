@@ -5,7 +5,7 @@ from art import *; from art import PAL; import tune as tu
 from letters import rows
 O=sys.argv[1]; os.makedirs(O,exist_ok=True); w=lambda n,b:open(O+'/'+n,'wb').write(b)
 CHECK=open(here+'/expected.txt').read().strip() if os.path.exists(here+'/expected.txt') else '0'
-STEPS=315; HOR=52                       # pictures a scene; first row of the ground in RACE
+STEPS=630; HOR=52                       # pictures a scene; first row of the ground in RACE
 # ---------------------------------------------------------------- colours: 232..255 are the ones that move (ground, road, kerb)
 PAL=PAL.copy(); MOVE=list(range(232,256)); pi=np.pi
 for i in range(8): PAL[232+i]=(58,132,58) if i<4 else (78,158,70); PAL[240+i]=(74,76,86) if i<4 else (236,236,226); PAL[248+i]=(214,50,46) if i<4 else (236,236,236)
@@ -63,8 +63,8 @@ Y,WH,CY,SH=(255,214,80),(244,244,236),(110,220,240),(20,16,14)
 def centre(a,y,t,c,s=1): text(a,(a.shape[1]-len(t)*6*s)//2,y,t,c,s,SH)
 a=np.tile(sky(320,200,5,.78),1).copy(); centre(a,14,'SCUMMVM ENGINE',Y,3); centre(a,42,'BENCHMARK',Y,3); centre(a,76,'FOUR SCENES OF ABOUT 10 SECONDS.',WH); centre(a,90,'NOTHING TO PRESS. THE RESULTS COME',WH); centre(a,104,'AT THE END AND STAY.',WH)
 for i,(m,yw,sc) in enumerate(((walker(.1,'red'),.4,.85),(beast(.2),-.7,.85),(car('red'),-.6,.75),(robot(.2),-.4,.75))): q,z=pic(m,64,64,yw,sc,foot=60); blit(a,q,z,30+i*66,118)
-centre(a,186,'VERSION 1',CY); room('title.bmp',a)
-b=surface('metal',64,64,3)*.34; a=np.tile(b,(1,5,1))[:64].copy(); centre(a,8,'SCUMMVM ENGINE BENCHMARK',Y,2); centre(a,34,'VERSION 1',CY); room('result.bmp',a)
+centre(a,186,'VERSION 2',CY); room('title.bmp',a)
+b=surface('metal',64,64,3)*.34; a=np.tile(b,(1,5,1))[:64].copy(); centre(a,8,'SCUMMVM ENGINE BENCHMARK',Y,2); centre(a,34,'VERSION 2',CY); room('result.bmp',a)
 # FLIGHT: 1280 points of land that start anew after the end (a room can be 1600 wide) with towers and trees; plane 1 holds what stands in front of the ships
 FW=1280; a=np.zeros((160,FW,3)); y=np.mgrid[0:160,0:1][0][:,0]; a[:]=mix((36,76,168),(196,216,236),np.clip(y/120.,0,1)**1.3)[:,None]; n=noise(256,160,64,5,5); n=np.tile(n,(1,5)); t=np.clip((n-.5)*5,0,1)*(1-np.clip(y/110.,0,1))[:,None]; a=a*(1-t[...,None])+np.array((252,250,246))*t[...,None]
 for k in range(3):
