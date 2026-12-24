@@ -3,14 +3,14 @@
 #ifndef PART
 #define PART -1
 #endif
-#define VERSION 1
-#ifndef LEVEL
-#define LEVEL 1
+#define VERSION 2
+#ifndef HEAVY
+#define HEAVY 1 /* 0: as heavy as version 1 was, only for comparing */
 #endif
 typedef unsigned char u8; typedef signed char s8; typedef unsigned u16; typedef int s16; typedef unsigned long u32;
 #define P(a) (*(volatile u8*)(a))
 #include "assets.h"
-static const u32 EXPECT[2]={0x8ED76499,0x25293BC3};
+static const u32 EXPECT=0x25293BC3;
 #define SLOT 630
 #define SETUP 28
 /* start.s */
@@ -36,7 +36,7 @@ static s16 smulw(s8 a,u8 b) { if (a<0) return -(s16)mulw(-a,b); return mulw(a,b)
 static u16 rs; u8 rnd(void) { u16 r=rs; r^=r<<7; r^=r>>9; r^=r<<8; rs=r; return (u8)r; }
 static u16 now(void) { u8 h,l; do { h=tick_h; l=tick_l; } while (h!=tick_h); return (u16)h<<8|l; }
 static u16 shown(void) { return (u16)shown_h<<8|shown_l; }
-static u8 lev,sc; static u16 pic; /* the picture; p1 and p3: its low byte, and three times that */
+enum { lev=HEAVY }; static u8 sc; static u16 pic; /* the picture; p1 and p3: its low byte, and three times that */
 
 /* ---- the memory of the picture */
 static void frame(void) { u8 t=tick_l; while (tick_l==t); }
@@ -115,7 +115,7 @@ static void crowd(void) { u8 i,l,y,q,b; ++pos; things();
 	{ u8 *x=lines+((u16)(page_^2)<<8)-0xC000+111; const u8* h=hill+(u8)((u8)pos<<1); q=pos; for (y=24;y;--y) { *x++=q+*h; h+=5; if ((u16)h>=(u16)hill+256) h-=256; } *x=0; }
 	x_mid=pos; x_top=pos>>2; }
 
-/* BATTLE: through a maze, one ray for each column of 8 points (level 1) or 4 (level 2) */
+/* BATTLE: through a maze, one ray for each column of 8 points (version 1) or 4 */
 static s8 fan[40]; static u8 flat[40]; static u8 turn,buf; static u8 hh[40],sh[40]; static u16 seen;
 #define wall(x,y) maze[(u8)((y)<<4|(x))]
 static void battle_in(void) { u8 k,x,y; load_tiles(BATTLE_T); load(T_BATTLE,(u8*)0x8000); fill((u8*)0x9800+17*32,32,2); fill((u8*)0x9C00+17*32,32,2); line_=200; mid_=0; P(0xFF42)=8;
@@ -146,8 +146,6 @@ static void hex(u8 x,u8 y,u32 v) { static char b[9]; u8 i=8,d; b[8]=0; while (i)
 static void big(u8 x,u8 y,const u8* s,u8 n) { u8* o=textmap+((u16)y<<5)+x; for (;n;--n,o+=2) { u8 t=192+(*s++<<2); o[0]=t; o[1]=t+1; o[32]=t+2; o[33]=t+3; } }
 static void page(void) { u16 i; blank(); P(0xFF42)=254; load_tiles(LETTERS); load(LARGE,(u8*)0x8C00); for (i=0;i<sizeof textmap;++i) textmap[i]=0; }
 static void page_show(void) { u8 i; for (i=0;i<72;++i) copy8(textmap+((u16)i<<3),(u8*)0x9800+((u16)i<<3)); lcdc=0x81; bgp_top=0xE4; ready=1; wait_(); }
-static u8 pad(void) { u8 v; JOY=0x20; v=JOY; v=JOY; v=JOY&15; JOY=0x10; { u8 w=JOY; w=JOY; w=JOY; w=JOY; v|=(u8)(w<<4); } JOY=0x30; return ~v; } /* RIGHT LEFT UP DOWN A B SELECT START */
-static u8 pad_old; static u8 pressed(void) { u8 v=pad(),n=v&~pad_old; pad_old=v; return n; }
 static u32 check; static u16 fps[4]; static u8 low[4];
 #ifdef TIME
 static u16 load_[4];
@@ -163,13 +161,13 @@ static void scene(u8 n) { u16 start=now(),t=0,from=0,f,all=PICS[lev][n]; u8 i=0,
 #endif
 	for (i=0;i<nact;++i) { check=(check<<5|check>>27)^(n<3?xx[i]:(u16)ax[i]); check=(check<<5)-check+(n<3?yy[i]:(u16)ay[i]); check=(check<<7|check>>25)+(u8)vx[i]+timer[i]; } check+=px; check^=(u32)pz<<8; check+=pos; check+=(u32)seen<<16;
 	song=0; while (now()-start<SLOT); }
-static void title(void) { u8 p; u16 t; page(); big(2,1,large_gb,4); big(11,1,large_gb+4,3); big(1,3,large_b,9); text(0,4,"FOUR SCENES, EACH"); text(0,5,"10 SECONDS. IT PLAYS"); text(0,6,"BY ITSELF."); text(0,7,"TAKE THE TIME FROM"); text(0,8,"THE FIRST SCENE TO"); text(0,9,"THE RESULTS."); text(0,10,"< LEVEL"); number(9,10,lev+1,0); text(10,10,">"); text(0,11,"VERSION"); number(9,11,VERSION,0); page_show(); pad_old=0xFF;
-	for (t=now();now()-t<(PART<0?240:10);) { frame(); p=pressed(); if (p&3) { lev^=1; put((u8*)0x9800+15*32+8,'1'-32+lev); } } }
-static void result(void) { u8 i; page(); text(0,0,"GAME BOY   LEVEL"); number(18,0,lev+1,0); text(0,1,"SCENE    FPS  LOWEST"); for (i=0;i<4;++i) { text(0,2+i,NAME[i]); number(13,2+i,fps[i],1); number(19,2+i,low[i],0); } text(0,6,"42.2 SECONDS = 100 %");
-	if (lev) { text(0,7,"THE HARDEST LEVEL."); text(0,8,"FULL SPEED SHOWS"); text(0,9,"60 30 60 12"); } else { text(0,7,"90 % IS 46.9 SECONDS"); text(0,8,"NOT SLOWER? START"); text(0,9,"GOES TO LEVEL 2."); }
-	text(0,10,"CHECK"); hex(7,10,check); text(0,11,check==EXPECT[lev]?"AS IT SHOULD BE":"NOT AS IN VERSION 1!");
+static void title(void) { u16 t; page(); big(2,1,large_gb,4); big(11,1,large_gb+4,3); big(1,3,large_b,9); text(0,5,"FOUR SCENES, EACH"); text(0,6,"10 SECONDS. IT PLAYS"); text(0,7,"BY ITSELF. TAKE THE"); text(0,8,"TIME FROM THE FIRST"); text(0,9,"SCENE TO THE RESULTS"); text(0,11,"VERSION"); number(9,11,VERSION,0); page_show();
+	for (t=now();now()-t<(PART<0?240:10);) frame(); }
+static void result(void) { u8 i; page(); text(0,0,"GAME BOY"); text(0,1,"SCENE    FPS  LOWEST"); for (i=0;i<4;++i) { text(0,2+i,NAME[i]); number(13,2+i,fps[i],1); number(19,2+i,low[i],0); } text(0,6,"42.2 SECONDS = 100 %");
+	text(0,7,"FULL SPEED SHOWS"); text(0,8,"60 30 60 12");
+	text(0,9,"CHECK"); hex(7,9,check); text(0,10,check==EXPECT?"AS IT SHOULD BE":"NOT AS IN VERSION 2!"); text(0,11,"VERSION"); number(9,11,VERSION,0);
 #ifdef TIME
 	for (i=0;i<4;++i) number(4+i*4,11,load_[i],0);
 #endif
-	page_show(); pad_old=0xFF; do frame(); while (!(pressed()&0x80)); lev^=1; }
-void main(void) { u8 k; lev=LEVEL-1; pic=0; if (PART>=0) { title(); for (;;) scene(PART); } title(); for (;;) { check=0; for (k=0;k<4;++k) scene(k); result(); } }
+	page_show(); for (;;) frame(); }
+void main(void) { u8 k; pic=0; if (PART>=0) { title(); for (;;) scene(PART); } title(); check=0; for (k=0;k<4;++k) scene(k); result(); }

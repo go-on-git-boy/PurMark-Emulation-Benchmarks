@@ -1,5 +1,5 @@
 #!/bin/bash
-# build.sh OUT.gb [-DPART=n] [-DLEVEL=2] : needs sdcc, python3, python3-pil
+# build.sh OUT.gb [-DPART=n] : needs sdcc, python3, python3-pil
 set -e; O=$(realpath -m "$1"); shift; cd "$(dirname "$0")"; B=${BUILD:-build}; mkdir -p $B
 [ -n "$KEEP" ] || python3 gen.py 2>/dev/null
 sdasgb -o $B/start.rel start.s; sdasgb -o $B/tables.rel tables.s

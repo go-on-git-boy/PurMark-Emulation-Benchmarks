@@ -18,9 +18,10 @@ They may come along with consoles and games, also with ones that are sold ([deta
 | Commander X16 | [X16 Benchmark](x16/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/x16/X16%20Benchmark.prg)) | turned and tilted ground, road, crowd of figures, a maze drawn ray by ray, music on two chips | 46 seconds, timed with a watch |
 | Commodore 64 | [C64 Benchmark](c64-c128/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/c64-c128/C64%20Benchmark.prg)) | hills and ships made of lines, bending road, crowd of sprites, a maze drawn ray by ray, tune on three voices | 46 seconds, timed with a watch |
 | Commodore 128 | [C128 Benchmark](c64-c128/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/c64-c128/C128%20Benchmark.prg)) | hills and ships made of lines, bending road, crowd of sprites, a maze drawn ray by ray, tune on three voices | 46 seconds, timed with a watch |
-| Dreamcast | [Dreamcast Benchmark](dreamcast/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/dreamcast/Dreamcast%20Benchmark.zip)) | 3D stage, large fighters unpacked for every move, see-through effects over the whole screen, music | 46 seconds |
-| Game Boy | [Game Boy Benchmark](gb/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/gb/Game%20Boy%20Benchmark.gb)) | land and road moved line by line, crowd of figures over water, a maze drawn ray by ray, two levels | 46 seconds a level, timed with a watch |
+| Dreamcast | [Dreamcast Benchmark](dreamcast/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/dreamcast/Dreamcast%20Benchmark.zip)) | a park of thousands of small pieces, large fighters unpacked for every move, see-through effects over the whole screen, music | 46 seconds |
+| Game Boy | [Game Boy Benchmark](gb/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/gb/Game%20Boy%20Benchmark.gb)) | land and road moved line by line, crowd of figures over water, a maze drawn ray by ray | 46 seconds, timed with a watch |
 | Game Boy Advance | [GBA Benchmark](gba/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/gba/GBA%20Benchmark.gba)) | turned and tilted land with turning ships, road with haze, crowd of figures over moving layers, a maze with textured walls, floor and ceiling, 8 to 12 mixed voices, two levels | 46 seconds a level, timed with a watch |
+| Game Boy Color | [Game Boy Color Benchmark](gbc/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/gbc/Game%20Boy%20Color%20Benchmark.gbc)) | land and road moved and coloured line by line, crowd of figures over water, a maze with coloured walls drawn ray by ray, changing light | 46 seconds, timed with a watch |
 | Genesis / Mega Drive | [Genesis Benchmark](genesis/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/genesis/Genesis%20Benchmark.gen)) | land and a maze with textured walls drawn by the processor, road with an interrupt on every line, crowd of figures, FM music, two levels | 46 seconds a level, timed with a watch |
 | NES / Famicom | [NES Benchmark](nes/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/nes/NES%20Benchmark.nes)) | land and road moved line by line, crowd of figures over water, a maze drawn ray by ray, tune with recorded drums, two levels | 46 seconds a level, timed with a watch |
 | Nintendo 64 | [N64 Benchmark](n64/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/n64/N64%20Benchmark.z64)) | landscape, many figures, see-through effects, four views at once, 24 voices of sound | 46 seconds |
@@ -34,6 +35,8 @@ They may come along with consoles and games, also with ones that are sold ([deta
 1. Download the game, copy it to the folder of its system, and start it. Don't press anything.
 2. Wait until the results appear, and take a photo or a screenshot of them.
 3. For a comparison, change only one thing at a time and run it again.
+4. Compare only results of the same version. The title page or the result page shows it. When emulators get fast enough, a new version
+   of the game gets heavier, so its results can't be compared with older ones.
 
 Turn off fast forward, and note the emulator's version and settings with your results.
 
@@ -41,7 +44,7 @@ Turn off fast forward, and note the emulator's version and settings with your re
 
 The games for the Dreamcast, the N64 and the PSP read the device's own clock through the emulator, so their results also show when
 the whole emulated console runs too slowly. The games for the Apple II, the Jaguar, the Arduboy, the BBC Micro, the
-Commander X16, the Commodore 64 and 128, the Game Boy, the Game Boy Advance, the Genesis, the NES,
+Commander X16, the Commodore 64 and 128, the Game Boy, the Game Boy Advance, the Game Boy Color, the Genesis, the NES,
 the PC-FX, the PlayStation 1 and the Super Nintendo don't have such a clock, so time their runs with a watch.
 Do the same if a result page says NO CLOCK, because then the emulator doesn't pass the clock on. Each game's page says how long a
 run takes at full speed.
