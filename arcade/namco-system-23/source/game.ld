@@ -1,0 +1,1 @@
+SECTIONS { .boot 0xBFC00000 : { start.o(.text) } .text 0x80020000 : { _from = .; *(.text*) *(.rodata*) *(.data*) *(.sdata*) . = ALIGN(16); } _to = .; .bss (NOLOAD) : { *(.bss*) *(.sbss*) *(COMMON) . = ALIGN(16); } _end = .; /DISCARD/ : { *(.reginfo*) *(.MIPS*) *(.pdr) *(.comment) *(.gnu*) *(.mdebug*) *(.note*) } }
