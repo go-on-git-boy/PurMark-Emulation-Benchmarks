@@ -1,0 +1,1 @@
+SECTIONS { .text 0 : { *(.boot) *(.text*) *(.rodata*) . = ALIGN(4); } _load = .; .data 0xE00000 : AT(_load) { _from = .; *(.data*) . = ALIGN(4); } _to = .; .bss (NOLOAD) : { *(.bss*) *(COMMON) . = ALIGN(4); } _end = .; /DISCARD/ : { *(.comment) *(.gnu*) *(.eh_frame*) *(.note*) } }
