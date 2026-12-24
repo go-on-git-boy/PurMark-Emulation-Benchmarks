@@ -1,0 +1,11 @@
+title=Roku Benchmark
+subtitle=Four scenes, 42 seconds
+major_version=1
+minor_version=0
+build_version=0
+mm_icon_focus_hd=pkg:/images/icon_hd.png
+mm_icon_focus_fhd=pkg:/images/icon_fhd.png
+splash_screen_hd=pkg:/images/splash_hd.png
+splash_color=#122A6E
+splash_min_time=0
+ui_resolutions=hd
