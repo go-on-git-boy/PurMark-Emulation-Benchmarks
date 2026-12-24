@@ -4,11 +4,9 @@ __rc0 = 0x02; INCLUDE imag-regs.ld
 __stack = 0x1FFF;
 SECTIONS {
  .zp (NOLOAD) : { *(.zp .zp.* .zp.data* .zp.rodata* .zp.bss* .zp.noinit*) } >z
- .text : { KEEP(*(.start)) *(.text .text.*) *(.rodata .rodata.*) } >rom
- .ram : { __ram_run = .; *(.ramcode) } >ram AT>rom
- __ram_load = LOADADDR(.ram); __ram_size = SIZEOF(.ram); ASSERT(SIZEOF(.ram) < 256, "too long")
- .data : { *(.data .data.*) } >ram AT>rom
- ASSERT(SIZEOF(.data) == 0, "no data with values")
+ .text : { KEEP(*(.start)) *(.text .text.*) } >rom
+ .ram : { __ram_run = .; *(.ramcode) *(.rodata .rodata.*) *(.data .data.*) } >ram AT>rom
+ __ram_load = LOADADDR(.ram); __ram_size = SIZEOF(.ram);
  .bss (NOLOAD) : { *(.bss .bss.* .noinit .noinit.* COMMON) } >ram
 }
 OUTPUT_FORMAT { TRIM(rom) }
