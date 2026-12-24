@@ -1,0 +1,12 @@
+; Sord M5: a cartridge at 0x2000
+DATA=0x10
+CTRL=0x11
+STAT=0x11
+RAM=0x7000
+STACK=0x7F00
+MAZE=0x2100
+	.area _HEADER (ABS)
+	.org 0x2000
+	.db 0x00
+	.dw go
+	.dw go

@@ -77,7 +77,7 @@ All these full runs were made on computers and gave the right SAME RUN CHECK:
 | SwanStation, RetroArch's official x86 core, with OpenBIOS | disc |
 | Beetle PSX 0.9.44.1 (82d96a3), RetroArch's official x86 core, with OpenBIOS | .exe |
 
-- It has not been run on a handheld or on a real PlayStation yet.
+- Version 3 has not been run on a handheld yet. Version 1 ran at full speed on an Anbernic RG35XX SP. No version has been run on a real PlayStation.
 - The disc doesn't have the license text and boot picture of the console's maker, because those are copyrighted. An unchanged console refuses
   such a disc, and so may emulators that use an original BIOS. Beetle PSX with OpenBIOS didn't start the disc, but it ran the `.exe`.
 - OpenBIOS is the free BIOS of the PCSX-Redux project. It was used only for these tests and isn't part of the game.

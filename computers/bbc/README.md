@@ -52,7 +52,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 - Run so far only on a computer, in RetroArch's official x86 core of b2 (December 2026) with its default settings. The full run gave the right SAME RUN CHECK. The other kinds of
   BBC Micro that the emulator offers were tried with version 1 only.
 - We estimate that the emulator needs about 87 % of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
-- It has not been run on a handheld or on a real BBC Micro yet.
+- Version 2 has not been run on a handheld yet. Version 1 ran at full speed on an Anbernic RG35XX SP, with a sped-up build of the emulator. No version has been run on a real BBC Micro.
 - It is made for the 6502 of the Model B at 2 MHz and a 50 Hz television. A second processor is not used.
 
 ## Build

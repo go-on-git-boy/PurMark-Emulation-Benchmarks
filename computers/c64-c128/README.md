@@ -61,7 +61,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 - Run so far only on a computer, in RetroArch's official x86 cores of VICE 3.10 (commit cd72607) with their default settings: the C64
   game in x64, the C128 game in x128. All full runs gave the right SAME RUN CHECK. In x64sc only version 1 of the C64 game was tried.
 - We estimate that the emulator needs about 16 % of one processor core of an Anbernic RG35XX SP for the C64 game. That is a calculation, not a measurement.
-- It has not been run on a handheld, or on a real C64 or C128 yet.
+- The C128 game ran on one handheld, an Anbernic RG35XX SP, with the right check number. Of the C64 game only version 1 ran there. Neither has been run on a real C64 or C128.
 - It is made for PAL, 50 pictures a second. It wasn't tried on an NTSC machine, where it would run about 20 % faster.
 - The 80 column picture of the C128 is not used.
 
