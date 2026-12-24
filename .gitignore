@@ -1,6 +1,6 @@
 *.elf
-/dreamcast/Dreamcast Benchmark/
-/arduboy/Arduboy Benchmark.hex
-/pcfx/PC-FX Benchmark.*
-!/pcfx/PC-FX Benchmark.zip
-/pcfx/pcfx.rom
+/consoles/dreamcast/Dreamcast Benchmark/
+/handhelds/arduboy/Arduboy Benchmark.hex
+/consoles/pcfx/PC-FX Benchmark.*
+!/consoles/pcfx/PC-FX Benchmark.zip
+/consoles/pcfx/pcfx.rom
