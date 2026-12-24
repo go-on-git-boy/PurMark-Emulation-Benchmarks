@@ -41,9 +41,10 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 ## Where it runs
 
-- Run so far only on computers, in Arduous: RetroArch's official x86 core of 2026-12-24 with its default settings, and builds of
+- Run on computers in Arduous: RetroArch's official x86 core of 2026-12-24 with its default settings, and builds of
   commit 831b83e for x86. All full runs gave the right CHECK.
-- It has not been run on a handheld or on a real Arduboy yet.
+- Run on one handheld, an Anbernic RG35XX SP, with a test build of the emulator that isn't released. The check number was right.
+- It has not been run on a real Arduboy yet.
 
 ## Build
 

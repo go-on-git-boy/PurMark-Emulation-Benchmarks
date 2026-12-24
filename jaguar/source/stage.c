@@ -9,7 +9,7 @@ typedef volatile u32 vu32; typedef volatile u16 vu16;
 #ifndef PART
 #define PART -1
 #endif
-#define VERSION 1
+#define VERSION 2
 #define STEPS 300          /* game steps in a scene, 30 a second */
 #define SLOT 630           /* 60ths of a second for a scene */
 #define INTRO 240
@@ -151,7 +151,7 @@ static void load(void) { u16 s=0x4A42; for (int i=0;i<6;i++) { kept[i]=ee_read(i
 static u32 lastcheck; static u16 lastfps;
 static void finish(void) { u32 h=2166136261u; s32 sum=0; for (int i=0;i<4;i++) { h=mixin(h,&res[i].check,4); sum+=res[i].ticks?(s32)(res[i].pics*5994/res[i].ticks/10):0; } check=h; lastcheck=(u32)kept[2]<<16|kept[3]; lastfps=kept[4]; runs=kept[1]+1; kept[0]=0x4A01; kept[1]=runs; kept[2]=h>>16; kept[3]=h; kept[4]=(sum+2)/4; u16 s=0x4A42; for (int i=0;i<5;i++) s=s*31+kept[i]; kept[5]=s; for (int i=0;i<6;i++) if (ee_read(i)!=kept[i]) ee_write(i,kept[i]); }
 static void hex(char* s,u32 v) { for (int i=0;i<8;i++) s[i]="0123456789ABCDEF"[v>>(28-i*4)&15]; s[8]=0; }
-static void intro(void) { char s[24]; bopen(); band(0,240,C_NIGHT,0); bclose(); gpu_go(); gpu_wait(); text(28,40,3,WHITE,"JAGUAR"); text(28,78,3,GOLD,"BENCHMARK"); text(29,122,1,GREY,"FOUR SCENES, 10 SECONDS EACH."); text(29,136,1,GREY,"IT PLAYS BY ITSELF, NOTHING TO PRESS."); text(29,156,1,WHITE,"THIS CONSOLE HAS NO CLOCK: TAKE THE TIME"); text(29,168,1,WHITE,"FROM THE FIRST SCENE TO THE RESULTS."); text(29,206,1,GREY,"RUNS SO FAR"); num(s,runs,4); text(120,206,1,WHITE,s); text(214,206,1,GREY,"VERSION 1"); }
+static void intro(void) { char s[24]; bopen(); band(0,240,C_NIGHT,0); bclose(); gpu_go(); gpu_wait(); text(28,40,3,WHITE,"JAGUAR"); text(28,78,3,GOLD,"BENCHMARK"); text(29,122,1,GREY,"FOUR SCENES, 10 SECONDS EACH."); text(29,136,1,GREY,"IT PLAYS BY ITSELF, NOTHING TO PRESS."); text(29,156,1,WHITE,"THIS CONSOLE HAS NO CLOCK: TAKE THE TIME"); text(29,168,1,WHITE,"FROM THE FIRST SCENE TO THE RESULTS."); text(29,206,1,GREY,"RUNS SO FAR"); num(s,runs,4); text(120,206,1,WHITE,s); text(214,206,1,GREY,"VERSION 2"); }
 static void results(const char* const* name) { char s[40]; bopen(); band(0,240,C_NIGHT,0); bclose(); gpu_go(); gpu_wait(); text(20,16,2,WHITE,"RESULT"); text(20,44,1,GREY,"SCENE      GAME FPS  LOWEST"); for (int i=0;i<4;i++) { int y=58+i*13; Result* q=&res[i]; text(20,y,1,WHITE,name[i]); tenth(s,q->ticks?(s32)(q->pics*5994/q->ticks/10):0); text(97,y,1,GOLD,s); num(s,q->low,3); text(172,y,1,WHITE,s); }
 	text(20,116,1,GREY,"YOUR TIME FOR THE SCENES, IN SECONDS"); static const u8 sec[7]={42,45,50,60,70,85,105}; text(20,130,1,GREY,"TIME"); text(20,143,1,GREY,"SPEED"); text(20,156,1,GREY,"SCORE"); for (int i=0;i<7;i++) { int x=66+i*34; num(s,sec[i],3); text(x,130,1,WHITE,s); num(s,i?4204/sec[i]:100,3); text(x,143,1,WHITE,s); num(s,i?42042l/sec[i]:1000,4); text(x-7,156,1,GOLD,s); }
 	text(20,178,1,GREY,"SAME RUN CHECK"); hex(s,check); text(132,178,1,WHITE,s); text(20,191,1,GREY,"RUN BEFORE"); if (lastcheck) { hex(s,lastcheck); text(132,191,1,WHITE,s); text(202,191,1,lastcheck==check?GREY:GOLD,lastcheck==check?"THE SAME":"DIFFERENT"); } else text(132,191,1,WHITE,"NONE"); text(20,204,1,GREY,"RUNS SO FAR"); num(s,runs,8); text(132,204,1,WHITE,s); text(20,222,1,GREY,"FINISHED. THESE NUMBERS STAY HERE."); }
@@ -161,7 +161,7 @@ int main(void) {
 	IL(0xF0210C)=0x00070007; IL(0xF1A10C)=0x00070007; IL(0xF02114)=0; IL(0xF1A114)=0; IW(0xF14000)=0x0100; bwait();
 	{ int ntsc=IW(0xF14002)&0x10; int w=ntsc?1409:1381,mid=ntsc?823:843,vm=ntsc?266:322; vtop=vm-240; IW(0xF00038)=mid-w/2+4; IW(0xF0003A)=mid-w/2+4; IW(0xF0003C)=(w/2-1)|0x400; IW(0xF00046)=vtop; IW(0xF00048)=vm+240; IW(0xF0004E)=vm+241; }
 	IL(0xF0002A)=0; IW(0xF00058)=0; for (int i=0;i<256;i++) IW(0xF00400+i*2)=((const u16*)AS(CLUT))[i];
-	letters(); load(); olb=0; obegin(); oend(); olb=1; { u32 n=oln[0]; for (u32 i=0;i<n;i++) live[i]=ol[0][i]; } { u32 a=(u32)live; IL(0xF00020)=a<<16|a>>16; } IW(0xF00028)=0x6C1;
+	letters(); load(); olb=0; obegin(); oend(); olb=1; { u32 n=oln[0]; for (u32 i=0;i<n;i++) live[i]=ol[0][i]; } { u32 a=(u32)live; IL(0xF00020)=a<<16|a>>16; } IW(0xF00038)=189; IW(0xF0003A)=189; IW(0xF0003C)=0x670; /* 320 columns in the middle of the TV's 352 */ IW(0xF00028)=0x6C1;
 	for (u32 i=0;i<sizeof gpu_code/4;i++) IL(gpu_code_at+i*4)=gpu_code[i]; for (u32 i=sizeof gpu_code/4;i<1024;i++) IL(gpu_code_at+i*4)=0; for (u32 i=0;i<sizeof dsp_code/4;i++) IL(dsp_code_at+i*4)=dsp_code[i]; for (int i=0;i<640;i++) IL(0xF1C000+i*4)=((const u32*)AS(WAVES))[i]; for (int i=0;i<12;i++) { VO(i,0)=0; VO(i,1)=0; VO(i,2)=0; VO(i,3)=0xF1C000; }
 	IL(0xF02110)=gpu_code_at; IL(0xF02114)=1; IL(0xF1A110)=dsp_code_at; IL(0xF1A114)=1; IW(0xF000E0)=0x0101; __asm__ volatile("move.w #0x2000,%sr");
 	static const char* const name[4]={"FLIGHT","RACE","CROWD","BATTLE"}; int part=PART<0?0:PART,cur=-1,fin=0,b=0; u32 start=ticks,last=ticks,e0=0,ep=0,drawn=0; step=0;

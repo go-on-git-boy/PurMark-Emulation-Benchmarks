@@ -2,11 +2,11 @@
 #ifndef PART
 #define PART -1
 #endif
-#define VERSION 1
-#define EXPECT 0x093B6DBFu
+#define VERSION 2
+#define EXPECT 0x969C429Fu
 #include "assets.h"
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16; typedef unsigned int u32; typedef int s32;
-static const u16 STEPS[4]={300,300,300,300}; static const u8 TICKS[4]={2,2,2,2},SECOND[4]={30,30,30,30};
+static const u16 STEPS[4]={300,300,300,150}; static const u8 TICKS[4]={2,2,2,4},SECOND[4]={30,30,30,15};
 #define SLOT 630
 #define SETUP 28
 extern volatile u32 tick,king_ar,vdc_ar,king_n,king_line,king_ctl; extern const void* volatile king_tab; extern const void* volatile road_tab;
@@ -183,7 +183,7 @@ static void scene(u32 n) { u32 start=now(),from,last,worst=SECOND[n],i=0,t,f; bl
 	t=now()-start-SETUP; fps[n]=(u32)STEPS[n]*600/t; if (fps[n]>SECOND[n]*10u) fps[n]=SECOND[n]*10u; low[n]=worst; for (i=0;i<nact;++i) { check=(check<<5|check>>27)^(u32)ax[i]; check=check*31+(u32)ay[i]+(u32)az[i]; check=(check<<7|check>>25)+(u32)vx[i]+timer[i]; } check+=px; check^=(u32)pz<<8;
 	while (now()-start<SLOT); }
 static void title(void) { page(); big(3,"PC-FX",1); big(6,"BENCHMARK",1); text(2,11,"FOUR SCENES, 10 SECONDS",0); text(2,13,"EACH. IT PLAYS BY ITSELF,",0); text(2,15,"NOTHING TO PRESS.",0); text(2,18,"TAKE THE TIME WITH A WATCH",2); text(2,20,"FROM THE FIRST SCENE TO THE",2); text(2,22,"RESULTS.",2); text(2,26,"VERSION",3); number(11,26,VERSION,0); show_page(); }
-static void result(void) { u32 i; sound_off(); page(); big(2,"RESULTS",1); text(2,6,"SCENE     GAME FPS  LOWEST",3); for (i=0;i<4;++i) { text(2,8+i*2,NAME[i],0); number(20,8+i*2,fps[i],1); number(28,8+i*2,low[i],0); } text(2,16,"SCORE = 42000 / SECONDS FROM",2); text(2,18,"THE FIRST SCENE TO THIS PAGE",2); text(2,21,"SAME RUN CHECK",0); hex(17,21,check); text(2,23,check==EXPECT?"AS IT SHOULD BE":"DIFFERENT FROM VERSION 1!",check==EXPECT?5:4); text(2,26,"VERSION",3); number(11,26,VERSION,0); show_page(); for (;;); }
+static void result(void) { u32 i; sound_off(); page(); big(2,"RESULTS",1); text(2,6,"SCENE     GAME FPS  LOWEST",3); for (i=0;i<4;++i) { text(2,8+i*2,NAME[i],0); number(20,8+i*2,fps[i],1); number(28,8+i*2,low[i],0); } text(2,16,"SCORE = 42000 / SECONDS FROM",2); text(2,18,"THE FIRST SCENE TO THIS PAGE",2); text(2,21,"SAME RUN CHECK",0); hex(17,21,check); text(2,23,check==EXPECT?"AS IT SHOULD BE":"DIFFERENT FROM VERSION 2!",check==EXPECT?5:4); text(2,26,"VERSION",3); number(11,26,VERSION,0); show_page(); for (;;); }
 static void start(void) { u32 c; irq_on(); OUT(0x600,1); OUT(0x604,0x80); OUT(0x604,0); for (c=0;c<2;++c) { vdc(c,5,0); vdc(c,9,0x10); vdc(c,10,0x0202); vdc(c,11,0x031F); vdc(c,12,0x1102); vdc(c,13,239); vdc(c,14,3); vdc(c,15,0x10); vdc(c,0x13,SAT); vdc(c,6,0); vdc(c,7,0); vdc(c,8,0); } vdc(0,5,8); king(0x0F,0x1100); king(0x61,0); }
 /* the picture chips' memory holds anything after power-on: signs without a drawing have to be empty */
 int main(void) { u32 i; start(); vram_fill(0,0,0,0x10000); vram_fill(1,0,0,0x10000); blank(); sound_on(); title(); i=now(); if (PART>=0) for (;;) scene(PART); while (now()-i<240); for (i=0;i<4;++i) scene(i); result(); return 0; }

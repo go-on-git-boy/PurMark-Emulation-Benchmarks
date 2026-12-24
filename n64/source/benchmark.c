@@ -212,7 +212,7 @@ typedef struct { u32 ticks,pics,secs,sticks,low,check; } Result; static Result r
 static u32 mixin(u32 h,const void* p,u32 n) { const u8* b=p; while (n--) h=(h^*b++)*16777619u; return h; }
 static void tenth(char* s,u32 v) { num(s,v/10,3); s[3]='.'; s[4]='0'+v%10; s[5]=0; }
 /* The score: 1000 times the geometric mean, over the scenes, of real pictures a second divided by the 30 the scenes are made for. 1000 is full speed. Keep this formula: old numbers have to stay comparable. */
-#define VERSION 1
+#define VERSION 2
 #define WANTED 30
 static float power(float x,int up) { float l=0,y; /* log2 or 2 to the power, by halving */ if (up) { int n=(int)x; if (x<n) n--; float f=x-n,s=1,b=1.41421356f; for (int i=0;i<20;i++) { f*=2; if (f>=1) { s*=b; f-=1; } b=root(b); } while (n>0) { s*=2; n--; } while (n<0) { s*=.5f; n++; } return s; } while (x>=2) { x*=.5f; l+=1; } while (x<1) { x*=2; l-=1; } y=.5f; for (int i=0;i<20;i++) { x*=x; if (x>=2) { x*=.5f; l+=y; } y*=.5f; } return l; }
 typedef struct { u32 magic,version,runs,score,best,check,sum; } Kept; static Kept kept ALIGN16; static u32 lastscore; static int stored;
@@ -220,7 +220,7 @@ static void cartram(int write) { IO(0x4600024)=5; IO(0x4600028)=12; IO(0x460002C
 static u32 keptsum(void) { return mixin(2166136261u,&kept,sizeof kept-4); }
 static void load(void) { cartram(0); if (kept.magic!=0x42454E43||kept.version!=VERSION||kept.sum!=keptsum()) memset(&kept,0,sizeof kept); lastscore=kept.score; }
 static void finish(void) { float l=0; u32 h=2166136261u; int ok=1; for (int i=0;i<4;i++) { h=mixin(h,&res[i].check,4); if (res[i].secs) l+=power((float)res[i].pics/res[i].secs/WANTED,0); else ok=0; } kept.magic=0x42454E43; kept.version=VERSION; kept.check=h; kept.runs++; kept.score=ok?(u32)(power(l*.25f,1)*1000+.5f):0; if (kept.score>kept.best) kept.best=kept.score; kept.sum=keptsum(); cartram(1); stored=1; }
-static void page(void) { SYNC(); combine(ZERO,ZERO,ZERO,PRIM,7,7,7,PRIM,ZERO,ZERO,ZERO,PRIM,7,7,7,PRIM); C(0xE3000A01,0); other(0,0,0,0,RM_XLU0); prim(0x10182cff); fill(0,0,319,239); text(20,18,2,0xffffffff,"N64 BENCHMARK"); text(216,24,1,0xa0a0a0ff,"VERSION 1"); }
+static void page(void) { SYNC(); combine(ZERO,ZERO,ZERO,PRIM,7,7,7,PRIM,ZERO,ZERO,ZERO,PRIM,7,7,7,PRIM); C(0xE3000A01,0); other(0,0,0,0,RM_XLU0); prim(0x10182cff); fill(0,0,319,239); text(20,18,2,0xffffffff,"N64 BENCHMARK"); text(216,24,1,0xa0a0a0ff,"VERSION 2"); }
 static void line(int y,const char* what,u32 v) { char s[16]; text(20,y,1,0xa0a0a0ff,what); num(s,v,5); text(132,y,1,0xffffffff,v?s:"   --"); }
 static void intro(void) { page(); text(20,60,1,0xffffffff,"FOUR SCENES, ABOUT 46 SECONDS."); text(20,76,1,0xffffffff,"IT PLAYS BY ITSELF AND SHOWS ITS"); text(20,88,1,0xffffffff,"NUMBERS AT THE END."); line(120,"RUNS SO FAR",kept.runs); line(136,"LAST SCORE",kept.score); line(152,"BEST SCORE",kept.best); }
 static void results(const char* const* name) { char s[40]; page(); text(20,50,1,0xa0a0a0ff,"SCENE    REAL FPS LOWEST SPEED GAME FPS");
@@ -231,7 +231,7 @@ static void results(const char* const* name) { char s[40]; page(); text(20,50,1,
 int main(void) {
 	for (u32 a=0x80000000;a<=0x80000180;a+=0x80) for (int i=0;i<4;i++) ((vu32*)a)[i]=vec[i];
 	for (int i=0;i<1024;i++) sint[i]=msin(i/1024.f); pictures(); world(); sounds(); memcpy(vo0,vo,sizeof vo); ucodes(); load();
-	IO(0x4400000)=0x3246|0; IO(0x4400004)=PHYS(fb[0]); IO(0x4400008)=320; IO(0x440000C)=2; IO(0x4400014)=0x3E52239; IO(0x4400018)=525; IO(0x440001C)=0xC15; IO(0x4400020)=0x0C150C15; IO(0x4400024)=0x6C02EC; IO(0x4400028)=0x2501FF; IO(0x440002C)=0xE0204; IO(0x4400030)=0x200; IO(0x4400034)=0x400;
+	IO(0x4400000)=0x3206; /* not interlaced */ IO(0x4400004)=PHYS(fb[0]); IO(0x4400008)=320; IO(0x440000C)=2; IO(0x4400014)=0x3E52239; IO(0x4400018)=525; IO(0x440001C)=0xC15; IO(0x4400020)=0x0C150C15; IO(0x4400024)=0x6C02EC; IO(0x4400028)=0x2501FF; IO(0x440002C)=0xE0204; IO(0x4400030)=0x200; IO(0x4400034)=0x400;
 	IO(0x4500008)=1; IO(0x4500010)=48681812/28800-1; IO(0x4500014)=15; IO(0x430000C)=0xAAA; irqset(0x34000401|0x20000000);
 	static const char* const name[4]={"WORLD","CROWD","EFFECTS","SPLIT"}; int part=PART<0?0:PART,cur=-1,b=0,f=0,done=0,sec=-1,inair=0; u32 start=ticks,drawn=0,last=ticks,step=0,e0=0,ep=0,et=0;
 	for (;;) {

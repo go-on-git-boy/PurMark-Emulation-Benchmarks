@@ -46,9 +46,9 @@ It can't show pictures that the emulator leaves out, or how much speed is to spa
 
 ## Where it runs
 
-- Run so far only on computers, in PPSSPP (RetroArch's PSP core): the official x86 build v2.0.2-2-g6711a8b with its default
+- Run on computers in PPSSPP (RetroArch's PSP core): the official x86 build v2.0.2-2-g6711a8b with its default
   settings, and builds of commit facf1f40 for x86 and arm64. All full runs gave the right SAME RUN CHECK.
-- It has not been run on a handheld yet.
+- Run on one handheld, an Anbernic RG35XX SP, with a test build of the emulator that isn't released. The check number was right.
 - Use the .iso. PPSSPP treats a bare .elf or .pbp as home-made software and then also imitates the console's second processor,
   which makes everything slower than in a normal game.
 - The program isn't signed, so a real PSP would only start it with custom firmware. That has not been tried.

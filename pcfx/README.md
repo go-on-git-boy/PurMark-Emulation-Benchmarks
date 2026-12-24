@@ -1,4 +1,4 @@
-# PC-FX Benchmark, version 1
+# PC-FX Benchmark, version 2
 
 **[Download PC-FX Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/pcfx/PC-FX%20Benchmark.zip)**
 
@@ -36,8 +36,8 @@ All scenes play a tune on the 6 voices of the sound generator, and drums on the 
 | Name | Meaning |
 |---|---|
 | SCORE = 42000 / SECONDS | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
-| GAME FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. Version 1 shows 30.0, 30.0, 30.0 and 17.6. BATTLE is limited by the console's own processor. |
-| SAME RUN CHECK | A number made from everything that moves. **Version 1 has to show `093B6DBF`** and "as it should be". Another number means that the emulator calculated something differently. |
+| GAME FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. Version 2 shows 30.0, 30.0, 30.0 and 15.0. BATTLE is made for 15, because the console's own processor draws it. |
+| SAME RUN CHECK | A number made from everything that moves. **Version 2 has to show `969C429F`** and "as it should be". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version, so compare only results of the same version.
 
@@ -46,11 +46,18 @@ pictures either, so compare them with the ones above.
 
 ## Where it runs
 
-- Run so far only on computers, in Beetle PC-FX: RetroArch's official x86 core v0.9.36.5 c1650ba with its default settings, and
+- Run on computers in Beetle PC-FX: RetroArch's official x86 core v0.9.36.5 c1650ba with its default settings, and
   builds of the same commit for x86 and arm64.
 - All of these runs used `pcfx.rom` from this download, which holds the game. Starting the game from the disc itself is untested.
 - The disc doesn't have the start text of the console's makers, so a real console may refuse it.
-- It has not been run on a handheld yet.
+- Version 1 ran on one handheld, an Anbernic RG35XX SP, with a test build of the emulator that isn't released. **Version 2 has not
+  been run on a handheld yet.**
+
+## Versions
+
+- **2:** BATTLE has 150 steps instead of 300. In version 1 it took 17 seconds instead of 10, so a run at full speed scored only about
+  850 instead of 1000. **Don't compare scores of versions 1 and 2.**
+- **1:** first version, published on 23 December 2026 and replaced on the same day.
 
 ## Build
 

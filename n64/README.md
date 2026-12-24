@@ -1,4 +1,4 @@
-# N64 Benchmark, version 1
+# N64 Benchmark, version 2
 
 **[Download N64 Benchmark.z64](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/n64/N64%20Benchmark.z64)** (1 MB, NTSC)
 
@@ -33,7 +33,7 @@ All scenes play 24 voices of packed sound, and draw lit, textured triangles with
 | GAME FPS | Pictures a second in the console's time. 30.0, unless the emulated console itself is too slow for the scene. |
 | SCORE | 1000 x the geometric mean of REAL FPS / 30 over the four scenes. 1000 is full speed. More is only possible without the emulator's speed limit. |
 | LAST TIME, BEST SCORE | Kept in the cartridge's save memory, and also shown on the title page of the next run. |
-| SAME RUN CHECK | A number made from the positions of all figures and sparks at the end of every scene. **Version 1 has to show `2FB0369B`.** Another number means that the emulator calculated something differently. |
+| SAME RUN CHECK | A number made from the positions of all figures and sparks at the end of every scene. **Versions 1 and 2 have to show `2FB0369B`.** Another number means that the emulator calculated something differently. |
 | NO CLOCK | The emulator doesn't have the cartridge clock. Then only GAME FPS is known, so time the run with a watch. |
 
 The scenes stay the same within a version, so compare only results of the same version.
@@ -44,10 +44,15 @@ It can't show pictures that the emulator leaves out, or how much speed is to spa
 
 - It needs an emulator that imitates the graphics and sound microcode (called HLE, the usual setting). With exact microcode (LLE)
   and on a real console there is no picture, because the game has no microcode of its own.
-- Run so far only on computers, in Mupen64Plus-Next (RetroArch's N64 core): the official x86 build with its default settings, and
+- Run on computers in Mupen64Plus-Next (RetroArch's N64 core): the official x86 build with its default settings, and
   builds of commit 8623e49 for x86 and arm64. All full runs gave the right SAME RUN CHECK.
-- It has not been run on a handheld yet. Other emulators may show different lighting or have no clock.
+- Run on one handheld, an Anbernic RG35XX SP, with a test build of the emulator that isn't released. The check number was right. Other emulators may show different lighting or have no clock.
 - At some moments a black corner shows in the sky. That is a small flaw of the game, not of the emulator.
+
+## Versions
+
+- **2:** the picture is announced as not interlaced, which it always was. Version 1 announced it wrongly. The scenes are the same.
+- **1:** first version.
 
 ## Build
 
