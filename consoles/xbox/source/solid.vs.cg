@@ -1,0 +1,11 @@
+/* solid.vs.cg : the points of the shapes: place, two soft lamps, the first lamp as seen by the surface, fog */
+struct I { float4 p:ATTR0; float4 n:ATTR1; float4 t:ATTR2; };
+struct O { float4 p:POSITION; float4 c:COLOR0; float4 l:COLOR1; float4 t0:TEXCOORD0; float4 t1:TEXCOORD1; float f:FOG; };
+O main(I i,uniform float4 m[4],uniform float4 l[3],uniform float4 lc1,uniform float4 lc2,uniform float4 am,uniform float4 env0,uniform float4 env1,uniform float4 k,uniform float4 vs,uniform float4 vo,uniform float4 q) {
+	/* k: how solid, fog slope, fog start, 1 when the picture goes by the normal; am.w: 1 when the brightness says how solid; q: 1/4096, 255/127, 128/127, 0.5 */
+	O o; float4 p=float4(i.p.xyz,1),h; h.x=dot(m[0],p); h.y=dot(m[1],p); h.z=dot(m[2],p); h.w=dot(m[3],p);
+	float3 N=i.n.xyz*q.y-q.z; float b=lerp(i.n.w,1,am.w);
+	float2 e=float2(dot(N,env0.xyz),dot(N,env1.xyz))+q.w,t=i.t.xy*q.x; o.t0=float4(lerp(t,e,k.w),0,1); o.t1=o.t0;
+	o.c.xyz=(am.xyz+max(dot(N,l[1].xyz),0)*lc1.xyz+max(dot(N,l[2].xyz),0)*lc2.xyz)*b; o.c.w=lerp(1,i.n.w,am.w)*k.x;
+	float3 T=normalize(cross(N,float3(l[0].w,l[1].w,l[2].w))),B=cross(N,T); o.l=float4(float3(dot(T,l[0].xyz),dot(B,l[0].xyz),dot(N,l[0].xyz))*q.w+q.w,b);
+	o.f=h.w*k.y+k.z; o.p=float4((h.xyz*vs.xyz+h.w*vo.xyz)/h.w,h.w); return o; }

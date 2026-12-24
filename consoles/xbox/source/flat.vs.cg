@@ -1,0 +1,4 @@
+/* flat.vs.cg : flat pictures: the place is worked out already */
+struct I { float4 p:ATTR0; float4 t:ATTR2; float4 c:ATTR1; };
+struct O { float4 p:POSITION; float4 c:COLOR0; float4 t0:TEXCOORD0; float4 t1:TEXCOORD1; float4 t2:TEXCOORD2; float4 t3:TEXCOORD3; };
+O main(I i,uniform float4 vs,uniform float4 vo,uniform float4 d[4],uniform float4 one) { O o; o.p=float4((i.p.xyz*vs.xyz+i.p.w*vo.xyz)/i.p.w,i.p.w); o.c=i.c; float4 t=float4(i.t.xy,0,1); o.t0=t+d[0]; o.t1=t+d[1]; o.t2=t+d[2]; o.t3=t+d[3]; return o; }

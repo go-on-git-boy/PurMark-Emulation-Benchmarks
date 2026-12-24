@@ -1,0 +1,7 @@
+!!RC1.0
+{ rgb { discard = tex0 * const1; discard = tex1 * const1; spare0 = sum(); } }
+{ rgb { discard = tex2 * const1; discard = tex3 * const1; spare1 = sum(); } }
+{ rgb { discard = spare0; discard = spare1; spare0 = sum(); } }
+{ rgb { discard = spare0; discard = -const0; spare0 = sum(); scale_by_two(); } }
+out.rgb = unsigned(spare0);
+out.a = unsigned_invert(zero);

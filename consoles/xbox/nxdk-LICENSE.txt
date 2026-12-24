@@ -1,0 +1,71 @@
+Parts of nxdk (https://github.com/XboxDev/nxdk) are linked into the game: the hardware library, pbkit, winapi and the start code. Their authors:
+
+Copyright (c) 2003 Andy Green
+Copyright (c) 2004 Craig Edwards
+Copyright (c) 2005 Robin Mulloy
+Copyright (c) 2005 Tom Burns
+Copyright (c) 2005-2006 Richard Osborne
+Copyright (c) 2006 Guillaume Lamonoca
+Copyright (c) 2006 Richard Osborne
+Copyright (c) 2006 Tom Burns
+Copyright (c) 2007 Guillaume Lamonoca
+Copyright (c) 2008 Stephen Canon
+Copyright (c) 2015 espes
+Copyright (c) 2017 Matt Borgerson
+Copyright (c) 2017 espes
+Copyright (c) 2017-2020 Jannik Vogel
+Copyright (c) 2017-2020 Stefan Schmidt
+Copyright (c) 2017-2021 Stefan Schmidt
+Copyright (c) 2018-2021 Stefan Schmidt
+Copyright (c) 2018-2022 Stefan Schmidt
+Copyright (c) 2019 Jannik Vogel
+Copyright (c) 2019 Lucas Jansson
+Copyright (c) 2019 Sean Koppenhafer
+Copyright (c) 2019 Stefan Schmidt
+Copyright (c) 2019 Timo Kreuzer
+Copyright (c) 2019-2020 Jannik Vogel
+Copyright (c) 2019-2020 Stefan Schmidt
+Copyright (c) 2019-2021 Stefan Schmidt
+Copyright (c) 2019-2022 Stefan Schmidt
+Copyright (c) 2019-2024 Stefan Schmidt
+Copyright (c) 2019-2025 Stefan Schmidt
+Copyright (c) 2020 Bennet Blischke
+Copyright (c) 2020 Jannik Vogel
+Copyright (c) 2020 Kosmas Raptis
+Copyright (c) 2020 Lucas Jansson
+Copyright (c) 2020 Matthew Lawson
+Copyright (c) 2020 Samuel Cuella
+Copyright (c) 2020 Stefan Schmidt
+Copyright (c) 2020-2021 Stefan Schmidt
+Copyright (c) 2020-2023 Stefan Schmidt
+Copyright (c) 2021 Bennet Blischke
+Copyright (c) 2021 Erik Abair
+Copyright (c) 2021 GXTX
+Copyright (c) 2021 Kosmas Raptis
+Copyright (c) 2021 Lucas Jansson
+Copyright (c) 2021 Luke Usher
+Copyright (c) 2021 Ryan Wendland
+Copyright (c) 2021 Stefan Schmidt
+Copyright (c) 2021-2022 Stefan Schmidt
+Copyright (c) 2021-2025 Erik Abair
+Copyright (c) 2022 Erik Abair
+Copyright (c) 2022 RadWolfie
+Copyright (c) 2022 Ryan Wendland
+Copyright (c) 2022 Stefan Schmidt
+Copyright (c) 2022-2025 Erik Abair
+Copyright (c) 2023 ExoSkye
+Copyright (c) 2023 Ryan Wendland
+Copyright (c) 2025 Ryan Wendland
+Copyright (c) 2025 Stefan Schmidt
+
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+The C library pdclib is dedicated to the public domain (CC0).

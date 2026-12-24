@@ -1,0 +1,6 @@
+!!RC1.0
+{ rgb { spare1 = const0 * col1.a; spare0 = expand(tex1) . expand(col1); } alpha { spare0 = tex0 * col0; scale_by_two(); } }
+{ rgb { discard = unsigned(spare0) * spare1; discard = col0 * unsigned_invert(zero); spare0 = sum(); } }
+{ rgb { spare0 = unsigned(spare0) * tex0; scale_by_two(); } }
+out.rgb = lerp(fog.a, spare0, fog);
+out.a = unsigned(spare0.a);

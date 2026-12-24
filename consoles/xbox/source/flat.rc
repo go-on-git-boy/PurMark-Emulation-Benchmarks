@@ -1,0 +1,4 @@
+!!RC1.0
+{ rgb { spare0 = tex0 * col0; scale_by_two(); } alpha { spare0 = tex0 * col0; scale_by_two(); } }
+out.rgb = unsigned(spare0);
+out.a = unsigned(spare0.a);

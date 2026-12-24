@@ -64,7 +64,7 @@ It can't show pictures that the emulator leaves out (frame skip), or how much sp
 
 - Run so far only on computers, in Flycast: RetroArch's official x86 core of 2026-12-23 with its default settings, and a build of
   commit 6c97987 for x86. Every run gave the right SAME RUN CHECK, and the emulated console kept its 30 pictures a second.
-- Version 2 has not been run on a handheld yet. Version 1 ran at full speed on an Anbernic RG35XX SP (score 993). Version 1 ran at full speed on an Anbernic RG35XX SP (score 993).
+- Version 2 has not been run on a handheld yet. Version 1 ran at full speed on an Anbernic RG35XX SP (score 993).
 - One of 15 x86 runs of version 1 ended with a crash of the emulator in the middle. It did not happen again, and the cause is not known.
 - A real console would only start it from a device that reads .gdi images. That has not been tried. It may draw the park more slowly
   than the emulated one.
