@@ -5,8 +5,7 @@
 It is an ordinary BASIC program file: LOAD and RUN it, or give it to an emulator that starts programs by itself. The emulator needs
 the computer's own ROM (`rom.bin`), which is not included here.
 
-**It has not been run with the computer's official ROM or on a real Commander X16 yet**, only with a small start ROM made for the
-tests. See [Where it runs](#where-it-runs).
+**It has not been run on a real Commander X16 yet.** See [Where it runs](#where-it-runs).
 
 It needs no button and stays on its result screen. A run takes **46 seconds** at full speed, from the title page to the results.
 
@@ -44,8 +43,8 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 - Run so far only on computers, in x16emu: RetroArch's official x86 core of 2026-12-24 with its default settings, and builds of
   commit 9b49298 (based on emulator release r50). All full runs gave the right SAME RUN CHECK.
-- All of these runs used a small start ROM made for the tests. The game uses no routine of the official ROM. It only relies on that
-  ROM starting the program and passing interrupts on through address `$0314`.
+- It ran with the computer's official ROM (release r49) and with a small start ROM made for the tests, with the same SAME RUN CHECK.
+  The game uses no routine of the official ROM. It only relies on that ROM starting the program and passing interrupts on through address `$0314`.
 - It has not been run on a handheld yet.
 - It needs a VERA with the FX functions (firmware 0.3.1 or later), and an emulator that has them.
 

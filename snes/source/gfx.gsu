@@ -1,0 +1,114 @@
+; gfx.gsu : what the Super FX chip draws. The program lies in the bank of the tables, so that one ROM bank does for all
+; ---- FLIGHT. Work RAM: 0 cosine, 2 sine of the view (1.15); 64: ships, 4 words each: place of the picture x|y<<8, large (64) or small (32) and which picture<<8, angle 0 to 255, scale 8.8
+;      out: 512 numbers of the ground, two for each line, 1024 the others; 4096 the ships, 128 by 128
+flight:	iwt r0,#T_BANK | romb
+	lms r8,(0) | lms r9,(2)
+	iwt r14,#t_flat | iwt r1,#512 | iwt r2,#1024 | iwt r12,#127 | cache | move r13,r15
+	getb | inc r14 | to r5 | getbh | inc r14		; size of a point at this line
+	getb | inc r14 | to r7 | getbh | inc r14		; how far away
+	move r6,r8 | from r5 | fmult | stw (r1) | inc r1 | inc r1	; cos*size
+	from r7 | fmult | not | inc r0 | with r2 | add #2 | stw (r2) | dec r2 | dec r2	; -cos*far
+	move r6,r9 | from r7 | fmult | stw (r1) | inc r1 | inc r1	; sin*far
+	from r5 | fmult | stw (r2) | with r2 | add #4	; sin*size
+	loop | nop
+	ibt r0,#1 | cmode		; every point is drawn, also the empty ones
+	iwt r0,#64 | sms (32),r0 | iwt r0,#13 | sms (34),r0
+ship:	lms r10,(32) | to r1 | ldw (r10) | inc r10 | inc r10	; where to
+	from r1 | to r2 | hib | with r1 | lob
+	to r3 | ldw (r10) | inc r10 | inc r10
+	from r3 | to r5 | hib			; which picture
+	with r3 | lob				; its size
+	ldw (r10) | inc r10 | inc r10 | to r11 | ldw (r10) | inc r10 | inc r10 | sms (32),r10
+	add r0 | iwt r14,#t_sine | with r14 | add r0 | move r6,r11
+	to r7 | getb | inc r14 | with r7 | getbh | with r14 | add #15 | with r14 | add #15 | with r14 | add #15 | with r14 | add #15 | with r14 | add #15 | with r14 | add #15 | with r14 | add #15 | with r14 | add #15 | with r14 | add #7
+	getb | inc r14 | getbh			; r7 sine, r0 cosine
+	to r9 | fmult | with r9 | add r9		; cosine*scale
+	from r7 | to r10 | fmult | with r10 | add r10	; sine*scale
+	; the corner: middle of the picture - half of the way across - half of the way down
+	from r3 | lsr | move r6,r0
+	from r9 | lmult | move r7,r4		; half*cos
+	from r10 | lmult				; r4 half*sin
+	iwt r0,#$4000 | to r11 | sub r7 | with r11 | add r4	; u = 64 - c + s
+	iwt r0,#$C000 | sub r7 | sub r4 | sms (42),r0	; v = 192 - s - c
+	from r5 | lsr | ibt r0,#0 | ror | with r11 | add r0	; the second picture is 128 further right
+	move r8,r11 | sms (36),r3 | sms (38),r1
+	lms r7,(42) | sms (40),r3
+	; r8 u, r7 v, r9 cos, r10 sin
+	iwt r5,#t_ships_bank | from r5 | romb
+	cache
+row:	sms (44),r8 | sms (42),r7
+	lms r12,(36) | move r13,r15
+	to r14 | merge | with r8 | add r9 | with r7 | add r10 | getc | loop | plot
+	lms r1,(38) | inc r2
+	lms r8,(44) | with r8 | sub r10 | lms r7,(42) | with r7 | add r9
+	lms r3,(40) | dec r3 | sms (40),r3 | bne row | nop
+	rpix
+	iwt r0,#T_BANK | romb
+	lms r0,(34) | dec r0 | sms (34),r0 | beq done | nop
+	iwt r15,#ship | nop
+done:	stop | nop
+; ---- BATTLE. Work RAM: 0, 2 place 8.8, 4 view 0 to 1023; out: 256 distance for each of 112 columns, 4096 the picture, 224 by 128
+	equ px,0 | equ pz,2 | equ yaw,4 | equ col,6 | equ tile,10 | equ ang,12 | equ perp,14
+battle:	iwt r0,#T_BANK | romb
+	iwt r1,#4096 | iwt r12,#7168 | ibt r0,#0 | cache | move r13,r15
+	stw (r1) | inc r1 | loop | inc r1
+	sms (col),r0 | ibt r0,#0 | cmode
+ray:	lms r0,(col) | add r0 | move r3,r0 | iwt r5,#t_across | to r14 | add r5
+	getb | inc r14 | getbh | lms r5,(yaw) | add r5 | iwt r5,#1023 | and r5 | sms (ang),r0
+	add r0 | move r5,r0 | iwt r3,#t_dx | to r14 | add r3
+	to r7 | getb | inc r14 | with r7 | getbh
+	iwt r3,#t_dz | from r5 | to r14 | add r3
+	to r8 | getb | inc r14 | with r8 | getbh
+	lms r0,(pz) | hib | swap | lsr | lsr | lsr | lsr | move r10,r0 | lms r0,(px) | hib | or r10 | iwt r5,#t_maze | to r10 | add r5	; cell
+	; to the first border across
+	lms r3,(px) | with r3 | lob | ibt r9,#-1
+	iwt r0,#256 | lms r5,(ang) | add r5 | iwt r5,#512 | and r5 | bne west | nop
+	iwt r0,#256 | to r3 | sub r3 | ibt r9,#1
+west:	move r6,r3 | from r7 | lmult | with r4 | hib | lob | swap | to r3 | or r4
+	lms r5,(pz) | with r5 | lob | ibt r11,#-16
+	lms r0,(ang) | iwt r4,#512 | and r4 | bne north | nop
+	iwt r0,#256 | to r5 | sub r5 | ibt r11,#16
+north:	move r6,r5 | from r8 | lmult | with r4 | hib | lob | swap | to r5 | or r4
+	cache
+walk:	from r3 | cmp r5 | bcs goz | nop
+	with r10 | add r9 | move r14,r10 | with r3 | add r7 | getb | add #0 | beq walk | nop
+	with r3 | sub r7 | move r5,r3 | lms r6,(ang) | with r6 | add r6 | iwt r3,#t_sin4 | bra hit | nop
+goz:	with r10 | add r11 | move r14,r10 | with r5 | add r8 | getb | add #0 | beq walk | nop
+	with r5 | sub r8 | lms r6,(ang) | with r6 | add r6 | iwt r3,#t_sin4+512 | add #4
+hit:	; r5 distance, r0 wall 1 to 4 (+4 seen from the other side), r3 sine or cosine table
+	dec r0 | sms (tile),r0 | from r6 | to r14 | add r3 | to r6 | getb | inc r14 | with r6 | getbh
+	from r5 | fmult | add r0 | move r3,r0		; way along the wall, 8.8
+	lms r0,(tile) | sub #4 | bcs alongx | nop
+	lms r0,(pz) | bra along | add r3
+alongx:	lms r0,(px) | add r3
+along:	lob | lsr | lsr | lsr | swap | lsr | lsr | lsr | move r9,r0	; column of the wall *32
+	lms r0,(tile) | lob | swap | add r0 | add r0 | add r9 | iwt r9,#t_walls | with r9 | add r0
+	; straight distance, height
+	lms r0,(col) | add r0 | iwt r3,#t_fish | to r14 | add r3 | to r6 | getb | inc r14 | with r6 | getbh
+	from r5 | fmult | iwt r3,#2047 | cmp r3 | bcc nr | nop
+	move r0,r3
+nr:	move r5,r0 | lms r0,(col) | add r0 | iwt r3,#256 | add r3 | from r5 | stw (r0)
+	iwt r3,#t_high | from r5 | to r14 | add r3 | from r5 | add r5 | move r7,r0
+	to r12 | getb
+	iwt r3,#t_step | from r7 | to r14 | add r3 | to r10 | getb | inc r14 | with r10 | getbh
+	iwt r3,#t_from | from r7 | to r14 | add r3 | to r8 | getb | inc r14 | with r8 | getbh
+	from r12 | lsr | iwt r2,#64 | with r2 | sub r0
+	lms r1,(col) | with r1 | add r1
+	cache | move r13,r15
+	from r8 | hib | to r14 | or r9 | with r8 | add r10 | getc | plot | plot | dec r1 | dec r1 | loop | inc r2
+	lms r0,(col) | inc r0 | sms (col),r0 | ibt r3,#112 | sub r3 | beq last | nop
+	iwt r15,#ray | nop
+last:	rpix | stop | nop
+; ---- CROWD. Work RAM: 0 middle, 2 step to the next line, 4 half width of the beam, all *32; out: 512: 112 times 2, left, right
+beam:	lms r1,(0) | lms r2,(2) | lms r3,(4) | iwt r5,#255 | iwt r6,#512 | iwt r12,#112 | cache | move r13,r15
+	ibt r0,#2 | stb (r6) | inc r6
+	from r1 | add r3 | asr | asr | asr | asr | asr | move r8,r0 | bmi hide | nop
+	from r1 | sub r3 | asr | asr | asr | asr | asr | move r7,r0 | bpl left | nop
+	ibt r7,#0
+left:	from r5 | sub r7 | bmi hide | nop
+	from r5 | sub r8 | bpl right | nop
+	move r8,r5
+right:	from r7 | stb (r6) | inc r6 | from r8 | stb (r6) | bra down | inc r6
+hide:	ibt r0,#1 | stb (r6) | inc r6 | ibt r0,#0 | stb (r6) | inc r6
+down:	with r1 | add r2 | with r3 | add #15 | loop | inc r3
+	stop | nop
