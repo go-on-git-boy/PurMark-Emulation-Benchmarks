@@ -45,7 +45,7 @@ It has not been run on a handheld or on a real board. This board is very heavy t
 
 ## Build
 
-`bash ../midway-seattle/source/build.sh viper OUTFOLDER` on Ubuntu 24.04 with gcc-powerpc-linux-gnu and python3. The source is in the folder of the [Midway Seattle Benchmark](../midway-seattle/). Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+`bash ../midway-seattle/source/build.sh viper OUTFOLDER` on Ubuntu 24.04 with gcc-powerpc-linux-gnu and python3. The source is in the folder of the [Midway Seattle Benchmark](../midway-seattle/). A second build from the source here gave exactly the same file.
 
 ## License
 

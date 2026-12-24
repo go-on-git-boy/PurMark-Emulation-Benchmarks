@@ -49,7 +49,7 @@ Every check number was right. The other games haven't been run on the handheld y
 <a href="consoles/n64/"><img src="consoles/n64/preview.png" height="105" alt="A scene of the N64 Benchmark"></a> <a href="consoles/ps1/"><img src="consoles/ps1/preview.png" height="105" alt="A scene of the PlayStation Benchmark"></a> <a href="consoles/snes/"><img src="consoles/snes/preview.png" height="105" alt="A scene of the SNES Benchmark"></a> <a href="consoles/dreamcast/"><img src="consoles/dreamcast/preview.png" height="105" alt="A scene of the Dreamcast Benchmark"></a>
 
 <details>
-<summary><b>All 55 games</b> (folder <a href="consoles/">consoles/</a>)</summary>
+<summary><b>All 56 games</b> (folder <a href="consoles/">consoles/</a>)</summary>
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Game | Tested on |
 |---|---|---|
@@ -108,6 +108,7 @@ Every check number was right. The other games haven't been run on the handheld y
 | [<img src="consoles/wii/preview.png" width="110" alt="A scene of the Wii Benchmark">](consoles/wii/) | **Wii**<br>[Wii Benchmark](consoles/wii/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/wii/Wii%20Benchmark.zip)<br>3D land with ships, race course through a city, crowd and battle, with shadows, water and glow, more of it than on the GameCube | PC |
 | [<img src="consoles/wii-u/preview.png" width="110" alt="A scene of the Wii U Benchmark">](consoles/wii-u/) | **Wii U**<br>[Wii U Benchmark](consoles/wii-u/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/wii-u/Wii%20U%20Benchmark.zip)<br>3D land with ships, race course through a city, crowd and battle, with shadows, water and glow, in 1280 x 720 | PC |
 | [<img src="consoles/xbox/preview.png" width="110" alt="A scene of the Xbox Benchmark">](consoles/xbox/) | **Xbox (2001)**<br>[Xbox Benchmark](consoles/xbox/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/xbox/Xbox%20Benchmark.zip)<br>a large land with ships, race course with a mirror, dancers on a shining floor, walking machines in fire and smoke | PC |
+| [<img src="consoles/xbox360/preview.png" width="110" alt="A scene of the Xbox 360 Benchmark">](consoles/xbox360/) | **Xbox 360**<br>[Xbox 360 Benchmark](consoles/xbox360/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/xbox360/Xbox%20360%20Benchmark.zip)<br>a large land with 44 ships, 18 cars and a mirror, 99 dancers on a shining floor, 12 walking machines in fire and smoke, in 1280 x 720 | PC |
 
 </details>
 
