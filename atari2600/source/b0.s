@@ -386,11 +386,7 @@ back:	lda cnt			; cnt/8*5
 	tay
 	rts
 ; one picture of a page. On the result page line 11 is "right" or "wrong", with the number above it
-page:	lda pg
-	pha
-	jsr top
-	pla
-	sta pg
+page:	sync			; no tune here: the pages are silent
 	lda #0
 	sta AUDV0
 	sta AUDV1

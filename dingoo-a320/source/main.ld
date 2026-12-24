@@ -1,0 +1,1 @@
+SECTIONS { . = 0x80A00000; .text : { *(.start) *(.text*) *(.rodata*) *(.data*) *(.sdata*) } . = 0x80A20000; .art : { *(.art) . = ALIGN(16); } bss_ = .; .bss : { *(.bss*) *(.sbss*) *(COMMON) . = ALIGN(16); } bss_end = .; .stack (NOLOAD) : { . += 0x4000; stack_top = . - 16; } end_ = .; /DISCARD/ : { *(.MIPS*) *(.reginfo) *(.pdr) *(.comment) *(.note*) *(.gnu*) *(.mdebug*) } }

@@ -85,7 +85,8 @@ w:	sbc #15
 	sta RESP0+o
 .endmacro
 ; the start of a picture: the beam goes up, then 37 dark lines with time for sums
-top:	lda #2
+.macro sync
+	lda #2
 	sta WSYNC
 	sta VSYNC
 	inc tick
@@ -96,6 +97,8 @@ top:	lda #2
 	sta VSYNC
 	lda #43
 	sta TIM64T
+.endmacro
+top:	sync
 	lda tick
 	lsr
 	lsr
