@@ -12,5 +12,5 @@ W=lambda v:v.to_bytes(2,"little")
 s=bytearray(0x407D-0x4009)
 def put(a,b): s[a-0x4009:a-0x4009+len(b)]=b
 put(0x400A,W(2)); put(0x400C,W(dfile)); put(0x400E,W(dfile+1)); put(0x4010,W(var)); put(0x4014,W(end)); put(0x4016,W(end+4)); put(0x401A,W(end+5)*2); put(0x401F,W(0x405D)); put(0x4022,b"\2"); put(0x4023,W(2)); put(0x4025,b"\xff\xff\xff"); put(0x4028,b"\x37"); put(0x4029,W(0x407D+len(line1))); put(0x402B,W(0xfffe)); put(0x4030,W(0x0C8D)); put(0x4034,W(0xffff)); put(0x4038,b"\xbc\x21\x18\x40")
-if end+40>0x7A80: print("TOO BIG",hex(end))
+if end+40>0x7600: print("TOO BIG",hex(end))
 open(sys.argv[2],"wb").write(bytes(s)+prog+d+b"\x80")

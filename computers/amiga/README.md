@@ -1,4 +1,4 @@
-# Amiga Benchmark, version 1
+# Amiga Benchmark, version 2
 
 **[Download Amiga Benchmark.adf](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/amiga/Amiga%20Benchmark.adf)** (880 KB, for an Amiga 500 (50 pictures a second))
 
@@ -12,14 +12,21 @@ own time, so it can't know how long a run really took. At full speed it is 42 se
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run draws about twice as much as in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+The load on the emulator stays about the same: the emulated processor was already busy all the time, so the new things are paid for with faster
+drawing.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 2.5 | hills of filled, shaded areas, three ships, clouds, explosions, sun |
-| RACE | 4.1 | a bending road drawn line by line, cars and trees in many sizes, hills |
-| CROWD | 3.5 | 24 figures that run and jump on moving floors, hills that move at another speed |
-| BATTLE | 4.1 | a maze, one ray for each strip of the picture, robots, shots |
+| FLIGHT | 2.9 | hills of filled, shaded areas (9 by 13 corners), six ships, clouds, explosions, sun |
+| RACE | 4.5 | a bending road drawn line by line, 6 cars and 6 trees in many sizes, hills |
+| CROWD | 4.1 | 72 figures that run and jump on moving floors, hills that move at another speed |
+| BATTLE | 5.0 | a maze, one ray for each strip of the picture, 16 robots, up to 10 shots |
 
 Sound: three voices, one of them also plays the drum. Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
@@ -32,8 +39,8 @@ Sound: three voices, one of them also plays the drum. Each scene lasts 10.5 seco
 | Name | Meaning |
 |---|---|
 | SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
-| FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above. The lowest are 2, 4, 3, 4.|
-| CHECK | A number made from everything that moves and from the picture. **Version 1 has to show `FB7AE7F6`** and "as it should be". Another number means that the emulator calculated something differently. |
+| FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above. The lowest are 2, 4, 4, 5. |
+| CHECK | A number made from everything that moves and from the picture. **Version 2 has to show `18255209`** and "as it should be". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 
@@ -42,6 +49,9 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 ## Where it runs
 
 A full run in RetroArch's official x86 core on a computer gave the right CHECK: PUAE 2.6.1 (commit 7cb57ad).
+
+In RetroArch switch on **Settings > Video > Synchronization > Sync to Exact Content Framerate (G-Sync, FreeSync)**. This core passes on less sound than it should, so without the
+setting the game can run faster than the real computer. In our run without it, and without screen synchronization (VSync), the four scenes took about 24 seconds. With it they took 42.
 
 It has not been run on a handheld or on a real computer yet. Nobody has listened to its sound yet.
 

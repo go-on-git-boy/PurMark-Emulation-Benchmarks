@@ -7,7 +7,7 @@
 go:	ld sp,#0x4000
 	ld hl,#s__DATA
 	ld de,#s__DATA+1
-	ld bc,#0x3f80
+	ld bc,#0x3f90
 	push hl
 	ld h,b
 	ld l,c

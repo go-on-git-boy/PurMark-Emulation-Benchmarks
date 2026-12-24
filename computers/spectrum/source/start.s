@@ -2,14 +2,14 @@
 	.module start
 	.globl _main_,_setup,_tick,_music,_buf,_copy_out,_ay,_bp
 	.area _HEADER (ABS)
-	.org 0x8000
+	.org 0x6000
 	di
 	ld sp,#0xfdf0
 	xor a
 	out (0xfe),a
-	ld hl,#0xd800		; nothing in the memory of the game
-	ld de,#0xd801
-	ld bc,#0x07ff
+	ld hl,#0xd600		; nothing in the memory of the game
+	ld de,#0xd601
+	ld bc,#0x09ff
 	ld (hl),a
 	ldir
 	ld hl,#0xfe00

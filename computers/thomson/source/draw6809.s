@@ -41,6 +41,8 @@ PH	EQU 160
 	EXPORT _mul8
 	EXPORT _scale
 	EXPORT _copy_out
+	EXPORT _shifts
+	IMPORT _mens
 	IMPORT _buf
 	IMPORT _spr_data
 	IMPORT _spr_off
@@ -52,30 +54,25 @@ pat0	FCB 0,255,$88,$AA,$77,255,$F0,$80
 
 pat1	FCB 0,255,$22,$55,$DD,0,$0F,$08
 
-bits	FCB $80,$40,$20,$10,8,4,2,1
 
 left	FCB $ff,$7f,$3f,$1f,$0f,7,3,1
 
 right	FCB $80,$c0,$e0,$f0,$f8,$fc,$fe,$ff
-; X = line gy, A = the pattern of gc there
+; X = line gy, A = the pattern of gc there. Uses U
 
-where	LDB <_gy
-	LDA #32
+where	LDA #32
+	LDB <_gy
 	MUL
 	ADDD #_buf
 	TFR D,X
-	LDB <_gc
+	LDU #pat0
 	LDA <_gy
 	LSRA
-	BCS w@
-	PSHS X
-	LDX #pat0
-	LDA B,X
-	PULS X,PC
-w@	PSHS X
-	LDX #pat1
-	LDA B,X
-	PULS X,PC
+	BCC w@
+	LDU #pat1
+w@	LDB <_gc
+	LDA B,U
+	RTS
 
 _row	PSHS U,Y
 	LBSR where
@@ -128,10 +125,43 @@ far@	LDA ,X
 	STA ,X+
 	DECB
 	BEQ last@
+	LSLB			; into the middle of a row of instructions, one for each byte
+	NEGB
+	LDU #filled
 	LDA <v
-l@	STA ,X+
-	DECB
-	BNE l@
+	JMP B,U
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+	STA ,X+
+filled	EQU *
 last@	LDA ,X
 	EORA <v
 	ANDA <u
@@ -147,53 +177,236 @@ _strip_	LDB <_gy1
 	BCS r@
 	INCB
 	STB <n
+	PSHS U
 	LBSR where
 	STA <v
 	LDB <_gstrip
 	ABX
 	LDB <_gc			; the other pattern
-	PSHS X
 	LDA <_gy
 	LSRA
-	BCS o@
-	LDX #pat1
-	BRA p@
-o@	LDX #pat0
-p@	LDB B,X
-	PULS X
-	LDA <v
-e@	PSHS B
+	LDU #pat1
+	BCC p@
+	LDU #pat0
+p@	LDA B,U
+	STA <m
+	LDB <n			; into the middle of a row of instructions, one for each line, eight of them to a block of 28 bytes
+	LSRB
+	LSRB
+	LSRB
+	LDA #28
+	MUL
+	STD <line
+	LDU #striped
 	LDB <n
-	SUBB #8
-	BCS s@
-	STB <n
-	PULS B
-	STA ,X
-	STB 32,X
-	STA 64,X
-	STB 96,X
-	LEAX 128,X
-	STA ,X
-	STB 32,X
-	STA 64,X
-	STB 96,X
-	LEAX 128,X
-	BRA e@
-s@	PULS B
-	LSR <n
-	BCC t@
-	STA ,X			; an odd number: one, then the two change places
-	LEAX 32,X
+	ANDB #7
+	BEQ e@
+	LSLB
+	LDU #short
+	LDU B,U
+	LSLB			; X = the middle of the block: 32 times the lines, less 128
+	LSLB
+	LSLB
+	ABX
+	ABX
+	LEAX -128,X
+	BRA f@
+e@	LEAX 128,X
+f@	TFR U,D
+	SUBD <line
+	TFR D,U
+	PSHS U
+	LDB <m
+	LDA <n
+	LSRA
+	LDA <v
+	BCC g@
 	EXG A,B
-t@	TST <n
-	BEQ r@
-q@	STA ,X
-	STB 32,X
-	LEAX 64,X
-	DEC <n
-	BNE q@
+g@	RTS				; goes to the address on the stack
 r@	RTS
-; white points from gx0,gy to gx1,gy1
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+	STA <-128,X
+	STB <-96,X
+	STA <-64,X
+	STB <-32,X
+	STA <0,X
+	STB <32,X
+	STA <64,X
+	STB <96,X
+	LEAX 256,X
+striped	PULS U,PC
+short	FDB striped,striped-7,striped-10,striped-13,striped-16,striped-19,striped-22,striped-25
+; white points from gx0,gy to gx1,gy1. Eight copies, one for each bit, going down and going up
 
 _line_	LDA <_gx1
 	CMPA <_gx0
@@ -205,19 +418,19 @@ _line_	LDA <_gx1
 	LDB <_gy1
 	STA <_gy1
 	STB <_gy
-a@	LDA <_gx1
+a@	PSHS U,Y
+	LDA <_gx1
 	SUBA <_gx0
 	STA <dx
-	LDX #32
+	LDU #down
 	LDA <_gy1
 	SUBA <_gy
 	BHS b@
 	NEGA
-	LDX #-32
+	LDU #up
 b@	STA <dy
-	STX <dirn
-	LDB <_gy
 	LDA #32
+	LDB <_gy
 	MUL
 	ADDD #_buf
 	TFR D,X
@@ -226,82 +439,687 @@ b@	STA <dy
 	LSRB
 	LSRB
 	ABX
-	PSHS U
-	LDU #bits
 	LDB <_gx0
 	ANDB #7
-	LDB B,U
-	STB <m
-	LDU <dirn
-	STU <line
-	TFR U,D			; U = way to the next line
+	LSLB
+	LEAU B,U
 	LDA <dy
 	CMPA <dx
-	BHS steep
-	LDA <dx
-	INCA
-	STA <n
+	BHS c@
+	LDB <dx			; more to the side than down: Y points, A = what is left until the next line, B = points for this byte
+	CLRA
+	TFR D,Y
+	LEAY 1,Y
 	LDA <dx
 	LSRA
-	STA <err
-	LDB <m
-l@	PSHS B
-	ORB ,X
-	STB ,X
-	PULS B
-	LSRB
-	BCC c@
-	RORB
-	LEAX 1,X
-c@	LDA <err
-	SUBA <dy
-	BHS x@
-	ADDA <dx
-	STA <err
-	EXG D,U
-	LEAX D,X
-	EXG D,U
-	DEC <n
-	BNE l@
-	PULS U,PC
-x@	STA <err
-	DEC <n
-	BNE l@
-	PULS U,PC
-
-steep	LDA <dy
-	INCA
-	STA <n
+	CLRB
+	JMP [,U]
+c@	CLRA
+	LDB <dy
+	TFR D,Y
+	LEAY 1,Y
 	LDA <dy
 	LSRA
-	STA <err
-	LDB <m
-l@	PSHS B
+	JMP [16,U]
+down	FDB ds0,ds1,ds2,ds3,ds4,ds5,ds6,ds7
+	FDB dt0,dt1,dt2,dt3,dt4,dt5,dt6,dt7
+ds0	ORB #128
+	LEAY -1,Y
+	BEQ dend
+	SUBA <dy
+	BCS dn0
+ds1	ORB #64
+	LEAY -1,Y
+	BEQ dend
+	SUBA <dy
+	BCS dn1
+ds2	ORB #32
+	LEAY -1,Y
+	BEQ dend
+	SUBA <dy
+	BCS dn2
+ds3	ORB #16
+	LEAY -1,Y
+	BEQ dend
+	SUBA <dy
+	BCS dn3
+ds4	ORB #8
+	LEAY -1,Y
+	BEQ dend
+	SUBA <dy
+	BCS dn4
+ds5	ORB #4
+	LEAY -1,Y
+	BEQ dend
+	SUBA <dy
+	BCS dn5
+ds6	ORB #2
+	LEAY -1,Y
+	BEQ dend
+	SUBA <dy
+	BCS dn6
+ds7	ORB #1
+	LEAY -1,Y
+	BEQ dend
+	SUBA <dy
+	BCS dn7
+	ORB ,X
+	STB ,X+
+	CLRB
+	BRA ds0
+dend	ORB ,X
+	STB ,X
+	PULS U,Y,PC
+dn0	ADDA <dx
 	ORB ,X
 	STB ,X
-	EXG D,U
-	LEAX D,X
-	EXG D,U
-	PULS B
-	LDA <err
+	LEAX 32,X
+	CLRB
+	BRA ds1
+dn1	ADDA <dx
+	ORB ,X
+	STB ,X
+	LEAX 32,X
+	CLRB
+	BRA ds2
+dn2	ADDA <dx
+	ORB ,X
+	STB ,X
+	LEAX 32,X
+	CLRB
+	BRA ds3
+dn3	ADDA <dx
+	ORB ,X
+	STB ,X
+	LEAX 32,X
+	CLRB
+	BRA ds4
+dn4	ADDA <dx
+	ORB ,X
+	STB ,X
+	LEAX 32,X
+	CLRB
+	BRA ds5
+dn5	ADDA <dx
+	ORB ,X
+	STB ,X
+	LEAX 32,X
+	CLRB
+	BRA ds6
+dn6	ADDA <dx
+	ORB ,X
+	STB ,X
+	LEAX 32,X
+	CLRB
+	BRA ds7
+dn7	ADDA <dx
+	ORB ,X
+	STB ,X
+	LEAX 33,X
+	CLRB
+	LBRA ds0
+dt0	LDB #128
+	ORB ,X
+	STB ,X
+	LEAX 32,X
+	LEAY -1,Y
+	BEQ dout
 	SUBA <dx
-	BHS x@
+	BCC dt0
 	ADDA <dy
-	STA <err
-	LSRB
-	BCC y@
-	RORB
+dt1	LDB #64
+	ORB ,X
+	STB ,X
+	LEAX 32,X
+	LEAY -1,Y
+	BEQ dout
+	SUBA <dx
+	BCC dt1
+	ADDA <dy
+dt2	LDB #32
+	ORB ,X
+	STB ,X
+	LEAX 32,X
+	LEAY -1,Y
+	BEQ dout
+	SUBA <dx
+	BCC dt2
+	ADDA <dy
+dt3	LDB #16
+	ORB ,X
+	STB ,X
+	LEAX 32,X
+	LEAY -1,Y
+	BEQ dout
+	SUBA <dx
+	BCC dt3
+	ADDA <dy
+	BRA dt4
+dout	PULS U,Y,PC
+dt4	LDB #8
+	ORB ,X
+	STB ,X
+	LEAX 32,X
+	LEAY -1,Y
+	BEQ dout
+	SUBA <dx
+	BCC dt4
+	ADDA <dy
+dt5	LDB #4
+	ORB ,X
+	STB ,X
+	LEAX 32,X
+	LEAY -1,Y
+	BEQ dout
+	SUBA <dx
+	BCC dt5
+	ADDA <dy
+dt6	LDB #2
+	ORB ,X
+	STB ,X
+	LEAX 32,X
+	LEAY -1,Y
+	BEQ dout
+	SUBA <dx
+	BCC dt6
+	ADDA <dy
+dt7	LDB #1
+	ORB ,X
+	STB ,X
+	LEAX 32,X
+	LEAY -1,Y
+	BEQ dout
+	SUBA <dx
+	BCC dt7
+	ADDA <dy
 	LEAX 1,X
-y@	DEC <n
-	BNE l@
+	LBRA dt0
+up	FDB us0,us1,us2,us3,us4,us5,us6,us7
+	FDB ut0,ut1,ut2,ut3,ut4,ut5,ut6,ut7
+us0	ORB #128
+	LEAY -1,Y
+	BEQ uend
+	SUBA <dy
+	BCS un0
+us1	ORB #64
+	LEAY -1,Y
+	BEQ uend
+	SUBA <dy
+	BCS un1
+us2	ORB #32
+	LEAY -1,Y
+	BEQ uend
+	SUBA <dy
+	BCS un2
+us3	ORB #16
+	LEAY -1,Y
+	BEQ uend
+	SUBA <dy
+	BCS un3
+us4	ORB #8
+	LEAY -1,Y
+	BEQ uend
+	SUBA <dy
+	BCS un4
+us5	ORB #4
+	LEAY -1,Y
+	BEQ uend
+	SUBA <dy
+	BCS un5
+us6	ORB #2
+	LEAY -1,Y
+	BEQ uend
+	SUBA <dy
+	BCS un6
+us7	ORB #1
+	LEAY -1,Y
+	BEQ uend
+	SUBA <dy
+	BCS un7
+	ORB ,X
+	STB ,X+
+	CLRB
+	BRA us0
+uend	ORB ,X
+	STB ,X
+	PULS U,Y,PC
+un0	ADDA <dx
+	ORB ,X
+	STB ,X
+	LEAX -32,X
+	CLRB
+	BRA us1
+un1	ADDA <dx
+	ORB ,X
+	STB ,X
+	LEAX -32,X
+	CLRB
+	BRA us2
+un2	ADDA <dx
+	ORB ,X
+	STB ,X
+	LEAX -32,X
+	CLRB
+	BRA us3
+un3	ADDA <dx
+	ORB ,X
+	STB ,X
+	LEAX -32,X
+	CLRB
+	BRA us4
+un4	ADDA <dx
+	ORB ,X
+	STB ,X
+	LEAX -32,X
+	CLRB
+	BRA us5
+un5	ADDA <dx
+	ORB ,X
+	STB ,X
+	LEAX -32,X
+	CLRB
+	BRA us6
+un6	ADDA <dx
+	ORB ,X
+	STB ,X
+	LEAX -32,X
+	CLRB
+	BRA us7
+un7	ADDA <dx
+	ORB ,X
+	STB ,X
+	LEAX -31,X
+	CLRB
+	LBRA us0
+ut0	LDB #128
+	ORB ,X
+	STB ,X
+	LEAX -32,X
+	LEAY -1,Y
+	BEQ uout
+	SUBA <dx
+	BCC ut0
+	ADDA <dy
+ut1	LDB #64
+	ORB ,X
+	STB ,X
+	LEAX -32,X
+	LEAY -1,Y
+	BEQ uout
+	SUBA <dx
+	BCC ut1
+	ADDA <dy
+ut2	LDB #32
+	ORB ,X
+	STB ,X
+	LEAX -32,X
+	LEAY -1,Y
+	BEQ uout
+	SUBA <dx
+	BCC ut2
+	ADDA <dy
+ut3	LDB #16
+	ORB ,X
+	STB ,X
+	LEAX -32,X
+	LEAY -1,Y
+	BEQ uout
+	SUBA <dx
+	BCC ut3
+	ADDA <dy
+	BRA ut4
+uout	PULS U,Y,PC
+ut4	LDB #8
+	ORB ,X
+	STB ,X
+	LEAX -32,X
+	LEAY -1,Y
+	BEQ uout
+	SUBA <dx
+	BCC ut4
+	ADDA <dy
+ut5	LDB #4
+	ORB ,X
+	STB ,X
+	LEAX -32,X
+	LEAY -1,Y
+	BEQ uout
+	SUBA <dx
+	BCC ut5
+	ADDA <dy
+ut6	LDB #2
+	ORB ,X
+	STB ,X
+	LEAX -32,X
+	LEAY -1,Y
+	BEQ uout
+	SUBA <dx
+	BCC ut6
+	ADDA <dy
+ut7	LDB #1
+	ORB ,X
+	STB ,X
+	LEAX -32,X
+	LEAY -1,Y
+	BEQ uout
+	SUBA <dx
+	BCC ut7
+	ADDA <dy
+	LEAX 1,X
+	LBRA ut0
+; the figures are there in all eight places of a byte, made by _shifts: two bytes of mask, two of picture, one and one
+; X = _mens + (id * 8 + place) * 120
+
+man	LDB 5,S
+	LSRB
+	LSRB
+	LSRB
+	STB <col
+	LDA #32
+	LDB 7,S
+	MUL
+	ADDD #_buf
+	TFR D,X
+	LDB <col
+	ABX
+	LDA 3,S
+	LSLA
+	LSLA
+	LSLA
+	STA <v
+	LDA 5,S
+	ANDA #7
+	ORA <v
+	LDB #120
+	MUL
+	ADDD #_mens
+	PSHS U
+	TFR D,U
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
+	PULU D
+	ANDA ,X
+	ANDB 1,X
+	ADDD ,U++
+	STD ,X
+	LDA 2,X
+	ANDA ,U+
+	ORA ,U+
+	STA 2,X
+	LEAX 32,X
 	PULS U,PC
-x@	STA <err
+; void shifts(void)
+
+_shifts	PSHS U,Y
+	LDY #_mens
+	CLR <k			; which figure
+a@	LDA #1
+	STA <v			; 256 >> place, 0 for none
+	CLR <c1
+b@	LDB <k
+	LDX #_spr_off
+	ABX
+	ABX
+	LDD ,X
+	ADDD #_spr_data
+	TFR D,U
+	LDA #20
+	STA <n
+c@	LDA ,U			; mask of the first byte
+	BSR two
+	STD ,Y
+	LDA 2,U
+	BSR two
+	ORA 1,Y
+	STD <dirn
+	LDA ,Y
+	LDB <dirn
+	COMA
+	COMB
+	STD ,Y
+	LDB <dirn+1
+	COMB
+	STB 4,Y
+	LDA 1,U
+	BSR pic
+	STD 2,Y
+	LDA 3,U
+	BSR pic
+	ORA 3,Y
+	STA 3,Y
+	STB 5,Y
+	LEAU 4,U
+	LEAY 6,Y
 	DEC <n
-	BNE l@
-	PULS U,PC
+	BNE c@
+	INC <c1
+	LDA <c1
+	CMPA #8
+	BNE b@
+	INC <k
+	LDA <k
+	CMPA #8
+	BNE a@
+	PULS U,Y,PC
+; A moved right by c1 places into D
+
+two	COMA
+pic	CLRB
+	PSHS A
+	LDA <c1
+	STA <u
+	PULS A
+t@	TST <u
+	BEQ r@
+	LSRA
+	RORB
+	DEC <u
+	BRA t@
+r@	RTS
 ; void spr(u8 id,s16 x,s16 y): bytes of mask (set: stays) and picture in turn
 
 _spr	LDB 3,S
+	CMPB #8
+	BHS o@
+	LDD 6,S
+	TSTA
+	BNE o@
+	CMPB #PH-20
+	BHI o@
+	LDD 4,S
+	TSTA
+	BNE o@
+	CMPB #30*8
+	LBLO man
+o@	LDB 3,S
 	LDX #_spr_w
 	ABX
 	LDA ,X

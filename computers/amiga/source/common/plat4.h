@@ -9,9 +9,9 @@
 #define HUDH 20
 #define NS 40
 #define RL 108
-#define COLS 7
-#define ROWS 5
-#define NMEN 24
+#define COLS 13
+#define ROWS 9
+#define NMEN 72
 #define NEAR 78
 #define X(v) ((s16)((s16)(v)*5>>2))
 #define Y(v) ((s16)((s16)(v)*9>>3))
@@ -29,6 +29,11 @@ extern pos gx0,gx1,gy,gy1; extern u8 gc,gstrip; extern u16* scr; void draw_init(
 #define SPRC(n,x,y,c) sprite(n,x,y,"\2\4\3\5\16\17\11\1\1"[c])
 void show(void); void look(u8); void blank(void); void song(u8); void hush(void); void main_(void); void music(void);
 #define IDLE
-#include "solid.h"
 #define VOICES 3
 void drum(u8); void voice(u8 n,u8 note,u8 loud);
+/* fast4.s */
+void spans(s16,s16,u8); void rows(s16,s16,u8);
+#define SPANS spans
+#define ROWS_(a,b) rows(a,b,gc)
+#define FILL_(a,b,c) rows(a,b,c)
+#include "solid.h"

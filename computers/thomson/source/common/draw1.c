@@ -20,9 +20,13 @@ void line_(void) { s16 dx=gx1-gx0,dy=gy1-gy,sx=1,sy=WB,e,n; u8 m=128u>>(gx0&7),c
 #define DOT if (c) *p|=m; else *p&=~m;
 #define SIDE if (sx>0) { if (!(m>>=1)) { m=128; ++p; } } else { if (!(m<<=1)) { m=1; --p; } }
 	if (dx>=dy) { e=dx>>1; for (n=dx;n>=0;--n) { DOT SIDE if ((e-=dy)<0) { e+=dx; p+=sy; } } } else { e=dy>>1; for (n=dy;n>=0;--n) { DOT p+=sy; if ((e-=dx)<0) { e+=dy; SIDE } } } }
-/* pictures: bytes, mask (set: keep) and picture in turn */
-void sprite(u8 n,s16 x,s16 y) { s16 w=(spr_w[n]+7)>>3,h=spr_h[n],sh=8-(x&7),c=x>>3,i,j; const u8* s=spr_data+spr_off[n]; if (y<0) { s+=(s16)(w*2)*-y; h+=y; y=0; } if (y+h>PH) h=PH-y; if (h<=0) return;
-	for (j=0;j<w;++j) { s16 a=c+j; const u8* q=s+j*2; u8* p=AT(y)+a; u8 l=a>=0&&a<WB,r=a>=-1&&a<WB-1&&sh<8; if (l||r) for (i=h;i;--i,q+=w*2,p+=WB) { u16 m=(u16)(u8)~q[0]<<sh,v=(u16)q[1]<<sh; if (!m) continue; if (l) p[0]=(p[0]&~(m>>8))|v>>8; if (r) p[1]=(p[1]&~m)|v; } } }
+/* whole areas: el[] and er[] hold the ends of each line, either way round */
+void spans(s16 a,s16 b,u8 c) { extern s16 el[],er[]; const u8* t=PAT[c]; const s16 *l=el+a,*r=er+a; u8* q=AT(a); for (;a<=b;++a,q+=WB) { s16 x=*l++,z=*r++,n; u8 v,m,k; u8* p; if (x>z) { n=x; x=z; z=n; } if (x<0) x=0; if (z>PW-1) z=PW-1; if (x>z) continue; v=t[a&3]; m=0xFFu>>(x&7); k=~(0x7Fu>>(z&7)); x>>=3; z>>=3; p=q+x; n=z-x; if (!n) { m&=k; *p^=(*p^v)&m; continue; } *p^=(*p^v)&m; bytes(p+1,v,n-1); p+=n; *p^=(*p^v)&k; } }
+/* pictures: bytes, mask (set: keep) and picture in turn, taken two pairs at a time */
+void sprite(u8 n,s16 x,s16 y) { s16 w=(spr_w[n]+7)>>3,h=spr_h[n],sh=16-(x&15),c=x>>4<<1,i,j; const u8* s=spr_data+spr_off[n]; if (y<0) { s+=(s16)(w*2)*-y; h+=y; y=0; } if (y+h>PH) h=PH-y; if (h<=0) return;
+	for (j=0;j<w;j+=2) { s16 a=c+j; const u8* q=s+j*2; u8* p=AT(y)+a; u8 l=a>=0&&a<WB,r=a>=-2&&a<WB-2&&sh<16,one=j==w-1; if (l||r) for (i=h;i;--i,q+=w*2,p+=WB) { u32 m,v; u16 t;
+		__asm__("movep.w 0(%1),%0":"=d"(t):"a"(q)); if (one) t|=255; if (t==0xFFFF) continue; m=(u32)(u16)~t<<sh; __asm__("movep.w 1(%1),%0":"=d"(t):"a"(q)); if (one) t&=0xFF00; v=(u32)t<<sh;
+		if (l&&r) { u32* z=(u32*)p; *z=(*z&~m)|v; } else if (l) *(u16*)p=(*(u16*)p&~(m>>16))|v>>16; else ((u16*)p)[1]=(((u16*)p)[1]&~(u16)m)|(u16)v; } } }
 static void sign(s16 x,s16 y,u8 c,char t) { const u8* f=font8+((t>95?t-32:t)-32)*8; s16 i,j; for (j=0;j<8;++j) { u8 b=*f++; for (i=0;i<8;++i,b<<=1) if (b&128) { 
 #if PW>=400
 	fillx(x+i*2,x+i*2+1,y+j*2,c); fillx(x+i*2,x+i*2+1,y+j*2+1,c);

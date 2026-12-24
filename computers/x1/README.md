@@ -1,4 +1,4 @@
-# X1 Benchmark, version 1
+# X1 Benchmark, version 2
 
 **[Download Sharp X1 Benchmark.2d](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/x1/Sharp%20X1%20Benchmark.2d)** (320 KB, for a Sharp X1 with a disk drive)
 
@@ -12,14 +12,21 @@ own time, so it can't know how long a run really took. At full speed it is 42 se
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run draws about twice as much as in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+The load on the emulator stays about the same: the emulated processor was already busy all the time, so the new things are paid for with faster
+drawing.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 4.0 | hills and three ships made of lines, clouds, explosions, sun |
-| RACE | 3.1 | a bending road drawn line by line, cars and trees in many sizes, hills |
-| CROWD | 3.0 | 24 figures that run and jump on moving floors, hills that move at another speed |
-| BATTLE | 2.8 | a maze, one ray for each strip of the picture, robots, shots |
+| FLIGHT | 3.5 | hills made of lines (8 by 11 corners), six ships, clouds, explosions, sun |
+| RACE | 3.3 | a bending road drawn line by line, 6 cars and 6 trees in many sizes, hills |
+| CROWD | 3.0 | 48 figures that run and jump on moving floors, hills that move at another speed |
+| BATTLE | 2.8 | a maze, one ray for each strip of the picture, 16 robots, up to 10 shots |
 
 Sound: three voices of the sound chip. Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
@@ -30,8 +37,8 @@ Sound: three voices of the sound chip. Each scene lasts 10.5 seconds at full spe
 | Name | Meaning |
 |---|---|
 | SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
-| FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above. The lowest are 4, 3, 3, 2.|
-| CHECK | A number made from everything that moves and from the picture. **Version 1 has to show `D8A1E8D3`** and "as it should be". Another number means that the emulator calculated something differently. |
+| FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above. The lowest are 3, 3, 3, 2. |
+| CHECK | A number made from everything that moves and from the picture. **Version 2 has to show `F947DE63`** and "as it should be". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 
@@ -40,6 +47,8 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 ## Where it runs
 
 A full run in RetroArch's official x86 core on a computer gave the right CHECK: X1 0.60.
+
+We estimate that the emulator needs about 2 % of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
 
 It has not been run on a handheld or on a real computer yet. Nobody has listened to its sound yet.
 

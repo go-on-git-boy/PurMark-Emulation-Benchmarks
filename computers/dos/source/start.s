@@ -23,6 +23,9 @@
 	movw $irq0,%gs:0x20
 	movw %cs,%gs:0x22
 	sti
+	movw %fs,%ax
+	addw $0x1000,%ax
+	movw %ax,%gs		# a third segment for masks
 	calll pc_main
 irq0:
 	pushal

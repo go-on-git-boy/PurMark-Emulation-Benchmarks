@@ -5,12 +5,12 @@
 #define HZ 56
 #ifndef T_FLIGHT
 #define T_FLIGHT 19
-#define T_RACE 17
-#define T_CROWD 17
+#define T_RACE 16
+#define T_CROWD 19
 #define T_BATTLE 19
 #endif
 #include "x86.h"
 #endif
 #ifndef EXPECT
-#define EXPECT 0x1A0B4D78UL   /* the right check number of version 1 */
+#define EXPECT 0xD463AF13UL   /* the right check number of version 2 */
 #endif

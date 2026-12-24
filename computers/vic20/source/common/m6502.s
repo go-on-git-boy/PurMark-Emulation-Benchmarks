@@ -3,10 +3,13 @@
 	.importzp sp
 	.import popax, popa
 	.import _spr_data, _spr_off, _spr_w, _spr_h
-	.export _row, _span, _strip_, _line_, _spr, _clear_to, _pixels, _mulu, _mul8, _scale, _draw_init, _buf, _now, _rowl, _rowh
-	.exportzp _gc, _gx0, _gx1, _gy, _gy1, _gstrip, _tick
+	.export _row, _span, _strip_, _line_, _spr, _clear_to, _pixels, _mulz, _mulsz, _scalez, _draw_init, _buf, _now, _rowl, _rowh
+	.exportzp _ma, _mb, _mw, _gc, _gx0, _gx1, _gy, _gy1, _gstrip, _tick
 	.zeropage
 _gc:	.res 1
+_ma:	.res 1
+_mb:	.res 1
+_mw:	.res 2
 _gx0:	.res 1
 _gx1:	.res 1
 _gy:	.res 1
@@ -35,18 +38,28 @@ lo:	.res 2
 _buf:	.res LINES*STRIDE
 	.segment "SHIFTS" : absolute
 	.align 256
-shifts:	.res 7*512		; for shifts by 1 to 7: a byte moved to the right, and what falls out of it
+	.ifdef HALF		; little memory: pictures only at even places, shifts by 2, 4 and 6
+shifts:	.res 3*512
+	.else
+shifts:	.res 7*512
+	.endif			; for shifts by 1 to 7: a byte moved to the right, and what falls out of it
 	.segment "LOW" : absolute
 	.align 256
 sq_l:	.res 512
 sq_h:	.res 512
 _rowl:	.res LINES
 _rowh:	.res LINES
+	.ifndef HALF
 even:	.res (PICT/2+1)*3	; one store after the other for a strip: the even lines, the odd ones
 odd:	.res (PICT/2+1)*3
+	.endif
 	.segment "SMALL" : absolute
 sel:	.res PICT/2+1
 	.bss
+	.ifdef HALF
+even:	.res (PICT/2+1)*3	; one store after the other for a strip: the even lines, the odd ones
+odd:	.res (PICT/2+1)*3
+	.endif
 seh:	.res PICT/2+1
 sol:	.res PICT/2+1
 soh:	.res PICT/2+1
@@ -243,6 +256,9 @@ _line_:	lda _gx1
 	lda dx
 	lsr
 	sta err
+	.ifdef ROOM
+	jmp flat
+	.else
 @l:	lda m
 	ora (p),y
 	sta (p),y
@@ -280,6 +296,7 @@ _line_:	lda _gx1
 @x:	dex
 	bne @l
 	rts
+	.endif
 steep:	ldx dy
 	inx
 	lda dy
@@ -320,6 +337,132 @@ steep:	ldx dy
 	dex
 	bne @l
 	rts
+	.ifdef ROOM
+; a line that is wider than high, with a piece of the program for each of the 8 points of a byte
+flat:	stx cx			; how many points
+	lda _gx0
+	and #7
+	tax
+	lda at_l,x
+	sta @go+1
+	lda at_h,x
+	sta @go+2
+	lda #<STRIDE
+	ldx #0
+	bit dir
+	bpl :+
+	lda #<(-STRIDE)
+	dex
+:	sta m
+	stx u
+	ldx cx
+	sec
+@go:	jmp $ffff
+	.repeat 8,I
+	.ident(.sprintf("at%d",I)):
+	.scope
+	lda (p),y
+	ora #$80 >> I
+	sta (p),y
+	lda err
+	sbc dy
+	bcs no
+	adc dx
+	sta err
+	lda p
+	clc
+	adc m
+	sta p
+	lda p+1
+	adc u
+	sta p+1
+	sec
+	bcs nx
+no:	sta err
+nx:	dex
+	bne :+
+	rts
+:	.if I=7
+	iny
+	jmp at0
+	.endif
+	.endscope
+	.endrep
+at_l:	.lobytes at0,at1,at2,at3,at4,at5,at6,at7
+at_h:	.hibytes at0,at1,at2,at3,at4,at5,at6,at7
+	.endif
+	.ifdef MEN
+; ---- void man_(void): figure gx0 (0 to 7) at byte gx1, moved by 2 * gstrip points, lines gy to gy + gy1 - 1; from _men on, 3 bytes a line: first all of what stays, then the picture
+	.import _men
+	.export _man_
+_man_:	lda _gx0
+	asl
+	asl
+	ora _gstrip
+	tax
+	lda mt_l,x
+	ldy mt_h,x
+	.repeat 3,I
+	sta .ident(.sprintf("m%d",I))+1
+	sty .ident(.sprintf("m%d",I))+2
+	clc
+	adc #MEN*3
+	bcc :+
+	iny
+	clc
+:	sta .ident(.sprintf("o%d",I))+1
+	sty .ident(.sprintf("o%d",I))+2
+	.if I<2
+	sec			; back, and one on
+	sbc #MEN*3-1
+	bcs :+
+	dey
+:
+	.endif
+	.endrep
+	ldy _gy
+	lda _rowl,y
+	clc
+	adc _gx1
+	sta p
+	lda _rowh,y
+	adc #0
+	sta p+1
+	ldx #0
+man_l:	ldy #0
+	lda (p),y
+m0:	and $ffff,x
+o0:	ora $ffff,x
+	sta (p),y
+	iny
+	lda (p),y
+m1:	and $ffff,x
+o1:	ora $ffff,x
+	sta (p),y
+	iny
+	lda (p),y
+m2:	and $ffff,x
+o2:	ora $ffff,x
+	sta (p),y
+	inx
+	inx
+	inx
+	lda p
+	clc
+	adc #STRIDE
+	sta p
+	bcc :+
+	inc p+1
+:	dec _gy1
+	bne man_l
+	rts
+mt_l:	.repeat 32,I
+	.byte <(_men+I*MEN*6)
+	.endrep
+mt_h:	.repeat 32,I
+	.byte >(_men+I*MEN*6)
+	.endrep
+	.endif
 ; ---- void spr(u8 id,s16 x,s16 y): bytes of mask (set: stays) and picture in turn
 _spr:	sta q			; y
 	stx q+1
@@ -348,7 +491,11 @@ _spr:	sta q			; y
 	adc #>_spr_data
 	sta hi+1
 	lda s			; which byte
+	.ifdef HALF
+	and #6
+	.else
 	and #7
+	.endif
 	sta cx
 	lda s+1
 	cmp #$80
@@ -415,8 +562,13 @@ _spr:	sta q			; y
 	ldx cx			; the tables for this shift
 	beq @tz
 	dex
+	.ifdef HALF
+	dex
+	txa
+	.else
 	txa
 	asl
+	.endif
 	clc
 	adc #>shifts
 	sta @h1+2
@@ -461,6 +613,7 @@ _spr:	sta q			; y
 	bcs @r2
 	ldx m
 @l1:	lda shifts+256,x
+	beq @r2
 	eor #$ff
 	and (p),y
 	ldx err
@@ -596,8 +749,9 @@ _pixels: lda #<_buf
 	ldx q+1
 	rts
 ; ---- a * b = sq(a + b) - sq(a - b)
-_mulu:	sta cx
-	jsr popa
+_mulz:	lda _ma
+	ldx _mb
+	stx cx
 ; x:a = a * cx
 mul:	sta u
 	sec
@@ -628,19 +782,17 @@ mul:	sta u
 	tax
 	pla
 	rts
-; s16 mul8(s8 a,s8 b)
-_mul8:	sta cx
-	jsr popa
-	tay
-	eor cx
+; s16 mulsz(void): ma * mb with signs
+_mulsz:	lda _ma
+	eor _mb
 	sta v
-	lda cx
+	lda _mb
 	bpl :+
 	eor #$ff
 	clc
 	adc #1
-	sta cx
-:	tya
+:	sta cx
+	lda _ma
 	bpl :+
 	eor #$ff
 	clc
@@ -659,13 +811,13 @@ _mul8:	sta cx
 	bcc :+
 	inx
 :	rts
-; u16 scale(u16 w,u8 b): w * b / 256
-_scale:	sta cx
-	jsr popax
-	stx v
+; u16 scalez(void): mw * mb / 256
+_scalez: lda _mb
+	sta cx
+	lda _mw
 	jsr mul
 	stx m
-	lda v
+	lda _mw+1
 	jsr mul
 	clc
 	adc m
@@ -720,7 +872,11 @@ _draw_init:
 	sta p+1
 	sta q+1
 	inc q+1
+	.ifdef HALF
+	lda #2
+	.else
 	lda #1
+	.endif
 	sta cx
 @s:	ldy #0
 @sb:	tya
@@ -743,6 +899,9 @@ _draw_init:
 	inc q+1
 	inc q+1
 	inc cx
+	.ifdef HALF
+	inc cx
+	.endif
 	lda cx
 	cmp #8
 	bne @s

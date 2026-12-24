@@ -12,17 +12,18 @@
 #define PAGES20
 #define MOVE
 #define RL 96
-#define COLS 7
-#define ROWS 5
-#define NMEN 24
+#define COLS 11
+#define ROWS 8
+#define NMEN 48
 #define NEAR 78
+#define BRICKS 255
 #define X(v) ((s16)((v)*5)>>3)
 #define Y(v) (v)
 #ifndef T_FLIGHT
-#define T_FLIGHT 16
-#define T_RACE 18
-#define T_CROWD 19
-#define T_BATTLE 13
+#define T_FLIGHT 23
+#define T_RACE 21
+#define T_CROWD 27
+#define T_BATTLE 18
 #endif
 #include "draw6502.h"
 extern const u8 font8[];
@@ -32,5 +33,5 @@ enum { C_GRID=1,C_SHIP=1,C_RIDGE=1,C_BAR=1,C_HILL=P25,C_HILL2=P25,C_GRASS1=P50,C
 #define VOICES 3
 #endif
 #ifndef EXPECT
-#define EXPECT 0xDA6169C4UL   /* the right check number of version 1 */
+#define EXPECT 0x8B8F859FUL   /* the right check number of version 2 */
 #endif

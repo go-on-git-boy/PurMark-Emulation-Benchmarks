@@ -19,4 +19,4 @@ void drum(u8 a) { (void)bass; C16(0xD8)=a?48:0; }
 void tick_(void) { ++tick; music(); }
 void pc_main(void) { s16 i; u16 r=1; u32 a=((u32)mem+7)&~7ul; page_[0]=(u8*)a; page_[1]=(u8*)a+32000; draw_init(); for (i=0;i<16;++i) wave[i]=i<8?60:-60; for (i=0;i<512;++i) { r=r*25173+13849; noise[i]=(s8)(r>>8)/2; }
 	C16(0x96)=0x7FFF; blank(); for (i=0;i<4;++i) { u16 b=0xA0+i*16; C32(b)=(u32)(i<3?wave:noise); C16(b+4)=i<3?8:256; C16(b+6)=i<3?1000:300; C16(b+8)=0; } C16(0x9E)=0xFF;
-	*(volatile u32*)0x6C=(u32)vbl; C32(0x80)=(u32)cop[0]; C16(0x88)=0; C16(0x96)=0x838F; cur=1; scr=(u16*)page_[1]; C16(0x9C)=0x7FFF; C16(0x9A)=0xC020; __asm__ volatile("move.w #0x2000,%sr"); main_(); }
+	*(volatile u32*)0x6C=(u32)vbl; C32(0x80)=(u32)cop[0]; C16(0x88)=0; C16(0x96)=0x83CF; cur=1; scr=(u16*)page_[1]; C16(0x9C)=0x7FFF; C16(0x9A)=0xC020; __asm__ volatile("move.w #0x2000,%sr"); main_(); }

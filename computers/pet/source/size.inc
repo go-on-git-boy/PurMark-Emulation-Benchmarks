@@ -1,3 +1,4 @@
 PICT = 48
 LINES = 50
 STRIDE = 20
+ROOM = 1

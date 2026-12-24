@@ -33,6 +33,9 @@
 	movb $0xFB,%al
 	outb %al,$2
 	sti
+	movw %fs,%ax
+	addw $0x1000,%ax
+	movw %ax,%gs		# a third segment for masks
 	calll pc_main
 irq2:
 	pushal

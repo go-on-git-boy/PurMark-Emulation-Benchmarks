@@ -10,17 +10,18 @@
 #define NS 20
 #define HILLSTEP(i) (u8)((i)*13)
 #define RL 29
-#define COLS 7
-#define ROWS 5
-#define NMEN 24
+#define COLS 11
+#define ROWS 8
+#define NMEN 48
 #define NEAR 78
+#define BRICKS 255
 #define X(v) ((s16)((v)*5)>>3)
 #define Y(v) (((s16)(v)*77)>>8)
 #ifndef T_FLIGHT
-#define T_FLIGHT 16
-#define T_RACE 13
-#define T_CROWD 15
-#define T_BATTLE 13
+#define T_FLIGHT 27
+#define T_RACE 16
+#define T_CROWD 21
+#define T_BATTLE 16
 #endif
 #include "draw6502.h"
 #define SKY(k) clear_to((k)==1?PH-RL:(k)==2?29:(k)==3?0:PH)
@@ -33,5 +34,5 @@ enum { C_GRID=1,C_SHIP=1,C_RIDGE=1,C_BAR=1,C_HILL=P25,C_HILL2=P25,C_GRASS1=P50,C
 #define VOICES 2
 #endif
 #ifndef EXPECT
-#define EXPECT 0xA1AE50AAUL   /* the right check number of version 1 */
+#define EXPECT 0xF7DFF095UL   /* the right check number of version 2 */
 #endif

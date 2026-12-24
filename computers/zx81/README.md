@@ -1,6 +1,6 @@
-# ZX81 Benchmark, version 1
+# ZX81 Benchmark, version 2
 
-**[Download ZX81 Benchmark.p](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/zx81/ZX81%20Benchmark.p)** (9 KB, for a ZX81 with 16 KB, slow mode)
+**[Download ZX81 Benchmark.p](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/zx81/ZX81%20Benchmark.p)** (10 KB, for a ZX81 with 16 KB, slow mode)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 Starting the computer comes before that.
@@ -12,20 +12,27 @@ own time, so it can't know how long a run really took. At full speed it is 42 se
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run draws about twice as much as in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+The load on the emulator stays about the same: the emulated processor was already busy all the time, so the new things are paid for with faster
+drawing.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 0.6 | hills made of lines, ships |
-| RACE | 0.6 | a bending road, cars and hills |
-| CROWD | 0.5 | 8 to 10 figures that run and jump, hills behind |
-| BATTLE | 0.6 | a maze, one ray for each strip of the picture, robots |
+| FLIGHT | 1.7 | hills made of lines (8 by 7 corners), 6 ships |
+| RACE | 1.4 | a bending road, 8 cars and your own, hills |
+| CROWD | 1.7 | 24 figures that run and jump, hills behind |
+| BATTLE | 1.4 | a maze, one ray for each strip of the picture, 10 robots |
 
 Sound: none. Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
 **The few pictures a second are what the slow original computer can draw. They don't mean that the emulator is slow.**
 
-- The ZX81 leaves its programs only a quarter of its time, so it draws a new picture about every two seconds. That is no fault.
+- The ZX81 leaves its programs only a quarter of its time, so it draws only one or two new pictures a second. That is no fault.
 - The picture is 64 by 44 blocks.
 
 ## The result page
@@ -34,7 +41,7 @@ Sound: none. Each scene lasts 10.5 seconds at full speed and always has the same
 |---|---|
 | SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
 | FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above.|
-| CHECK | A number made from everything that moves and from the picture. **Version 1 has to show `C5F4AB4D`** and "as it should be". Another number means that the emulator calculated something differently. |
+| CHECK | A number made from everything that moves and from the picture. **Version 2 has to show `D22692ED`** and "as it should be". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 
@@ -43,6 +50,8 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 ## Where it runs
 
 A full run in RetroArch's official x86 core on a computer gave the right CHECK: EightyOne 1.0a (commit 23d3c04).
+
+We estimate that the emulator needs about 26 % of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
 
 It has not been run on a handheld or on a real computer yet.
 

@@ -12,17 +12,18 @@
 #define NS 40
 #define HILLSTEP(i) (u8)((i)*6)
 #define RL 40
-#define COLS 7
-#define ROWS 5
-#define NMEN 24
+#define COLS 11
+#define ROWS 8
+#define NMEN 48
 #define NEAR 78
+#define BRICKS 255   /* too few blocks for them */
 #define X(v) (((s16)(v)*5)>>4)
 #define Y(v) (((s16)(v)*106)>>8)
 #ifndef T_FLIGHT
-#define T_FLIGHT 10
-#define T_RACE 13
-#define T_CROWD 13
-#define T_BATTLE 18
+#define T_FLIGHT 15
+#define T_RACE 14
+#define T_CROWD 15
+#define T_BATTLE 20
 #endif
 u16 now(void); void show(void); void look(u8 k); void blank(void); void type(u8 x,u8 y,u8 c,const char* t); void bar_(u8 n);
 #define SKY(k) clear_to((k)==1?PH-RL:(k)==2?40:(k)==3?0:PH)
@@ -37,5 +38,5 @@ void song(u8); void hush(void); void voice(u8 n,u8 note,u8 loud);
 #include "block.h"
 #endif
 #ifndef EXPECT
-#define EXPECT 0x6500893CUL   /* the right check number of version 1 */
+#define EXPECT 0x7A478053UL   /* the right check number of version 2 */
 #endif

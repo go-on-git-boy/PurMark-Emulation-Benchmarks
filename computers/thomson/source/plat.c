@@ -2,7 +2,7 @@
 #include "plat.h"
 #define PORT (*(u8*)0xA7C0)
 extern const u8 font8[]; extern u16 tone; void copy_out(void);
-u8 buf[5504];
+u8 buf[5504]; u8 mens[7680]; void shifts(void);
 /* the colours for each scene: how many lines, then points and paper (0 black, 1 red, 2 green, 3 yellow, 4 blue, 5 violet, 6 cyan, 7 white, 8 to 15 the same lighter, 15 orange) */
 static const u8 BANDS[50]={ 68,0x74,92,0x20,12,0x70,0,0,0,0, 64,0x46,32,0x20,64,0xA0,12,0x70,0,0, 96,0x74,48,0xB0,16,0xF0,12,0x70,0,0, 30,0x60,90,0x70,40,0x30,12,0x70,0,0, 12,0x34,160,0x74,0,0,0,0,0,0 };
 void blank(void) { u8* p; PORT=0; for (p=(u8*)0;p!=(u8*)0x2000;++p) *p=0; PORT=1; }
@@ -14,5 +14,5 @@ void hudtext(const char* t) { u8* d=buf+162*32; while (*t) eight(d++,*t++); }
 static const u16 HALF[52]={338,319,301,284,268,253,239,225,213,201,190,179,169,159,150,142,134,127,119,113,106,100,95,89,84,80,75,71,67,63,60,56,53,50,47,45,42,40,38,36,34,32,30,28,27,25,24,22,21,20,20,20};
 void voice(u8 n,u8 note,u8 loud) { if (note==255) { tone=0; return; } if (note>51) note=51; tone=HALF[note]; }
 void drum(u8 a) { }
-void draw_init(void) { }
-void pc_main(void) { PORT=1; tone=0; blank(); main_(); }
+void draw_init(void) { shifts(); }
+void pc_main(void) { PORT=1; tone=0; blank(); draw_init(); main_(); }

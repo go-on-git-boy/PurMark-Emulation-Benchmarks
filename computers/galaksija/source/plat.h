@@ -10,15 +10,15 @@ typedef unsigned char u8; typedef signed char s8; typedef unsigned int u16; type
 #define HZ 50
 #define MACHINE "GALAKSIJA"
 #ifndef T_FLIGHT
-#define T_FLIGHT 21
-#define T_RACE 35
-#define T_CROWD 33
-#define T_BATTLE 46
+#define T_FLIGHT 17
+#define T_RACE 17
+#define T_CROWD 17
+#define T_BATTLE 21
 #endif
 u16 now(void); void show(void); void type(u8 x,u8 y,const char* t); void look(u8 k); void gauge(u8 n);
 #define song(a)
 #define hush()
 #endif
 #ifndef EXPECT
-#define EXPECT 0x03FD   /* the right check number of version 1 */
+#define EXPECT 0x3F95   /* the right check number of version 2 */
 #endif

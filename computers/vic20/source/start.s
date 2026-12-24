@@ -39,6 +39,10 @@ go:	sei
 	sta __MOVED_RUN__+256,x
 	lda __MOVED_LOAD__+512,x
 	sta __MOVED_RUN__+512,x
+	lda __MOVED_LOAD__+768,x
+	sta __MOVED_RUN__+768,x
+	lda __MOVED_LOAD__+1024,x
+	sta __MOVED_RUN__+1024,x
 	lda __MOVED_LOAD__+__MOVED_SIZE__-256,x
 	sta __MOVED_RUN__+__MOVED_SIZE__-256,x
 	inx

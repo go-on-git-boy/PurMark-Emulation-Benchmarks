@@ -1,6 +1,6 @@
-# Plus/4 Benchmark, version 1
+# Plus/4 Benchmark, version 2
 
-**[Download Commodore Plus4 Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/plus4/Commodore%20Plus4%20Benchmark.prg)** (25 KB, for a Commodore Plus/4 with 50 pictures a second)
+**[Download Commodore Plus4 Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/plus4/Commodore%20Plus4%20Benchmark.prg)** (26 KB, for a Commodore Plus/4 with 50 pictures a second)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 Starting the computer comes before that.
@@ -12,14 +12,21 @@ own time, so it can't know how long a run really took. At full speed it is 42 se
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run draws about twice as much as in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+The load on the emulator stays about the same: the emulated processor was already busy all the time, so the new things are paid for with faster
+drawing.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 3.1 | hills and three ships made of lines, clouds, explosions, sun |
-| RACE | 2.5 | a bending road drawn line by line, cars and trees in many sizes, hills |
-| CROWD | 2.5 | 24 figures that run and jump on moving floors, hills that move at another speed |
-| BATTLE | 3.1 | a maze, one ray for each strip of the picture, robots, shots |
+| FLIGHT | 2.2 | hills made of lines (8 by 11 corners), six ships, clouds, explosions, sun |
+| RACE | 2.1 | a bending road drawn line by line, 6 cars and 6 trees in many sizes, hills |
+| CROWD | 2.2 | 48 figures that run and jump on moving floors, hills that move at another speed |
+| BATTLE | 2.0 | a maze, one ray for each strip of the picture, 16 robots, up to 10 shots |
 
 Sound: two voices of the TED chip. Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
@@ -30,8 +37,8 @@ Sound: two voices of the TED chip. Each scene lasts 10.5 seconds at full speed a
 | Name | Meaning |
 |---|---|
 | SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
-| FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above. The lowest are 3, 2, 2, 3.|
-| CHECK | A number made from everything that moves and from the picture. **Version 1 has to show `458E1D92`** and "as it should be". Another number means that the emulator calculated something differently. |
+| FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above. The lowest are 2, 2, 2, 2. |
+| CHECK | A number made from everything that moves and from the picture. **Version 2 has to show `4919485F`** and "as it should be". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 
@@ -40,6 +47,8 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 ## Where it runs
 
 A full run in RetroArch's official x86 core on a computer gave the right CHECK: VICE 3.10 xplus4 (commit cd72607).
+
+We estimate that the emulator needs about 15 % of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
 
 It has not been run on a handheld or on a real computer yet. Nobody has listened to its sound yet.
 

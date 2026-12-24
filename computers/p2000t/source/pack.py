@@ -6,7 +6,7 @@ for l in open(sys.argv[1]):
     if l[7:9]=="00":
         for i in range(n): m[a+i]=int(l[9+2*i:11+2*i],16)
 B=0x6547; G=0x6580; b=bytes(m.get(i,0) for i in range(G,max(m)+1)); print("size",len(b),"end",hex(max(m)))
-assert max(m)<0xC000
+assert max(m)<0xB200
 t=b"\xa3\xb5\xca&H6580:X\xca\xb5(0)"  # DEFUSR=&H6580:X=USR(0)
 line=(B+4+len(t)+1).to_bytes(2,"little")+(10).to_bytes(2,"little")+t+b"\0"+b"\0\0"
 assert len(line)<=G-B

@@ -1,0 +1,38 @@
+--- m2was/src/Z80Codes.h	2026-12-24 15:08:21.494130505 +0000
++++ m2fix/src/Z80Codes.h	2026-12-24 15:08:21.539900090 +0000
+@@ -171,7 +171,7 @@
+  q=R.AF.B.h-Reg;                                        \
+  R.AF.B.l=ZSTable[q&255]|((q&256)>>8)|N_FLAG|           \
+           ((R.AF.B.h^q^Reg)&H_FLAG)|                    \
+-          (((Reg^R.AF.B.h)&(Reg^q)&0x80)>>5);           \
++          (((Reg^R.AF.B.h)&(R.AF.B.h^q)&0x80)>>5);           \
+  R.AF.B.h=q;                                            \
+ }
+ 
+@@ -181,7 +181,7 @@
+  q=R.AF.B.h-Reg-(R.AF.B.l&1);                           \
+  R.AF.B.l=ZSTable[q&255]|((q&256)>>8)|N_FLAG|           \
+           ((R.AF.B.h^q^Reg)&H_FLAG)|                    \
+-          (((Reg^R.AF.B.h)&(Reg^q)&0x80)>>5);           \
++          (((Reg^R.AF.B.h)&(R.AF.B.h^q)&0x80)>>5);           \
+  R.AF.B.h=q;                                            \
+ }
+ 
+@@ -191,7 +191,7 @@
+  q=R.AF.B.h-Reg;                                        \
+  R.AF.B.l=ZSTable[q&255]|((q&256)>>8)|N_FLAG|           \
+           ((R.AF.B.h^q^Reg)&H_FLAG)|                    \
+-          (((Reg^R.AF.B.h)&(Reg^q)&0x80)>>5);           \
++          (((Reg^R.AF.B.h)&(R.AF.B.h^q)&0x80)>>5);           \
+ }
+ 
+ #define M_ADDW(Reg1,Reg2)                              \
+@@ -224,7 +224,7 @@
+           ((q>>16)&1)|                                 \
+           ((q&0x8000)>>8)|                             \
+           ((q&65535)?0:Z_FLAG)|                        \
+-          (((R.Reg.D^R.HL.D)&(R.Reg.D^q)&0x8000)>>13)| \
++          (((R.Reg.D^R.HL.D)&(R.HL.D^q)&0x8000)>>13)| \
+           N_FLAG;                                      \
+  R.HL.W.l=q;                                           \
+ }

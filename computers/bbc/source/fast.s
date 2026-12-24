@@ -780,8 +780,8 @@ _plot:	jsr place
 ; ---- CROWD: teletext. void figures(void): n figures in one lane of three lines. src: 15 signs each, vc: 40 bytes for each line
 	.segment "BSS2"
 _screen: .res 120
-fx:	.res 8
-fs:	.res 8
+fx:	.res 12
+fs:	.res 12
 	.export _fx, _fs
 _fx=fx
 _fs=fs
@@ -878,7 +878,7 @@ _wipe:	lda #$52
 	rts
 
 ; ---- BATTLE: 32 rays, each a strip of 4 points (one byte), 160 lines from page on
-	.segment "BSS2"
+	.segment "BSS5"
 _depth:	.res 32
 	.code
 ; y:a = (m0 word) * x / 256

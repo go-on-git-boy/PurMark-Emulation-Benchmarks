@@ -8,16 +8,16 @@
 #define HZ 50
 #define NS 32
 #define RL 96
-#define COLS 7
-#define ROWS 5
-#define NMEN 24
+#define COLS 11
+#define ROWS 8
+#define NMEN 48
 #define NEAR 78
 #define X(v) (v)
 #define Y(v) (v)
 #define T_FLIGHT 15
-#define T_RACE 17
-#define T_CROWD 19
-#define T_BATTLE 19
+#define T_RACE 16
+#define T_CROWD 17
+#define T_BATTLE 21
 extern volatile u16 tick; u16 now(void); void show(void); void look(u8 k); void blank(void);
 #define SKY(k) clear_to((k)==1?PH-RL:(k)==2?96:(k)==3?0:PH)
 #define PAGE() clear_to(PH+HUDH)
@@ -28,5 +28,5 @@ void hudtext(const char*); void song(u8); void hush(void);
 void drum(u8); void voice(u8 n,u8 note,u8 loud);
 #endif
 #ifndef EXPECT
-#define EXPECT 0x95BED663UL   /* the right check number of version 1 */
+#define EXPECT 0xA3D5F97CUL   /* the right check number of version 2 */
 #endif

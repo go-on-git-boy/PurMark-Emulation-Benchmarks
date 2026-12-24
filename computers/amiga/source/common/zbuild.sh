@@ -7,6 +7,7 @@ M="-mz80 --max-allocs-per-node ${ALLOC:-3000} ${OPT:---opt-code-speed} --std-sdc
 [ -n "$STATICS" ] && python3 statics.py game.c > game2.c && mv game2.c game.c
 for f in start z80; do sdasz80 -o $f.rel $f.s; done
 for f in game data draw1z music plat notes; do [ -f $f.c ] || continue; [ -n "$SKIP" ] && [[ " $SKIP " == *" $f "* ]] && continue; sdcc $M "$@" -c $f.c -o $f.rel & done; wait
-R=; for f in start game data draw1z music plat notes z80; do [ -f $f.rel ] && R="$R $f.rel"; done
+R=; for f in start ${ORDER:-game data draw1z music plat notes z80}; do [ -f $f.rel ] && R="$R $f.rel"; done
 sdcc -mz80 --no-std-crt0 --code-loc $CODE --data-loc $DATA $R -o g.ihx
+python3 memory.py g.map size.inc plat.h
 python3 pack.py g.ihx "$O"; [ -n "$MAP" ] && cp g.map "$MAP"; cd /; rm -r "$T"

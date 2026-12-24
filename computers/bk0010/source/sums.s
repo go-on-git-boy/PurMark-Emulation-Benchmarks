@@ -85,3 +85,38 @@ ___divhi3: jsr pc,save
 	bpl out
 	neg r0
 	br out
+/* u8 march(void): steps to the next wall, 120 at most */
+	.globl _march
+_march:	mov r2,-(sp)
+	mov r3,-(sp)
+	mov r4,-(sp)
+	mov r5,-(sp)
+	mov *$_mx,r0
+	mov *$_my,r1
+	mov *$_mlx,r2
+	mov *$_mly,r3
+	mov $120,-(sp)
+1:	add r2,r0
+	add r3,r1
+	mov r0,r4
+	swab r4
+	bic $0xfff8,r4
+	mov r1,r5
+	swab r5
+	bic $0xfff8,r5
+	asl r5
+	add _rows_(r5),r4
+	tstb (r4)
+	bne 2f
+	dec (sp)
+	bne 1b
+	inc (sp)
+2:	mov r0,*$_mx
+	mov r1,*$_my
+	mov $121,r0
+	sub (sp)+,r0
+	mov (sp)+,r5
+	mov (sp)+,r4
+	mov (sp)+,r3
+	mov (sp)+,r2
+	rts pc

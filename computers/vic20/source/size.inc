@@ -1,3 +1,4 @@
 PICT = 160
 LINES = 176
 STRIDE = 20
+HALF = 1

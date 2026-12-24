@@ -1,6 +1,6 @@
-# P2000T Benchmark, version 1
+# P2000T Benchmark, version 2
 
-**[Download Philips P2000T Benchmark.cas](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/p2000t/Philips%20P2000T%20Benchmark.cas)** (22 KB, for a Philips P2000T with 32 KB)
+**[Download Philips P2000T Benchmark.cas](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/p2000t/Philips%20P2000T%20Benchmark.cas)** (24 KB, for a Philips P2000T with 32 KB)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 Starting the computer comes before that.
@@ -12,14 +12,21 @@ own time, so it can't know how long a run really took. At full speed it is 42 se
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run draws about twice as much as in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+The load on the emulator stays about the same: the emulated processor was already busy all the time, so the new things are paid for with faster
+drawing.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 5.0 | hills and three ships made of lines, clouds, explosions, sun |
-| RACE | 3.8 | a bending road drawn line by line, cars and trees in many sizes, hills |
-| CROWD | 3.8 | 24 figures that run and jump on moving floors, hills that move at another speed |
-| BATTLE | 2.7 | a maze, one ray for each strip of the picture, robots, shots |
+| FLIGHT | 3.3 | hills made of lines (8 by 11 corners), six ships, clouds, explosions, sun |
+| RACE | 3.5 | a bending road drawn line by line, 6 cars and 6 trees in many sizes, hills |
+| CROWD | 3.3 | 48 figures that run and jump on moving floors, hills that move at another speed |
+| BATTLE | 2.5 | a maze, one ray for each strip of the picture, 16 robots, up to 10 shots |
 
 Sound: clicks from the beeper. Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
@@ -32,8 +39,8 @@ Sound: clicks from the beeper. Each scene lasts 10.5 seconds at full speed and a
 | Name | Meaning |
 |---|---|
 | SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
-| FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above. The lowest are 5, 3, 3, 2.|
-| CHECK | A number made from everything that moves and from the picture. **The right number is `D92AB303`, but version 1 of the game expects `6500893C`**, so it calls the right number wrong. `6500893C` is what the emulator M2000 0.9.3 shows, because of a fault in its processor (the overflow flag after subtracting and comparing). The speed isn't affected. |
+| FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above. The lowest are 3, 3, 3, 2. |
+| CHECK | A number made from everything that moves and from the picture. **Version 2 has to show `7A478053`** and "as it should be". Another number means that the emulator calculated something differently. **The official M2000 0.9.3 shows `88A5B68E` and "NOT AS IT SHOULD BE". That is a fault of the emulator, not of your device or the game**, and the speed isn't affected. See [The fix for M2000](#the-fix-for-m2000). |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 
@@ -41,9 +48,30 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 ## Where it runs
 
-A full run was made in RetroArch's official x86 core on a computer: M2000 0.9.3. It showed `6500893C`, see CHECK above.
+Full runs in RetroArch on a computer: the official x86 core of M2000 0.9.3 showed `88A5B68E`, see CHECK above. The same emulator with our fix showed `7A478053`.
+
+We estimate that the emulator needs about 1 % of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
 
 It has not been run on a handheld or on a real computer yet. Nobody has listened to its sound yet.
+
+## The fix for M2000
+
+[m2000-overflow-flag.patch](m2000-overflow-flag.patch) changes four lines of the emulator. When its processor subtracts or compares, M2000 0.9.3 works out the
+overflow flag from the wrong number, so comparisons of numbers with a sign can go wrong. With the fix it uses the right one. Nothing else changes.
+The file is source code. A finished emulator isn't in this repository.
+
+```sh
+git clone https://github.com/p2000t/M2000 && cd M2000
+git checkout dd0e04b12526e79ffd4dec27ba8969f36a627e9d
+git apply /path/to/m2000-overflow-flag.patch
+make -C src/libretro
+```
+
+This makes `src/libretro/m2000_libretro.so` for the computer that builds it. We ran it only on a computer (x86), and only with this game: it showed `7A478053` and
+"as it should be", at the same FPS. It has not been built for or run on a handheld, and no other P2000T program was tried.
+
+M2000 is by Marcel de Kogel and the M2000 team, under the [GNU GPL version 3](https://github.com/p2000t/M2000/blob/main/LICENSE), and our fix is under the same license, not under the
+license of the game. It isn't part of M2000 and isn't approved by its makers.
 
 ## Build
 
@@ -52,7 +80,8 @@ Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
+[PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed. The fix for M2000
+has its own license, see above.
 The program, pictures, maze and tune were all made for this game. The text pages use the letters built into the computer. No logo or program of the computer's maker is in it,
 and the game isn't made or approved by Philips.
 

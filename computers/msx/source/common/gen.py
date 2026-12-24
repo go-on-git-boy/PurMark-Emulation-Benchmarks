@@ -4,7 +4,7 @@ import math,random,sys
 from PIL import Image,ImageDraw
 PW,PH,NS,RL=map(int,sys.argv[1:5]); F=sys.argv[5]; ALIGN=len(sys.argv)>6 and sys.argv[6]=="lsb"
 R=random.Random(64); o=['#include "plat.h"']
-MOVED=("font8","hill","scale1","race_z")  # these may go to another place in memory
+MOVED=("sine","maze","font8","hill","scale1","race_z")  # these may go to another place in memory
 def tab(t,name,v,dim=""):
     if name in MOVED: o.append("#ifdef MOVE\n#pragma rodata-name(push,\"MOVED\")\n#endif")
     o.append(f"CONST {t} {name}[{dim or len(v)}]={{"+",".join(map(str,v))+"};")
@@ -64,7 +64,7 @@ for name,l in LIST:
     hdr.append(f"#define S_{name} {n}")
     for im,w,h in l:
         w=max(3,round(w*PW/256)); h=max(3,round(h*PH/160)); g=small(im,w,h); off.append(len(data)); 
-        if F=="1":
+        if F in "12":
             wb=(w+7)//8; W=wb*8; edge=PW>100
             for y in range(h):
                 for b in range(wb):
@@ -74,7 +74,7 @@ for name,l in LIST:
                         if s and (dot(g[y][x],x,y) if w>11 or edge and PH>99 else g[y][x]): v|=k
                         near=s or (edge and any(0<=x+a<w and 0<=y+c<h and g[y+c][x+a] is not None for a,c in ((1,0),(-1,0),(0,1),(0,-1))))
                         if not near: m|=k
-                    data+= [m,v]
+                    data+= [m,v] if F=="1" else [m^255,(m^255)&~v]
         elif F=="4":  # words: the mask, then the four planes
             for y in range(h):
                 for b in range((w+15)//16):
@@ -86,6 +86,7 @@ for name,l in LIST:
         ws.append(w); hs.append(h)
         if name in ("MAN","BLAST","CLOUD") and im is l[0][0]: hdr+= [f"#define {name}_W {w}",f"#define {name}_H {h}"]
         n+=1
+if F=="8": o.append(f"/* {len(data)} */"); hdr+= [f"#define SPR_BYTES {len(data)}",f"#define SPR_MEN {off[8]}"]
 tab("u16" if F=="4" else "u8","spr_data",data); tab("u16","spr_off",off); tab("u8","spr_w",ws); tab("u8","spr_h",hs)
 open("sprites.h","w").write("\n".join(hdr)+"\n#define NSPR %d\n"%n+"extern CONST "+("u16" if F=="4" else "u8")+" spr_data[]; extern CONST u8 spr_w[],spr_h[]; extern CONST u16 spr_off[]; extern CONST u8 tune[32],bassline[8];\n")
 exec(open("letters.py").read().split("print(")[0])

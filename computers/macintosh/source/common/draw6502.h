@@ -15,11 +15,20 @@ void span(void); void row(void); void strip_(void); void line_(void); void __fas
 #define line(c) line_()
 #define strip(c) (gc=(c),strip_())
 #define SPR(i,x,y) spr(i,x,y)
+#ifdef MEN
+void __fastcall__ man(u8 f,s16 x,s16 y); void men_init(void); extern u8 men[];
+#define SPRC(i,x,y,c) man((i)-S_MAN,x,y)
+#else
 #define SPRC(i,x,y,c) spr(i,x,y)
-u16 __fastcall__ mulu(u8 a,u8 b); s16 __fastcall__ mul8(s8 a,s8 b); u16 __fastcall__ scale(u16 w,u8 b);
-#define MULU(a,b) mulu(a,b)
-#define MUL(a,b) mul8(a,b)
-#define SCALE(a,b) scale(a,b)
+#endif
+extern u8 ma,mb; extern u16 mw;
+#pragma zpsym("ma")
+#pragma zpsym("mb")
+#pragma zpsym("mw")
+u16 mulz(void); s16 mulsz(void); u16 scalez(void);
+#define MULU(a,b) (ma=(a),mb=(b),mulz())
+#define MUL(a,b) (ma=(a),mb=(b),mulsz())
+#define SCALE(a,b) (mw=(a),mb=(b),scalez())
 #define IDLE
 void hudtext(const char*); void song(u8); void hush(void); void music(void); void voice(u8 n,u8 note,u8 loud); void drum(u8);
 enum { C_BLACK,C_WHITE,P25,P50,P75,PH1,PH2,P12 };

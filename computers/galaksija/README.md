@@ -1,4 +1,4 @@
-# Galaksija Benchmark, version 1
+# Galaksija Benchmark, version 2
 
 **[Download Galaksija Benchmark.gal](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/galaksija/Galaksija%20Benchmark.gal)** (8 KB, for a Galaksija with 6 KB)
 
@@ -12,14 +12,21 @@ own time, so it can't know how long a run really took. At full speed it is 42 se
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run draws about twice as much as in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+The load on the emulator stays about the same: the emulated processor was already busy all the time, so the new things are paid for with faster
+drawing.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 2.3 | hills made of lines, ships |
-| RACE | 1.4 | a bending road, cars and hills |
-| CROWD | 1.5 | 8 to 10 figures that run and jump, hills behind |
-| BATTLE | 1.0 | a maze, one ray for each strip of the picture, robots |
+| FLIGHT | 2.9 | hills made of lines (8 by 7 corners), 4 ships |
+| RACE | 2.9 | a bending road, 6 cars and your own, hills |
+| CROWD | 2.9 | 16 figures that run and jump, hills behind |
+| BATTLE | 2.3 | a maze, one ray for each strip of the picture, 8 robots |
 
 Sound: none. Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
@@ -35,7 +42,7 @@ Sound: none. Each scene lasts 10.5 seconds at full speed and always has the same
 |---|---|
 | SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
 | FPS | Pictures a second in the computer's own time, **not the speed of the emulator**. They should be the numbers above.|
-| CHECK | A number made from everything that moves and from the picture. **Version 1 has to show `03FD`** and "right". Another number means that the emulator calculated something differently. |
+| CHECK | A number made from everything that moves and from the picture. **Version 2 has to show `3F95`** and "right". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 
@@ -47,6 +54,8 @@ A full run in RetroArch's official x86 core on a computer gave the right CHECK: 
 
 In RetroArch switch on **Settings > Video > Synchronization > Sync to Exact Content Framerate (G-Sync, FreeSync)**. This core has no sound, so without the
 setting the game can run faster than the real computer. In our run without it, and without screen synchronization (VSync), it did.
+
+We estimate that the emulator needs about 10 % of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
 
 It has not been run on a handheld or on a real computer yet.
 

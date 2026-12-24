@@ -1,4 +1,4 @@
-# BBC Micro Benchmark, version 1
+# BBC Micro Benchmark, version 2
 
 **[Download BBC Micro Benchmark.ssd](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/bbc/BBC%20Micro%20Benchmark.ssd)** (a disc image of 200 KB)
 
@@ -13,16 +13,24 @@ the real time, so the game can't know how long a run really took. At full speed 
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run draws about twice as much as in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+The load on the emulator stays about the same: the emulated processor was already busy all the time, so the new things are paid for with faster
+drawing and,
+where that wasn't enough, with fewer pictures a second.
+
 ## The scenes
 
 Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
 | Scene | What it loads |
 |---|---|
-| FLIGHT | hills and three ships made of lines, 1 bit a point, two pictures in turn, the colour changes on every row of the screen by a timer interrupt |
-| RACE | a road in 8 colours (4 bits a point) that moves by changing colours in the video chip, trees and cars in 6 sizes |
-| CROWD | 42 figures made of teletext block signs that walk and bump into each other (the teletext chip) |
-| BATTLE | a maze, one ray for each of 32 strips, 2 bits a point, robots and shots |
+| FLIGHT | hills (8 by 11 corners) and six ships made of lines, 1 bit a point, two pictures in turn, the colour changes on every row of the screen by a timer interrupt |
+| RACE | a road in 8 colours (4 bits a point) that moves by changing colours in the video chip, 6 cars and 12 trees in 6 sizes |
+| CROWD | 84 figures made of teletext block signs that walk and bump into each other (the teletext chip) |
+| BATTLE | a maze, one ray for each of 32 strips, 2 bits a point, 16 robots and up to 10 shots |
 
 All scenes play a tune with bass and drum on the sound chip. The processor draws everything, because the BBC Micro has no sprites.
 Once loaded, the game works with the hardware only and doesn't call the system's ROM.
@@ -32,8 +40,8 @@ Once loaded, the game works with the hardware only and doesn't call the system's
 | Name | Meaning |
 |---|---|
 | SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
-| BBC FPS, lowest | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. Version 1 shows 6.2, 10.0, 25.0 and 7.1, as planned for each scene. |
-| SAME RUN CHECK | A number made from everything that moves. **Version 1 has to show `CD85D415`** and "as it should be". Another number means that the emulator calculated something differently. |
+| BBC FPS, lowest | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. Version 2 shows 4.1, 6.2, 12.5 and 5.0, as planned for each scene. |
+| SAME RUN CHECK | A number made from everything that moves. **Version 2 has to show `DC1A3D20`** and "as it should be". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version, so compare only results of the same version.
 
@@ -41,9 +49,9 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 ## Where it runs
 
-- Run so far only on computers, in b2: RetroArch's official x86 core of 2026-12-24 with its default settings, and builds of commit
-  13a9eb9 of zoltanvb/b2-libretro for arm64. All full runs gave the right SAME RUN CHECK, also with all 9 kinds of BBC Micro that
-  the emulator offers (Model B with 5 disc interfaces, B+, B+128, Master 128).
+- Run so far only on a computer, in RetroArch's official x86 core of b2 (December 2026) with its default settings. The full run gave the right SAME RUN CHECK. The other kinds of
+  BBC Micro that the emulator offers were tried with version 1 only.
+- We estimate that the emulator needs about 87 % of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
 - It has not been run on a handheld or on a real BBC Micro yet.
 - It is made for the 6502 of the Model B at 2 MHz and a 50 Hz television. A second processor is not used.
 

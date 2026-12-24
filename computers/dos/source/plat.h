@@ -6,11 +6,11 @@
 #ifndef T_FLIGHT
 #define T_FLIGHT 9
 #define T_RACE 6
-#define T_CROWD 7
-#define T_BATTLE 8
+#define T_CROWD 9
+#define T_BATTLE 10
 #endif
 #include "x86.h"
 #endif
 #ifndef EXPECT
-#define EXPECT 0xF7B79828UL   /* the right check number of version 1 */
+#define EXPECT 0xE9DEFE70UL   /* the right check number of version 2 */
 #endif

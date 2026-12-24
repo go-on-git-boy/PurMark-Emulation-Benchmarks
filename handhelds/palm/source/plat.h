@@ -16,17 +16,17 @@ u16 now(void);
 #define NS 20
 #define HILLSTEP(i) (u8)((i)*13)
 #define RL 88
-#define COLS 7
-#define ROWS 5
-#define NMEN 24
+#define COLS 13
+#define ROWS 9
+#define NMEN 72
 #define NEAR 78
 #define X(v) ((s16)((v)*5)>>3)
 #define Y(v) ((s16)((v)*59)>>6)
 #ifndef T_FLIGHT
-#define T_FLIGHT 10
-#define T_RACE 5
-#define T_CROWD 5
-#define T_BATTLE 5
+#define T_FLIGHT 7
+#define T_RACE 3
+#define T_CROWD 4
+#define T_BATTLE 3
 #endif
 extern pos gx0,gx1,gy,gy1; extern u8 gc,gstrip; extern u8* scr; void draw_init(void); void row(void); void span(void); void strip_(void); void line_(void); void sprite(u8,s16,s16); void letter(u8,u8,u8,char); u16 pixels(void); void hudtext(const char*);
 #define strip(c) (gc=(c),strip_())
@@ -37,7 +37,7 @@ void show(void); void look(u8); void blank(void); void song(u8); void hush(void)
 #define IDLE idle()
 #include "mono.h"
 #ifndef EXPECT
-#define EXPECT 0xDE368B6FUL   /* the right check number of version 1 */
+#define EXPECT 0xD893A3BEUL   /* the right check number of version 2 */
 #endif
 #define VOICES 1
 void drum(u8); void voice(u8 n,u8 note,u8 loud);

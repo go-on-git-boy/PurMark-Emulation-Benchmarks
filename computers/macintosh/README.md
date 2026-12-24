@@ -1,4 +1,4 @@
-# Macintosh Benchmark, version 1
+# Macintosh Benchmark, version 2
 
 **[Download Macintosh Benchmark.dsk](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/macintosh/Macintosh%20Benchmark.dsk)** (800 KB, for a Macintosh II, black and white)
 
@@ -13,14 +13,21 @@ own time, so it can't know how long a run really took. At full speed it is 42 se
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run draws about twice as much as in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+The load on the emulator stays about the same: the emulated processor was already busy all the time, so the new things are paid for with faster
+drawing.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 12.0 | hills of filled, shaded areas, three ships, clouds, explosions, sun |
-| RACE | 20.0 | a bending road drawn line by line, cars and trees in many sizes, hills |
-| CROWD | 20.0 | 24 figures that run and jump on moving floors, hills that move at another speed |
-| BATTLE | 15.0 | a maze, one ray for each strip of the picture, robots, shots |
+| FLIGHT | 12.0 | hills of filled, shaded areas (9 by 13 corners), six ships, clouds, explosions, sun |
+| RACE | 15.0 | a bending road drawn line by line, 6 cars and 6 trees in many sizes, hills |
+| CROWD | 15.0 | 48 figures that run and jump on moving floors, hills that move at another speed |
+| BATTLE | 12.0 | a maze, one ray for each strip of the picture, 16 robots, up to 10 shots |
 
 Sound: none. Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
@@ -33,8 +40,8 @@ Sound: none. Each scene lasts 10.5 seconds at full speed and always has the same
 | Name | Meaning |
 |---|---|
 | SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
-| FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above. The lowest are 12, 20, 20, 15.|
-| CHECK | A number made from everything that moves and from the picture. **Version 1 has to show `4E254C65`** and "as it should be". Another number means that the emulator calculated something differently. |
+| FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above. The lowest are 12, 15, 15, 12. |
+| CHECK | A number made from everything that moves and from the picture. **Version 2 has to show `DA3063FC`** and "as it should be". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 
@@ -46,6 +53,8 @@ A full run in RetroArch's official x86 core on a computer gave the right CHECK: 
 
 In RetroArch switch on **Settings > Video > Synchronization > Sync to Exact Content Framerate (G-Sync, FreeSync)**. This core passes on no steady sound, so without the
 setting the game can run faster than the real computer. In our run without it, and without screen synchronization (VSync), it did.
+
+We estimate that the emulator needs about 22 % of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
 
 It has not been run on a handheld or on a real computer yet.
 

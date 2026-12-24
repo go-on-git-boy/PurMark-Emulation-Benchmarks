@@ -9,18 +9,20 @@
 #define HZ 50
 #define NS 32
 #define RL 96
-#define COLS 7
-#define ROWS 5
-#define NMEN 24
+#define COLS 11
+#define ROWS 8
+#define NMEN 48
 #define NEAR 78
+#define BRICKS 30
 #define X(v) (v)
 #define Y(v) (v)
 #ifndef T_FLIGHT
-#define T_FLIGHT 16
-#define T_RACE 20
-#define T_CROWD 20
-#define T_BATTLE 16
+#define T_FLIGHT 22
+#define T_RACE 23
+#define T_CROWD 22
+#define T_BATTLE 24
 #endif
+#define MEN 20
 #include "draw6502.h"
 extern const u8 font8[];
 #define SKY(k) clear_to((k)==1?PH-RL:(k)==2?96:(k)==3?0:PH)
@@ -29,5 +31,5 @@ enum { C_GRID=1,C_SHIP=1,C_RIDGE=1,C_BAR=1,C_HILL=P25,C_HILL2=P25,C_GRASS1=P50,C
 #define VOICES 3
 #endif
 #ifndef EXPECT
-#define EXPECT 0x458E1D92UL   /* the right check number of version 1 */
+#define EXPECT 0x4919485FUL   /* the right check number of version 2 */
 #endif

@@ -22,4 +22,4 @@ static const u16 PERIOD[52]={
 void voice(u8 n,u8 note,u8 loud) { u16 p; if (note==255) { opn(8+n,0); return; } p=PERIOD[note>51?51:note]; opn(n*2,p); opn(n*2+1,p>>8); opn(8+n,loud); }
 void drum(u8 a) { if (a) { opn(6,12); opn(7,0x9C); opn(10,14); } else opn(7,0xB8); }
 void timer_(void) { ++tick; music(); outb(0x64,0); }
-void pc_main(void) { u16 i; u8 k; for (i=0;i<256;++i) { u32 v=0; for (k=0;k<4;++k) v|=(u32)((i>>(4+k)&1)<<1|(i>>k&1))<<(k*8); T[i]=v; T[256+(u8)(i<<4|i>>4)]=v; } outb(0x6A,1); opn(7,0xB8); cur=1; blank(); outb(0x64,0); main_(); }
+void pc_main(void) { u16 i; u8 k; for (i=0;i<256;++i) { u32 v=0; for (k=0;k<4;++k) v|=(u32)((i>>(4+k)&1)<<1|(i>>k&1))<<(k*8); T[i]=v; T[256+(u8)(i<<4|i>>4)]=v; } outb(0x6A,1); opn(7,0xB8); cur=1; draw_init(); blank(); outb(0x64,0); main_(); }
