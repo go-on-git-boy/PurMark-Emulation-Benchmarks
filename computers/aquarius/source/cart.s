@@ -1,0 +1,18 @@
+; cart.s : the beginning of the cartridge, 16 KB from C000 on. The computer looks for the mark at E000 and starts at E010
+	.area CART (ABS)
+	.org 0xe000
+	.db 0x42,0x4e,0x43,KEY,0x4b,0x9c,0xb5,0xb0,0xa8,0x6c,0xac,0x64,0xcc,0xa8,0x06,0x70
+	di
+	ld sp,#0x3fff
+	xor a
+	out (0xff),a		; the memory is not scrambled
+	ld hl,#0xc000
+	ld de,#0x4000
+	call unlz
+	ld hl,#last
+	ld de,#SECOND
+	call unlz
+	jp 0x4000
+lzd	= 0x3a00
+	.include "unlz80.s"
+last:
