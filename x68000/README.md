@@ -1,0 +1,60 @@
+# X68000 Benchmark, version 1
+
+**[Download X68000 Benchmark.xdf](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/x68000/X68000%20Benchmark.xdf)** (1.2 MB, for a Sharp X68000 with 1 MB)
+
+It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
+Starting the computer comes before that.
+
+**The emulator needs copyrighted system files that are not in this download: `iplrom.dat` and `cgrom.dat`, in the folder `keropi` of the system folder.** We ran the game only with a small start file of our own
+(in `source/testrom`; it does nothing but start a disk). **It is untested with the real files.**
+
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated computer's
+own time, so it can't know how long a run really took. At full speed it is 42 seconds.
+
+![The title page, the four scenes and the result page](pictures.png)
+
+## The scenes
+
+| Scene | Pictures a second | What it does |
+|---|---|---|
+| FLIGHT | 3.9 | hills of filled, shaded areas, three ships, clouds, explosions, sun |
+| RACE | 4.5 | a bending road drawn line by line, cars and trees in many sizes, hills |
+| CROWD | 4.5 | 24 figures that run and jump on moving floors, hills that move at another speed |
+| BATTLE | 5.0 | a maze, one ray for each strip of the picture, robots, shots |
+
+Sound: three FM voices. Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
+
+**The few pictures a second are what the slow original computer can draw. They don't mean that the emulator is slow.**
+
+- The computer shows 55.5 pictures a second, PX68K counts them as 60 at its start. Take the time with a watch.
+
+## The result page
+
+| Name | Meaning |
+|---|---|
+| SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
+| FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above. The lowest are 3, 4, 4, 5.|
+| CHECK | A number made from everything that moves and from the picture. **Version 1 has to show `6D3ADFE4`** and "as it should be". Another number means that the emulator calculated something differently. |
+
+The scenes stay the same within a version. **Compare only results of the same version.**
+
+It can't show the real speed without a watch, or pictures that the emulator leaves out.
+
+## Where it runs
+
+A full run in RetroArch's official x86 core on a computer gave the right CHECK: PX68K 0.15+ (commit d61c37b), with our own start file.
+
+It has not been run on a handheld or on a real computer yet. Nobody has listened to its sound yet.
+
+## Build
+
+`bash source/build.sh "X68000 Benchmark.xdf"` on Ubuntu 24.04 with the packages gcc-m68k-linux-gnu 13.2, python3, python3-pil 10.2.0. This gives exactly the file above. Another version of the tools can give a slightly different file.
+Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](../LICENSE): free for any noncommercial use, not for sale. [Bundling](../BUNDLING.md) with consoles and games is allowed.
+The program, pictures, letters, maze and tune were all made for this game. No logo or program of the computer's maker is in it,
+and the game isn't made or approved by Sharp.
+
+No library is linked in.

@@ -131,7 +131,7 @@ static void result(void) { page(); colour=1; text(1,0,"GBA BENCHMARK, VERSION");
 #endif
 	R16(0)=0x0100; }
 int main(void) { R16(0)=0x80; R16(0x208)=0; waves=wave; wave_from=wave_at; tune_=tune; bass_=bass; high_=high; inverse_=inverse; texstep_=texstep; fine_=fine; ray_=ray;
-	extern void irq(void); *(volatile u32*)0x03007FFC=(u32)irq; R16(4)=8; R16(0x200)=1; R16(0x84)=0x80; R16(0x82)=0x0B0E; R16(0x208)=1;
+	extern void irq(void); *(volatile u32*)0x03007FFC=(u32)irq; R16(4)=8; R16(0x200)=1; R16(0x84)=0x80; R16(0x82)=0x0B0E; R32(0xC0)=0x040000A0; R16(0x208)=1;
 	sound_mode(1); if (PART>=0) for (;;) scene(PART);
 	sound_mode(0); page(); title(); R16(0)=0x0100; for (int i=0;i<240;++i) frame();
 	sound_mode(1); check=total=0; for (int k=0;k<4;++k) scene(k); sound_mode(0); result(); for (;;) frame(); }

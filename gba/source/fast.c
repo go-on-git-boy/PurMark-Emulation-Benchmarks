@@ -14,7 +14,7 @@ IW void play(void) { int n=lev?448:224,nv=lev?12:8; R16(0xC6)=0; R32(0xBC)=(u32)
 #define ONE *o+++=p[pos>>10&m]*g; pos+=st;
 			ONE ONE ONE ONE ONE ONE ONE ONE }
 		v->pos=pos; v->vol=v->vol*v->fade>>8; if (v->vol<256) v->vol=0; }
-	s8* d=out[side]; for (int i=0;i<n;++i) { s32 a=sum[i]>>7; if (a>127) a=127; if (a<-128) a=-128; d[i]=a; } }
+	s8* d=out[side]; for (int i=0;i<n;++i) { s32 a=sum[i]>>8; if (a>127) a=127; if (a<-128) a=-128; d[i]=a; } }
 IW void sound_mode(int on) { R16(0x208)=0; song=on; beat=0; for (int k=0;k<12;++k) voice[k].vol=0; for (int i=0;i<224;++i) ((u32*)out)[i]=0; side=0; R16(0x102)=0; R16(0x100)=65536-(lev?627:1254); R16(0x102)=0x80; R16(0x208)=1; }
 
 /* ---- the land under the ships, and since version 2 the clouds above: a new matrix for every line. Sines 1.14, places 8 bits behind the point */

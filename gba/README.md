@@ -14,6 +14,9 @@ the real time, so it can't know how long a run really took. At full speed, it ta
 It is much heavier than version 1, and there are no levels to choose any more: the one run is what level 2 was before.
 **Results of version 1 can't be compared with these.**
 
+**Corrected on 24 December 2026:** the first file of version 2 was silent in every emulator. The scenes, times and check number are the same, so
+its results can still be compared.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
