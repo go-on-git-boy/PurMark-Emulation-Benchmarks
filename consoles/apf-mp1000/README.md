@@ -30,8 +30,8 @@ The picture has 64 by 32 coarse points in eight colours. The processor makes the
 | Name | Meaning |
 |---|---|
 | Speed in per cent | 4200 / your measured seconds. 42 seconds are full speed. |
-| GAME FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. Full speed shows 12, 8.5, 10 and 7.5. |
-| SAME RUN CHECK | A number made from everything that moves. **Version 1 has to show `65656E28`** and "as it should be". Another number means that the emulator calculated something differently. |
+| FPS | Pictures a second in the console's own time, **not the speed of the emulator**. Full speed shows 12, 8.5, 10 and 7.5. |
+| The number of 8 digits | A number made from everything that moves. **Version 1 has to show `65656E28`** and "AS IT SHOULD BE". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 

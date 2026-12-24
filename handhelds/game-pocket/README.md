@@ -30,8 +30,8 @@ The display has 75 by 64 points, black or white. The processor draws every point
 | Name | Meaning |
 |---|---|
 | Speed in per cent | 4220 / your measured seconds. 42.2 seconds are full speed. |
-| GAME FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. Full speed shows 6, 4.2, 6 and 4.2. |
-| SAME RUN CHECK | A number made from everything that moves. **Version 1 has to show `B2190829`** and "as it should be". Another number means that the emulator calculated something differently. |
+| FPS | Pictures a second in the console's own time, **not the speed of the emulator**. Full speed shows 6, 4.2, 6 and 4.2. |
+| The number of 8 digits | A number made from everything that moves. **Version 1 has to show `B2190829`** and "AS IT SHOULD BE". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 
