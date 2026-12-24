@@ -4,7 +4,7 @@ set -e; Y=$1; O=$(realpath -m "$2"); shift 2; cd "$(dirname "$0")"; B=${BUILD:-$
 [ -n "$KEEP" ] || python3 gen.py $Y
 D=; [ $Y = wsc ] && D=-dWSC; W=${WATCOM:?}/binl64; export WATCOM
 nasm -f obj start.asm -o start.obj
-$W/wcc -q -1 -mc -ox -s -zl -zls -zc -zq -zt32767 -w0 $D "$@" -fo=tile.obj tile.c
+$W/wcc -q -1 -mc -ox -oe=400 -s -zl -zls -zc -zq -zt32767 -w0 $D "$@" -fo=tile.obj tile.c
 $W/wlink option quiet, nodefaultlibs, map=game.map, start=start name game.exe format dos output raw offset=0xF0000 file start.obj, tile.obj order clname DATA segaddr=0 offset=0 noemit clname BSS noemit clname CODE segaddr=0xF000 offset=0
 python3 -I - "$O" $Y <<'P'
 import sys

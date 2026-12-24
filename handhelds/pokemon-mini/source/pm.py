@@ -5,13 +5,14 @@ from asm import assemble
 import s1c88
 from common import *
 from logic import LOGIC,COLS
-CHECK=int(sys.argv[2],16) if len(sys.argv)>2 else 0x5ECC131D; ONLY=int(sys.argv[3]) if len(sys.argv)>3 else 9
-W,H,HZ=96,64,24; HZT=36; PACE=[3,4,3,int(PB)]; STEPS=[126,94,126,378//int(PB)]
+CHECK=int(sys.argv[2],16) if len(sys.argv)>2 else 0x0ADBA254; ONLY=int(sys.argv[3]) if len(sys.argv)>3 else 9
+W,H,HZ=96,64,24; HZT=36; PACE=[knob('T0',3),knob('T1',4),knob('T2',3),int(PB)]; STEPS=[378//p for p in PACE]
 class Pm(s1c88.Cpu): # the picture lies in one of two halves, the other one is shown
     def do_at(s,m,x): s.two(m,x.args[1],x.args[0]); m.e("\tmov l,#ROW\n\tmul l,a\n\tmov a,b\n\tmov b,#0\n\tadd hl,ba\n\tmov ba,[base]\n\tadd hl,ba\n\tmov x,hl")
     def do_andrun(s,m,x): # so many bytes lose the points that the second value lacks
         t=m.temp(); m.ex(x.args[1]); m.c.st(m,t); m.ex(x.args[0]); l=m.lab(); m.e(f"\tmov b,a\n{l}: mov a,[x]\n\tand a,[{t}]\n\tmov [x],a\n\tinc x\n\tjdbnz {l}"); m.free()
 T=tables(W,H,HZ,1); m=Mini(Pm()); G=H-HZ
+NT,NU,NC,NM,NF,NB=knob('NT',16),knob('NU',6),knob('NC',8),knob('NM',18),4,4
 PN=[n for n in P if not n.startswith("s") or n in("ship","shot")]
 def col(rows,x): return sum(1<<y for y in range(8) if rows[y][x])
 pics=[]
@@ -34,15 +35,15 @@ def say(s): # place and length of a text
     if s not in S: S[s]=len(TX); TX.extend(LETTERS.index(c) for c in s)
     return f"{len(s)},{S[s]}"
 for n in NAMES: say(n)
-TITLE=f"text(1,0,{say('POKEMON MINI')}); text(1,1,{say('BENCHMARK')}); text(1,3,{say('4 SCENES 42 SECONDS ')}); text(1,4,{say('PLAYS BY ITSELF')}); text(1,6,{say('VERSION 1')})"
+TITLE=f"text(1,0,{say('POKEMON MINI')}); text(1,1,{say('BENCHMARK')}); text(1,3,{say('4 SCENES 42 SECONDS ')}); text(1,4,{say('PLAYS BY ITSELF')}); text(1,6,{say('VERSION 2')})"
 RES=f"text(1,0,{say('RESULTS')}); text(8,0,{say('FPS')})\n"
 for k in range(4): RES+=f"    text(1,{k+1},{say(NAMES[k])}); two(lowest[{k}]); hexa(8,{k+1},num)\n"
-RES+=f"    text(1,5,{say('CHECK')}); hexa(4,5,c0); hexa(5,5,c1); hexa(6,5,c2); hexa(7,5,c3)\n    if c0==E0 and c1==E1 and c2==E2 and c3==E3: text(1,6,{say('AS IT SHOULD BE')})\n    text(1,7,{say('VERSION 1')})"
-C=dict(ALL=H//8,W=W,H=H,HZ=HZ,BW=12,CX=W//2+32,GROUND=G,NT=8,GAP=8,NU=4,UY=14,REACH=56,SHY=32+58,FOOT=3,NC=4,NM=12,NF=4,NB=2,NR=24,DEEP=40,MID=32,WALK=1,PAUSE=4*HZT,ONLY=ONLY,NEAR=7,LEFTM=8,RIGHTM=88,TOPM=22,LOWM=56,NOISE=24,HZT=HZT,FLOORA=0x11,FLOORB=0x44,**{"P_"+n:i for i,n in enumerate(PN)},**{f"E{i}":CHECK>>(24-8*i)&255 for i in range(4)})
+RES+=f"    text(1,5,{say('CHECK')}); hexa(4,5,c0); hexa(5,5,c1); hexa(6,5,c2); hexa(7,5,c3)\n    if c0==E0 and c1==E1 and c2==E2 and c3==E3: text(1,6,{say('AS IT SHOULD BE')})\n    text(1,7,{say('VERSION 2')})"
+C=dict(ALL=H//8,W=W,H=H,HZ=HZ,BW=12,CX=W//2+32,GROUND=G,NT=NT,GAP=64//NT,NU=NU,UY=14,REACH=56,SHY=32+58,FOOT=3,NC=NC,NM=NM,NF=NF,NB=NB,NR=24,DEEP=knob('DEEP',60),MID=32,WALK=1,PAUSE=4*HZT,ONLY=ONLY,NEAR=7,LEFTM=8,RIGHTM=88,TOPM=22,LOWM=56,NOISE=24,HZT=HZT,FLOORA=0x11,FLOORB=0x44,**{"P_"+n:i for i,n in enumerate(PN)},**{f"E{i}":CHECK>>(24-8*i)&255 for i in range(4)})
 i=lambda n:C["P_"+n]
-tab.update(UFO=[i("ufo0"),i("ufo0"),i("ufo1"),i("ufo2")],TREE=[i("tree0"),i("tree0"),i("tree1"),i("tree2")],CAR=[i("car0"),i("car0"),i("car1"),i("car2")],ROBOT=[i("rob2"),i("rob1"),i("rob0"),i("rob0")],
-    CLX=[10,50,95],CLY=[7,13,9],UX=[b8(-30),20,b8(-5),35],GAPS=[8*k for k in range(8)],SHOT=[round(26*(1-k/16)) for k in range(16)],PACE=PACE,STEPS=STEPS,BARN=[s//10 for s in STEPS],TUNEV=[4,4,4,6],FANX=[5,40,75,110],FANY=[30,54,42,20],TEXT=TX)
-arrays=dict(tx=8,uz=4,boom=4,cz=4,lane=4,mx=12,my=12,mvx=12,mvy=12,hop=12,mid=G,hh=24,how=24,seen=2,at_c=2,rob=2,hit=2,hx_=2,lowest=4,grass=4)
+tab.update(UFO=[*near8(i("ufo0"),i("ufo1"),i("ufo2"))],TREE=near8(i("tree0"),i("tree1"),i("tree2"),i("treed")),CAR=near8(i("car0"),i("car1"),i("car2"),i("card")),ROBOT=[i("rob2"),i("rob1"),i("rob0"),i("rob0")],
+    CLX=[10,50,95],CLY=[7,13,9],UX=[b8(v) for v in(-30,20,-5,35,-18,8,30,-38)][:NU],CARZ=[5+56*k//NC for k in range(NC)],GAPS=[64//NT*k for k in range(NT)],SHOT=[round(26*(1-k/16)) for k in range(16)],PACE=PACE,STEPS=STEPS,BARN=[s//10 for s in STEPS],TUNEV=[4,4,4,6],FANX=[5,40,75,110],FANY=[30,54,42,20],TEXT=TX)
+arrays=dict(tx=NT,uz=NU,boom=NU,cz=NC,lane=NC,mx=NM,my=NM,mvx=NM,mvy=NM,hop=NM,mid=G,hh=24,how=24,seen=NB,at_c=NB,rob=NB,hit=NB,hx_=NB,lowest=4,grass=4)
 ext=dict(spr_=["x","y","p"],tone_=["v"])
 names=set(C)|set(tab)|set(FN)|{"range","down","neg"}
 m.consts(**C); m.c.extern={**ext,**{k+"_":[] for k in "ray clear ready flip start quiet".split()}}
@@ -65,6 +66,17 @@ m.code(logic(src,names)); scal=m.vars; m.vars=[];
 for k in ("spr__x","spr__y","spr__p","tone__v"): m.var(k)
 scal=[v for v in dict.fromkeys(scal+m.vars) if v[0].rstrip("_") not in arrays and v[0][:-1] not in arrays]
 per=[round(2000000/f) for f in NOTE]+[0]*3
+ROBS="\n".join(f"    cmp a,[rob_+{k}]\n    jz @r{k}\n@b{k}:" for k in range(NB))
+SEEN="\n".join(f"""@r{k}: mov b,a
+    mov a,[seen_+{k}]
+    cmp a,#255
+    jnz @q{k}
+    mov a,[n_]
+    mov [seen_+{k}],a
+    mov a,[c_]
+    mov [at_c_+{k}],a
+@q{k}: mov a,b
+    jmp @b{k}""" for k in range(NB))
 A=f"""
 ROW = {W}
 DEEP = {C["DEEP"]}
@@ -232,11 +244,8 @@ ray_: ; one eighth of a cell after the other, X and Y hold the place
     mov h,#hi(MAZE)
     tst [hl],#1
     jnz @e
-    cmp a,[rob_]
-    jz @r
-@1: cmp a,[rob_+1]
-    jz @s
-@2: inc [n_]
+{ROBS}
+    inc [n_]
     mov a,[n_]
     cmp a,#DEEP
     jnz @l
@@ -246,24 +255,7 @@ ray_: ; one eighth of a cell after the other, X and Y hold the place
     and a,#$F0
     mov [o_],a
     ret
-@r: mov b,a
-    mov a,[seen_]
-    cmp a,#255
-    jnz @q
-    mov a,[n_]
-    mov [seen_],a
-    mov a,[c_]
-    mov [at_c_],a
-@q: mov a,b
-    jmp @1
-@s: mov a,[seen_+1]
-    cmp a,#255
-    jnz @2
-    mov a,[n_]
-    mov [seen_+1],a
-    mov a,[c_]
-    mov [at_c_+1],a
-    jmp @2
+{SEEN}
 quiet_: push n
     mov n,#$20
     mov {{$71}},#0

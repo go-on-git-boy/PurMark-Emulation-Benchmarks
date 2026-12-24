@@ -56,8 +56,9 @@ void page(void) { off(); sc=9; clear(); load(PAGE,0x1000); pal(PALP,0); }
 void page_show(void) { scene_on(); }
 static u16 rowe[NC];
 static void wall_row(u8 r,const u8* t) { u16 a=((u16)r<<5)+(nt?0:1024); u8 i; for (i=0;i<NC;i++) rowe[i]=t[i]+(256+WALLBASE); DI; VDC(0)=0; VDC(2)=(u8)a; VDC(3)=a>>8; VDC(0)=2; copy((const u8*)rowe,NC*2); EI; }
-static u16 mul8_(u8 a,u8 b) { return (u16)a*b; }
-#define mul8 mul8_
+extern const u8 squares[]; /* a quarter of the square of 0 to 511, low bytes and high bytes */
+u16 mul8a(u8 a,u8 b);
+#define mul8 mul8a
 static void tone(u8 ch,u8 n,u8 v); static void noise(u8 v);
 #include "cells.h"
 void scene_on(void) { u8 i; if (sc<4) for (i=0;i<32;i++) put_ent(i,H/8,STAT[sc][1]); P8(0x402)=0; P8(0x403)=1; P8(0x404)=0; P8(0x405)=0; reg(5,0xCC); FRONTON }

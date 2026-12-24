@@ -1,20 +1,20 @@
 /* sys.h : Watara Supervision, 61.04 pictures a second; the emulator makes it 60, and so does the counting here */
-#define T_FLIGHT 3
-#define T_RACE 3
-#define T_CROWD 3
+#define T_FLIGHT 4
+#define T_RACE 4
+#define T_CROWD 4
 #define T_BATTLE 5
-#define VERSION 1
-#define EXPECT 0xE2CC889Cul
+#define INL inline __attribute__((always_inline))
+#define VERSION 2
+#define EXPECT 0x8181C51Bul
 #define PH_FLIGHT 1
-#define N_FLIGHT 10
-#define N_FLAKES 12
-#define N_CARS 6
-#define N_TREES 12
-#define N_CROWD 14
-#define N_CRYS 5
-#define N_ROBOTS 14
-#define N_SPARKS 10
-#define MAX 28
+#define N_FLIGHT 18
+#define N_FLAKES 22
+#define N_CARS 14
+#define N_TREES 28
+#define N_CROWD 32
+#define N_CRYS 12
+#define N_ROBOTS 25
+#define N_SPARKS 18
 #define NEAR 1
 #define FAR_ 240
 #define NC 40

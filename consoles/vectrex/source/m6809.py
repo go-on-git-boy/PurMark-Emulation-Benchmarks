@@ -25,6 +25,7 @@ def idx(a,ev):
     if -128<=v<128: return [0x88|b,v]
     return [0x89|b,v>>8,v]
 def enc(op,a,pc,ev,long):
+    if op=='setdp': DP[0]=ev(a[0]); return []
     if op in INH and not a: return [INH[op]]
     if op in BR or (op[0]=="l" and op[1:] in BR):
         if op not in BR: op=op[1:]; long=True

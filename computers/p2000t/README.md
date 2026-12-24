@@ -33,7 +33,7 @@ Sound: clicks from the beeper. Each scene lasts 10.5 seconds at full speed and a
 |---|---|
 | SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
 | FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above. The lowest are 5, 3, 3, 2.|
-| CHECK | A number made from everything that moves and from the picture. **Version 1 has to show `6500893C`** and "as it should be". Another number means that the emulator calculated something differently. |
+| CHECK | A number made from everything that moves and from the picture. **The right number is `D92AB303`, but version 1 of the game expects `6500893C`**, so it calls the right number wrong. `6500893C` is what the emulator M2000 0.9.3 shows, because of a fault in its processor (the overflow flag after subtracting and comparing). The speed isn't affected. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 
@@ -41,7 +41,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 ## Where it runs
 
-A full run in RetroArch's official x86 core on a computer gave the right CHECK: M2000 0.9.3.
+A full run was made in RetroArch's official x86 core on a computer: M2000 0.9.3. It showed `6500893C`, see CHECK above.
 
 It has not been run on a handheld or on a real computer yet. Nobody has listened to its sound yet.
 

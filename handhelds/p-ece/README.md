@@ -1,4 +1,4 @@
-# P/ECE Benchmark, version 1
+# P/ECE Benchmark, version 2
 
 **[Download P-ECE Benchmark.pfi](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/p-ece/P-ECE%20Benchmark.pfi)** (512 KB, for emulators of Aquaplus' P/ECE)
 
@@ -14,14 +14,21 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+- Trees, cars and saucers are seen twice as far away.
+- FLIGHT: 32 trees (before: 16), 8 saucers (4). RACE: 8 cars (4), 32 trees (16). CROWD: 64 figures (32). BATTLE: 4 robots (2), rays reach half as far again.
+
 ## The scenes
 
 | Scene | What it loads |
 |---|---|
-| FLIGHT | fields in perspective, worked out point by point, hills, clouds, 16 trees in 8 sizes, saucers, shots |
-| RACE | a road that bends through grass, 16 trees and 4 cars |
-| CROWD | 32 figures that run, jump and push each other on a moving floor, turning crystals |
-| BATTLE | a maze, one ray for each of 64 strips, stone walls with pictures on them, robots, shots |
+| FLIGHT | fields in perspective, worked out point by point, hills, clouds, 32 trees in 8 sizes, 8 saucers, shots |
+| RACE | a road that bends through grass, 32 trees and 8 cars, sorted by distance |
+| CROWD | 64 figures that run, jump and push each other on a moving floor, turning crystals |
+| BATTLE | a maze, one ray for each of 64 strips, stone walls with pictures on them in every height, 4 robots, shots |
 
 Each scene lasts 10.5 seconds at full speed. The display has only four greys. More shades are mixed with patterns of points.
 
@@ -29,7 +36,7 @@ Each scene lasts 10.5 seconds at full speed. The display has only four greys. Mo
 
 - **Speed in per cent = 4200 / your measured seconds.**
 - **SLOWEST SECOND:** the fewest pictures a second in each scene, in the console's own time, **not the speed of the emulator**. They should be 30 everywhere.
-- **CHECK:** made from everything that moves and from every ray of the maze. **Version 1 has to show `CC5A3E42`**, and "as it should be". Another number means that the
+- **CHECK:** made from everything that moves and from every ray of the maze. **Version 2 has to show `54BA6B7B`**, and "as it should be". Another number means that the
   emulator calculated something differently.
 
 The scenes stay the same within a version. **Compare only results of the same version**, and with the same settings of the emulator.
@@ -42,7 +49,8 @@ A full run in RetroArch's official x86 core of piece-emu 0.3 on a computer gave 
 
 The emulator may keep a save file (`.srm`) beside the game. The game never writes to it.
 
-We estimate that it needs about two thirds of one processor core of an Anbernic RG35XX SP. That is not a measurement.
+We estimate that it needs between half and nine tenths of one processor core of an Anbernic RG35XX SP. CROWD is the heaviest scene and may run a little below full speed
+there. That is not a measurement.
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 

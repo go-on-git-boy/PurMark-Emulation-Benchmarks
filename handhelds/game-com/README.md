@@ -1,6 +1,6 @@
-# Game.com Benchmark, version 1
+# Game.com Benchmark, version 2
 
-**[Download Game.com Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/game-com/Game.com%20Benchmark.zip)** (89 KB, for Tiger's Game.com)
+**[Download Game.com Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/game-com/Game.com%20Benchmark.zip)** (88 KB, for Tiger's Game.com)
 
 1. Unpack it and copy `Game.com Benchmark.tgc` to your Game.com games.
 2. The emulator asks for the console's own program under the name `gamecom.zip` in its system folder. **If you have no real one, put our `gamecom.zip` there**, without unpacking
@@ -15,14 +15,22 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+- Trees, cars and saucers are seen twice as far away.
+- FLIGHT: 32 trees (before: 16), 8 saucers (4). RACE: 8 cars (4), 32 trees (16). CROWD: 32 figures (24), 36 were too many for 30 pictures a second. BATTLE: 4 robots (2), rays reach half as far again.
+- BATTLE makes 21 pictures a second, before 25.
+
 ## The scenes
 
 | Scene | What it loads |
 |---|---|
-| FLIGHT | fields that come nearer in 43 strips, hills, clouds, 16 trees in 8 sizes, saucers, shots |
-| RACE | a road that bends, in 43 strips, 16 trees and 4 cars |
-| CROWD | 24 figures that run, jump and push each other on a moving floor, turning crystals |
-| BATTLE | a maze, one ray for each of 50 columns, stone walls, robots, shots |
+| FLIGHT | fields that come nearer, 43 strips for each picture, hills, clouds, 32 trees in 8 sizes, 8 saucers, shots |
+| RACE | a road that bends, 43 strips, 32 trees and 8 cars, sorted by distance |
+| CROWD | 32 figures that run, jump and push each other on a moving floor, turning crystals |
+| BATTLE | a maze, one ray for each of 50 columns, stone walls in 36 heights, 4 robots, shots |
 
 Each scene lasts 10.5 seconds at full speed.
 
@@ -33,8 +41,8 @@ A small square with a cross on the picture is the emulator's own touch pointer.
 ## The result page
 
 - **Speed in per cent = 4200 / your measured seconds.**
-- **SLOWEST SECOND:** the fewest pictures a second in each scene, in the console's own time, **not the speed of the emulator**. They should be 30, 30, 30 and 25.
-- **CHECK:** made from everything that moves and from every ray of the maze. **Version 1 has to show `4D6B3324`**, and "as it should be". Another number means that the
+- **SLOWEST SECOND:** the fewest pictures a second in each scene, in the console's own time, **not the speed of the emulator**. They should be 30, 30, 30 and 21.
+- **CHECK:** made from everything that moves and from every ray of the maze. **Version 2 has to show `A37D305C`**, and "as it should be". Another number means that the
   emulator calculated something differently.
 
 The scenes stay the same within a version. **Compare only results of the same version**, and with the same settings of the emulator.

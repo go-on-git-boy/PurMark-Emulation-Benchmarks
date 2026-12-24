@@ -1,22 +1,22 @@
 /* sys.h : Neo Geo Pocket Color and Neo Geo Pocket, 60 pictures a second */
 #ifdef COLOR
-#define EXPECT 0x672BA7E8ul
+#define EXPECT 0x3281BACBul
 #else
-#define EXPECT 0x672BA7E8ul
+#define EXPECT 0x3281BACBul
 #endif
 #define T_FLIGHT 1
 #define T_RACE 1
 #define T_CROWD 1
 #define T_BATTLE 3
-#define N_FLIGHT 9
-#define N_FLAKES 10
-#define N_CARS 6
-#define N_TREES 16
-#define N_CROWD 12
-#define N_CRYS 5
-#define N_ROBOTS 14
-#define N_SPARKS 14
-#define VERSION 1
+#define N_FLIGHT 15
+#define N_FLAKES 17
+#define N_CARS 8
+#define N_TREES 22
+#define N_CROWD 24
+#define N_CRYS 10
+#define N_ROBOTS 20
+#define N_SPARKS 16
+#define VERSION 2
 #define PH_FLIGHT 2
 #define NEAR 1
 #define FAR_ 240

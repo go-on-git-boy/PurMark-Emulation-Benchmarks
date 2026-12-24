@@ -242,6 +242,8 @@ RAYS:
 	add r6,r0
 	ld.ub r7,[r15+rob_]
 	ld.ub r8,[r15+rob_+1]
+	ld.ub r9,[r15+rob_+2]
+	ld.ub r0,[r15+rob_+3]
 	ld.w r13,#240
 @l:	add r1,r3
 	add r2,r4
@@ -260,6 +262,10 @@ RAYS:
 	jreq @r
 	cmp r10,r8
 	jreq @s
+	cmp r10,r9
+	jreq @u
+	cmp r10,r0
+	jreq @v
 @n:	add r5,#1
 	cmp r5,#DEEP
 	jrne @l
@@ -268,13 +274,17 @@ RAYS:
 @r:	ld.w r12,#0
 	jp @t
 @s:	ld.w r12,#1
-@t:	ld.ub r0,[r15+c_]
-	ld.b [r12+at_c_],r0
-	ld.ub r11,[r12+seen_]
-	cmp r11,#255
+	jp @t
+@u:	ld.w r12,#2
+	jp @t
+@v:	ld.w r12,#3
+@t:	ld.ub r11,[r15+c_]
+	ld.b [r12+at_c_],r11
+	ld.ub r10,[r12+seen_]
+	cmp r10,#255
 	jrne @n
 	ld.b [r12+seen_],r5
-	ld.b [r12+fst_],r0
+	ld.b [r12+fst_],r11
 	jp @n
 @h:	sub r1,r3
 	sub r2,r4

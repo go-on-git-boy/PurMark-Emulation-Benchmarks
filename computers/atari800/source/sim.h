@@ -11,14 +11,9 @@
 #define sn(a) ((s8)sine[(u8)(a)])
 #define cs(a) ((s8)sine[(u8)((u8)(a)+64)])
 extern CONST u8 sine[256], maze[256];
-static u16 rs, step, ch, ck, pos, px, pz, begin; static u8 nact, scn, yaw, turn; static s16 bend; /* cc65: zero page up to the pop */
-#ifdef ZPSMALL
-#pragma bss-name(pop)
-#endif
-static s8 vx[MAXN], vy[MAXN]; static u8 timer[MAXN], hit[MAXN];
-#if defined(__CC65__) && !defined(ZPSMALL)
-#pragma bss-name(pop)
-#endif
+static ZP u16 rs, step, ch, ck, pos, px, pz, begin; static ZP u8 nact, scn, yaw, turn; static ZP s16 bend;
+MORE static s8 vx[MAXN], vy[MAXN];
+static u8 timer[MAXN], hit[MAXN];
 static s16 ax[MAXN], ay[MAXN];
 static u16 fps[4]; static u8 low[4];
 static u8 rnd(void) { rs=(u16)(rs*13u+0x3DB5u); rs^=rs>>9; return (u8)((u8)rs^(u8)(rs>>8)); }
@@ -41,8 +36,9 @@ static void race_step(void) { u8 i,k; s16 d; pos+=RSPEED; bend=sn((u8)(step*(HZ/
 static CONST u8 JUMP[16]={0,4,8,11,13,15,16,16,16,16,15,13,11,8,4,0};
 #define PER (NFIG/FLOORS)
 static void crowd_start(void) { u8 i; nact=NFIG; for (i=0;i<NFIG;++i) { ay[i]=i/PER; ax[i]=(s16)(i%PER)*(CW/PER)+(rnd()&7); vx[i]=(rnd()&1)?1:-1; if (rnd()&1) vx[i]*=2; timer[i]=rnd(); vy[i]=0; hit[i]=0; } }
-static void crowd_step(void) { u8 i,k,b,e; s16 x,d; s8 v; for (b=0;b<NFIG;b=e) { e=b+PER; POLL; for (i=b;i<e;++i) { v=vx[i]; x=ax[i]+v; if (x>=CW) x-=CW; else if (x<0) x+=CW; ax[i]=x; ++timer[i]; if (hit[i]) { hit[i]-=1; vy[i]=JUMP[hit[i]]; continue; } if ((timer[i]&63)==7) { hit[i]=15; continue; }
-			if ((timer[i]^(u8)step)&1) continue; for (k=b;k<e;++k) if (k!=i) { d=ax[k]-x; if (d<11&&d>-11&&!hit[k]) { vx[i]=d<0?absd(v):-absd(v); hit[k]=15; break; } } } } }
+static SPARE u8 near[MAXN]; /* CW is under 246: one byte is enough */
+static void crowd_step(void) { u8 i,k,b,e,w,x; s8 v; for (b=0;b<NFIG;b=e) { e=b+PER; POLL; for (i=b;i<e;++i) near[i]=(u8)ax[i]; for (i=b;i<e;++i) { v=vx[i]; x=near[i]+(u8)v; if (x>=CW) { if (v<0) x+=CW; else x-=CW; } near[i]=x; ax[i]=x; ++timer[i]; if (hit[i]) { hit[i]-=1; vy[i]=JUMP[hit[i]]; continue; } if ((timer[i]&63)==7) { hit[i]=15; continue; }
+			if ((timer[i]^(u8)step)&1) continue; w=x-10; for (k=b;k<e;++k) if ((u8)(near[k]-w)<21&&k!=i&&!hit[k]) { { vx[i]=near[k]<x?absd(v):-absd(v); hit[k]=15; break; } } } } }
 
 /* BATTLE: a walk through a maze of 16 by 16 fields; 256 is one field */
 #define wall(x,y) maze[(u8)((u8)((y)>>4)&0xF0|(u8)((x)>>8))]

@@ -122,18 +122,17 @@ def go(d):
 def battle_start():
     seed(4); yaw=0; turn=0
     for g in down(NR+1):
-        ph[g]=1+(g<<1)+g; qh[g]=1; pl[g]=128; ql[g]=128; way[g]=g&3; h[g]=0
+        ph[g]=1+g; qh[g]=1+(g&3); pl[g]=128; ql[g]=128; way[g]=g&3
 def battle_step():
     if turn!=0: turn-=1; yaw=(yaw+1)&31
     else:
         g=0
         if go(yaw>>3): turn=8
     for g in range(1,NR+1):
-        if h[g]!=0: h[g]=h[g]-1
-        elif go(way[g]): way[g]=rnd()&3
+        if go(way[g]): way[g]=rnd()&3
         if (step+(g<<4))&63==0:
             # from time to time it comes back to the walker
-            a=ph[0]; b=qh[0]; pl[g]=pl[0]; ql[g]=ql[0]; d=yaw>>3; way[g]=d; h[g]=0
+            a=ph[0]; b=qh[0]; pl[g]=pl[0]; ql[g]=ql[0]; d=yaw>>3; way[g]=d
             for k in down(3):
                 if d==0: a+=1
                 elif d==1: b+=1
@@ -155,10 +154,7 @@ def seen(g):
     sd=mul(ey,c); a=mul(ex,s); sd=sd-a; right=1
     if neg(sd): sd=-sd; right=0
     if sd>=dp: return 255
-    q=0
-    for k in down(6):
-        sd=sd<<1; q=q<<1
-        if sd>=dp: sd=sd-dp; q+=1
+    div()
     return q
 '''
 MUL='''

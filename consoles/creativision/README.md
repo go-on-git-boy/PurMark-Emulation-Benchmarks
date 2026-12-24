@@ -1,4 +1,4 @@
-# CreatiVision Benchmark, version 1
+# CreatiVision Benchmark, version 2
 
 **[Download CreatiVision Benchmark.rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/creativision/CreatiVision%20Benchmark.rom)** (18 KB, for the VTech CreatiVision)
 
@@ -15,13 +15,28 @@ time, so it can't know how long a run really took. At full speed it is 42 second
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is much heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+The number after "at" is how many new pictures the game makes a second.
+
+| Scene | Version 1 | Version 2 |
+|---|---|---|
+| FLIGHT | 10 saucers at 25 | 16 saucers (with them all 32 figures of the chip are used) and moving hills at 25 |
+| RACE | 6 cars and 8 trees at 8.3 | 12 cars and 12 trees at 10 |
+| CROWD | 18 figures at 25 | 30 figures at 50 |
+| BATTLE | 6 robots, view 16 rows high at 16.6 | 12 robots, view 20 rows high at 16.6 |
+
+FLIGHT is 1.6 times as heavy, not twice: the chip has no more figures.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
 | FLIGHT | 25 | a ground of stripes that comes nearer, saucers and ships |
-| RACE | 8.3 | a road that bends, bent line by line, cars, striped land |
-| CROWD | 25 | figures that run, jump and push each other on several floors |
+| RACE | 10 | a road that bends, bent line by line, cars, striped land |
+| CROWD | 50 | figures that run, jump and push each other on several floors |
 | BATTLE | 16.6 | a maze, one ray for each strip of the picture, robots |
 
 Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed. The pictures a second are what the
@@ -33,7 +48,7 @@ The console has 50 pictures a second. The game makes a new one of its own as oft
 
 - **Speed in per cent = 4200 / your measured seconds.**
 - **FPS, LOWEST:** Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above (the lowest are rounded). Less means that the emulated console itself couldn't keep up.
-- **Check number:** made from everything that moves. **Version 1 has to show `C2E5A42F`**, and "as it should be". Another number means that the emulator
+- **Check number:** made from everything that moves. **Version 2 has to show `1A0EFE3C`**, and "as it should be". Another number means that the emulator
   calculated something differently.
 
 The scenes stay the same within a version. **Compare only results of the same version.**
@@ -66,7 +81,8 @@ JollyCV is by Rupert Carmichael, under the [BSD license](jollycv-LICENSE.txt), a
 
 ## Build
 
-`bash source/build-crv.sh "CreatiVision Benchmark.rom"` on Ubuntu 24.04 with cc65 (2.19) and python3. This gives exactly the file above.
+`LLVM_MOS=/path/to/llvm-mos bash source/build-crv.sh "CreatiVision Benchmark.rom"` on Ubuntu 24.04 with python3. `LLVM_MOS` has to be the folder of the llvm-mos compiler, from a release
+of the llvm-mos SDK (used: clang 24.0.0git, commit a40207a). With another version of the compiler the file can come out a little different.
 
 ## License
 
@@ -74,4 +90,5 @@ JollyCV is by Rupert Carmichael, under the [BSD license](jollycv-LICENSE.txt), a
 has its own license, see above.
 The pictures, letters, tune and program were all made for this game. No start program or logo of the console's maker is in it, and the game isn't made or approved by VTech.
 
-One part by others is linked into it: small helpers from the library of the cc65 compiler ([zlib license](cc65-LICENSE.txt)).
+One part by others is linked into it: small helpers of the llvm-mos compiler, under the
+[Apache License 2.0 with LLVM Exceptions](https://llvm.org/LICENSE.txt).

@@ -1,37 +1,37 @@
 /* sys.h : TurboGrafx-16 / PC Engine, and SuperGrafx */
 #ifdef SGX
 #define T_FLIGHT 2
-#define T_RACE 2
-#define T_CROWD 2
+#define T_RACE 3
+#define T_CROWD 3
 #define T_BATTLE 3
-#define VERSION 1
-#define EXPECT 0xB4CC842Dul
+#define INL inline __attribute__((always_inline))
+#define VERSION 2
+#define EXPECT 0x818BE556ul
 #define PH_FLIGHT 2
-#define N_FLIGHT 40
-#define N_FLAKES 40
-#define N_CARS 14
-#define N_TREES 40
-#define N_CROWD 80
-#define N_CRYS 14
-#define N_ROBOTS 14
-#define N_SPARKS 20
-#define MAX 84
+#define N_FLIGHT 60
+#define N_FLAKES 60
+#define N_CARS 28
+#define N_TREES 80
+#define N_CROWD 160
+#define N_CRYS 28
+#define N_ROBOTS 18
+#define N_SPARKS 25
 #else
 #define T_FLIGHT 1
 #define T_RACE 2
-#define T_CROWD 1
+#define T_CROWD 2
 #define T_BATTLE 3
-#define VERSION 1
-#define EXPECT 0xF44A421Bul
+#define VERSION 2
+#define EXPECT 0xA817A8F2ul
 #define PH_FLIGHT 2
 #define N_FLIGHT 14
 #define N_FLAKES 20
-#define N_CARS 10
-#define N_TREES 28
-#define N_CROWD 32
-#define N_CRYS 8
-#define N_ROBOTS 14
-#define N_SPARKS 20
+#define N_CARS 20
+#define N_TREES 56
+#define N_CROWD 64
+#define N_CRYS 16
+#define N_ROBOTS 19
+#define N_SPARKS 24
 #endif
 #define NEAR 1
 #define FAR_ 240

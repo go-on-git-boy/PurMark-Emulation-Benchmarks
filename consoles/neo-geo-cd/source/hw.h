@@ -14,10 +14,12 @@
 #define SCB3 0x8200
 #define SCB4 0x8400
 #define WALL 1	/* the walls' sprites: 1 to 64 and 65 to 128 */
-#define ROOM 126
+#define ROOMS 174 /* 33 + 2*174 = 381, all the chip has. With the maze's walls 126 */
+#define ROOM room_
+static u16 room_=126;
 extern const u8 datafile[];
 volatile u16 tick,shown_; volatile u8 ready; u8 every,song,bang,first_; static u8 bk,sc; 
-typedef struct { u16 shrink[ROOM],y[ROOM],x[ROOM]; } LIST; static LIST list[2]; static u16 room,from_[2],free_,old_; /* sprites are given out from the highest number down: the first one is in front */
+typedef struct { u16 shrink[ROOMS],y[ROOMS],x[ROOMS]; } LIST; static LIST list[2]; static u16 room,from_[2],free_,old_; /* sprites are given out from the highest number down: the first one is in front */
 static u16 wally[NC],wallz[NC];
 u16 lines[2][H*2+8]; static u16* lp; static u16 firstx[2]; static u16 begin; u16* lineat; static u8 nfill; /* for each line: place, list of colours */
 void put_ent(u8 x,u8 y,u16 e) { vput(0x7000+((u16)x+4)*32+y+2,e); }
@@ -41,7 +43,7 @@ static u8 dark_; /* nothing but the colour behind */
 static void off(void) { u16 i; while (ready); every=1; quiet(); dark_=1; same(0,0,0x7000); same(SCB2,0,0x600); same(0x7000,0,0x500); for (i=0;i<2;i++) { R8(i?0x3A000F:0x3A001F)=0; COLOUR(4095)=0; COLOUR(0)=0x8000; } R8(0x3A001F)=0; from_[0]=from_[1]=ROOM; obj_begin(); }
 static void colours(u16 at,const u16* p,u16 n) { volatile u16* o=&COLOUR(at); while (n--) *o++=*p++; }
 static u16 backc[2];
-void scene_load(u8 n) { u16 i,k; static const u16* const A[3]={cola0,cola1,cola2}; static const u16* const B[3]={colb0,colb1,colb2}; static const u16 AT[3]={BACK0,BACK1,BACK2}; off(); sc=n; bk=0; obj_begin(); room=n==3?129:33;
+void scene_load(u8 n) { u16 i,k; static const u16* const A[3]={cola0,cola1,cola2}; static const u16* const B[3]={colb0,colb1,colb2}; static const u16 AT[3]={BACK0,BACK1,BACK2}; off(); sc=n; bk=0; room_=n==3?126:ROOMS; from_[0]=from_[1]=ROOM; obj_begin(); room=n==3?129:33;
 	for (k=0;k<2;k++) { R8(k?0x3A000F:0x3A001F)=0; COLOUR(16+14)=0x8000; COLOUR(16+15)=0x7FFF;
 #define THINGS_(n) colours(256,colt##n,sizeof colt##n/2)
 		if (n==0) THINGS_(0); else if (n==1) THINGS_(1); else if (n==2) THINGS_(2); else THINGS_(3);

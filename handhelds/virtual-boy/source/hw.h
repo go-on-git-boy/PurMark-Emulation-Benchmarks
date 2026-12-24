@@ -49,7 +49,7 @@ static void new_picture(void) { u8 m=mapof[bk]; u16 n=cnt[bk],y,w=31; u16* l=lin
 	if (m<3) { for (y=0;y<H-8;y++) { s16 x=l[y],d=depth[y]; *o++=(u16)(x-d); *o++=(u16)(x+d); } 
 		if (m==1) { for (y=0;y<H-8;y++) { u16 b=l[y]>>2&128; *o++=b; *o++=b; } world(w--,0xD000|4,0,LAND,0,LAND,CX,H-8-LAND,(PARAM-0x20000+(H-8+LAND)*4)>>1,0); world(w--,0xD000|4,CX+256,LAND,0,LAND,CX,H-8-LAND,(PARAM-0x20000+(H-8+LAND)*4)>>1,0); world(w--,0xD400,0,0,(s16)-CX,0,384,LAND,(PARAM-0x20000)>>1,0); world(w--,0xD400,CX,LAND,0,LAND,256,H-8-LAND,(PARAM-0x20000+LAND*4)>>1,0); }
 		else world(w--,0xD400,0,0,(s16)-CX,0,384,H-8,(PARAM-0x20000)>>1,0); }
-	else if (m<5) world(w--,0xC000|(m==4?0:2),CX,0,0,0,256,H-8,0,0);
+	else if (m<5) world(w--,0xC000|(m==4?2:0),CX,0,0,0,256,H-8,0,0);
 	if (n) { copy16(OBJ+8,oam[bk],n*8); REG(0x4E)=n; REG(0x4C)=0; REG(0x4A)=0; REG(0x48)=0; world(w--,0xF000,0,0,0,0,384,224,0,0); }
 	if (ba) { put_ent(ba,H/8-1,STAT[sc][bt]); ba=0; }
 	if (m==8) world(w--,0xC003,CX,0,0,0,256,H,0,0); else if (m<5) world(w--,0xC003,CX,H-8,0,H-8,256,8,0,0);

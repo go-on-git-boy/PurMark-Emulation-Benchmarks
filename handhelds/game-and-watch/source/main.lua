@@ -12,7 +12,7 @@ local function load_picture( name )
 end
 local function several( name, last ) for i = 0, last do load_picture( name .. i ) end end
 several( "land", 83 ); several( "road", 83 ); several( "floor", 3 ); several( "wall", 179 ); several( "l", 63 )
-several( "tree", 7 ); several( "car", 7 ); several( "robot", 7 ); several( "ufo", 7 ); several( "ship", 4 ); several( "crit", 3 ); several( "crys", 3 ); several( "flake", 1 ); several( "bar", 1 )
+several( "tree", 8 ); several( "car", 8 ); several( "robot", 8 ); several( "ufo", 8 ); several( "ship", 4 ); several( "crit", 3 ); several( "crys", 3 ); several( "flake", 1 ); several( "bar", 1 )
 for _, n in ipairs{ "sky", "hills", "cloud", "cloud2", "hall", "me", "glow", "spark", "boom", "back" } do load_picture( n ) end
 local LAND, ROAD, WALL, TREE, CAR, ROBOT, UFO, SHIP, CRIT, CRYS, FLAKE, FLOOR, LETTER, BAR = {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
 for name, t in pairs{ land = LAND, road = ROAD, wall = WALL, tree = TREE, car = CAR, robot = ROBOT, ufo = UFO, ship = SHIP, crit = CRIT, crys = CRYS, flake = FLAKE, floor = FLOOR, l = LETTER, bar = BAR } do
@@ -22,9 +22,9 @@ end
 
 -- sprites that are shown: taken one after another in every picture, the later ones lie in front
 local pool, used, before = {}, 0, 0
-for i = 1, 260 do local s = S.newimage(); s.visible = false; s.layer = i; pool[ i ] = s end
+for i = 1, 300 do local s = S.newimage(); s.visible = false; s.layer = i; pool[ i ] = s end
 local function put( name, x, y )
-  if x < 0 or x + PW[ name ] > BW or used >= 260 then return end
+  if x < 0 or x + PW[ name ] > BW or used >= 300 then return end
   used = used + 1
   local s = pool[ used ]
   s.picture = P[ name ]; s.left = x; s.top = y; s.visible = true
@@ -51,10 +51,10 @@ local function rnd( n ) seed = ( seed * 1103515245 + 12345 ) & 0x7fffffff; retur
 local function add( v ) check = ( check * 31 + v ) & 0xffffffff end
 local function sin( a ) return SIN[ a & 255 ] end
 
--- ground and things on it: z is how far away, 10 (near) to 230
+-- ground and things on it: z is how far away, 10 (near) to 460
 local K = 2100
 local function line( z ) return K // z - 9 end
-local function size( z ) local n = 1080 // z; if n > 95 then return 7 elseif n > 69 then return 6 elseif n > 50 then return 5 elseif n > 36 then return 4 elseif n > 26 then return 3 elseif n > 19 then return 2 elseif n > 14 then return 1 end return 0 end
+local function size( z ) local n = 1080 // z; if n > 95 then return 8 elseif n > 69 then return 7 elseif n > 50 then return 6 elseif n > 36 then return 5 elseif n > 26 then return 4 elseif n > 19 then return 3 elseif n > 14 then return 2 elseif n > 8 then return 1 end return 0 end
 local function stand( list, x, y, k ) -- on the middle of its lower edge
   local n = list[ k ]; put( n, x - PW[ n ] // 2, y - ( PW[ n ] * 9 // 10 ) )
 end
@@ -63,12 +63,12 @@ local cam, pos, turn, px, py, look, shot, sx, noise
 
 local function begin()
   seed, score, cam, pos, turn, shot, sx, noise = 77 + part, 0, 0, 0, 0, 0, 0, 0
-  for i = 1, 22 do things[ i ] = { z = i * 10 + 6, x = ( rnd( 900 ) - 450 ), side = i & 1 } end
-  for i = 1, 6 do others[ i ] = { z = i * 34, x = rnd( 300 ) - 150, a = rnd( 256 ), hit = 0 } end
-  for i = 1, 60 do dots[ i ] = { x = rnd( 560 ), y = rnd( 340 ), v = 1 + rnd( 3 ) } end
-  for i = 1, 34 do figs[ i ] = { x = 20 + rnd( 430 ), y = 70 + rnd( 260 ), dx = rnd( 2 ) * 2 - 1, dy = rnd( 2 ) * 2 - 1, hop = 0 } end
+  for i = 1, 44 do things[ i ] = { z = i * 10 + 6, x = ( rnd( 900 ) - 450 ), side = i & 1 } end
+  for i = 1, 12 do others[ i ] = { z = i * 34, x = rnd( 300 ) - 150, a = rnd( 256 ), hit = 0 } end
+  for i = 1, 120 do dots[ i ] = { x = rnd( 560 ), y = rnd( 340 ), v = 1 + rnd( 3 ) } end
+  for i = 1, 68 do figs[ i ] = { x = 20 + rnd( 430 ), y = 70 + rnd( 260 ), dx = rnd( 2 ) * 2 - 1, dy = rnd( 2 ) * 2 - 1, hop = 0 } end
   px, py, look = 24 * 256, 24 * 256, 40
-  for i = 1, 16 do
+  for i = 1, 32 do
     local r = { hit = 0 }
     repeat r.x = ( rnd( 14 ) + 1 ) * 4096 + 2048; r.y = ( rnd( 14 ) + 1 ) * 4096 + 2048 until MAZE[ ( r.y >> 12 ) * 16 + ( r.x >> 12 ) ] == 0
     robots[ i ] = r
@@ -93,7 +93,7 @@ local function flight()
   end
   for i = 1, #things do
     local t = things[ i ]; t.z = t.z - 1
-    if t.z < 10 then t.z = 230; t.x = rnd( 1600 ) - 800; score = score + 1 end
+    if t.z < 10 then t.z = t.z + 440; t.x = rnd( 2400 ) - 1200; score = score + 1 end
   end
   table.sort( things, far )
   for i = 1, #things do
@@ -102,9 +102,9 @@ local function flight()
   end
   for i = 1, #others do
     local o = others[ i ]; o.z = o.z - ( step & 1 )
-    if o.z < 12 then o.z = 200; o.x = rnd( 300 ) - 150; o.hit = 0 end
+    if o.z < 12 then o.z = 400; o.x = rnd( 300 ) - 150; o.hit = 0 end
     local x = X0 + 240 + ( o.x + sin( o.a + step * 2 ) // 60 ) * 40 // ( o.z + 10 ) * 2; local y = 120 + sin( o.a + step * 3 ) // 200 - 400 // o.z; add( x + y )
-    if o.hit > 0 then o.hit = o.hit - 1; stand( { [ 0 ] = "boom" }, x, y + 30, 0 ); if o.hit == 0 then o.z = 200 end
+    if o.hit > 0 then o.hit = o.hit - 1; stand( { [ 0 ] = "boom" }, x, y + 30, 0 ); if o.hit == 0 then o.z = 400 end
     else
       put( UFO[ size( o.z ) ], x - 20, y )
       if shot > 0 and o.z < 90 and math.abs( x - sx ) < 30 then o.hit = 14; shot = 0; score = score + 5; play( "boom" ) end
@@ -126,10 +126,10 @@ local function race()
     local x = 80 + ( turn * e * e ) // 86000; if x < 0 then x = 0 elseif x > 160 then x = 160 end
     at[ d ] = x; put( ROAD[ d * 2 + ( ( ( K * 6 // h + pos * 3 ) >> 5 ) & 1 ) ], x, 150 + d * 5 ); add( x )
   end
-  for i = 1, #things do local t = things[ i ]; t.z = t.z - 2; if t.z < 10 then t.z = t.z + 220; t.x = rnd( 200 ) end end
+  for i = 1, #things do local t = things[ i ]; t.z = t.z - 2; if t.z < 10 then t.z = t.z + 440; t.x = rnd( 200 ) end end
   for i = 1, #others do
     local o = others[ i ]; o.z = o.z - ( ( step + i ) % 3 == 0 and 1 or 0 ) * ( i % 3 + 1 )
-    if o.z < 12 then o.z = 220; o.x = rnd( 3 ) - 1; score = score + 1 end
+    if o.z < 12 then o.z = 420; o.x = rnd( 3 ) - 1; score = score + 1 end
   end
   table.sort( things, far ); table.sort( others, far )
   local i, j = 1, 1
@@ -170,7 +170,7 @@ local function crowd()
   end
   score = score + n; if n > 0 and step % 8 == 0 then play( "zap" ) end
   table.sort( figs, low )
-  for i = 1, 8 do put( CRYS[ ( step // 6 + i ) & 3 ], X0 + ( i * 71 - pos % 71 * 1 + 30 ) % 440, 40 + i * 37 % 300 ) end
+  for i = 1, 16 do put( CRYS[ ( step // 6 + i ) & 3 ], X0 + ( i * 71 - pos % 71 * 1 + 30 ) % 440, 40 + i * 37 % 300 ) end
   for i = 1, #figs do local f = figs[ i ]; add( f.x * 7 + f.y ); put( CRIT[ ( step // 5 + i ) & 3 ], X0 + f.x - 10, f.y - 48 - ( f.hop * ( 31 - f.hop ) >> 3 ) ) end
 end
 
@@ -190,11 +190,11 @@ local function battle()
   else px = px + ( sin( a + 64 ) >> 6 ); py = py + ( sin( a ) >> 6 ); if step % 90 > 70 then look = look - 1 end end
   look = look & 255; add( px ); add( py ); add( look )
   put( "hall", X0, 0 )
-  for c = 0, 59 do
-    local n, s, t = ray( look + ( c * 64 - 1888 ) // 100 )
-    local f = n * ( sin( ( c * 64 - 1888 ) // 100 + 64 ) ); add( n ); depth[ c ] = f // 4096
+  for c = 0, 119 do
+    local n, s, t = ray( look + ( c * 32 - 1904 ) // 100 )
+    local f = n * ( sin( ( c * 32 - 1904 ) // 100 + 64 ) ); add( n ); depth[ c ] = f // 4096
     local h = 2600 // math.max( 1, f // 4096 ) // 8; if h > 44 then h = 44 end
-    put( WALL[ h * 4 + s * 2 + t ], X0 + c * 8, 180 - ( h + 1 ) * 4 )
+    put( WALL[ h * 4 + s * 2 + t ], X0 + c * 4, 180 - ( h + 1 ) * 4 )
   end
   if step % 12 == 10 then -- one comes into view, in the middle of the free way ahead
     local v = look + rnd( 25 ) - 12; local n = ray( v ); local r = robots[ step // 12 % #robots + 1 ]
@@ -215,9 +215,9 @@ local function battle()
     add( r.x + r.y )
   end
   table.sort( seen, function( u, v ) return u.z > v.z or ( u.z == v.z and u.x < v.x ) end )
-  for i = math.max( 1, #seen - 5 ), #seen do -- no more than six, the emulator keeps only so many points
+  for i = math.max( 1, #seen - 9 ), #seen do -- no more than ten, the emulator keeps only so many points
     local v = seen[ i ]
-    if v.x > 20 and v.x < 460 and depth[ v.x // 8 ] > v.z then
+    if v.x > 20 and v.x < 460 and depth[ v.x // 4 ] > v.z then
       local y = 180 + 1150 // v.z; if y > 356 then y = 356 end
       add( v.x )
       if v.r.hit > 0 then put( "boom", X0 + v.x - 35, y - 70 ); put( "glow", X0 + v.x - 20, y - 60 ) else stand( ROBOT, X0 + v.x, y, size( v.z * 10 // 14 + 1 ) ) end
@@ -229,11 +229,11 @@ end
 
 local SCENES = { [ 0 ] = flight, race, crowd, battle }
 local function title()
-  put( "back", 0, 0 ); text( 60, 60, "GAME & WATCH CORE BENCHMARK" ); text( 60, 100, "VERSION 1" )
+  put( "back", 0, 0 ); text( 60, 60, "GAME & WATCH CORE BENCHMARK" ); text( 60, 100, "VERSION 2" )
   text( 60, 160, "FOUR SCENES, 42 SECONDS" ); text( 60, 190, "IT PLAYS BY ITSELF" ); text( 60, 220, "THE RESULTS STAY AT THE END" )
 end
 local function result()
-  put( "back", 0, 0 ); text( 40, 30, "RESULTS, VERSION 1" )
+  put( "back", 0, 0 ); text( 40, 30, "RESULTS, VERSION 2" )
   text( 40, 74, "SCENE      PICTURES MADE" )
   for i = 1, 4 do text( 40, 74 + i * 26, string.format( "%-14s%d", NAMES[ i ], count[ i ] ) ) end
   text( 40, 220, string.format( "REAL TIME  %d SECONDS", clock ) ); text( 40, 246, string.format( "SPEED      %d %%", clock > 0 and ( 4200 + clock // 2 ) // clock or 0 ) )

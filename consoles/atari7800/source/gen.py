@@ -73,4 +73,4 @@ for v in range(2):
 T["landdlo"]=dl; T["landdhi"]=dh; T["landz"]=[round(1400/(y+5))&255 for y in range(64)]
 T["ph"]=[min(64,round(64*8/(d+3))) for d in range(128)]
 T["pals"]=[0x0F,0x0F,0x0F, 0x1C,0x36,0x0F, 0x06,0x0F,0x9C, 0xC8,0x0A,0x44, 0x34,0x26,0x04, 0x1A,0x86,0x0E, 0x9C,0x0F,0x46, 0xC2,0xC9,0x24]
-open(sys.argv[1],"w").write('\t.segment "RODATA"\n'+"".join(s_table(k,v) for k,v in T.items())+'\t.segment "PICS"\n'+"".join("\t.byte "+",".join(map(str,mem[i:i+32]))+"\n" for i in range(0,len(mem),32))); print("tables",sum(map(len,T.values())))
+open("pics.bin","wb").write(mem); open(sys.argv[1],"w").write("".join(c_table(k,v,"const __attribute__((used)) unsigned char") for k,v in T.items())); print("tables",sum(map(len,T.values())))

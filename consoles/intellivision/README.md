@@ -1,4 +1,4 @@
-# Intellivision Benchmark, version 1
+# Intellivision Benchmark, version 2
 
 **[Download Intellivision Benchmark.int](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/intellivision/Intellivision%20Benchmark.int)** (24 KB, for the Intellivision)
 
@@ -12,14 +12,29 @@ time, so it can't know how long a run really took. At full speed it is 42 second
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is much heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+The number after "at" is how many new pictures the game makes a second.
+
+| Scene | Version 1 | Version 2 |
+|---|---|---|
+| FLIGHT | 5 saucers and 3 ships at 20 | 25 saucers (20 of them made of background signs) and 3 ships at 30 |
+| RACE | 5 cars and 3 trees at 12 | the same at 20 |
+| CROWD | 8 figures and 120 watchers who stand on their places, at 20 | 8 figures and 120 watchers who all walk, at 30 |
+| BATTLE | 3 robots at 6 | 6 robots at 12 |
+
+The chip can move 8 figures and no more, all of them are used, so RACE could only get faster (1.7 times). The cartridge needs one empty command at its start: without it FreeIntv takes it for another game's kind of cartridge and it stops.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 20 | a ground of stripes that comes nearer, saucers and ships |
-| RACE | 12 | a road that bends, bent line by line, cars, striped land |
-| CROWD | 20 | figures that run and jump on floors, in front of rows of waving figures |
-| BATTLE | 6 | a maze, one ray for each strip of the picture, robots |
+| FLIGHT | 30 | a ground of stripes that comes nearer, saucers and ships |
+| RACE | 20 | a road that bends, bent line by line, cars, striped land |
+| CROWD | 30 | figures that run and jump on floors, in front of rows of waving figures |
+| BATTLE | 12 | a maze, one ray for each strip of the picture, robots |
 
 Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed. The pictures a second are what the
 old console can do. They don't mean that the emulator is slow.
@@ -28,7 +43,7 @@ old console can do. They don't mean that the emulator is slow.
 
 - **Speed in per cent = 4200 / your measured seconds.**
 - **FPS, LOWEST:** Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above (the lowest are rounded). Less means that the emulated console itself couldn't keep up.
-- **Check number:** made from everything that moves. **Version 1 has to show `465FF55D`**, and "as it should be". Another number means that the emulator
+- **Check number:** made from everything that moves. **Version 2 has to show `E4AA9735`**, and "as it should be". Another number means that the emulator
   calculated something differently.
 
 The scenes stay the same within a version. **Compare only results of the same version.**

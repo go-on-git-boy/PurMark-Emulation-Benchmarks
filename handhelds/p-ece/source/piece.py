@@ -8,10 +8,10 @@ from asm import assemble,image
 import s1c33,art
 from common import *
 from logic import LOGIC
-CHECK=int(sys.argv[2],16) if len(sys.argv)>2 else 0xCC5A3E42; ONLY=int(sys.argv[3]) if len(sys.argv)>3 else 9
+CHECK=int(sys.argv[2],16) if len(sys.argv)>2 else 0x54BA6B7B; ONLY=int(sys.argv[3]) if len(sys.argv)>3 else 9
 SCENES=("FLIGHT","RACE","CROWD","BATTLE")
-W,H,HZ,SEE=128,88,32,79; G=H-HZ; NR=64; HZT=60; PACE=[2]*4; LONG=[630//p for p in PACE]; MID=40; DEEP=40; NM=32
-T=tables(W,H,HZ,0,fov=64); T.pop("land"); near=7.0; K=(G-1)*near; dist=lambda z: near+(63-z)*.9
+W,H,HZ,SEE=128,88,32,79; G=H-HZ; NR=64; HZT=60; PACE=eval(os.environ.get('PACE','[2,2,2,2]')); LONG=[630//p for p in PACE]; MID=40; NT,NU,NC,NM,NB,DEEP=knob('NT',32),knob('NU',8),knob('NC',8),knob('NM',64),4,knob('DEEP',60)
+T=tables(W,H,HZ,0,fov=64); T.pop("land"); near=7.0; K=(G-1)*near; dist=lambda z: near+(63-z)*VIEW
 # ---------------------------------------------------------------- pictures: 0 light to 48 dark
 rng=np.random.default_rng(7)
 def noise(n):
@@ -69,7 +69,7 @@ for i in range(8): thing(f"ufo{i}",art.ufo() if i&1 else art.foe(),max(6,round(S
 for i in range(8): thing(f"tree{i}",art.tree(),max(8,round(S8[i]*.62)))
 for i in range(8): thing(f"car{i}",art.car(),max(6,round(S8[i]*.46)))
 thing("me",art.car(),42); T["TALL"]=[255]+[max(1,min(255,round(1150/n))) for n in range(1,256)]
-RS=[max(6,min(66,round(2*T["TALL"][min(255,4*(4*i+4))]*.72))) for i in range(11)]
+RS=[max(6,min(66,round(2*T["TALL"][min(255,4*(4*i+4))]*.72))) for i in range(16)]
 for i,n in enumerate(RS): thing(f"rob{i}",art.robot(),n)
 for k in range(4): thing(f"man{k}",art.critter(k),17)
 for k in range(4): thing(f"fan{k}",art.crystal(k),14)
@@ -105,9 +105,9 @@ def paste(a,name,X,Y):
 a=np.zeros((H,W),"uint8"); Y0=50; a[:Y0]=np.pad(sky[0],((Y0-HZ,0),(0,0)),"edge")[:,60:60+W]
 for y in range(Y0,H): d=(y-Y0+2)/(H-Y0+2)*55; du=55/d; m=min(4,max(0,round(math.log2(du)))); a[y]=TX[m][int(K/d*4)%64][((np.arange(W)-64)*du).astype(int)%256]
 paste(a,"cloud",4,20); paste(a,"cloud",84,24); paste(a,"tree5",4,45); paste(a,"tree4",110,46); paste(a,"ship2",45,38); paste(a,"car6",78,57); paste(a,"man1",18,60); paste(a,"man3",36,61); paste(a,"rob4",104,56)
-a[0:26]=48; a[2]=0; a[24]=0; word(a,35,5,"P-ECE",0,2); a[20:22]=48; b=np.zeros((9,W),"uint8")+0; word(b,13,1,"CORE BENCHMARK 1.0",48); a[25:34]=b
+a[0:26]=48; a[2]=0; a[24]=0; word(a,35,5,"P-ECE",0,2); a[20:22]=48; b=np.zeros((9,W),"uint8")+0; word(b,13,1,"CORE BENCHMARK 2.0",48); a[25:34]=b
 a[77:]=48; word(a,10,79,"42 SECONDS NO KEYS",0); a[19:23]=48; data["PAGET"]=a
-a=np.zeros((H,W),"uint8"); a[:9]=48; word(a,3,1,"RESULT",0); word(a,60,1,"VERSION 1.0",0); a[79:]=48; word(a,7,80,"42 SECONDS IS RIGHT",0); data["ENDT"]=a
+a=np.zeros((H,W),"uint8"); a[:9]=48; word(a,3,1,"RESULT",0); word(a,60,1,"VERSION 2.0",0); a[79:]=48; word(a,7,80,"42 SECONDS IS RIGHT",0); data["ENDT"]=a
 if "PICS" in os.environ: # to look at
     o=Image.new("L",(256*4,1100),200); y=0
     for k in("SKYT","LANDT","FLOORT","HALLT","PAGET","ENDT"):
@@ -128,12 +128,12 @@ RES=f"cover(1); text(3,12,{say('SLOWEST SECOND')})\n"
 for k,n in enumerate(SCENES): RES+=f"    text(3,{21+9*k},{say(n)}); two(lowest[{k}]); hexa(51,{21+9*k},num); text(69,{21+9*k},{say('PICTURES')})\n"
 RES+=f"    text(3,59,{say('CHECK')}); hexa(51,59,c0); hexa(63,59,c1); hexa(75,59,c2); hexa(87,59,c3)\n    if c0==E0 and c1==E1 and c2==E2 and c3==E3: text(3,69,{say('AS IT SHOULD BE')})\n    else: text(3,69,{say('NOT AS IT SHOULD BE')})"
 i=lambda n:PIC[n][0]
-C=dict(SEE=SEE,ALL=H,W=W,H=H,HZ=HZ,CX=W//2+32,GROUND=G,NT=16,GAP=4,NU=4,UY=10,REACH=88,SHY=32+72,FOOT=11,NC=4,NM=NM,NF=6,NB=2,NR=NR,DEEP=DEEP,MID=MID,ONLY=ONLY,LEFTM=8,RIGHTM=120,TOPM=16,LOWM=77,NEAR=8,NOISE=24,HZT=HZT,
+C=dict(SEE=SEE,ALL=H,W=W,H=H,HZ=HZ,CX=W//2+32,GROUND=G,NT=NT,GAP=64//NT,NU=NU,UY=10,REACH=88,SHY=32+72,FOOT=11,NC=NC,NM=NM,NF=6,NB=NB,NR=NR,DEEP=DEEP,MID=MID,ONLY=ONLY,LEFTM=8,RIGHTM=120,TOPM=16,LOWM=77,NEAR=8,NOISE=24,HZT=HZT,
     **{f"E{k}":CHECK>>(24-8*k)&255 for k in range(4)},**{"P_"+n:v[0] for n,v in PIC.items()},P_ship=i("ship0"),P_fan=i("fan0"))
 tab=dict(T); [tab.pop(k) for k in("RAY","FC")]
 DU=[round(256*(G-1)/(d+1)) for d in range(G)]
-tab.update(UFO=[i(f"ufo{k}") for k in range(8)],TREE=[i(f"tree{k}") for k in range(8)],CAR=[i(f"car{k}") for k in range(8)],ROBOT=[i(f"rob{k}") for k in range(11)],
-    CLX=[40,120,200],CLY=[14,20,12],UX=[b8(-60),50,b8(-10),20],GAPS=[4*k for k in range(16)],SHOT=[round(40*(1-k/16)) for k in range(16)],PACE=PACE,BARN=[l//10 for l in LONG],LAPS=[l>>8 for l in LONG],LEFT=[l&255 for l in LONG],TUNEV=[2]*4,
+tab.update(UFO=[i(f"ufo{k}") for k in range(8)],TREE=[i(f"tree{k}") for k in range(8)],CAR=[i(f"car{k}") for k in range(8)],ROBOT=[i(f"rob{k}") for k in range(16)],
+    CLX=[40,120,200],CLY=[14,20,12],CARZ=[5+56*k//NC for k in range(NC)],UX=[b8(v) for v in(-60,50,-10,20,-35,70,5,-80)][:NU],GAPS=[64//NT*k for k in range(NT)],SHOT=[round(40*(1-k/16)) for k in range(16)],PACE=PACE,BARN=[l//10 for l in LONG],LAPS=[l>>8 for l in LONG],LEFT=[l&255 for l in LONG],TUNEV=[2]*4,
     FANX=[5,30,52,70,95,118],FANY=[18,64,32,76,24,50],BANKED=[2,1,0,1,2,3,4,3],TEXT=TXT,
     VFAR=[round(4*K/(d+.6))%64 for d in range(G)],LV=[min(4,max(0,round(math.log2(v/256)))) for v in DU],LV3=[min(3,max(0,round(math.log2(v/256)))) for v in DU],ROADW=[math.ceil(57*(d+1)/(G-1)) for d in range(G)],WL=[0]+[min(4,int(1150/a/26)) for a in range(1,256)])
 rev=lambda v:int(f"{v:08b}"[::-1],2)
@@ -179,7 +179,7 @@ src=LOGIC
 def change(a,b,n=1):
     global src
     assert src.count(a)==n,(a,src.count(a)); src=src.replace(a,b)
-change("TREE[z>>4]","TREE[z>>3]",2); change("CAR[z>>4]","CAR[z>>3]"); change("UFO[z>>4]","UFO[z>>3]"); change("ROBOT[z>>4]","ROBOT[z>>2]")
+change("ROBOT[z>>4]","ROBOT[z>>2]")
 change("&127,CLY","&255,CLY"); change("mid[d]=rh;","mid[d]=rh; mil[d]=rl;"); change("P_fan)","P_fan+((step>>2)+i&3))"); change("P_man1 if (step+i)&2 else P_man0","P_man0+((step>>1)+i&3)")
 change("shx=CX+SIN[(step<<1)+64&255]","shx=CX+(SIN[(step<<1)+64&255]<<3)"); change("spr(shx,shy,P_ship)","spr(shx,shy,P_ship+BANKED[(step>>4)&7])")
 change("x=(at_c[k]<<2)+34; y=MID+32+mulh(TALL[z],240)","x=fst[k]+at_c[k]+33; y=MID+32+TALL[(z<<2)+2]"); change("if z>8: spr","if z>5: spr")
@@ -190,7 +190,7 @@ change("n=mulh(n<<2,FC[c]); hh[c]=TALL[n]; how[c]=((gh&240)!=o); add(n)","hh[c]=
 change("    for step in range(STEPS[part]):\n","    step=255; left=LEFT[part]; lap=LAPS[part]\n    while 1:\n        step+=1\n"); change("add(score); name(); frame()\n","add(score); name(); frame()\n        left-=1\n        if left==0:\n            if lap==0: break\n            lap-=1\n")
 change("if bar==BARN[part]: bar=0; gone+=1","if bar==BARN[part]:\n            bar=0\n            if gone<10: gone+=1")
 change("wait(PAUSE)","for k in down(4): wait(60)"); change("TITLE;","cover(0);"); change("RESULT; ",RES+"\n    ")
-arrays=dict(rob=2,seen=2,at_c=2,fst=2,tx=16,uz=4,boom=4,cz=4,lane=4,mx=NM,my=NM,mvx=NM,mvy=NM,hop=NM,mid=G,mil=G,hh=NR,how=NR,txu=NR,hit=2,hx_=2,lowest=4)
+arrays=dict(rob=NB,seen=NB,at_c=NB,fst=NB,tx=NT,uz=NU,boom=NU,cz=NC,lane=NC,mx=NM,my=NM,mvx=NM,mvy=NM,hop=NM,mid=G,mil=G,hh=NR,how=NR,txu=NR,hit=NB,hx_=NB,lowest=4)
 names=set(C)|set(tab)|set(FN)|{"ticks"}
 m=Mini(s1c33.Cpu()); m.consts(**C)
 for k,v in tab.items(): m.table(k,v)

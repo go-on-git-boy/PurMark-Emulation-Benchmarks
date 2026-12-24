@@ -1,4 +1,4 @@
-# Neo Geo Pocket Color Benchmark, version 1
+# Neo Geo Pocket Color Benchmark, version 2
 
 **[Download Neo Geo Pocket Color Benchmark.ngc](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/neo-geo-pocket-color/Neo%20Geo%20Pocket%20Color%20Benchmark.ngc)** (512 KB, for the Neo Geo Pocket Color)
 
@@ -9,14 +9,24 @@ time, so it can't know how long a run really took. At full speed it takes 42.2 s
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+- FLIGHT: ships and saucers 15 (before: 9), flakes 17 (before: 10).
+- RACE: cars 8 (before: 6), trees 22 (before: 16).
+- CROWD: figures 24 (before: 12), crystals 10 (before: 5).
+- BATTLE: robots 20 (before: 14), sparks 16 (before: 14); robots are seen twice as far away.
+- The pictures have more detail (land, road, plants, clouds, stones), as much as the console's picture memory holds.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 60 | land with stripes that come nearer, every line of it is moved by itself and picks one of two pictures, near clouds in front, a ship, others that turn away from each other, flakes |
-| RACE | 60 | a road that bends, bent line by line in the same way, near clouds in front, cars and trees in six sizes, sorted by distance |
-| CROWD | 60 | figures that run, jump and push each other on floors, plants in front, parts of the picture move at different speeds, water in waves |
-| BATTLE | 20 | a maze, one ray for each column of 8 points, walls of stones, robots and sparks, the edge of a window in front |
+| FLIGHT | 60 | land with stripes that come nearer, every line of it is moved by itself and picks one of two pictures, near clouds in front, a ship, others that turn away from each other, flakes; 32 things |
+| RACE | 60 | a road that bends, bent line by line in the same way, near clouds in front, cars and trees in six sizes, sorted by distance; 30 things |
+| CROWD | 60 | figures that run, jump and push each other on floors, plants in front, parts of the picture move at different speeds, water in waves; 34 things |
+| BATTLE | 20 | a maze, one ray for each column of 8 points, walls of stones, robots and sparks, the edge of a window in front; 36 things |
 
 Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
@@ -30,7 +40,7 @@ The check number is the same as in the [Neo Geo Pocket Benchmark](../neo-geo-poc
 |---|---|
 | 42.2 SECONDS = 100 % | How long the run took in the console's own time. A slow emulator doesn't change this number, but your watch then shows more. **Speed in per cent = 4220 / your measured seconds.** |
 | FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be 60, 60, 60 and 20. Less means that the emulated console itself couldn't keep up. |
-| CHECK | A number made from everything that moves and from every ray of the maze. **Version 1 has to show `672BA7E8`**, and "as it should be". Another number means that the emulator calculated something differently. |
+| CHECK | A number made from everything that moves and from every ray of the maze. **Version 2 has to show `3281BACB`**, and "as it should be". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 

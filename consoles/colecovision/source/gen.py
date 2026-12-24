@@ -57,7 +57,7 @@ gp=[];gc=[]
 for kind,side in ((0,0),(0,1),(1,0),(1,1)): p,c=group(kind,side); gp+=p; gc+=c
 gp+=[0]*8+[0xAA,0x55]*4; gc+=[0x11]*8+[0xE1]*8
 T["wallp"]=gp; T["wallc"]=gc
-T["ph"]=[min(64,round(64*8/(d+4))) for d in range(128)]
+T["ph"]=[min(80,round(80*8/(d+4))) for d in range(128)]
 def pack(d): # see more() in game.c
     o=[];i=0;lit=[]
     def out():
@@ -73,5 +73,10 @@ for k in ("font","hills","spr_car","spr_tree","spr_rob","tiles","tilec","wallp",
 if which=="crv": del T["landp"]
 if which=="coleco":
     open("maze.inc","w").write("".join("\t.db "+",".join(map(str,MAZE[i:i+16]))+"\n" for i in range(0,256,16))); del T["maze"]; open(sys.argv[2],"w").write("".join(c_table(k,v) for k,v in T.items()))
-else: open(sys.argv[2],"w").write('\t.segment "RODATA"\n'+"".join(('\t.segment "MORE"\n' if k=="spr_ufo" else '\t.segment "RODATA"\n' if k=="landz" else "")+s_table(k,v) for k,v in T.items()))
+else:
+    low=False; o=""
+    for k,v in T.items():
+        if k in("spr_ufo","landz"): low=k=="spr_ufo"
+        o+=c_table(k,v,'const __attribute__((used'+(',section(".low")' if low else "")+')) unsigned char')
+    open(sys.argv[2],"w").write(o)
 print("tables",sum(map(len,T.values())))

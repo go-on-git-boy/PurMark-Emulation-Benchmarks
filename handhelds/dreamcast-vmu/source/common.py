@@ -1,8 +1,12 @@
 # common.py: the tables that all of the small consoles share, made for the size of their display
-import math,ast,random
+import math,ast,random,os
 from pics import P,FONT,cell
 from mini import Mini
 LETTERS="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ .-"
+VIEW=1.8 # how far one step of a thing's place is: it is seen up to 120 away (version 1: .9 and 64)
+def knob(n,v): return int(os.environ.get(n,v)) # to try other amounts
+def near8(small,middle,large,dot=None): # the picture for each eighth of the way, by its real distance
+    return [dot or small,dot or small,dot or small,small,small,middle,middle,large]
 def b8(v): return int(v)&255
 def maze():
     r=random.Random(5); m=[[1]*16 for _ in range(16)]
@@ -18,19 +22,20 @@ def maze():
 def hills(w,h):
     v=[.5+.2*math.sin(2*math.pi*x/w*3)+.17*math.sin(2*math.pi*x/w*7+1)+.12*math.sin(2*math.pi*x/w*13+2) for x in range(w)]
     t=[h-1-round(max(0,min(1,q))*(h-2)) for q in v]
-    return [[1 if y==t[x] or (y>t[x] and (x*3+y*2)%7==0) else 0 for x in range(w)] for y in range(h)]
+    u=[min(h-1,t[x]+2+round(1.5+1.5*math.sin(2*math.pi*x/w*9+1))) for x in range(w)] # a second row of hills in front, and trees on it
+    return [[1 if y==t[x] or (y>=u[x] and (y==u[x] or (x*5+y*3)%(11 if x//9%3 else 4)<2)) or (t[x]<y<u[x] and (x*3+y*2)%7==0) else 0 for x in range(w)] for y in range(h)]
 def tables(W,H,HZ,vert,hill=8,wave=None,fov=64,deep=48,fast=1):
     """everything that depends on the display only; vert: a byte holds 8 points of a column, the uppermost lowest"""
     G=H-HZ; near=7.0; K=(G-1)*near; far=lambda d: K/(d+1.0) if d<G-1 else near
     T={}; T["FAR"]=[min(200,round(K/(d+.6)*fast)) for d in range(G)]                      # how far away the land in line d is
-    dist=lambda z: near+(63-z)*.9; T["LINE"]=[min(G-1,round(K/dist(z))) for z in range(64)] # the line of a thing z
+    dist=lambda z: near+(63-z)*VIEW; T["LINE"]=[min(G-1,round(K/dist(z))) for z in range(64)] # the line of a thing z
     half=W*.62; T["SIZE"]=[min(255,round(255*near/dist(z)*1.0)) for z in range(64)]
     T["WIDE"]=[max(1,round((d+1.5)/G*W*.40)) for d in range(G)]
     T["SIN"]=[round(15*math.sin(a*math.pi/128)) if False else round(3*math.sin(a*math.pi/128)) for a in range(256)]
     T["TEXTL"]=0; del T["TEXTL"]
     land=[]                                                            # the fields: lines of them, 8 places each
     for d in range(G):
-        per=16*T["SIZE"][min(63,max(0,63-round((K/(d+1)-near)/.9)))]/255*2.2*W/96
+        per=16*T["SIZE"][min(63,max(0,63-round((K/(d+1)-near)/VIEW)))]/255*2.2*W/96
         for ph in range(8):
             row=[]
             for x in range(W):
@@ -47,7 +52,7 @@ def tables(W,H,HZ,vert,hill=8,wave=None,fov=64,deep=48,fast=1):
     NR=W//4; ang=[round(math.atan((c+.5-NR/2)/(NR/2)*math.tan(fov/2*math.pi/128))*128/math.pi) for c in range(NR)]; T["RAY"]=[b8(a) for a in ang]; T["FC"]=[min(255,round(255*math.cos(a*math.pi/128))) for a in ang]
     m=maze(); T["MAZE"]=[c for r in m for c in r]; free=[y*16+x for y in range(16) for x in range(16) if not m[y][x]]; random.Random(3).shuffle(free); T["FREE"]=free[:16]
     v=[0,.35,.9,.5,0,-.4,-1,-.7,-.2,.3,1,.8,.2,-.5,-.9,-.3]; T["CURVEH"]=[b8(math.floor(q*W/96*14)>>8) for q in v]; T["CURVEL"]=[b8(math.floor(q*W/96*14)) for q in v]
-    T["CARV"]=[1,2,0,3,1,255,2,1]; T["HOPS"]=[0,1,2,3,4,5,5,6,6,5,5,4,3,2,1,0]
+    T["CARV"]=[1,1,0,2,0,255,1,0]; T["HOPS"]=[0,1,2,3,4,5,5,6,6,5,5,4,3,2,1,0]
     T["TUNE"]=[1,5,8,13,10,8,5,8, 3,6,10,15,13,10,6,10, 1,5,8,13,17,13,8,5, 6,10,13,18,15,11,8,3]
     return T
 NOTE=[262*2**(k/12) for k in range(-1,20)]

@@ -1,4 +1,4 @@
-# Atari 2600 Benchmark, version 1
+# Atari 2600 Benchmark, version 2
 
 **[Download Atari 2600 Benchmark.a26](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/atari2600/Atari%202600%20Benchmark.a26)** (16 KB, for the Atari 2600)
 
@@ -10,6 +10,21 @@ No system file is needed.
 time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
+
+## New in version 2
+
+The one run is much heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+The number after "at" is how many new pictures the game makes a second.
+
+| Scene | Version 1 | Version 2 |
+|---|---|---|
+| FLIGHT | 14 saucers and 3 ships | 42 saucers and 3 ships |
+| RACE | 2 cars | 4 cars, two of them in each picture by turns |
+| CROWD | 31 figures | 60 figures |
+| BATTLE | unchanged | unchanged |
+
+BATTLE is full: the lines of the picture leave no time for a second robot, and a faster view (tried: 14, 16 and 18 instead of 20 slices of work) did not get done in time in every step. In RACE the road needs three of the chip's five movable things.
 
 ## The scenes
 
@@ -29,7 +44,7 @@ Small black marks at the left edge come from the console's way to move figures. 
 
 - **Speed in per cent = 4200 / your measured seconds.**
 - **FPS:** fixed numbers, because the console has no room to count. LATE appears if the work for a picture didn't get done in time.
-- **Check number:** made from everything that moves. **Version 1 has to show `9AECCDF6`**, and "right". Another number means that the emulator
+- **Check number:** made from everything that moves. **Version 2 has to show `21AD7F6F`**, and "right". Another number means that the emulator
   calculated something differently.
 
 The scenes stay the same within a version. **Compare only results of the same version.**

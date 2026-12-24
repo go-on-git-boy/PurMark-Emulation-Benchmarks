@@ -1,4 +1,4 @@
-# Odyssey 2 Benchmark, version 1
+# Odyssey 2 Benchmark, version 2
 
 **[Download Odyssey 2 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/odyssey2/Odyssey%202%20Benchmark.bin)** (12 KB, for the Magnavox Odyssey 2 / Philips Videopac)
 
@@ -12,14 +12,29 @@ time, so it can't know how long a run really took. At full speed it is 42 second
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is much heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+The number after "at" is how many new pictures the game makes a second.
+
+| Scene | Version 1 | Version 2 |
+|---|---|---|
+| FLIGHT | 4 saucers, 3 ships and 3 clouds at 20 | 16 more ships and clouds that fly in rows, at 30 |
+| RACE | 4 cars and 8 trees at 20 | 16 more trees that move with the bends, at 20 |
+| CROWD | 8 figures and 16 that stand still at 20 | 24 figures, all of them walk, at 30 |
+| BATTLE | 4 figures and 6 looks ahead at 20 | the same and up to 16 marks on the floor at 30 |
+
+Now every figure and every sign that the picture chip has is in use (4 + 12 + 16). BATTLE's looks ahead are marked in white.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 20 | ships and saucers over moving lines |
+| FLIGHT | 30 | ships and saucers over moving lines |
 | RACE | 20 | cars that come towards you |
-| CROWD | 20 | figures that run and jump on floors |
-| BATTLE | 20 | a maze from above with robots; the white marks are the looks ahead |
+| CROWD | 30 | figures that run and jump on floors |
+| BATTLE | 30 | a maze from above with robots; the white marks are the looks ahead |
 
 Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed. The pictures a second are what the
 old console can do. They don't mean that the emulator is slow.
@@ -29,8 +44,8 @@ Letters and some figures are the ones built into the picture chip.
 ## The result page
 
 - **Speed in per cent = 4200 / your measured seconds.**
-- **FPS:** the slowest second of each scene in the console's own time, **not the speed of the emulator**. They should be 20 everywhere.
-- **Check number:** made from everything that moves. **Version 1 has to show `D48C93F5`**, and "right". Another number means that the emulator
+- **FPS:** the slowest second of each scene in the console's own time, **not the speed of the emulator**. They should be 30, 20, 30 and 30.
+- **Check number:** made from everything that moves. **Version 2 has to show `31336CB1`**, and "right". Another number means that the emulator
   calculated something differently.
 
 The scenes stay the same within a version. **Compare only results of the same version.**

@@ -1,0 +1,8 @@
+; Atari 400/800/XL/XE
+GTIA=0xD000
+POKEY=0xD200
+VBIV=0x0222
+DLIV=0x0200
+SAVE=0
+ZPFREE=0x80
+	.include "chips.inc"

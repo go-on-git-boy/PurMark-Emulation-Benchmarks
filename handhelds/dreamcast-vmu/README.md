@@ -1,4 +1,4 @@
-# Dreamcast VMU Benchmark, version 1
+# Dreamcast VMU Benchmark, version 2
 
 **[Download VMU Benchmark.vms](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/dreamcast-vmu/VMU%20Benchmark.vms)** (17 KB, for the VMU, the Dreamcast's memory card with a display)
 
@@ -9,14 +9,23 @@ time, so it can't know how long a run really took. At full speed it takes 42.0 s
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+- Trees, cars and saucers are seen twice as far away, in more sizes.
+- FLIGHT: 16 trees (before: 8), 4 saucers (3). RACE: 6 cars (3), 16 trees (8). CROWD: 9 figures (6). BATTLE: 4 robots (2), rays reach half as far again.
+- The game's memory (240 bytes) is full, so more isn't possible.
+- The four robots cost time: BATTLE makes 3 pictures a second, before 4.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 7 | land with stripes that come nearer, hills, clouds, trees, a ship and others |
-| RACE | 6 | a road that bends, cars and trees, sorted by distance |
-| CROWD | 7 | figures that run, jump and push each other |
-| BATTLE | 4 | a maze, one ray for each column, walls in two shades, robots |
+| FLIGHT | 7 | land with stripes that come nearer, two rows of hills, clouds, 16 trees, a ship and 4 saucers |
+| RACE | 6 | a road that bends, 6 cars and 16 trees, sorted by distance |
+| CROWD | 7 | 9 figures that run, jump and push each other |
+| BATTLE | 3 | a maze, one ray for each column, walls in two shades, 4 robots |
 
 Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
@@ -27,8 +36,8 @@ The display has only 48 by 32 points, black or light.
 | Name | Meaning |
 |---|---|
 | (your watch) | 42.0 seconds are 100 %. The display is too small to show this. **Speed in per cent = 4200 / your measured seconds.** |
-| FPS | The fewest pictures a second in the console's own time, **not the speed of the emulator**. They should be 07 and 06 (FLIGHT, RACE), below them 07 and 04 (CROWD, BATTLE). Less means that the emulated console itself couldn't keep up. |
-| CHK | A number made from everything that moves and from every ray of the maze. **Version 1 has to show `AE1EB751`**, and RIGHT below it. Another number means that the emulator calculated something differently. |
+| FPS | The fewest pictures a second in the console's own time, **not the speed of the emulator**. They should be 07 and 06 (FLIGHT, RACE), below them 07 and 03 (CROWD, BATTLE). Less means that the emulated console itself couldn't keep up. |
+| CHK | A number made from everything that moves and from every ray of the maze. **Version 2 has to show `8A415911`**, and RIGHT below it. Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 

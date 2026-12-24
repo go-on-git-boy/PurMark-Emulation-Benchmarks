@@ -1,4 +1,4 @@
-# Virtual Boy Benchmark, version 1
+# Virtual Boy Benchmark, version 2
 
 **[Download Virtual Boy Benchmark.vb](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/virtual-boy/Virtual%20Boy%20Benchmark.vb)** (256 KB, for the Nintendo Virtual Boy)
 
@@ -9,14 +9,25 @@ the real time, so the game can't know how long a run really took. At full speed 
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+- FLIGHT: ships and saucers 60 (before: 24), flakes 100 (before: 40).
+- RACE: cars 35 (before: 14), trees 100 (before: 40).
+- CROWD: figures 150 (before: 60), crystals 30 (before: 12).
+- BATTLE: robots 35 (before: 14), sparks 75 (before: 30); robots are seen twice as far away.
+- The pictures have more detail (land, road, plants, clouds, stones), as much as the console's picture memory holds.
+- BATTLE no longer shows parts of the picture before in the upper rows.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 50 | land with stripes that come nearer, every line of it is moved by itself for each eye and picks one of two pictures, a ship, others that turn away from each other, flakes |
-| RACE | 50 | a road that bends, bent line by line in the same way, up to 54 cars and trees, cars and trees in six sizes, sorted by distance |
-| CROWD | 50 | figures that run, jump and push each other on floors, 60 of them, water in waves |
-| BATTLE | 50 | a maze, one ray for each column of 8 points, walls of stones, robots and sparks |
+| FLIGHT | 50 | land with stripes that come nearer, every line of it is moved by itself for each eye and picks one of two pictures, a ship, others that turn away from each other, flakes; 160 things |
+| RACE | 50 | a road that bends, bent line by line in the same way, cars and trees in six sizes, sorted by distance; 135 things |
+| CROWD | 50 | figures that run, jump and push each other on floors, water in waves; 180 things |
+| BATTLE | 50 | a maze, one ray for each column of 8 points, walls of stones, robots and sparks; 110 things |
 
 Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
@@ -28,7 +39,7 @@ It draws one picture for each eye, with near things in front of far ones. Whethe
 |---|---|
 | 41.8 SECONDS = 100 % | How long the run took in the console's own time. A slow emulator doesn't change this number, but your watch then shows more. **Speed in per cent = 4180 / your measured seconds.** |
 | FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be 50 everywhere. Less means that the emulated console itself couldn't keep up. |
-| CHECK | A number made from everything that moves and from every ray of the maze. **Version 1 has to show `A6CB2F7E`**, and "as it should be". Another number means that the emulator calculated something differently. |
+| CHECK | A number made from everything that moves and from every ray of the maze. **Version 2 has to show `2091BE19`**, and "as it should be". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 

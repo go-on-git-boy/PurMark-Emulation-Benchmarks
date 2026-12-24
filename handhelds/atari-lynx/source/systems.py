@@ -2,7 +2,7 @@
 def planes4(t): return b"".join(bytes(sum((t[y*8+x]>>k&1)<<(7-x) for x in range(8)) for k in range(4)) for y in range(8))
 def tall(t): return planes4(t[:64])+planes4(t[64:])
 le=lambda v:bytes((v&255,v>>8))
-SMS=dict(name="MASTER SYSTEM",title=("MASTER","SYSTEM"),W=256,H=192,LAND=96,LH=88,bgcol=16,bgpal=2,flip=1,sprcol=16,sprpal="shared",sprflip=0,cell=(8,16),maxbg=256,maxfg=64,period=128,wallplain=1,bank=16384,landrow=12,bands=(40,88,152),floors=(70,98,126,150),
+SMS=dict(table=1,name="MASTER SYSTEM",title=("MASTER","SYSTEM"),W=256,H=192,LAND=96,LH=88,bgcol=16,bgpal=2,flip=1,sprcol=16,sprpal="shared",sprflip=0,cell=(8,16),maxbg=256,maxfg=64,period=128,wallplain=1,bank=16384,landrow=12,bands=(40,88,152),floors=(70,98,126,150),
     enc=dict(tile=planes4,sprite=tall,ent=lambda n,f,p:n|((f&1)<<9)|((f&2)<<9)|p<<11,entb=le,pal=lambda p:bytes(((c[0]+42)//85|(c[1]+42)//85<<2|(c[2]+42)//85<<4) for c in (list(p)+[(0,0,0)]*16)[:16])),
     freq=lambda f:3579545/32/(f*2),freqmax=1023)
 def ggp(p): return b"".join(le((c[0]+8)//17|(c[1]+8)//17<<4|(c[2]+8)//17<<8) for c in (list(p)+[(0,0,0)]*16)[:16])
@@ -13,7 +13,7 @@ def spr16(t): # 16 by 16, four planes of 16 words, the left half in the high byt
     return b"".join(le(sum((t[y*16+x]>>k&1)<<(15-x) for x in range(16))) for k in range(4) for y in range(16))
 q3=lambda v:(v*7+127)//255
 pcep=lambda p:b"".join(le(q3(c[1])<<6|q3(c[0])<<3|q3(c[2])) for c in (list(p)+[(0,0,0)]*16)[:16])
-SYS["pce"]=dict(name="TURBOGRAFX-16",title=("TURBOGRAFX","BENCHMARK"),W=256,H=224,LAND=112,LH=104,bgcol=16,bgpal=16,flip=0,sprcol=16,sprpal="one",sprflip=1,cell=(16,16),maxbg=768,maxfg=240,bank=8192,landrow=14,bands=(48,104,176),floors=(82,116,146,174),wallplain=1,
+SYS["pce"]=dict(squares=1,detail=512,name="TURBOGRAFX-16",title=("TURBOGRAFX","BENCHMARK"),W=256,H=224,LAND=112,LH=104,bgcol=16,bgpal=16,flip=0,sprcol=16,sprpal="one",sprflip=1,cell=(16,16),maxbg=768,maxfg=240,bank=8192,landrow=14,bands=(48,104,176),floors=(82,116,146,174),wallplain=1,
     enc=dict(tile=planes22,sprite=spr16,ent=lambda n,f,p:(n+256)|p<<12,entb=le,pal=pcep),freq=lambda f:3579545/32/f,freqmax=4095)
 SYS["sgx"]=dict(SYS["pce"],name="SUPERGRAFX",title=("SUPERGRAFX","BENCHMARK"),front=1)
 
@@ -39,3 +39,19 @@ def lyf(f):
     while t/2**n>255: n+=1
     return round(t/2**n)-1|(0x18|n)<<8
 SYS["lynx"]=dict(name="ATARI LYNX",align=1024,title=(),own="lynxart",W=160,H=102,LAND=48,LH=46,half=47,tallmax=94,rays=40,bands=(22,44,76),floors=(34,48,62,73),bgcol=16,bgpal=1,flip=0,sprcol=16,sprpal="",sprflip=1,cell=(8,8),enc={},freq=lyf,freqmax=65535)
+# Watara Supervision: nothing but a picture in memory (svart.py)
+SYS["sv"]=dict(name="SUPERVISION",title=(),own="svart",squares=1,W=160,H=144,LAND=72,LH=64,half=68,rays=40,period=128,bands=(36,72,112),floors=(52,72,90,108),bgcol=16,bgpal=1,flip=0,sprcol=16,sprpal="",sprflip=1,cell=(8,8),enc={},freq=lambda f:125000/f,freqmax=2047)
+# Neo Geo CD: columns of 16 by 16 squares, each made smaller by the chip, and letters in front of all (neoart.py). 320 points wide; the game counts 256 across
+def fixt(t): return bytes(t[y*8+x]|t[y*8+x+1]<<4 for x in (4,6,0,2) for y in range(8))
+be=lambda v:bytes((v>>8,v&255))
+def neoc(c): r,g,b=((v*31+127)//255 for v in c); return (r&1)<<14|(g&1)<<13|(b&1)<<12|(r>>1)<<8|(g>>1)<<4|b>>1
+SYS["neocd"]=dict(name="NEO GEO CD",title=("NEO GEO CD","BENCHMARK"),own="neoart",pages=1,W=256,H=224,LAND=112,LH=104,rays=64,tallmax=127,half=104,bands=(48,104,176),floors=(82,116,146,174),bgcol=16,bgpal=1,flip=0,sprcol=16,sprpal="",sprflip=1,cell=(8,8),
+    enc=dict(tile=fixt,pal=lambda p:b"".join(be(neoc(c)) for c in p)),freq=lambda f:125000/f,freqmax=4095)
+
+# Neo Geo Pocket Color: two bits a point, 16 lists of three colours for each picture and for the things; Neo Geo Pocket: 2 lists of three greys
+def ngt(t): return b"".join(le(sum(t[y*8+x]<<(14-2*x) for x in range(8))) for y in range(8))
+ngpal=lambda p:b"".join(le((c[2]+8)//17<<8|(c[1]+8)//17<<4|(c[0]+8)//17) for c in (list(p)+[(0,0,0)]*4)[:4])
+SYS["ngpc"]=dict(fewer=1,name="POCKET COLOR",title=("NEO GEO","POCKET"),subtitle="COLOR BENCHMARK",W=160,H=152,LAND=80,LH=64,bgcol=4,bgpal=16,flip=1,sprcol=4,sprpal="class",sprflip=1,cell=(8,8),maxbg=512,maxfg=512,landrow=10,bands=(40,72,120),floors=(56,78,100,118),wallplain=0,front=1,frontafter=1,frontpal=0,bank=65536,
+    enc=dict(tile=ngt,sprite=ngt,ent=lambda n,f,p:n|p<<9|((f&1)<<15)|((f&2)<<13),entb=le,pal=ngpal),freq=lambda f:3072000/32/f,freqmax=1023)
+SYS["ngp"]=dict(SYS["ngpc"],fewer=0,plain=(1,),name="NEO GEO POCKET",subtitle="BENCHMARK",wallplain=0,greys=lambda c:grey(c)//2,bgpal=2,sprpal="one",
+    enc=dict(tile=ngt,sprite=ngt,ent=lambda n,f,p:n|p<<13|((f&1)<<15)|((f&2)<<13),entb=le,pal=lambda p:bytes(grey(c)//2 for c in (list(p)+[(0,0,0)]*4)[:4])))

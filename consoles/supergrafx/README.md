@@ -1,4 +1,4 @@
-# SuperGrafx Benchmark, version 1
+# SuperGrafx Benchmark, version 2
 
 **[Download SuperGrafx Benchmark.sgx](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/supergrafx/SuperGrafx%20Benchmark.sgx)** (256 KB, for the PC Engine SuperGrafx)
 
@@ -11,14 +11,25 @@ the real time, so the game can't know how long a run really took. At full speed 
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+- FLIGHT: ships and saucers 60 (before: 40), flakes 60 (before: 40).
+- RACE: cars 28 (before: 14), trees 80 (before: 40).
+- CROWD: figures 160 (before: 80), crystals 28 (before: 14).
+- BATTLE: robots 18 (before: 14), sparks 25 (before: 20); robots are seen twice as far away.
+- To move all that the console needs more time: RACE 20 pictures a second (before: 30), CROWD 20 pictures a second (before: 30).
+- The pictures have more detail (land, road, plants, clouds, stones), as much as the console's picture memory holds.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 30 | land with stripes that come nearer, every line of it is moved by itself; the second picture chip adds near clouds and more things, a ship, others that turn away from each other, flakes |
-| RACE | 30 | a road that bends, bent line by line, near clouds in front, cars and trees in six sizes, sorted by distance |
-| CROWD | 30 | figures that run, jump and push each other on floors, 80 of them on both picture chips, plants in front, water in waves |
-| BATTLE | 20 | a maze, one ray for each column of 8 points, walls of stones, robots and sparks, the inside of a machine in front |
+| FLIGHT | 30 | land with stripes that come nearer, every line of it is moved by itself; the second picture chip adds near clouds and more things, a ship, others that turn away from each other, flakes; 120 things |
+| RACE | 20 | a road that bends, bent line by line, near clouds in front, cars and trees in six sizes, sorted by distance; 108 things |
+| CROWD | 20 | figures that run, jump and push each other on floors on both picture chips, plants in front, water in waves; 188 things |
+| BATTLE | 20 | a maze, one ray for each column of 8 points, walls of stones, robots and sparks, the inside of a machine in front; 43 things |
 
 Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
@@ -30,8 +41,8 @@ It is only for the SuperGrafx and doesn't run on a TurboGrafx-16 / PC Engine.
 | Name | Meaning |
 |---|---|
 | 42.2 SECONDS = 100 % | How long the run took in the console's own time. A slow emulator doesn't change this number, but your watch then shows more. **Speed in per cent = 4220 / your measured seconds.** |
-| FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be 30, 30, 30 and 20. Less means that the emulated console itself couldn't keep up. |
-| CHECK | A number made from everything that moves and from every ray of the maze. **Version 1 has to show `B4CC842D`**, and "as it should be". Another number means that the emulator calculated something differently. |
+| FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be 30, 20, 20 and 20. Less means that the emulated console itself couldn't keep up. |
+| CHECK | A number made from everything that moves and from every ray of the maze. **Version 2 has to show `818BE556`**, and "as it should be". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 

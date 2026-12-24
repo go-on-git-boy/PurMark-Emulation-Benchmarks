@@ -1,10 +1,13 @@
-; bank 1: RACE: a road with bends, two cars on it that stay behind and pull aside
+; bank 1: RACE: a road with bends, four cars on it that stay behind and pull aside.
+; The road takes three of the five movable things of the chip, so two cars are shown in one picture and two in the next
 	.include "com.inc"
 	.zeropage
 	.org own
-dl:	.res 2			; how far away, low and high part
-dh:	.res 2
-lane:	.res 2			; 0 left, 1 middle, 2 right
+dl:	.res 4			; how far away, low and high part
+dh:	.res 4
+lane:	.res 4			; 0 left, 1 middle, 2 right
+sd:	.res 2			; the same of the two that are shown now
+slane:	.res 2
 cy:	.res 2			; the row on the screen
 cx:	.res 2
 cz:	.res 2			; size
@@ -39,6 +42,11 @@ main:	lda #0
 	sta dh+1
 	lda #2
 	sta lane+1
+	sta lane+2
+	lda #160
+	sta dh+2
+	lda #40
+	sta dh+3
 frame:	jsr top
 	jsr sim
 	jsr light
@@ -218,11 +226,23 @@ dash:	.byte 0
 	.res 15
 	.byte 2
 csize:	.byte $15,$15,$10,$10
-speed:	.byte $60,$90
+speed:	.byte $60,$90,$78,$A8
 ; where the cars are on the screen
-sim:	ldx #1
-@1:	ldy #0			; the first row that is as far as the car
+sim:	lda step
+	and #1
+	asl
+	tax
 	lda dh,x
+	sta sd
+	lda dh+1,x
+	sta sd+1
+	lda lane,x
+	sta slane
+	lda lane+1,x
+	sta slane+1
+	ldx #1
+@1:	ldy #0			; the first row that is as far as the car
+	lda sd,x
 @2:	cmp roadz,y
 	bcc @3
 	beq @3
@@ -250,7 +270,7 @@ sim:	ldx #1
 	ldy t2
 	lda (t0),y
 	sta t2
-	lda lane,x
+	lda slane,x
 	beq @5
 	cmp #1
 	beq @6
@@ -276,7 +296,7 @@ move:	lda pos
 	clc
 	adc #3
 	sta pos
-	ldx #1
+	ldx #3
 @1:	lda dl,x
 	sec
 	sbc speed,x
@@ -301,20 +321,11 @@ move:	lda pos
 	jsr lanes
 @3:	dex
 	bpl @1
-	lda dh			; never two in one place
-	sec
-	sbc dh+1
-	clc
-	adc #14
-	cmp #28
-	bcs @4
-	lda lane
-	cmp lane+1
-	bne @4
-	tay
-	lda other,y
-	sta lane+1
-@4:	lda step
+	ldx #0			; never two of a pair in one place
+	jsr apart
+	ldx #2
+	jsr apart
+	lda step
 	and #15
 	bne @6
 	lda bend
@@ -334,14 +345,31 @@ move:	lda pos
 	adc want
 	sta want
 @6:	lda step
-	and #1
+	and #3
 	tax
 	lda dh,x
 	jsr sum
+	lda step
+	and #1
+	tax
 	lda cx,x
 	jsr sum
 	lda bend
 	jmp sum
+apart:	lda dh,x
+	sec
+	sbc dh+1,x
+	clc
+	adc #14
+	cmp #28
+	bcs @4
+	lda lane,x
+	cmp lane+1,x
+	bne @4
+	tay
+	lda other,y
+	sta lane+1,x
+@4:	rts
 lanes:	jsr rnd
 	and #3
 	tay

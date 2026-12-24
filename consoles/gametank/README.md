@@ -1,4 +1,4 @@
-# GameTank Benchmark, version 1
+# GameTank Benchmark, version 2
 
 **[Download GameTank Benchmark.gtr](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/gametank/GameTank%20Benchmark.gtr)** (32 KB, for the GameTank)
 
@@ -11,14 +11,27 @@ time, so it can't know how long a run really took. At full speed it is 42 second
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is much heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+The number after "at" is how many new pictures the game makes a second.
+
+| Scene | Version 1 | Version 2 |
+|---|---|---|
+| FLIGHT | 16 saucers at 30 | 48 saucers at 30 |
+| RACE | 8 cars and 8 trees at 20 | 16 cars and 16 trees at 30 |
+| CROWD | 40 figures at 20 | 80 figures at 30 |
+| BATTLE | 64 columns of wall and 6 robots at 12 | 128 columns with twice as fine stones and 12 robots at 10 |
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
 | FLIGHT | 30 | a ground of stripes that comes nearer, saucers and ships |
-| RACE | 20 | a road that bends, bent line by line, cars, striped land |
-| CROWD | 20 | figures that run, jump and push each other on several floors |
-| BATTLE | 12 | a maze with walls of stones, one ray for each strip of the picture, scaled by the copying chip |
+| RACE | 30 | a road that bends, bent line by line, cars, striped land |
+| CROWD | 30 | figures that run, jump and push each other on several floors |
+| BATTLE | 10 | a maze with walls of stones, one ray for each strip of the picture, scaled by the copying chip |
 
 Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed. The pictures a second are what the
 old console can do. They don't mean that the emulator is slow.
@@ -29,7 +42,7 @@ The first 3 seconds are black while the game draws its walls.
 
 - **Speed in per cent = 4200 / your measured seconds.**
 - **FPS, LOWEST:** Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above (the lowest are rounded). Less means that the emulated console itself couldn't keep up.
-- **Check number:** made from everything that moves. **Version 1 has to show `01959EE3`**, and "as it should be". Another number means that the emulator
+- **Check number:** made from everything that moves. **Version 2 has to show `78A6F6DD`**, and "as it should be". Another number means that the emulator
   calculated something differently.
 
 The scenes stay the same within a version. **Compare only results of the same version.**
@@ -44,11 +57,13 @@ It has not been run on a handheld or on a real console yet. Nobody has listened 
 
 ## Build
 
-`bash source/build.sh "GameTank Benchmark.gtr"` on Ubuntu 24.04 with cc65 (2.19) and python3. This gives exactly the file above.
+`LLVM_MOS=/path/to/llvm-mos bash source/build.sh "GameTank Benchmark.gtr"` on Ubuntu 24.04 with python3. `LLVM_MOS` has to be the folder of the llvm-mos compiler, from a release
+of the llvm-mos SDK (used: clang 24.0.0git, commit a40207a). With another version of the compiler the file can come out a little different.
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
 The pictures, letters, tune and program were all made for this game. No start program or logo of the console's maker is in it, and the game isn't made or approved by the makers of the GameTank.
 
-One part by others is linked into it: small helpers from the library of the cc65 compiler ([zlib license](cc65-LICENSE.txt)).
+One part by others is linked into it: small helpers of the llvm-mos compiler, under the
+[Apache License 2.0 with LLVM Exceptions](https://llvm.org/LICENSE.txt).

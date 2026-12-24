@@ -46,7 +46,7 @@ F=[list(map(int,x.split(","))) for x in re.findall(r"^\{([\d,]+)\}",subprocess.r
 F=[r for r in F if len(r)==12]; assert len(F)==64
 def glyph(c): return [F[ord(c)-32][2+y]>>x&1 for y in range(8) for x in range(8)]
 SCENES=("FLIGHT","RACE","CROWD","BATTLE")
-# ---- pictures behind, 256 points wide and the same at both sides. Numbers are places in the list of colours: 1 to 4 are the land (they change with the stripes), 14 black, 15 white
+# ---- pictures behind, 256 points wide (or w, if more) and the same at both sides. Numbers are places in the list of colours: 1 to 4 are the land (they change with the stripes), 14 black, 15 white
 COL=[ # sky,..: place: colour, and the land's other four
  ({0:"3058c0",1:"50a040",2:"388030",3:"307028",4:"70b858",5:"80b070",6:"5080e0",7:"80b0f0",8:"b8d8ff",9:"607098",10:"8898b8",11:"4a5880",12:"ffffff",14:"000000",15:"ffffff"},("40882f","2c6c28","265c22","5ca048")),
  ({0:"f09060",1:"60a840",2:"e03030",3:"f0f0f0",4:"606068",5:"98a070",6:"f8b070",7:"ffd890",8:"fff0c0",9:"904868",10:"b06070",11:"703858",12:"585860",14:"000000",15:"ffffff"},("4c9034","f0f0f0","585860","585860")),
@@ -54,11 +54,12 @@ COL=[ # sky,..: place: colour, and the land's other four
  ({0:"202840",1:"30281c",2:"44382a",3:"584a38",4:"6c5c46",5:"a04030",6:"782c22",7:"d06048",8:"3a7048",9:"285034",10:"60a070",11:"4060a0",12:"6888c8",13:"2c4474",14:"000000",15:"ffffff"},None)]
 def lines_of(LAND,LH,H):
     ZN=40; return [ZN*(LH+2)/(l+2) for l in range(LH)]
-def backs(W,H,LAND,LH,B,floors,wide,w=256):
-    R=random.Random(5); out=[]
+def backs(W,H,LAND,LH,B,floors,wide,w=256,rich=0,few=0):
+    """rich: how much detail is drawn on top, 0 to 1 (as many different squares as the console has room for); few: the land has colours 1 to 5 only"""
+    R=random.Random(5); out=[]; N=max(256,w)
     def whole(im):
-        o=Image.new('P',(256,H))
-        for x in range(0,256,w): o.paste(im,(x,0))
+        o=Image.new('P',(N,H))
+        for x in range(0,N,w): o.paste(im,(x,0))
         return o
     def img(): im=Image.new("P",(w,H)); return im,ImageDraw.Draw(im)
     def ring(d,x,y,rx,ry,c):
@@ -73,17 +74,24 @@ def backs(W,H,LAND,LH,B,floors,wide,w=256):
     for i in range(9*w//256): x=R.randrange(w); y=R.randrange(6,LAND*3//5); s=4+y//10; [ring(d,x+k*s,y+abs(k)*s//3,s,s*2//3,12 if k<1 else 8) for k in (-2,2,-1,1,0)]
     hills(d,LAND,H//14,9,3); hills(d,LAND,H//24,11,4,(2,3,7)); d.rectangle((0,LAND,w,H),fill=1); d.rectangle((0,LAND,w,LAND+far-1),fill=5)
     for i in range(150*w//256): l=int(far+(LH-far)*(i/(150*w//256))**1.3); s=1+l*W/LH/22; ring(d,R.randrange(w),LAND+l+s*.3,s*R.uniform(.7,2),s*.45,R.choice((2,2,3,4)))
+    Q=random.Random(11)
+    for i in range(int(420*rich*w/256)): # tufts and stones, small far away
+        l=int(far+(LH-far-1)*Q.random()**.8); s=1+l*W/LH/50; x=Q.randrange(w); d.polygon([(x-s,LAND+l+s*.6),(x,LAND+l-s),(x+s,LAND+l+s*.6)],fill=Q.choice((3,4,2,4)))
     out.append(whole(im))
     # RACE
     im,d=img()
     for y,c in ((0,0),(LAND//2,6),(LAND*3//4,7)): d.rectangle((0,y,w,H),fill=c)
     ring(d,w*3//4-2,LAND*2//3,H//12,H//12,8); hills(d,LAND,H//11,10,8); hills(d,LAND,H//20,9,9,(3,4,7)); hills(d,LAND,H//40,11,2,(5,8,11)); d.rectangle((0,LAND,w,H),fill=1); d.rectangle((0,LAND,w,LAND+far-1),fill=5)
+    Q=random.Random(12)
+    for i in range(int(7*rich*w/256)): x=Q.randrange(w); y=Q.randrange(6,LAND//2); s=3+y//9; [ring(d,x+k*s,y+abs(k)*s//4,s,s//2,8 if k<1 else 7) for k in (-2,2,-1,1,0)]
+    for i in range(int(160*rich*w/256)): # bushes and flowers beside the road
+        l=int(far+(LH-far-1)*Q.random()**.8); s=1+l*W/LH/36; x=Q.randrange(w); ring(d,x,LAND+l,s*Q.uniform(.8,1.8),s*.5,5); i%4==0 and im.putpixel((x,LAND+l),1 if few else 7)
     im=whole(im)
     for l in range(LH):
         h=wide(l); m=W/2; y=LAND+l; k=h/7
-        for x in range(256):
-            u=abs((x+.5-m+128)%256-128)
-            if u<h: im.putpixel((x,y),3 if l>=far and u<h/28 else 4)
+        for x in range(N):
+            u=abs((x+.5-m+N/2)%N-N/2)
+            if u<h: im.putpixel((x,y),3 if l>=far and u<h/28 else 12 if rich and not few and l>=far and ((h*.42<u<h*.5) or (x*7+y*13+x*y)%int(31/rich)==0) else 4)
             elif u<h+k and l>=far: im.putpixel((x,y),2)
     out.append(im)
     # CROWD
@@ -94,6 +102,10 @@ def backs(W,H,LAND,LH,B,floors,wide,w=256):
     for i in range(26*w//256): x=i*10+R.randrange(5); h=R.randrange(14,30); d.polygon([(x-7,B[1]+2),(x,B[1]-h//2),(x+7,B[1]+2)],fill=7) if 8<x<w-8 else 0
     for x in range(0,w,16):
         for y in range(B[1],B[2],16): d.ellipse((x+(y//16%2)*8-3,y+3,x+(y//16%2)*8+5,y+9),fill=8)
+    Q=random.Random(13)
+    for i in range(int(130*rich*w/256)): # leaves and berries between the floors
+        x=Q.randrange(w); y=Q.randrange(B[1]+3,B[2]-4); s=Q.choice((1,2,2,3)); d.polygon([(x-s,y),(x,y-s*2),(x+s,y),(x,y+s)],fill=Q.choice((8,9,8))); i%5==0 and im.putpixel((x,y),12)
+    for i in range(int(24*rich*w/256)): x=Q.randrange(6,w-6); y=B[0]+Q.randrange(4,max(5,B[1]-B[0]-10)); d.line((x-2,y+2,x,y,x+2,y+2),fill=6)
     for f in floors:
         d.rectangle((0,f+1,w,f+8),fill=10); d.rectangle((0,f+1,w,f+3),fill=9)
         for x in range(0,w,8): im.putpixel((x+f%5,f+4),9); d.rectangle((x+2+x//8%3,f+6,x+4+x//8%3,f+7),fill=11)
@@ -108,7 +120,7 @@ def walltiles():
     for kind in range(3):
         for side in range(2):
             hi,mid,lo=((7,5,6),(10,8,9),(12,11,13))[kind]; a,b=(hi,mid) if side==0 else (mid,lo)
-            full=[[lo if side==0 and (y==7 or x==(0 if q else 4)) else (14 if y==7 or x==(0 if q else 4) else a if y==0 else b) for y in range(8) for x in range(8)] for q in range(2)]
+            full=[[lo if side==0 and (y==7 or x==(0 if q else 4)) else (14 if y==7 or x==(0 if q else 4) else a if y==0 or (x*5+y*11+x*y+q*3)%13==0 else lo if (x*3+y*7+x*y+q)%17==0 else b) for y in range(8) for x in range(8)] for q in range(2)]
             T+=full
             T+=[[(full[0][y*8+x] if y>=8-n else 0) for y in range(8) for x in range(8)] for n in range(1,8)]
             T+=[[(full[0][y*8+x] if y<n else 1) for y in range(8) for x in range(8)] for n in range(1,8)]

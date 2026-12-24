@@ -1,6 +1,6 @@
-# PocketStation Benchmark, version 1
+# PocketStation Benchmark, version 2
 
-**[Download PocketStation Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/pocketstation/PocketStation%20Benchmark.zip)** (12 KB, for the PocketStation, the PlayStation's memory card with a display)
+**[Download PocketStation Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/pocketstation/PocketStation%20Benchmark.zip)** (13 KB, for the PocketStation, the PlayStation's memory card with a display)
 
 1. Unpack it and copy `PocketStation Benchmark.mcr` to your PocketStation games. It is a memory card with only this game on it.
 2. The emulators ask for the console's BIOS under the name `pocketstation.bin` in their system folder. **Our `pocketstation.bin` can take its place for this game.** It is a small
@@ -15,22 +15,30 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+- All scenes make 32 pictures a second, before 16.
+- Trees, cars and saucers are seen twice as far away, in more sizes.
+- FLIGHT: 16 trees (before: 8), 4 saucers (2). RACE: 5 cars (2), 16 trees (8). CROWD: 10 figures (5). BATTLE: 4 robots (2), rays reach half as far again.
+
 ## The scenes
 
 | Scene | What it loads |
 |---|---|
-| FLIGHT | land with stripes that come nearer, hills, clouds, trees, a ship and others |
-| RACE | a road that bends, cars and trees, sorted by distance |
-| CROWD | figures that run, jump and push each other |
-| BATTLE | a maze, one ray for each column, walls in two shades, robots |
+| FLIGHT | land with stripes that come nearer, two rows of hills, clouds, 16 trees, a ship and 4 saucers |
+| RACE | a road that bends, 5 cars and 16 trees, sorted by distance |
+| CROWD | 10 figures that run, jump and push each other |
+| BATTLE | a maze, one ray for each column, walls in two shades, 4 robots |
 
-The display has only 32 by 32 points, black or light. All scenes show 16 pictures a second. Each scene lasts 10.5 seconds at full speed.
+The display has only 32 by 32 points, black or light. All scenes show 32 pictures a second. Each scene lasts 10.5 seconds at full speed.
 
 ## The result page
 
 - **Speed in per cent = 4200 / your measured seconds.**
-- **The four numbers above:** the fewest pictures a second in each scene, in the console's own time, **not the speed of the emulator**. They should all be 16.
-- **The long number:** made from everything that moves and from every ray of the maze. **Version 1 has to show `01926525`**, and RIGHT below it. Another number means that
+- **The four numbers above:** the fewest pictures a second in each scene, in the console's own time, **not the speed of the emulator**. They should all be 32.
+- **The long number:** made from everything that moves and from every ray of the maze. **Version 2 has to show `11A880AC`**, and RIGHT below it. Another number means that
   the emulator calculated something differently.
 
 The scenes stay the same within a version. **Compare only results of the same version**, and with the same settings of the emulator.

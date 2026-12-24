@@ -13,6 +13,7 @@ def enc(op,a,pc,ev,long):
     r=lambda x:R[x.lower()]
     if op in IMP: return [IMP[op]]
     if op in ONE: return [ONE[op]|r(a[0])]
+    if op in SHF and r(a[0])>3: raise Err('only r0 to r3: '+op)
     if op in SHF: return [SHF[op]|r(a[0])|(4 if len(a)>1 and ev(a[1])==2 else 0)]
     if op in RR: return [RR[op]|r(a[0])<<3|r(a[1])]
     if op=="tstr": return [0x80|r(a[0])*9]

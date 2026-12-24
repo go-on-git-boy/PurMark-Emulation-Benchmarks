@@ -33,8 +33,8 @@ class Back:
             if any(n<=p for p in P): continue
             if c: q=max(c,key=lambda p:len(p&n)); q|=n
             else: P.append(set(n))
-        while S.get("greys") and len(P)>NP//(2 if s.alt else 1): # still too many: leave out the list used least, its squares take the nearest colours
-            P.sort(key=lambda p:sum(1 for t in s.all if set(t)-{0}<=p)); P.pop(0)
+        while (S.get("greys") or S.get("fewer")) and len(P)>NP//(2 if s.alt else 1): # still too many: leave out the list used least, its squares take the nearest colours
+            P.sort(key=lambda p:(999 if {14,15}<=p else 0)+sum(1 for t in s.all if set(t)-{0}<=p)); P.pop(0)
         assert len(P)<=NP//(2 if s.alt else 1),(len(P),"lists of colours")
         s.P=[sorted(p) for p in P]
     def fit(s,t): # not more colours in a square than a list has
@@ -44,7 +44,9 @@ class Back:
         return tuple(t)
     def put(s,t): # returns (number, list, flips)
         t=s.fit(t); u=set(t)-{0}
-        if S.get("greys") and not any(u<=set(q) for q in s.P):
+        if S.get("fewer") and not any(u<=set(q) for q in s.P): # no list holds all its colours: the nearest ones of the best list
+            D=lambda a,b:sum((x-y)**2 for x,y in zip(s.cols[a],s.cols[b])); f=lambda q,c:min([0]+list(q),key=lambda k:D(k,c)); q=min(s.P,key=lambda q:sum(D(f(q,c),c) for c in t)); t=tuple(f(q,c) for c in t); u=set(t)-{0}
+        elif S.get("greys") and not any(u<=set(q) for q in s.P):
             L=lum; f=lambda q,c:min([0]+list(q),key=lambda k:abs(L(s.cols[k])-L(s.cols[c]))); q=min(s.P,key=lambda q:sum(abs(L(s.cols[f(q,c)])-L(s.cols[c])) for c in t)); t=tuple(f(q,c) for c in t); u=set(t)-{0}
         if NC>=16: p=0; k=t
         else: p=min((i for i,q in enumerate(s.P) if u<=set(q)),key=lambda i:len(s.P[i])); k=tuple(s.P[p].index(c)+1 if c else 0 for c in t)
@@ -58,7 +60,16 @@ def cut(im): w,h=im.size; px=list(dots(im)); return [[px[(y+j)*w+x+i] for j in r
 def stat_tiles(name): # nothing, black, the letters of the name, a bar of 0 to 8 points
     return [[0]*64,[14]*64]+[[15 if v else 14 for v in glyph(c)] for c in name.ljust(6)]+[[14 if y in (0,7) else 15 if x<n or y in (1,6) else 14 for y in range(8) for x in range(8)] for n in range(9)]
 Bs=S["bands"]; wide=lambda l:2+l*W*.42/LH
-floors=S["floors"]; PICT,FARL=backs(W,H,LAND,LH,Bs,floors,wide,S.get('period',256))
+floors=S["floors"]; 
+def room(rich): # how many different squares these pictures have at the most
+    P,F=backs(W,H,LAND,LH,Bs,floors,wide,S.get('period',256),rich,S['sprpal']=='shared'); most=[]
+    for im in P:
+        px=im.load(); most.append(len({min(q) if FLIP else q[0] for q in ((t,tuple(v for r in range(8) for v in t[r*8:r*8+8][::-1]),tuple(v for r in range(7,-1,-1) for v in t[r*8:r*8+8]),t[::-1]) for t in (tuple(px[x+i,y+j] for j in range(8) for i in range(8)) for y in range(0,H-7,8) for x in range(0,256,8)))}))
+    return P,F,most
+for RICH in (1,.8,.6,.45,.3,.2,.1,0): # as much detail as there is room for, scene by scene
+    P_,FARL,M_=room(RICH); PICT=globals().get("PICT") or [None]*3
+    for k in range(3):
+        if PICT[k] is None and (RICH==0 or k not in S.get("plain",()) and (S.get("own") or M_[k]<=min(S["maxbg"],S.get("detail",9999))-18-(170 if S.get("frontafter") else 0))): PICT[k]=P_[k]; print("detail",SCENES[k],RICH)
 OB=objects(); objo=[]; objl=[]; n_id=0; MIR=[]
 def spal(scene_objs,maxc): # one list of colours for all things of a scene
     px=[]
@@ -95,11 +106,11 @@ def encode_scene(n):
     # things in front
     tiles=[]; idx={}; classes=[]; first=n_id; obs=OB[n]; land_other=pals[1] if (NC>=16 and n<2) else pals[0]
     if SPN=="shared": sp=spal(obs,10 if n<2 else 15); offs=6 if n<2 else 1; sprpals=[land_other[:offs]+sp]
-    elif SC>=16 and SPN!="class": sp=spal(obs,15); offs=1; sprpals=[[(0,0,0)]+sp]
+    elif SPN!="class" and (SC>=16 or SPN=="one"): sp=spal(obs,SC-1); offs=1; sprpals=[[(0,0,0)]+sp]
     else: sprpals=[]
     for ci,(nm,L) in enumerate(obs):
         define(nm,n_id)
-        if SC<16 or SPN=="class": sp=sorted(spal([(nm,L)],SC-1),key=lum); offs=1; sprpals.append([(0,0,0)]+([(84,)*3,(140,)*3,(196,)*3] if S.get("levels") else sp)); pl=len(sprpals)-1
+        if SPN!="one" and (SC<16 or SPN=="class"): sp=sorted(spal([(nm,L)],SC-1),key=lum); offs=1; sprpals.append([(0,0,0)]+([(84,)*3,(140,)*3,(196,)*3] if S.get("levels") else sp)); pl=len(sprpals)-1
         else: pl=0
         for im in L:
             w,h=im.size; px=[0 if p[3]<128 else offs+near(p[:3],sp) for p in dots(im)]
@@ -140,29 +151,32 @@ if S.get("front"): # a second picture chip: something in front of all, 0 lets th
         else:
             c=["000000","586070","303848","90a0b0","40ff80"]; B_=H-9
             for sx in (0,1):
-                q=lambda x:255-x if sx else x
+                q=lambda x:(159 if W==160 else 255)-x if sx else x
                 d.polygon([(q(0),0),(q(46),0),(q(12),30),(q(12),B_-44),(q(60),B_),(q(0),B_)],fill=1); d.polygon([(q(0),0),(q(38),0),(q(7),28),(q(7),B_-42),(q(50),B_),(q(0),B_)],fill=2)
                 d.line([(q(46),0),(q(12),30),(q(12),B_-44),(q(60),B_)],fill=3)
-                d.line([(q(116),104),(q(108),104),(q(108),112)],fill=4)
-                d.line([(q(116),128),(q(108),128),(q(108),120)],fill=4)
+                X,Y=(68,60) if W==160 else (116,104)
+                d.line([(q(X),Y),(q(X-8),Y),(q(X-8),Y+8)],fill=4)
+                d.line([(q(X),Y+24),(q(X-8),Y+24),(q(X-8),Y+16)],fill=4)
         T_=[tuple([0]*64)]; M_=[]
         for t in cut(im):
-            t=tuple(t)
+            t=tuple(min(v,NC-1) for v in t)
             if t not in T_: T_.append(t)
             M_.append(T_.index(t))
         base=BGN[n] if S.get("frontafter") else 0; print("front",n,len(T_)); define(f"FRONTAT{n}",base); assert base+len(T_)<=512; data(f"BGX{n}",b"".join(EN["tile"](t) for t in T_)); data(f"MAPX{n}",b"".join(EN["entb"](EN["ent"](t+base,0,S.get("frontpal",15))) for t in M_)); data(f"PALX{n}",EN["pal"]([rgb(k) for k in c]))
 if objo: arr("objl","u8",objl,""); arr("objo","u16",objo,"")
 if MIR: arr("objm","u16",MIR,"")
 # ---- the pages with letters: letters whole, lower and upper half for lines between two rows, large letters
-if not S.get('own'):
+if not S.get('own') or S.get('pages'):
     CO=S.get("pagecol",3); FT=[glyph(chr(32+i)) for i in range(64)]; P=[[v*CO for v in f] for f in FT]+[[0]*32+[v*CO for v in f[:32]] for f in FT]+[[v*CO for v in f[32:]]+[0]*32 for f in FT]
     define("LARGE_T",192); lines=S["title"]; LT=[]
     for l in lines:
         for c in l:
             if c!=" " and c not in LT: LT.append(c)
     for c in LT: f=glyph(c); g=[f[y//2*8+x//2]*(1 if y<7 else 2) for y in range(16) for x in range(16)]; P+=[[g[(y+j)*16+x+i] for j in range(8) for i in range(8)] for y in (0,8) for x in (0,8)]
-    define("BIG_TITLE"," ".join(f"{{ static const u8 t[]={{{','.join(str(255 if c==' ' else LT.index(c)+1) for c in l)},0}}; big({(20-2*len(l))//2},{y},t); }}" for l,y in zip(lines,(0,2) if "BENCHMARK" not in lines else (1,3)))+("" if "BENCHMARK" in lines else ' text(6,3,"BENCHMARK");'))
+    define("BIG_TITLE"," ".join(f"{{ static const u8 t[]={{{','.join(str(255 if c==' ' else LT.index(c)+1) for c in l)},0}}; big({(20-2*len(l))//2},{y},t); }}" for l,y in zip(lines,(0,2) if "BENCHMARK" not in lines else (1,3)))+("" if "BENCHMARK" in lines else f' text({(20-len(S.get("subtitle","BENCHMARK"))+1)//2},3,"{S.get("subtitle","BENCHMARK")}");'))
     print("page",len(P)); data("PAGE",b"".join(EN["tile"](p) for p in P)); data("PALP",EN["pal"]([rgb("101830"),rgb("ffc040"),rgb("ff7040"),rgb("ffffff")]+[(0,0,0)]*(NC-4))); define("SYSNAME",'"'+S["name"]+'"')
+if S.get('squares'): q=[i*i//4 for i in range(512)]; arr('squares','u8',[v&255 for v in q]+[v>>8 for v in q],'')
+if S.get('table'): q=[i*i//4 for i in range(512)]; define('SQUARES','{'+','.join(str(v) for v in [v&255 for v in q]+[v>>8 for v in q])+'}')
 # ---- numbers
 u=lambda v:int(v)&255
 define("SYSNAME",'"'+S["name"]+'"') if S.get("own") else 0

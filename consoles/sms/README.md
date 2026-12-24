@@ -1,4 +1,4 @@
-# Master System Benchmark, version 1
+# Master System Benchmark, version 2
 
 **[Download Master System Benchmark.sms](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/sms/Master%20System%20Benchmark.sms)** (128 KB, for the Sega Master System / Mark III)
 
@@ -9,14 +9,25 @@ the real time, so the game can't know how long a run really took. At full speed 
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+- FLIGHT: ships and saucers 23 (before: 10), flakes 41 (before: 18).
+- RACE: cars 12 (before: 6), trees 36 (before: 18).
+- CROWD: figures 36 (before: 18), crystals 12 (before: 6).
+- BATTLE: robots 22 (before: 12), sparks 22 (before: 12); robots are seen twice as far away.
+- To move all that the console needs more time: FLIGHT 20 pictures a second (before: 30), CROWD 20 pictures a second (before: 30).
+- The pictures have more detail (land, road, plants, clouds, stones), as much as the console's picture memory holds.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 30 | land with stripes that come nearer, every second line of it is moved by itself and picks one of two pictures, a ship, others that turn away from each other, flakes |
-| RACE | 15 | a road that bends, bent line by line in the same way, cars and trees in six sizes, sorted by distance |
-| CROWD | 30 | figures that run, jump and push each other on floors, parts of the picture move at different speeds, water in waves |
-| BATTLE | 6 | a maze, one ray for each column of 8 points, walls of stones, robots and sparks |
+| FLIGHT | 20 | land with stripes that come nearer, every second line of it is moved by itself and picks one of two pictures, a ship, others that turn away from each other, flakes; 64 things |
+| RACE | 15 | a road that bends, bent line by line in the same way, cars and trees in six sizes, sorted by distance; 48 things |
+| CROWD | 20 | figures that run, jump and push each other on floors, parts of the picture move at different speeds, water in waves; 48 things |
+| BATTLE | 6 | a maze, one ray for each column of 8 points, walls of stones, robots and sparks; 44 things |
 
 Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
@@ -28,8 +39,8 @@ It is made for consoles with 60 pictures a second. At 50 (Europe) everything run
 | Name | Meaning |
 |---|---|
 | 42.2 SECONDS = 100 % | How long the run took in the console's own time. A slow emulator doesn't change this number, but your watch then shows more. **Speed in per cent = 4220 / your measured seconds.** |
-| FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be 30, 15, 30 and 6. Less means that the emulated console itself couldn't keep up. |
-| CHECK | A number made from everything that moves and from every ray of the maze. **Version 1 has to show `61B94188`**, and "as it should be". Another number means that the emulator calculated something differently. |
+| FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be 20, 15, 20 and 6. Less means that the emulated console itself couldn't keep up. |
+| CHECK | A number made from everything that moves and from every ray of the maze. **Version 2 has to show `83309A0F`**, and "as it should be". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 

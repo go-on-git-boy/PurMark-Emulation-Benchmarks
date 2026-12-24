@@ -16,6 +16,8 @@ lend:	.space 1
 px_:	.space 2
 pb_:	.space 2
 base:	.space 1
+m1:	.space 1
+m2:	.space 1
 	.section .noinit,"aw",@nobits
 	.global xl,bb,nxt
 l_from:	.space 2
@@ -70,6 +72,39 @@ _start:	sei
 	stz 0x1403
 	lda 0x200+VDC+0
 	jmp main
+	.global mul8a
+; u16 mul8a(u8 a,u8 b) : a product is the difference of two quarter squares. a, x; answer in a, x
+mul8a:	stx mos8(m1)
+	sta mos8(m2)
+	sec
+	sbc mos8(m1)
+	bcs 1f
+	eor #0xff
+	inc
+1:	tay			; the difference
+	clc
+	lda mos8(m2)
+	adc mos8(m1)
+	tax
+	bcs 2f
+	lda squares,x
+	sec
+	sbc squares,y
+	pha
+	lda squares+512,x
+	sbc squares+512,y
+	tax
+	pla
+	rts
+2:	lda squares+256,x
+	sec
+	sbc squares,y
+	pha
+	lda squares+768,x
+	sbc squares+512,y
+	tax
+	pla
+	rts
 	.global window
 window:	tam #4
 	inc

@@ -1,195 +1,193 @@
-; the chips of the GameTank: start, picture interrupt, sound processor, blitter, and the loops that must be fast
-	.setcpu "65C02"
-	.exportzp _ticks,_pend,_dma,_bank,_beat,_bx,_by,_bw,_bh,_bc,_rq,_mx,_rbend,_rdep,_rside,_dx,_dy,_rx,_ry,_src,_dst
-	.export _wb,_fill,_spr,_quad,_flip,_land,_landgen,_road,_ray,_walls,_row32,_bars,_rh,_rt,_mid,_sound,_quiet,__STARTUP__:absolute=1
-	.import _main,_maze,_itx,_ity,_itw,_ith,_landz,_lands,_landsh,_roadz,_roadw,_roade,_wpage,_wx,_wyy,_tunel,_tuneh,_bassl,_bassh
-	.import __ACP_LOAD__,__ACP_SIZE__,__DATA_LOAD__
-	.importzp sp
-	.export _snd_rst
-BANK=$2005
-DMA=$2007
-VX=$4000
-VY=$4001
-GX=$4002
-GY=$4003
-WD=$4004
-HT=$4005
-GO=$4006
-COL=$4007
-SND=$3000
-	.segment "ZEROPAGE"
-_ticks:	.res 2
-_pend:	.res 1
-_dma:	.res 1
-_bank:	.res 1
-_beat:	.res 1
-busy:	.res 1
-_bx:	.res 1
-_by:	.res 1
-_bw:	.res 1
-_bh:	.res 1
-_bc:	.res 1
-_rq:	.res 1
-_mx:	.res 1
-_rbend:	.res 2
-_rdep:	.res 1
-_rside:	.res 1
-_dx:	.res 2
-_dy:	.res 2
-_rx:	.res 2
-_ry:	.res 2
-_src:	.res 2
-_dst:	.res 2
-xd:	.res 2
-xx:	.res 2
-t0:	.res 1
-t1:	.res 1
-t2:	.res 1
-	.segment "BSS"
-_rh:	.res 64
-_rt:	.res 64
-_mid:	.res 60
-	.segment "CODE"
+;  the chips of the GameTank: start, picture interrupt, sound processor, blitter, and the loops that must be fast
+	.globl ticks,pend,dma,bank,beat,bx,by,bw,bh,bc,rq,mx,rbend,rdep,rside,ru,dx,dy,rx,ry,src,dst
+	.globl wb,fill,spr,quad,flip,land,landgen,road,ray,walls,row32,bars,rh,rt,mid,sound,quiet
+	.globl snd_rst
+BANK=0x2005
+DMA=0x2007
+VX=0x4000
+VY=0x4001
+GX=0x4002
+GY=0x4003
+WD=0x4004
+HT=0x4005
+GO=0x4006
+COL=0x4007
+SND=0x3000
+	.section .zp.bss,"aw",@nobits
+ticks:	.zero 2
+pend:	.zero 1
+dma:	.zero 1
+bank:	.zero 1
+beat:	.zero 1
+busy:	.zero 1
+bx:	.zero 1
+by:	.zero 1
+bw:	.zero 1
+bh:	.zero 1
+bc:	.zero 1
+rq:	.zero 1
+mx:	.zero 1
+rbend:	.zero 2
+rdep:	.zero 1
+rside:	.zero 1
+ru:	.zero 1
+cell:	.zero 1
+dx:	.zero 2
+dy:	.zero 2
+rx:	.zero 2
+ry:	.zero 2
+src:	.zero 2
+dst:	.zero 2
+xd:	.zero 2
+xx:	.zero 2
+t0:	.zero 1
+t1:	.zero 1
+t2:	.zero 1
+	.section .bss,"aw",@nobits
+rh:	.zero 128
+rt:	.zero 128
+mid:	.zero 60
+	.section .text,"ax",@progbits
 start:	sei
 	cld
-	ldx #$FF
+	ldx #0xFF
 	txs
-	stz $2006		; sound processor stands still
+	stz 0x2006		;  sound processor stands still
 	stz BANK
 	inx
 	txa
-:	sta 0,x
+.La60:	sta 0,x
 	inx
-	bne :-
-	ldy #2			; memory from 0200 to 1FFF
+	bne .La60
+	ldy #2			;  memory from 0200 to 1FFF
 	sty 1
-@1:	sta (0),y
+.L31_1:	sta (0),y
 	iny
-	bne @1
+	bne .L31_1
 	inc 1
 	ldx 1
-	cpx #$20
-	bne @1
+	cpx #0x20
+	bne .L31_1
 	stz 0
 	stz 1
-	stz $200
-	stz $201
-	stz sp
-	lda #$20
-	sta sp+1
-	lda #$38
-	sta _bank		; the sides cut off
+	stz 0x200
+	stz 0x201
+	stz __rc0
+	lda #0x20
+	sta __rc0+1
+	lda #0x38
+	sta bank		;  the sides cut off
 	sta BANK
 	lda #1|4|16|64
-	sta _dma
+	sta dma
 	sta DMA
 	stz GO
 	cli
-	jsr _main
-:	bra :-
-; the picture has ended
+	jsr main
+.La88:	bra .La88
+;  the picture has ended
 nmi:	pha
-	inc _ticks
-	bne :+
-	inc _ticks+1
-:	lda _pend
-	beq @1
-	stz _pend
-	lda _dma		; show the new picture, draw into the other
+	inc ticks
+	bne .La94
+	inc ticks+1
+.La94:	lda pend
+	beq .L32_1
+	stz pend
+	lda dma		;  show the new picture, draw into the other
 	eor #2
-	sta _dma
+	sta dma
 	sta DMA
-	lda _bank
+	lda bank
 	eor #8
-	sta _bank
+	sta bank
 	sta BANK
-@1:	lda _beat
-	beq @9
+.L32_1:	lda beat
+	beq .L32_9
 	phx
 	jsr music
 	plx
-@9:	pla
+.L32_9:	pla
 	rti
-irq:	stz GO			; the blitter is ready
+irq:	stz GO			;  the blitter is ready
 	stz busy
 	rti
-music:	lda _ticks
+music:	lda ticks
 	and #7
-	bne @1
-	lda _ticks
+	bne .L34_1
+	lda ticks
 	lsr
 	lsr
 	lsr
 	and #31
 	tax
-	lda _tunel,x
+	lda tunel,x
 	sta SND+f0
-	lda _tuneh,x
+	lda tuneh,x
 	sta SND+f0+1
 	lda #40
 	sta SND+v0
 	txa
 	lsr
-	bcs @2
+	bcs .L34_2
 	lsr
 	tax
-	lda _bassl,x
+	lda bassl,x
 	sta SND+f1
-	lda _bassh,x
+	lda bassh,x
 	sta SND+f1+1
 	lda #44
 	sta SND+v1
 	rts
-@2:	lda #24
+.L34_2:	lda #24
 	sta SND+v2
 	rts
-@1:	lda SND+v0
-	beq :+
+.L34_1:	lda SND+v0
+	beq .La149
 	dec SND+v0
 	dec SND+v0
-:	lda SND+v1
-	beq :+
+.La149:	lda SND+v1
+	beq .La153
 	dec SND+v1
 	dec SND+v1
-:	lda SND+v2
-	beq :+
+.La153:	lda SND+v2
+	beq .La158
 	sec
 	sbc #6
 	sta SND+v2
-:	rts
-_quiet:	stz _beat
+.La158:	rts
+quiet:	stz beat
 	stz SND+v0
 	stz SND+v1
 	stz SND+v2
 	rts
-; the sound processor gets its program and starts
-_sound:	stz $2006
+;  the sound processor gets its program and starts
+sound:	stz 0x2006
 	ldx #0
-:	lda __ACP_LOAD__,x
-	sta SND+$200,x
+.La167:	lda __ACP_LOAD__,x
+	sta SND+0x200,x
 	inx
-	bne :-
-:	stz SND,x
+	bne .La167
+.La171:	stz SND,x
 	inx
-	bne :-
+	bne .La171
 	lda #<acstart
-	sta SND+$FFC
+	sta SND+0xFFC
 	lda #>acstart
-	sta SND+$FFD
+	sta SND+0xFFD
 	lda #<acirq
-	sta SND+$FFE
+	sta SND+0xFFE
 	lda #>acirq
-	sta SND+$FFF
+	sta SND+0xFFF
 	lda #<acnmi
-	sta SND+$FFA
+	sta SND+0xFFA
 	lda #>acnmi
-	sta SND+$FFB
-_snd_rst:
-	stz $2000
-	lda #$FF
-	sta $2006
+	sta SND+0xFFB
+snd_rst:
+	stz 0x2000
+	lda #0xFF
+	sta 0x2006
 	rts
-	.segment "ACP"
+	.section .acp,"ax",@progbits
 f0=0
 f1=2
 p0=4
@@ -201,13 +199,13 @@ ns=12
 ac=14
 acstart:
 	sei
-	ldx #$FF
+	ldx #0xFF
 	txs
 	lda #1
 	sta ns
 	cli
-:	wai
-	bra :-
+.La208:	wai
+	bra .La208
 acnmi:	rti
 acirq:	clc
 	lda p0
@@ -225,120 +223,126 @@ acirq:	clc
 	sta p1+1
 	lda #128
 	bit p0+1
-	bmi :+
+	bmi .La231
 	sec
 	sbc v0
-	bra @1
-:	clc
+	bra .L40_1
+.La231:	clc
 	adc v0
-@1:	bit p1+1
-	bmi :+
+.L40_1:	bit p1+1
+	bmi .La238
 	sec
 	sbc v1
-	bra @2
-:	clc
+	bra .L40_2
+.La238:	clc
 	adc v1
-@2:	sta ac
+.L40_2:	sta ac
 	lsr ns+1
 	ror ns
-	bcc @3
+	bcc .L40_3
 	lda ns+1
-	eor #$B4
+	eor #0xB4
 	sta ns+1
 	lda ac
 	clc
 	adc v2
-	sta $8000
+	sta 0x8000
 	rti
-@3:	lda ac
-	sta $8000
+.L40_3:	lda ac
+	sta 0x8000
 	rti
-	.segment "CODE"
-_wb:
-:	lda busy
-	bne :-
+	.section .text,"ax",@progbits
+wb:
+.La257:	lda busy
+	bne .La257
 	rts
-.macro ready
-	lda busy
-	bne *-2
-.endmacro
-.macro go
+;  a rectangle of one colour: bx by bw bh, bc is the colour turned over
+fill:
+.Lr10:	lda busy
+	bne .Lr10
+	lda dma
+	ora #8
+	sta DMA
+	lda bx
+	sta VX
+	lda by
+	sta VY
+	lda bw
+	sta WD
+	lda bh
+	sta HT
+	lda bc
+	sta COL
 	lda #1
 	sta busy
 	sta GO
-.endmacro
-; a rectangle of one colour: bx by bw bh, bc is the colour turned over
-_fill:	ready
-	lda _dma
-	ora #8
-	sta DMA
-	lda _bx
-	sta VX
-	lda _by
-	sta VY
-	lda _bw
-	sta WD
-	lda _bh
-	sta HT
-	lda _bc
-	sta COL
-	go
 	rts
-; the full width of 128 is more than one rectangle can be
-_bars:	ready
-	lda _dma
+;  the full width of 128 is more than one rectangle can be
+bars:
+.Lr12:	lda busy
+	bne .Lr12
+	lda dma
 	ora #8
 	sta DMA
 	stz VX
-	lda _by
+	lda by
 	sta VY
 	lda #127
 	sta WD
-	lda _bh
+	lda bh
 	sta HT
-	lda _bc
+	lda bc
 	sta COL
-	go
-	ready
+	lda #1
+	sta busy
+	sta GO
+.Lr14:	lda busy
+	bne .Lr14
 	lda #127
 	sta VX
-	lda _by
+	lda by
 	sta VY
 	lda #1
 	sta WD
-	lda _bh
+	lda bh
 	sta HT
-	go
+	lda #1
+	sta busy
+	sta GO
 	rts
-; picture a of sprite page 0 at bx, by
-_spr:	tax
-	ready
-	lda _dma
+;  picture a of sprite page 0 at bx, by
+spr:	tax
+.Lr17:	lda busy
+	bne .Lr17
+	lda dma
 	sta DMA
-	lda _bank
+	lda bank
 	sta BANK
-	lda _bx
+	lda bx
 	sta VX
-	lda _by
+	lda by
 	sta VY
-	lda _itx,x
+	lda itx,x
 	sta GX
-	lda _ity,x
+	lda ity,x
 	sta GY
-	lda _itw,x
+	lda itw,x
 	sta WD
-	lda _ith,x
+	lda ith,x
 	sta HT
-	go
+	lda #1
+	sta busy
+	sta GO
 	rts
-; opens quarter a of the sprite page that is in bank for the processor
-_quad:	tax
-	ready
-	lda _bank
+;  opens quarter a of the sprite page that is in bank for the processor
+quad:	tax
+.Lr20:	lda busy
+	bne .Lr20
+	lda bank
 	sta BANK
-	lda _dma
+	lda dma
 	sta DMA
-	lda #$F0
+	lda #0xF0
 	sta VX
 	sta VY
 	txa
@@ -353,40 +357,48 @@ _quad:	tax
 	lda #1
 	sta WD
 	sta HT
-	go
-	ready
-	lda _dma
+	lda #1
+	sta busy
+	sta GO
+.Lr22:	lda busy
+	bne .Lr22
+	lda dma
 	and #255-1
 	sta DMA
 	rts
-_flip:	ready
+flip:
+.Lr23:	lda busy
+	bne .Lr23
 	lda #1
-	sta _pend
-:	lda _pend
-	bne :-
+	sta pend
+.La375:	lda pend
+	bne .La375
 	rts
-; the land: 58 lines from 70, each from one of two pictures on sprite page 1
-_land:	ready
-	lda _dma
+;  the land: 58 lines from 70, each from one of two pictures on sprite page 1
+land:
+.Lr24:	lda busy
+	bne .Lr24
+	lda dma
 	ora #128
 	sta DMA
-	lda _bank
+	lda bank
 	ora #1
 	sta BANK
 	ldx #57
-@1:	lda _landz,x
+.L47_1:	lda landz,x
 	clc
-	adc _rq
+	adc rq
 	and #16
 	asl
 	asl
 	asl
-	sta t0			; 128: the second picture
+	sta t0			;  128: the second picture
 	txa
 	clc
 	adc t0
 	tay
-	ready
+.Lr25:	lda busy
+	bne .Lr25
 	stz VX
 	stz GX
 	sty GY
@@ -400,7 +412,8 @@ _land:	ready
 	sta HT
 	sta busy
 	sta GO
-	ready
+.Lr26:	lda busy
+	bne .Lr26
 	lda #127
 	sta VX
 	sta GX
@@ -409,23 +422,24 @@ _land:	ready
 	sta busy
 	sta GO
 	dex
-	bpl @1
-	ready
-	lda _bank
+	bpl .L47_1
+.Lr27:	lda busy
+	bne .Lr27
+	lda bank
 	sta BANK
 	rts
-; one line of the land, a: number, colours in bc and bc+1 (rq), to dst
-_landgen:
+;  one line of the land, a: number, colours in bc and bc+1 (rq), to dst
+landgen:
 	tax
-	lda _lands,x
+	lda lands,x
 	sta t0
-	lda _landsh,x
+	lda landsh,x
 	sta t1
-	; right half counts up from the middle, left half is its mirror with the other colour
+	;  right half counts up from the middle, left half is its mirror with the other colour
 	stz xd
 	stz xd+1
 	ldx #0
-@1:	clc
+.L48_1:	clc
 	lda xd
 	adc t0
 	sta xd
@@ -433,42 +447,42 @@ _landgen:
 	adc t1
 	sta xd+1
 	lsr
-	bcs @2
-	lda _bc
-	ldy _rq
-	bra @3
-@2:	lda _rq
-	ldy _bc
-@3:	sty t2
+	bcs .L48_2
+	lda bc
+	ldy rq
+	bra .L48_3
+.L48_2:	lda rq
+	ldy bc
+.L48_3:	sty t2
 	pha
 	txa
 	ora #64
 	tay
 	pla
-	sta (_dst),y
+	sta (dst),y
 	txa
 	eor #63
 	tay
 	lda t2
-	sta (_dst),y
+	sta (dst),y
 	inx
 	cpx #64
-	bne @1
+	bne .L48_1
 	rts
-_row32:	ldy #31
-:	lda (_src),y
-	sta (_dst),y
+row32:	ldy #31
+.La474:	lda (src),y
+	sta (dst),y
 	dey
-	bpl :-
+	bpl .La474
 	rts
-; the road: 60 lines from 68, from below: grass, edge, road, middle
-_road:	stz xd
+;  the road: 60 lines from 68, from below: grass, edge, road, middle
+road:	stz xd
 	stz xd+1
 	stz xx
 	lda #63
 	sta xx+1
 	ldx #59
-@1:	ldy #0
+.L50_1:	ldy #0
 	clc
 	lda xx
 	adc xd
@@ -476,216 +490,249 @@ _road:	stz xd
 	lda xx+1
 	adc xd+1
 	sta xx+1
-	sta _mid,x
+	sta mid,x
 	clc
 	lda xd
-	adc _rbend
+	adc rbend
 	sta xd
 	lda xd+1
-	adc _rbend+1
+	adc rbend+1
 	sta xd+1
-	lda _roadz,x
+	lda roadz,x
 	clc
-	adc _rq
+	adc rq
 	sta t0
 	and #16
-	beq :+
+	beq .La509
 	ldy #1
-:	ready
-	lda _dma
+.La509:
+.Lr29:	lda busy
+	bne .Lr29
+	lda dma
 	ora #8
 	sta DMA
 	stz VX
 	txa
 	clc
 	adc #68
-	sta _by
+	sta by
 	sta VY
 	lda #127
 	sta WD
 	lda #1
 	sta HT
-	lda grass,y
+	lda grassc,y
 	sta COL
-	go
-	lda _roade,x		; edge: road and its width on both sides
+	lda #1
+	sta busy
+	sta GO
+	lda roade,x		;  edge: road and its width on both sides
 	clc
-	adc _roadw,x
+	adc roadw,x
 	sta t1
 	asl
 	sta t2
-	lda _mid,x
+	lda mid,x
 	sec
 	sbc t1
-	ready
-	lda _mid,x
+.Lr31:	lda busy
+	bne .Lr31
+	lda mid,x
 	sec
 	sbc t1
 	sta VX
-	lda _by
+	lda by
 	sta VY
 	lda t2
 	cmp #127
-	bcc :+
+	bcc .La551
 	lda #127
-:	sta WD
+.La551:	sta WD
 	lda t0
 	and #8
 	lsr
 	lsr
 	lsr
 	tay
-	lda edge,y
+	lda edgec,y
 	sta COL
-	go
-	lda _mid,x
+	lda #1
+	sta busy
+	sta GO
+	lda mid,x
 	sec
-	sbc _roadw,x
+	sbc roadw,x
 	sta t1
-	lda _roadw,x
+	lda roadw,x
 	asl
 	sta t2
-	ready
+.Lr33:	lda busy
+	bne .Lr33
 	lda t1
 	sta VX
-	lda _by
+	lda by
 	sta VY
 	lda t2
 	sta WD
-	lda road,y
+	lda roadc,y
 	sta COL
-	go
+	lda #1
+	sta busy
+	sta GO
 	cpy #0
-	beq @5
-	lda _roade,x
+	beq .L50_5
+	lda roade,x
 	lsr
 	sta t1
-	lda _mid,x
+	lda mid,x
 	sec
 	sbc t1
 	sta t1
-	ready
+.Lr35:	lda busy
+	bne .Lr35
 	lda t1
 	sta VX
-	lda _by
+	lda by
 	sta VY
-	lda _roade,x
+	lda roade,x
 	sta WD
-	lda #<~$07
+	lda #<~0x07
 	sta COL
-	go
-@5:	ready
+	lda #1
+	sta busy
+	sta GO
+.L50_5:
+.Lr37:	lda busy
+	bne .Lr37
 	lda #127
 	sta VX
-	lda _by
+	lda by
 	sta VY
 	lda #1
 	sta WD
 	lda t0
 	and #16
-	beq :+
+	beq .La618
 	lda #1
-:	tay
-	lda grass,y
+.La618:	tay
+	lda grassc,y
 	sta COL
-	go
+	lda #1
+	sta busy
+	sta GO
 	dex
-	bmi :+
-	jmp @1
-:	rts
-grass:	.byte <~$FB,<~$FA
-edge:	.byte <~$07,<~$5B
-road:	.byte <~$02,<~$03
-; a ray: steps of an eighth of a field until a wall
-_ray:	stz _rdep
-	stz _rside
-@1:	inc _rdep
+	bmi .La627
+	jmp .L50_1
+.La627:	rts
+grassc:	.byte <~0xFB,<~0xFA
+edgec:	.byte <~0x07,<~0x5B
+roadc:	.byte <~0x02,<~0x03
+;  a ray: steps of an eighth of a field until a wall. rx: 256 is a field; ry: 16 times that, so that its field stands in the high half.
+;  rdep: steps, rside: 1 for a side that looks along y, 2 for the other stone, ru: where on the wall, 0 to 31
+ray:	lda ry+1
+	and #0xF0
+	sta cell
+	ldx #0
+1:	inx
 	clc
-	lda _rx
-	adc _dx
-	sta _rx
-	lda _rx+1
-	adc _dx+1
-	sta _rx+1
-	lda _ry+1
-	asl
-	asl
-	asl
-	asl
-	ora _rx+1
+	lda rx
+	adc dx
+	sta rx
+	lda rx+1
+	adc dx+1
+	sta rx+1
+	ora cell
 	tay
-	lda _maze,y
-	bne @2
+	lda maze,y
+	bne 3f
 	clc
-	lda _ry
-	adc _dy
-	sta _ry
-	lda _ry+1
-	adc _dy+1
-	sta _ry+1
-	asl
-	asl
-	asl
-	asl
-	ora _rx+1
+	lda ry
+	adc dy
+	sta ry
+	lda ry+1
+	adc dy+1
+	sta ry+1
+	and #0xF0
+	sta cell
+	ora rx+1
 	tay
-	lda _maze,y
-	beq @1
-	inc _rside
-@2:	cmp #1
-	beq @3
-	inc _rside
-	inc _rside
-@3:	rts
-; 64 columns of wall, two points wide: rh half the height, rt the sort (two high bits) and the place on the stones (0 to 15)
-_walls:	ldx #63
-@1:	lda _rt,x
+	lda maze,y
+	beq 1b
+	ldy #1
+	cmp #1
+	beq 2f
+	ldy #3
+2:	sty rside
+	stx rdep
+	lda rx
 	lsr
+	lsr
+	lsr
+	sta ru
+	rts
+3:	ldy #0
+	cmp #1
+	beq 4f
+	ldy #2
+4:	sty rside
+	stx rdep
+	lda ry
+	asl
+	lda ry+1
+	rol
+	and #31
+	sta ru
+	rts
+;  128 columns of wall: rh half the height, rt the sort (times 32) and the place on the stones (0 to 31)
+walls:	ldx #127
+.L55_1:	lda rt,x
 	lsr
 	lsr
 	lsr
 	lsr
 	lsr
 	tay
-	lda _rh,x
+	lda rh,x
 	clc
 	adc sort48,y
 	dec
 	tay
-	ready
-	lda _dma
+.Lr42:	lda busy
+	bne .Lr42
+	lda dma
 	ora #128
 	sta DMA
-	lda _bank
-	ora _wpage,y
+	lda bank
+	ora wpage,y
 	sta BANK
-	lda _rt,x
-	and #15
-	asl
+	lda rt,x
+	and #31
 	clc
-	adc _wx,y
+	adc wx,y
 	sta GX
-	lda _wyy,y
+	lda wyy,y
 	sta GY
-	txa
-	asl
-	sta VX
+	stx VX
 	lda #66
 	sec
-	sbc _rh,x
+	sbc rh,x
 	sta VY
-	lda #2
+	lda #1
 	sta WD
-	lda _rh,x
+	lda rh,x
 	asl
 	sta HT
-	go
+	lda #1
+	sta busy
+	sta GO
 	dex
-	bpl @1
-	ready
-	lda _bank
+	bpl .L55_1
+.Lr44:	lda busy
+	bne .Lr44
+	lda bank
 	sta BANK
 	rts
 sort48:	.byte 0,48,96,144
-	.segment "VEC"
-	.word nmi,start,irq
+	.section .vec,"a",@progbits
+	.short nmi,start,irq
+

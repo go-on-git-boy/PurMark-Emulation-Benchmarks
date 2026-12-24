@@ -4,10 +4,10 @@ from asm import assemble
 import lc86k
 from common import *
 from logic import LOGIC,ROWS,RAY
-CHECK=int(sys.argv[2],16) if len(sys.argv)>2 else 0xAE1EB751; ONLY=int(sys.argv[3]) if len(sys.argv)>3 else 9
-W,H,HZ=48,32,12; HZT=30; PACE=eval(os.environ.get("PACE","[4,5,4,7]")); STEPS=[315//p for p in PACE]
+CHECK=int(sys.argv[2],16) if len(sys.argv)>2 else 0x8A415911; ONLY=int(sys.argv[3]) if len(sys.argv)>3 else 9
+W,H,HZ=48,32,12; HZT=30; PACE=eval(os.environ.get("PACE","[4,5,4,9]")); STEPS=[315//p for p in PACE]
 HILL=6; T=tables(W,H,HZ,0,fov=64); m=Mini(lc86k.Cpu()); G=H-HZ; BW=6; NR=12
-PN=dict(ship="sship",ufo0="ufo0",ufo1="ufo1",tree0="tree0",tree1="tree1",cloud="scloud",shot="shot",dot="dot",boom="boom0",me="sme",car0="car0",car1="car1",man0="sman0",man1="sman1",fan="sfan",rob0="rob0",rob1="rob1")
+PN=dict(ship="sship",ufo0="ufo0",ufo1="ufo1",tree0="tree0",tree1="tree1",treed="treed",card="card",cloud="scloud",shot="shot",dot="dot",boom="boom0",me="sme",car0="car0",car1="car1",man0="sman0",man1="sman1",fan="sfan",rob0="rob0",rob1="rob1")
 bits=lambda r: sum(1<<(7-i) for i,v in enumerate(r) if v)
 pics=[]
 for n in PN.values(): # eight places each, for every line what stays (two bytes) and what is set
@@ -26,16 +26,16 @@ def say(s):
     if s not in S: S[s]=len(TX); TX.extend(LETTERS.index(c) for c in s)
     return f"{len(s)},{S[s]}"
 for n in NAMES: say(n)
-TITLE=f"text(1,1,{say('VMU')}); text(0,9,{say('BENCHMARK 1')}); text(0,17,{say('42 SECONDS')}); text(0,25,{say('NO BUTTONS')})"
+TITLE=f"text(1,1,{say('VMU')}); text(0,9,{say('BENCHMARK 2')}); text(0,17,{say('42 SECONDS')}); text(0,25,{say('NO BUTTONS')})"
 RES=f"text(0,1,{say('FPS')}); two(lowest[0]); hexa(2,1,num); two(lowest[1]); hexa(4,1,num); two(lowest[2]); hexa(2,9,num); two(lowest[3]); hexa(4,9,num)\n"
-RES+=f"    text(0,17,{say('CHK')}); hexa(2,17,c0); hexa(3,17,c1); hexa(4,17,c2); hexa(5,17,c3)\n    if c0==E0 and c1==E1 and c2==E2 and c3==E3: text(0,25,{say('RIGHT')})\n    else: text(0,25,{say('WRONG')})\n    text(4,25,{say('V 1')})"
-NM=6
-C=dict(ALL=H,W=W,H=H,HZ=HZ,HILL=HILL,LOGW=5,WAVE=32,LOGB=3,BW=BW,BAR=0,NAMED=8,CX=W//2+32,GROUND=G,NT=8,GAP=8,NU=3,UY=6,REACH=27,SHY=32+29,FOOT=1,NC=3,NM=NM,NF=2,NB=2,NR=NR,DEEP=40,MID=16,WALK=1,PAUSE=4*HZT,ONLY=ONLY,LEFTM=4,RIGHTM=44,TOPM=9,LOWM=31,NEAR=6,NOISE=24,HZT=HZT,**{"P_"+n:i for i,n in enumerate(PN)},**{f"E{i}":CHECK>>(24-8*i)&255 for i in range(4)})
+RES+=f"    text(0,17,{say('CHK')}); hexa(2,17,c0); hexa(3,17,c1); hexa(4,17,c2); hexa(5,17,c3)\n    if c0==E0 and c1==E1 and c2==E2 and c3==E3: text(0,25,{say('RIGHT')})\n    else: text(0,25,{say('WRONG')})\n    text(4,25,{say('V 2')})"
+NT,NU,NC,NM,NF,NB=knob('NT',16),knob('NU',4),knob('NC',6),knob('NM',9),3,4
+C=dict(ALL=H,W=W,H=H,HZ=HZ,HILL=HILL,LOGW=5,WAVE=32,LOGB=3,BW=BW,BAR=0,NAMED=8,CX=W//2+32,GROUND=G,NT=NT,GAP=64//NT,NU=NU,UY=6,REACH=27,SHY=32+29,FOOT=1,NC=NC,NM=NM,NF=NF,NB=NB,NR=NR,DEEP=knob('DEEP',60),MID=16,WALK=1,PAUSE=4*HZT,ONLY=ONLY,LEFTM=4,RIGHTM=44,TOPM=9,LOWM=31,NEAR=6,NOISE=24,HZT=HZT,**{"P_"+n:i for i,n in enumerate(PN)},**{f"E{i}":CHECK>>(24-8*i)&255 for i in range(4)})
 i=lambda n:C["P_"+n]
-tab.update(UFO=[i("ufo0"),i("ufo0"),i("ufo1"),i("ufo1")],TREE=[i("tree0"),i("tree0"),i("tree0"),i("tree1")],CAR=[i("car0"),i("car0"),i("car0"),i("car1")],ROBOT=[i("rob1"),i("rob0"),i("rob0"),i("rob0")],
-    CLX=[30,60,85],CLY=[4,7,5],UX=[b8(-30),20,b8(-5)],GAPS=[8*k for k in range(8)],SHOT=[round(14*(1-k/16)) for k in range(16)],PACE=PACE,STEPS=STEPS,BARN=[s//10 for s in STEPS],TUNEV=[p*6//5 for p in PACE],FANX=[5,75],FANY=[14,29],TEXT=TX,PARTP=[0,6,12,18])
+tab.update(UFO=near8(i("ufo0"),i("ufo0"),i("ufo1")),TREE=near8(i("tree0"),i("tree0"),i("tree1"),i("treed")),CAR=near8(i("car0"),i("car0"),i("car1"),i("card")),ROBOT=[i("rob1"),i("rob0"),i("rob0"),i("rob0")],
+    CLX=[30,60,85],CLY=[4,7,5],UX=[b8(v) for v in(-30,20,-5,35,-18,8)][:NU],CARZ=[5+56*k//NC for k in range(NC)],GAPS=[64//NT*k for k in range(NT)],SHOT=[round(14*(1-k/16)) for k in range(16)],PACE=PACE,STEPS=STEPS,BARN=[s//10 for s in STEPS],TUNEV=[p*6//5 for p in PACE],FANX=[5,75,40],FANY=[14,29,22],TEXT=TX,PARTP=[0,6,12,18])
 tab["HOPS"]=[v//2 for v in tab["HOPS"]]
-arrays=dict(tx=8,uz=3,boom=3,cz=3,lane=3,mx=NM,my=NM,mvx=NM,mvy=NM,hop=NM,mid=G,hh=NR,how=NR,seen=2,at_c=2,rob=2,hit=2,hx_=2,lowest=4)
+arrays=dict(tx=NT,uz=NU,boom=NU,cz=NC,lane=NC,mx=NM,my=NM,mvx=NM,mvy=NM,hop=NM,mid=G,hh=NR,how=NR,seen=NB,at_c=NB,rob=NB,hit=NB,hx_=NB,lowest=4)
 ext=dict(spr_=["x","y","p"],tone_=["v"])
 names=set(C)|set(tab)|set(FN)
 m.consts(**C); m.c.extern={**ext,**{k+"_":[] for k in "clear ready flip start quiet halt".split()}}
@@ -246,7 +246,7 @@ half: mov #$80,2
 """
 A=A.replace("COPY","\n    ".join(["ld VTRBF\n    st @r2\n    inc 2"]*12))
 A=A.replace("    be #24,@c\n@c: bn PSW,7,@n","    be #24,@c\n@c: bn PSW,7,@n")
-head=list(b"BENCHMARK       ")+list(b"VMU BENCHMARK VERSION 1".ljust(32))+list(b"BENCHMARK".ljust(16,b"\0"))+[1,0]+[10,0]+[0,0]+[0,0]+[0]*4+[0]*20
+head=list(b"BENCHMARK       ")+list(b"VMU BENCHMARK VERSION 2".ljust(32))+list(b"BENCHMARK".ljust(16,b"\0"))+[1,0]+[10,0]+[0,0]+[0,0]+[0]*4+[0]*20
 pal=[0xF,0xF0]+[0xFF,0xFF]+[0,0]*14; ship=cell("ship",16); icon=[0]*512
 for y in range(16):
     for x in range(16):
@@ -255,7 +255,8 @@ for y in range(16):
 A=A.replace("HEAD","    db "+",".join(map(str,(head+pal+icon))))
 data="".join(f"{k}: db "+",".join(map(str,v))+"\n" for k,v in m.tab.items())+"PER: db "+",".join(str(max(0,p)) for p in per)+"\n    align 256\nPICS: db "+",".join(map(str,pics))+"\n"
 addr=0x10; V=""
-for n,l in scal+[(k+"_",l) for k,l in arrays.items()]: V+=f"{n} = {addr}\n"; addr+=l
+assert G<=2*NR; V+=f"mid_ = {addr+sum(l for _,l in scal)}\n" # the road and the rays are never needed in the same scene: one place for both
+for n,l in scal+[(k+"_",l) for k,l in [("hh",NR),("how",NR)]+[q for q in arrays.items() if q[0] not in("hh","how","mid")]]: V+=f"{n} = {addr}\n"; addr+=l
 print("memory used to",hex(addr)); assert addr<=0x100
 out,sy=assemble(V+A+m.text()+data,lc86k.enc,syms=lc86k.SFR); n=max(out)+1
 size=(n+511)//512*512; assert size<=0x10000

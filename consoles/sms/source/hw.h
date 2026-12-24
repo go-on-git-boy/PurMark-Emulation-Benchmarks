@@ -115,7 +115,7 @@ static void obj_(u8 id,u8 flip) __sdcccall(1) __naked { (void)id; (void)flip; __
 	ret
 	__endasm; }
 #define obj(id,x,y,f) (ox=(x),oy=(y),obj_(id,f))
-void fill_(u8 n,u8 x) { n>>=1; do { *lp++=x; *lp++=0xFD; } while (--n); }
+void fill_(u8 n,u8 x) { if (lp==lines[back]) { lp[0]=x; lp+=n; return; } /* above the first interrupt of the lines one value holds */ n>>=1; do { *lp++=x; *lp++=0xFD; } while (--n); }
 static void map_(u8 bank,u16 at,u16 n,u16 base,u8 row) { const u8* p=(const u8*)(0x8000+at); BANKREG=bank+2; row+=CY; while (n) { DI; addr(base+((u16)row<<6)+CX*2); otir16(p,64-CX*2); if (CX) { addr(base+((u16)row<<6)); otir16(p+64-CX*2,CX*2); } EI; p+=64; row++; n-=64; } }
 #define load(...) load_(__VA_ARGS__)
 #define map(...) map_(__VA_ARGS__)
@@ -168,36 +168,34 @@ static void wall_line(void) __naked { __asm
 	__endasm; }
 static void draw_walls_(void) { u8 r,k; for (r=0;r<H/8-1;r++) { u16 a=(nt?0x3000:0x3800)+((u16)(r+CY)<<6)+CX*2; if (r<(H/8-1)/2) { k=(H/8-1)/2-1-r; w_bg=WALLBASE; w_add=WALLBASE+WALL_T+1; } else { k=r-(H/8-1)/2; w_bg=WALLBASE+FLOOR_T+((k+1)>>2); w_add=WALLBASE+WALL_T+8; } w_t=k<<3; w_full=WALLBASE+WALL_T+(r&1); DI; addr(a); wall_line(); EI; } }
 #define draw_walls draw_walls_
+/* a*b = the quarter of the square of a+b less that of a-b; the table lies at a fixed place, low bytes and then high bytes (gen.py) */
+static const __at(0x7800) u8 squares_[1024]=SQUARES;
 static u16 mul8(u8 a,u8 b) __sdcccall(1) __naked { (void)a; (void)b; __asm
-	ld c,l
-	ld b,#0
-	ld l,b
-	ld h,a
-	add hl,hl
+	ld c,a
+	sub l
 	jr nc,1$
-	add hl,bc
-1$:	add hl,hl
+	neg
+1$:	ld b,a
+	ld a,c
+	add a,l
+	ld l,a
+	ld h,#0x78
 	jr nc,2$
-	add hl,bc
-2$:	add hl,hl
-	jr nc,3$
-	add hl,bc
-3$:	add hl,hl
-	jr nc,4$
-	add hl,bc
-4$:	add hl,hl
-	jr nc,5$
-	add hl,bc
-5$:	add hl,hl
-	jr nc,6$
-	add hl,bc
-6$:	add hl,hl
-	jr nc,7$
-	add hl,bc
-7$:	add hl,hl
-	jr nc,8$
-	add hl,bc
-8$:	ex de,hl
+	inc h
+2$:	ld e,(hl)
+	inc h
+	inc h
+	ld d,(hl)
+	ld l,b
+	ld h,#0x78
+	ld a,e
+	sub (hl)
+	ld e,a
+	inc h
+	inc h
+	ld a,d
+	sbc a,(hl)
+	ld d,a
 	ret
 	__endasm; }
 #define mul8 mul8

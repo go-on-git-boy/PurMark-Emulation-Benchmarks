@@ -122,7 +122,7 @@ def go(d):
 def battle_start():
     seed(4); yaw=0; turn=0
     for g in down(NR+1):
-        ph[g]=1+(g<<1)+g; qh[g]=1; pl[g]=128; ql[g]=128; way[g]=g&3; h[g]=0
+        ph[g]=1+g; qh[g]=1+(g&3); pl[g]=128; ql[g]=128; way[g]=g&3; h[g]=0
 def battle_step():
     if turn!=0: turn-=1; yaw=(yaw+1)&31
     else:

@@ -9,9 +9,9 @@ import sm8521,art
 art.SCENES=("FLIGHT","RACE","CROWD","BATTLE")
 from common import *
 from logic import LOGIC
-CHECK=int(sys.argv[3],16) if len(sys.argv)>3 else 0x4D6B3324; ONLY=int(sys.argv[4]) if len(sys.argv)>4 else 9
-W,H,HZ=100,80,30; SEE=73; G=H-HZ; NR=50; HZT=150; PACE=eval(os.environ.get("PACE","[5,5,5,6]")); LONG=[1575//p for p in PACE] # places of 2 points; the clock runs 150 times a second
-T=tables(W,H,HZ,0,fov=64); T.pop("land"); near=7.0; K=(G-1)*near; dist=lambda z: near+(63-z)*.9
+CHECK=int(sys.argv[3],16) if len(sys.argv)>3 else 0xA37D305C; ONLY=int(sys.argv[4]) if len(sys.argv)>4 else 9
+W,H,HZ=100,80,30; SEE=73; G=H-HZ; NR=50; HZT=150; PACE=eval(os.environ.get("PACE","[5,5,5,7]")); LONG=[1575//p for p in PACE] # places of 2 points; the clock runs 150 times a second
+T=tables(W,H,HZ,0,fov=64); T.pop("land"); near=7.0; K=(G-1)*near; dist=lambda z: near+(63-z)*VIEW
 # ---------------------------------------------------------------- pictures: 0 light to 3 dark, in squares of 256x256
 banks=[]
 def bank(): banks.append(np.zeros((256,256),int)); return len(banks)-1 # [x][y]: the console keeps columns
@@ -109,7 +109,7 @@ for i in range(8): add(f"ufo{i}",art.ufo() if i&1 else art.foe(),max(8,four(S8[i
 for i in range(8): add(f"tree{i}",art.tree(),S8[i])
 for i in range(8): add(f"car{i}",art.car(),max(8,four(S8[i]*.66)))
 add("me",art.car(),60); T["TALL"]=[36]+[max(1,min(36,round(880/n))) for n in range(1,256)]
-RS=[four(4*T["TALL"][4*(4*i+2)]*.72) for i in range(11)]; seen={}
+RS=[four(4*T["TALL"][4*(4*i+2)]*.72) for i in range(16)]; seen={}
 for i,n in enumerate(RS):
     if n not in seen: add(f"rob{i}",art.robot(),n); seen[n]=i
 for k in range(4): add(f"man{k}",art.critter(k),20)
@@ -143,9 +143,9 @@ a=grey(a); L0=banks[B_LAND][:,0:100].T; a[100:160]=L0[20:80]; a[44:100][np.arang
 def paste(a,name,X,Y):
     b,o,l,w,h=PIC[name]; q=banks[b][l:l+w*4,o:o+h*2].T; r=a[Y:Y+h*2,X:X+w*4]; q=q[:r.shape[0],:r.shape[1]]; r[q>0]=q[q>0]
 paste(a,"cloud",8,46); paste(a,"cloud",128,38); paste(a,f"tree{6}",6,78); paste(a,"tree5",164,84); paste(a,"ship2",72,52); paste(a,"car6",112,104); paste(a,"man1",56,120); paste(a,"man3",34,128); paste(a,"rob4" if "rob4" in PIC else "rob3",146,116)
-a[2:34,:200]=3; a[3,:200]=0; a[32,:200]=0; word(a,36,5,"GAME.COM",0,2); word(a,28,22,"CORE BENCHMARK 1.0",0); a[144:160,:200]=3; word(a,8,148,"42 SECONDS NO BUTTONS",0)
+a[2:34,:200]=3; a[3,:200]=0; a[32,:200]=0; word(a,36,5,"GAME.COM",0,2); word(a,28,22,"CORE BENCHMARK 2.0",0); a[144:160,:200]=3; word(a,8,148,"42 SECONDS NO BUTTONS",0)
 banks[B_PAGE][:,:160]=a.T
-B_END=bank(); a=np.zeros((160,256),int); a[:]=(yy:=np.mgrid[0:160,0:256][0])*0; a[:18]=3; word(a,8,5,"RESULT",0); word(a,96,5,"VERSION 1.0",0); a[20,:]=2; a[142:160]=3; word(a,8,147,"42 SECONDS IS RIGHT",0)
+B_END=bank(); a=np.zeros((160,256),int); a[:]=(yy:=np.mgrid[0:160,0:256][0])*0; a[:18]=3; word(a,8,5,"RESULT",0); word(a,96,5,"VERSION 2.0",0); a[20,:]=2; a[142:160]=3; word(a,8,147,"42 SECONDS IS RIGHT",0)
 banks[B_END][:,:160]=a.T
 if "PICS" in os.environ: # to look at
     n=len(banks); o=np.zeros((256*((n+5)//6),256*6),"uint8")
@@ -163,13 +163,13 @@ def say(s):
 RES=f"cover({dm(B_END)}); text(1,26,{say('SLOWEST SECOND')})\n"
 for k,n in enumerate(art.SCENES): RES+=f"    text(1,{40+14*k},{say(n)}); two(lowest[{k}]); hexa(9,{40+14*k},num); text(12,{40+14*k},{say('PICTURES')})\n"
 RES+=f"    text(1,104,{say('CHECK')}); hexa(9,104,c0); hexa(11,104,c1); hexa(13,104,c2); hexa(15,104,c3)\n    if c0==E0 and c1==E1 and c2==E2 and c3==E3: text(1,122,{say('AS IT SHOULD BE')})\n    else: text(1,122,{say('NOT AS IT SHOULD BE')})"
-NM=24
-C=dict(ALL=H,W=W,H=H,HZ=HZ,CX=W//2+32,GROUND=G,NT=16,GAP=4,NU=4,UY=4,REACH=70,SHY=32+68,FOOT=9,NC=4,NM=NM,NF=6,NB=2,NR=NR,DEEP=40,MID=MID,ONLY=ONLY,LEFTM=6,RIGHTM=94,TOPM=12,LOWM=71,NEAR=7,NOISE=24,HZT=HZT,
+NT,NU,NC,NM,NB,DEEP=knob('NT',32),knob('NU',8),knob('NC',8),knob('NM',32),4,knob('DEEP',60)
+C=dict(ALL=H,W=W,H=H,HZ=HZ,CX=W//2+32,GROUND=G,NT=NT,GAP=64//NT,NU=NU,UY=4,REACH=70,SHY=32+68,FOOT=9,NC=NC,NM=NM,NF=6,NB=NB,NR=NR,DEEP=DEEP,MID=MID,ONLY=ONLY,LEFTM=6,RIGHTM=94,TOPM=12,LOWM=71,NEAR=7,NOISE=24,HZT=HZT,
     B_SKY=dm(B_SKY),B_LAND=dm(B_LAND),B_ROAD=dm(B_ROAD),B_FLOOR=dm(B_FLOOR),B_HALL=dm(B_HALL),B_WALL=dm(B_WALL),NWALL=NW,B_FONT=dm(B_FONT),B_PAGE=dm(B_PAGE),**{f"E{i}":CHECK>>(24-8*i)&255 for i in range(4)},**{"P_"+n:i for i,n in enumerate(P)})
 i=lambda n:C["P_"+n]; C.update(P_ship=i("ship0"),P_man0=i("man0"),P_man1=i("man1"),P_fan=i("fan0"))
 tab=dict(T); ang=[math.atan((c+.5-NR/2)/(NR/2))*128/math.pi for c in range(NR)]; tab["RAY"]=[b8(round(a)) for a in ang]; tab["FC"]=[min(255,round(255*math.cos(a*math.pi/128))) for a in ang]
 tab.update(UFO=[i(f"ufo{k}") for k in range(8)],TREE=[i(f"tree{k}") for k in range(8)],CAR=[i(f"car{k}") for k in range(8)],ROBOT=[i(f"rob{seen[n]}") for n in RS],
-    CLX=[40,120,200],CLY=[14,22,12],UX=[b8(-60),50,b8(-10),20],GAPS=[4*k for k in range(16)],SHOT=[round(38*(1-k/16)) for k in range(16)],PACE=PACE,BARN=[l//10 for l in LONG],LAPS=[l>>8 for l in LONG],LEFT=[l&255 for l in LONG],TUNEV=[2]*4,
+    CLX=[40,120,200],CLY=[14,22,12],CARZ=[5+56*k//NC for k in range(NC)],UX=[b8(v) for v in(-60,50,-10,20,-35,70,5,-80)][:NU],GAPS=[64//NT*k for k in range(NT)],SHOT=[round(38*(1-k/16)) for k in range(16)],PACE=PACE,BARN=[l//10 for l in LONG],LAPS=[l>>8 for l in LONG],LEFT=[l&255 for l in LONG],TUNEV=[2]*4,
     FANX=[5,30,52,70,95,118],FANY=[14,60,30,70,22,46],BANKED=[2,1,0,1,2,3,4,3],TEXT=TX,WB=WB,WX=WX,WY=WY,
     PB=[dm(PIC[n][0]) for n in P],PX=[PIC[n][1] for n in P],PY=[PIC[n][2] for n in P],PW=[PIC[n][3] for n in P],PH=[PIC[n][4] for n in P])
 tab["CURVEH"]=T["CURVEH"]; per=[round(4915200/32/(2*f))-1 for f in NOTE]; tab["PERH"]=[p>>8 for p in per]; tab["PERL"]=[p&255 for p in per]
@@ -274,41 +274,29 @@ def ray():
         or r3,r0
         cmp r2,[MAZE+rr2]
         jnz @h
-        cmp r3,[rob_]
-        jz @r
-        cmp r3,[rob_+1]
-        jz @s
-        @n:
+ROBS        @n:
         dbnz r6,@l
         br @h
-        @r:
-        cmp [seen_],#255
-        jnz @n
-        mov r0,#DEEP
-        sub r0,r6
-        mov [seen_],r0
-        mov [at_c_],[c_]
-        br @n
-        @s:
-        cmp [seen_+1],#255
-        jnz @n
-        mov r0,#DEEP
-        sub r0,r6
-        mov [seen_+1],r0
-        mov [at_c_+1],[c_]
-        br @n
-        @h:
+SEEN        @h:
         and r4,#$F0
         mov [o_],r4
         mov r0,#DEEP
         sub r0,r6
         mov [n_],r0""")
-'''.replace("SEE",str(32+SEE))
+'''.replace("SEEN","".join(f'''        @r{k}:
+        cmp [seen_+{k}],#255
+        jnz @n
+        mov r0,#DEEP
+        sub r0,r6
+        mov [seen_+{k}],r0
+        mov [at_c_+{k}],[c_]
+        br @n
+''' for k in range(NB))).replace("ROBS","".join(f"        cmp r3,[rob_+{k}]\n        jz @r{k}\n" for k in range(NB))).replace("SEE",str(32+SEE))
 src=LOGIC
 def change(a,b,n=1):
     global src
     assert src.count(a)==n,(a,src.count(a)); src=src.replace(a,b)
-change("TREE[z>>4]","TREE[z>>3]",2); change("CAR[z>>4]","CAR[z>>3]"); change("UFO[z>>4]","UFO[z>>3]"); change("ROBOT[z>>4]","ROBOT[z>>2]")
+change("ROBOT[z>>4]","ROBOT[z>>2]")
 change("&127,CLY","&255,CLY"); change("mid[d]=rh;","mid[d]=rh; mil[d]=rl;"); change("P_fan)","P_fan+((step>>2)+i&3))"); change("P_man1 if (step+i)&2 else P_man0","P_man0+((step>>1)+i&3)")
 change("shx=CX+SIN[(step<<1)+64&255]","shx=CX+(SIN[(step<<1)+64&255]<<3)"); change("spr(shx,shy,P_ship)","spr(shx,shy,P_ship+BANKED[(step>>4)&7])")
 change("x=(at_c[k]<<2)+34; y=MID+32+mulh(TALL[z],240)","x=(at_c[k]<<1)+33; y=MID+32+TALL[z<<2]"); change("if z>8: spr","if z>4: spr")
@@ -322,7 +310,7 @@ change("    for step in range(STEPS[part]):\n","    step=255; left=LEFT[part]; l
 change("if bar==BARN[part]: bar=0; gone+=1","if bar==BARN[part]:\n            bar=0\n            if gone<10: gone+=1")
 change("wait(PAUSE)","for k in down(4): wait(150)")
 change("TITLE;","cover(B_PAGE);"); change("RESULT; ",RES+"\n    "); 
-arrays=dict(rob=2,seen=2,at_c=2,tx=16,uz=4,boom=4,cz=4,lane=4,mx=NM,my=NM,mvx=NM,mvy=NM,hop=NM,mid=G,mil=G,hh=NR,how=NR,txu=NR,hit=2,hx_=2,lowest=4)
+arrays=dict(rob=NB,seen=NB,at_c=NB,tx=NT,uz=NU,boom=NU,cz=NC,lane=NC,mx=NM,my=NM,mvx=NM,mvy=NM,hop=NM,mid=G,mil=G,hh=NR,how=NR,txu=NR,hit=NB,hx_=NB,lowest=4)
 names=set(C)|set(tab)|set(FN)|set(IO)
 pairs=["gh","gl","ih","il","dh","dl","eh","el"]
 def build(zp):

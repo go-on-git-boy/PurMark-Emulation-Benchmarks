@@ -3,7 +3,7 @@ import sys,os,struct,bz2,math,random
 import numpy as np
 from PIL import Image,ImageDraw
 import art
-OUT=sys.argv[1]; CHECK=sys.argv[2] if len(sys.argv)>2 else "A3327B5C"; ONLY=sys.argv[3] if len(sys.argv)>3 else "9"
+OUT=sys.argv[1]; CHECK=sys.argv[2] if len(sys.argv)>2 else "7DD9A47B"; ONLY=sys.argv[3] if len(sys.argv)>3 else "9"
 W,H=480,360; BW=800; files={}
 def pic(name,im,soft=None):
     """one picture in the emulator's own form: runs of points that are see-through, partly see-through or solid"""
@@ -69,7 +69,7 @@ for r in range(4):
     for y in range(24):
         yy=r*24+y; t=((x//40+yy//48)&1); a[y]=np.where(t[:,None],(196,186,168),(150,160,176))+NZ[(yy*3)%256][(x*2)%160][:,None]*40; e=((x%40)<2)|(yy%48<2); a[y][e]*=.72
     pic(f"floor{r}",img(a))
-# ---- the maze: what is behind, and the walls, 8 points wide, 45 heights, two sides, two tones
+# ---- the maze: what is behind, and the walls, 4 points wide, 45 heights, two sides, two tones
 a=np.zeros((H,W,3))
 for y in range(H): a[y]=(np.array((44,48,78))*(1-y/180)+np.array((16,16,26))*(y/180)) if y<180 else np.array((26,22,20))*(1-(y-180)/180)+np.array((116,94,74))*((y-180)/180); a[y]+=(NZ[(y*5)%256][np.arange(W)%256]*18)[:,None]
 pic("hall",img(a))
@@ -77,9 +77,9 @@ for h in range(45):
     n=(h+1)*8; f=min(1,.28+n/230)
     for s in(0,1):
         for t in(0,1):
-            a=np.zeros((n,8,3)); 
+            a=np.zeros((n,4,3)); 
             for y in range(n):
-                q=y/n*8; r=int(q); c=np.array((186,96,70) if s else (128,72,92))*(1+NZ[(r*31+y*2*8//max(8,n//8))%256][(np.arange(8)*4+t*32)%256]*.7)[:,None]
+                q=y/n*8; r=int(q); c=np.array((186,96,70) if s else (128,72,92))*(1+NZ[(r*31+y*2*8//max(8,n//8))%256][(np.arange(4)*8+t*32)%256]*.7)[:,None]
                 c=c*(1.12 if (r+t)&1 else .88); a[y]=(c*.45+30 if q%1<.12 else c)*f
             pic(f"wall{h*4+s*2+t}",img(a))
 # ---- things, each with its shadow in the picture
@@ -87,7 +87,7 @@ def thing(name,im,n,shade=True):
     o=Image.new("RGBA",(n+n//4,n+max(2,n//8))); s=im.resize((n,n),Image.LANCZOS if n>=48 else Image.BOX)
     if shade: e=Image.new("RGBA",o.size); ImageDraw.Draw(e).ellipse((n//8,o.size[1]-max(3,n//5),n+n//8,o.size[1]-1),fill=(20,30,20,128)); o=e
     k=np.array(s); k[...,3]=np.where(k[...,3]>127,255,0); s=Image.fromarray(k); o.paste(s,(n//8,0),s); pic(name,o)
-SZ=(12,16,22,30,42,58,80,108)
+SZ=(8,12,16,22,30,42,58,80,108)
 for i,n in enumerate(SZ): thing(f"tree{i}",art.tree(),n); thing(f"car{i}",art.car(),max(8,n*3//4)); thing(f"robot{i}",art.robot(),n); thing(f"ufo{i}",art.ufo() if i&1 else art.foe(),max(8,n*3//4),False)
 for i,b in enumerate((24,12,0,-12,-24)): thing(f"ship{i}",art.ship(b),72,False)
 thing("me",art.car(),88)

@@ -96,5 +96,5 @@ T["ph"]=[min(48,max(1,round(48*8/(d+2)))) for d in range(128)] # half the height
 # land, 58 lines; road, 60 lines
 T["landz"]=[round(1500/(y+5))&255 for y in range(58)]; T["lands"]=[v&255 for y in range(58) for v in [round(17*256/(y+5)*.9)]]; T["landsh"]=[round(17*256/(y+5)*.9)>>8 for y in range(58)]
 T["roadz"]=[min(255,round(1900/(i+4)-26)) for i in range(60)]; T["roadw"]=[max(1,round(1+i*.92)) for i in range(60)]; T["roade"]=[1+i//14 for i in range(60)]
-open(sys.argv[1],"w").write('\t.segment "RODATA"\n'+"".join(s_table(k,v) for k,v in T.items())); open(sys.argv[2],"w").write("".join(H))
+open(sys.argv[1],"w").write("".join(c_table(k,v,"const __attribute__((used)) unsigned char") for k,v in T.items())); open(sys.argv[2],"w").write("".join(H))
 print("tables",sum(map(len,T.values())),"items",len(items),"rows",top,"bins",NB)

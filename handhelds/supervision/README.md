@@ -1,4 +1,4 @@
-# Supervision Benchmark, version 1
+# Supervision Benchmark, version 2
 
 **[Download Supervision Benchmark.sv](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/supervision/Supervision%20Benchmark.sv)** (128 KB, for the Watara Supervision)
 
@@ -9,18 +9,29 @@ time, so it can't know how long a run really took. At full speed it takes 42.2 s
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+- FLIGHT: ships and saucers 18 (before: 10), flakes 22 (before: 12).
+- RACE: cars 14 (before: 6), trees 28 (before: 12).
+- CROWD: figures 32 (before: 14), crystals 12 (before: 5).
+- BATTLE: robots 25 (before: 14), sparks 18 (before: 10); robots are seen twice as far away.
+- To move all that the console needs more time: FLIGHT 15 pictures a second (before: 20), RACE 15 pictures a second (before: 20), CROWD 15 pictures a second (before: 20).
+- The pictures have more detail (land, road, plants, clouds, stones), as much as the console's picture memory holds.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 20 | land with stripes that come nearer, every second line of it is moved by itself and takes one of two sets of greys, a ship, others that turn away from each other, flakes |
-| RACE | 20 | a road that bends, bent line by line in the same way, cars and trees in six sizes, sorted by distance |
-| CROWD | 20 | figures that run, jump and push each other on floors, 14 of them, water in waves |
-| BATTLE | 12 | a maze, one ray for each column of 4 points, walls of stones, robots and sparks, 40 upright strips |
+| FLIGHT | 15 | land with stripes that come nearer, every second line of it is moved by itself and takes one of two sets of greys, a ship, others that turn away from each other, flakes; 40 things |
+| RACE | 15 | a road that bends, bent line by line in the same way, cars and trees in six sizes, sorted by distance; 42 things |
+| CROWD | 15 | figures that run, jump and push each other on floors, water in waves; 44 things |
+| BATTLE | 12 | a maze, one ray for each column of 4 points, walls of stones, robots and sparks, 40 upright strips; 43 things |
 
 Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
-This console has no chip that draws, so its processor puts every picture together. That is why there are only 20 a second.
+This console has no chip that draws, so its processor puts every picture together. That is why there are only 12 to 15 a second.
 
 The emulator makes 60 pictures a second, a real console 61. The times here are those of the emulator.
 
@@ -29,8 +40,8 @@ The emulator makes 60 pictures a second, a real console 61. The times here are t
 | Name | Meaning |
 |---|---|
 | 42.2 SECONDS = 100 % | How long the run took in the console's own time. A slow emulator doesn't change this number, but your watch then shows more. **Speed in per cent = 4220 / your measured seconds.** |
-| FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be 20, 20, 20 and 12. Less means that the emulated console itself couldn't keep up. |
-| CHECK | A number made from everything that moves and from every ray of the maze. **Version 1 has to show `E2CC889C`**, and "as it should be". Another number means that the emulator calculated something differently. |
+| FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be 15, 15, 15 and 12. Less means that the emulated console itself couldn't keep up. |
+| CHECK | A number made from everything that moves and from every ray of the maze. **Version 2 has to show `8181C51B`**, and "as it should be". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 

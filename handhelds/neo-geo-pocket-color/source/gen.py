@@ -60,7 +60,16 @@ def cut(im): w,h=im.size; px=list(dots(im)); return [[px[(y+j)*w+x+i] for j in r
 def stat_tiles(name): # nothing, black, the letters of the name, a bar of 0 to 8 points
     return [[0]*64,[14]*64]+[[15 if v else 14 for v in glyph(c)] for c in name.ljust(6)]+[[14 if y in (0,7) else 15 if x<n or y in (1,6) else 14 for y in range(8) for x in range(8)] for n in range(9)]
 Bs=S["bands"]; wide=lambda l:2+l*W*.42/LH
-floors=S["floors"]; PICT,FARL=backs(W,H,LAND,LH,Bs,floors,wide,S.get('period',256))
+floors=S["floors"]; 
+def room(rich): # how many different squares these pictures have at the most
+    P,F=backs(W,H,LAND,LH,Bs,floors,wide,S.get('period',256),rich,S['sprpal']=='shared'); most=[]
+    for im in P:
+        px=im.load(); most.append(len({min(q) if FLIP else q[0] for q in ((t,tuple(v for r in range(8) for v in t[r*8:r*8+8][::-1]),tuple(v for r in range(7,-1,-1) for v in t[r*8:r*8+8]),t[::-1]) for t in (tuple(px[x+i,y+j] for j in range(8) for i in range(8)) for y in range(0,H-7,8) for x in range(0,256,8)))}))
+    return P,F,most
+for RICH in (1,.8,.6,.45,.3,.2,.1,0): # as much detail as there is room for, scene by scene
+    P_,FARL,M_=room(RICH); PICT=globals().get("PICT") or [None]*3
+    for k in range(3):
+        if PICT[k] is None and (RICH==0 or k not in S.get("plain",()) and (S.get("own") or M_[k]<=min(S["maxbg"],S.get("detail",9999))-18-(170 if S.get("frontafter") else 0))): PICT[k]=P_[k]; print("detail",SCENES[k],RICH)
 OB=objects(); objo=[]; objl=[]; n_id=0; MIR=[]
 def spal(scene_objs,maxc): # one list of colours for all things of a scene
     px=[]
@@ -167,6 +176,7 @@ if not S.get('own') or S.get('pages'):
     define("BIG_TITLE"," ".join(f"{{ static const u8 t[]={{{','.join(str(255 if c==' ' else LT.index(c)+1) for c in l)},0}}; big({(20-2*len(l))//2},{y},t); }}" for l,y in zip(lines,(0,2) if "BENCHMARK" not in lines else (1,3)))+("" if "BENCHMARK" in lines else f' text({(20-len(S.get("subtitle","BENCHMARK"))+1)//2},3,"{S.get("subtitle","BENCHMARK")}");'))
     print("page",len(P)); data("PAGE",b"".join(EN["tile"](p) for p in P)); data("PALP",EN["pal"]([rgb("101830"),rgb("ffc040"),rgb("ff7040"),rgb("ffffff")]+[(0,0,0)]*(NC-4))); define("SYSNAME",'"'+S["name"]+'"')
 if S.get('squares'): q=[i*i//4 for i in range(512)]; arr('squares','u8',[v&255 for v in q]+[v>>8 for v in q],'')
+if S.get('table'): q=[i*i//4 for i in range(512)]; define('SQUARES','{'+','.join(str(v) for v in [v&255 for v in q]+[v>>8 for v in q])+'}')
 # ---- numbers
 u=lambda v:int(v)&255
 define("SYSNAME",'"'+S["name"]+'"') if S.get("own") else 0

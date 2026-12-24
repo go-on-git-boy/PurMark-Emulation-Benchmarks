@@ -10,7 +10,7 @@ def data(n,b): define(n,f"0x{AT+len(DATA):04X}u,{len(b)}"); DATA.extend(b)
 TMS=[(0,0,0),(0,0,0),(33,200,66),(94,220,120),(84,85,237),(125,118,252),(212,82,77),(66,235,245),(252,85,84),(255,121,120),(212,193,84),(230,206,128),(33,176,59),(201,91,186),(204,204,204),(255,255,255)]
 dist=lambda a,b:sum((p-q)**2 for p,q in zip(a,b)); near=lambda c,L:min(range(len(L)),key=lambda k:dist(L[k],c))
 MAPC=[{0:5,5:10,6:4,7:5,8:7,9:1,10:14,11:4,12:15,14:1,15:15},{0:9,5:10,6:9,7:11,8:15,9:6,10:13,11:6,14:1,15:15},{0:1,1:4,2:4,3:5,4:7,5:4,6:5,7:12,8:2,9:3,10:6,11:10,12:10,14:1,15:15},{0:1,1:6,2:10,3:10,4:11,5:8,6:6,7:9,8:12,9:12,10:2,11:4,12:5,13:4,14:1,15:15}]
-wide=lambda l:2+l*W*.42/LH; PICT,far=backs(W,H,LAND,LH,Bs,floors,wide,128); O.append(f"#define FARL {far}")
+wide=lambda l:2+l*W*.42/LH; PICT,far=backs(W,H,LAND,LH,Bs,floors,wide,128,.35); O.append(f"#define FARL {far}")
 def two(t,m): # a square: 8 bytes of dots, 8 bytes of colours
     P=[];C=[]
     for y in range(8):

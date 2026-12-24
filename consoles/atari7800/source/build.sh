@@ -1,9 +1,9 @@
 #!/bin/bash
-# build.sh OUT.a78 [-DPART=n] [-DTIME] : needs cc65, python3
+# build.sh OUT.a78 [-DPART=n] [-DTIME] : needs llvm-mos (LLVM_MOS=its folder), python3
 set -e; O=$(realpath -m "$1"); shift; cd "$(dirname "$0")"; B=$(mktemp -d); cp *.* $B/; cd $B
-python3 gen.py tables.s
-cc65 -t none --cpu 6502 -Oirs --static-locals "$@" game.c -o game.s 2>&1 | grep -v Warning: || true; for f in fast game tables; do ca65 -t none --cpu 6502 $f.s -o $f.o 2>&1 | grep -v Warning: || true; done
-ld65 ${MAPF:+-Ln $MAPF} -C a78.cfg -m map.txt fast.o game.o tables.o none.lib -o rom.bin; grep -A9 "^Segment list" map.txt
+python3 gen.py tables.c
+"$LLVM_MOS/bin/clang" --config "$LLVM_MOS/bin/mos-common.cfg" -nostartfiles -w -O2 -fno-unroll-loops -Wl,-mllvm,-disable-lsr "$@" -T a78.ld fast.s game.c tables.c -Wl,-Map=map.txt -o rom.bin
+grep -E "__end|^ *[0-9a-f]+ +[0-9a-f]+ .* \.(zp|bss|text)$" map.txt
 python3 - "$O" <<'P'
 import sys
 r=open('rom.bin','rb').read(); assert len(r)==49152

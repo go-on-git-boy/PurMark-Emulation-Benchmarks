@@ -13,15 +13,18 @@ static u8 rnd(void) { u16 r=rs; r^=r<<7; r^=r>>9; r^=r<<8; rs=r; return (u8)(r>>
 static u16 mulh(u16 a,u8 b) { u16 r=mul8((u8)a,b)>>8; if (a>>8) r+=mul8((u8)(a>>8),b); return r; }
 #endif
 static s16 smul(s16 a,u8 b) { return a<0?-(s16)mulh((u16)-a,b):(s16)mulh((u16)a,b); } /* a*b/256 */
+#ifndef muls
+static s16 muls(s8 a,s8 b) { u16 r=mul8((u8)(a<0?-a:a),(u8)(b<0?-b:b)); return (a^b)<0?-(s16)r:(s16)r; }
+#endif
 #ifndef FAR /* where a console has little room at one place: a part of the program that lies elsewhere */
 #define FAR
 #define FAR_ON
 #endif
 /* ---- who moves */
-#ifndef MAX
-#define MAX 40
+static u8 xx[MAX],yy[MAX],kind[MAX],tim[MAX],hit[MAX]; static s8 vx[MAX],vy[MAX]; static u8 nact;
+#ifndef bx
+static s16 bx[MAX],by[MAX];
 #endif
-static u8 xx[MAX],yy[MAX],kind[MAX],tim[MAX],hit[MAX]; static s8 vx[MAX],vy[MAX]; static s16 bx[MAX],by[MAX]; static u8 nact;
 static u16 pos; static s16 bend; static u16 px,pz,yaw; static u8 turn; static u16 seen;
 static const u8 TICKS_[4]={T_FLIGHT,T_RACE,T_CROWD,T_BATTLE};
 #ifndef HZ
@@ -34,38 +37,51 @@ static const u8 TICKS_[4]={T_FLIGHT,T_RACE,T_CROWD,T_BATTLE};
 
 /* FLIGHT: land in perspective, others in the air, flakes */
 static void flight_in(void) { u8 i; nact=N_FLIGHT+N_FLAKES; for (i=0;i<nact;i++) { xx[i]=rnd(); yy[i]=8+rnd()%(LAND-8); vx[i]=(s8)rnd()>>6; if (!vx[i]) vx[i]=1; vy[i]=(rnd()&1)?1:-1; kind[i]=rnd()&3; tim[i]=rnd(); hit[i]=0; } for (;i<MAX;i++) xx[i]=0; }
-static void flight(void) { u8 i,k,y,a; s8 h=sn(p1); s16 c;
-	pos+=h>>3;
-	a=60+((h+128)>>3); k=(u8)(((s8)cs(p1)>>5)+4)>>1; if (k>4) k=4;
+/* what follows is in small parts: a simple compiler keeps the variables of a short function in the processor */
+#ifndef INL
+#define INL
+#endif
+static INL void meet(u8 i,u8 k) { s8 v; if ((u8)(xx[i]-xx[k]+14)<28&&(u8)(yy[i]-yy[k]+12)<24) { v=vx[i]; vx[i]=vx[k]; vx[k]=v; hit[i]=16; if (!(rnd()&3)) bang=6; } }
+static INL void flyer(u8 i) { u8 q=tim[i]+=2,a=xx[i]+vx[i],y=yy[i]; if (q&8) { if (q&128) a++; else a--; } xx[i]=a; if (!(q&6)) y+=vy[i]; if (y<10) vy[i]=1; if (y>LAND+4) vy[i]=-1; yy[i]=y; }
+static INL void show_flyer(u8 i,u8 left) { u8 a=xx[i],y=yy[i],o; if (a>=W&&a<240) return; o=y<LAND/3?0:y<(LAND*2)/3?1:2; o+=kind[i]&2?UFO:FOE; obj(o,a>239?(s16)a-256:(s16)a,y,left); }
+static INL void flyers(void) { u8 i,k,left; for (i=0;i<N_FLIGHT;i++) { left=vx[i]<0; flyer(i); if (hit[i]) --hit[i]; else { k=i+1; if (k==N_FLIGHT) k=0; meet(i,k); } if (!(hit[i]&2)) show_flyer(i,left); } }
+static INL void flakes(void) { u8 i,a,y; for (i=N_FLIGHT;i<nact;i++) { a=xx[i]-1-(i&3); y=yy[i]+1+(i&1); if (y>=H-20) { y=0; a=rnd(); } xx[i]=a; yy[i]=y; if (a<W-8) obj(FLAKE,a,y,0); } }
+static INL void fields(void) { u16 w=pos>>2; s16 c=(s16)(w&63)-32; u16 q=(u16)(c<0?-c:c),st=q*(u16)LAND_ST; u8 l,m=(u8)(p1<<PH_FLIGHT)+((w&64)?32:0); const u8* d=deep; q=q*(u16)LAND_A0; if (c<0) { st=-st; q=-q; } if (LS>1) st*=LS; for (l=0;l<LH;l+=LS) { LINE(q>>8,(u8)(*d+m)&32); d+=LS; q+=st; } }
+static void flight(void) { u8 k; s8 h=sn(p1); pos+=h>>3; k=(u8)(((s8)cs(p1)>>5)+4)>>1; if (k>4) k=4;
 	if (!(hit[0]&2)) obj(SHIP+k,W/2-16+(h>>2),LAND+LH/2-16+((s8)sn((u8)(p1<<1))>>4),0);
-	for (i=0;i<N_FLIGHT;i++) { u8 q=tim[i]+=2,o; s8 v=vx[i]; a=xx[i]+=v+((q&8)?(q&128)?1:-1:0); y=yy[i]; if (!(q&6)) y+=vy[i]; if (y<10) vy[i]=1; if (y>LAND+4) vy[i]=-1; yy[i]=y;
-		if (hit[i]) --hit[i]; else { k=i+1; if (k==N_FLIGHT) k=0; if ((u8)(a-xx[k]+14)<28&&(u8)(y-yy[k]+12)<24) { vx[i]=vx[k]; vx[k]=v; hit[i]=16; if (!(rnd()&3)) bang=6; } }
-		if (hit[i]&2) continue; if (a>=W&&a<240) continue; o=y<LAND/3?0:y<(LAND*2)/3?1:2; obj((kind[i]&2?UFO:FOE)+o,a>239?(s16)a-256:a,y,v<0); }
-	for (;i<nact;i++) { a=xx[i]-=1+(i&3); y=yy[i]+=1+(i&1); if (y>=H-20) { yy[i]=y=0; xx[i]=a=rnd(); } if (a<W-8) obj(FLAKE,a,y,0); }
-	{ u16 w=pos>>2; u16 q,st; u8 p,l,m; const u8* d=deep; c=(s16)(w&63)-32; m=(u8)(p1<<PH_FLIGHT)+((w&64)?32:0); q=(u16)(c<0?-c:c); st=q*(u16)LAND_ST; q=q*(u16)LAND_A0; if (c<0) { st=-st; q=-q; } (void)p; FILL(0,LAND,(pic>>2)+(pos>>3)); for (l=0;l<LH;l+=LS) { LINE(q>>8,(u8)(*d+m)&32); d+=LS; q+=st*LS; } } }
+	flyers(); flakes(); FILL(0,LAND,(pic>>2)+(pos>>3)); fields(); }
 
 /* RACE: a road that bends, every line new */
-static u8 ord[MAX]; static u8 rx_[LH];
+static u8 ord[MAX]; 
+#ifndef rx_
+static u8 rx_[LH];
+#endif
+
 static void race_in(void) { u8 i; nact=N_CARS+N_TREES; for (i=0;i<nact;i++) { ord[i]=i; if (i<N_CARS) { kind[i]=0; xx[i]=(rnd()&127)-64; yy[i]=(u8)(i*(250/N_CARS)); } else { kind[i]=1; xx[i]=(i&1)?100+(rnd()&15):156-(rnd()&15); yy[i]=(u8)((i-N_CARS)*(256/N_TREES)); } vx[i]=0; tim[i]=rnd(); hit[i]=0; } }
-static void race(void) { u8 i,j,k,d,l,a; s8 x,e; s16 q; pos+=3; bend=(s16)sn(pos>>4)+((s16)sn(pos>>3)>>1); k=p1%N_CARS;
-	for (i=0;i<N_CARS;i++) { d=tim[i]+3+(i&3); if (d&64) { d&=63; yy[i]++; } tim[i]=d; x=xx[i]; if (i!=k) { d=yy[k]-yy[i]+6; if (d<12) { e=(s8)xx[k]-x; if (e>-26&&e<26) { x+=e>0?-3:3; if (!hit[i]) { hit[i]=30; bang=4; } } } } if (x>70) x=70; if (x<-70) x=-70; xx[i]=x; if (hit[i]) hit[i]--; }
-	{ u16 q2=(W/2)<<8; s16 st=0,b=bend>>1;
+static u8 key_[MAX]; static u8 now_;
+static INL void one_car(u8 i,u8 k) { s8 x=xx[i],e; u8 d; if (i!=k) { d=yy[k]-yy[i]+6; if (d<12) { e=(s8)xx[k]-x; if (e>-26&&e<26) { if (e>0) x-=3; else x+=3; if (!hit[i]) { hit[i]=30; bang=4; } } } } if (x>70) x=70; if (x<-70) x=-70; xx[i]=x; }
+static INL void cars(void) { u8 i,d,k=p1%N_CARS; for (i=0;i<N_CARS;i++) { d=tim[i]+3+(i&3); if (d&64) { d&=63; yy[i]++; } tim[i]=d; one_car(i,k); if (hit[i]) hit[i]--; } }
+static INL void road(void) { u16 q2=(W/2)<<8; s16 st=0,b=bend>>1; u8 l;
 #ifdef BENDS
 	bs=bend<-60?0:bend>60?2:1; b=((s16)bs-1)*64;
 #endif
-	 const u8* dp=deep; for (l=LH;l;) { u8 v=(u8)(q2>>8); l-=LS; rx_[l]=v; if (LS>1) rx_[l+1]=v; q2+=st>>(LS>1?3:4); st+=b; if (LS>1) st+=b; } FILL(0,LAND,(pos>>5)+(bend>>5)); a=(u8)(pos<<1); for (l=0;l<LH;l+=LS) { LINE(rx_[l]-(W/2),(u8)(*dp+a)&32); dp+=LS; } }
-	obj(CAR,W/2-16+((s8)sn(p1*3)>>4),H-8-33,0);
-	/* the nearest first */
-	a=(u8)(pos>>1); for (i=1;i<nact;i++) { k=ord[i]; d=(u8)(yy[k]-a); for (j=i;j&&(u8)(yy[ord[j-1]]-a)>d;j--) ord[j]=ord[j-1]; ord[j]=k; }
-	for (i=0;i<nact;i++) { k=ord[i]; d=(u8)(yy[k]-a); if (d<NEAR||d>FAR_) continue; l=zline[d]; j=zsize[d]; x=(s8)xx[k]; if (kind[k]) q=(s16)(u8)(x<0?-x:x)*zwide[d]>>6; else q=(s16)(u8)(x<0?-x:x)*zwide[d]>>7; if (x<0) q=-q; q+=rx_[l]; e=SIZEPX[j]>>1; if (q-e<-24||q-e>=W) continue; if ((hit[k]&2)) continue; obj((kind[k]?TREE:CAR)+j,q-e,(s16)LAND+l-SIZEPX[j],0); } }
+	if (LS>1) { b<<=1; for (l=LH;l;) { u8 v=(u8)(q2>>8); l-=2; rx_[l]=v; rx_[(u8)(l+1)]=v; q2+=st>>3; st+=b; } } else for (l=LH;l;) { rx_[--l]=(u8)(q2>>8); q2+=st>>4; st+=b; } }
+static INL void road_lines(void) { u8 l,a=(u8)(pos<<1); const u8* dp=deep; const u8* r=rx_; for (l=0;l<LH;l+=LS) { LINE(*r-(W/2),(u8)(*dp+a)&32); dp+=LS; r+=LS; } }
+/* the nearest first */
+static INL void sort(void) { u8 i,j,k,d; for (i=0;i<nact;i++) key_[i]=yy[i]-now_; for (i=1;i<nact;i++) { k=ord[i]; d=key_[k]; j=i; do { u8 o=ord[(u8)(j-1)]; if (key_[o]<=d) break; ord[j]=o; } while (--j); ord[j]=k; } }
+static INL s16 across(s8 x,u8 w,u8 s) { s16 q=(s16)(mul8((u8)(x<0?-x:x),w)>>s); return x<0?-q:q; }
+static INL void roadside(u8 k,u8 d) { u8 l=zline[d],j=zsize[d],z=SIZEPX[j]; s16 q; if (hit[k]&2) return; q=kind[k]?across((s8)xx[k],zwide[d],6):across((s8)xx[k],zwide[d],7); q+=rx_[l]; q-=z>>1; if (q<-24||q>=W) return; obj((kind[k]?TREE:CAR)+j,q,(s16)(LAND+l)-z,0); }
+static void race(void) { u8 i,k,d; pos+=3; bend=(s16)sn(pos>>4)+((s16)sn(pos>>3)>>1); cars(); road(); FILL(0,LAND,(pos>>5)+(bend>>5)); road_lines(); obj(CAR,W/2-16+((s8)sn(p1*3)>>4),H-8-33,0); now_=(u8)(pos>>1); sort(); for (i=0;i<nact;i++) { k=ord[i]; d=key_[k]; if (d<NEAR||d>FAR_) continue; roadside(k,d); } }
 
 /* CROWD: figures on floors, parts of the picture that move at different speeds, water in waves */
 static void crowd_in(void) { u8 i; nact=N_CROWD; for (i=0;i<nact;i++) { xx[i]=rnd(); yy[i]=16+(rnd()&31); vx[i]=(s8)rnd()>>6; if (!vx[i]) vx[i]=2; vy[i]=0; kind[i]=floors[i&3]; tim[i]=rnd(); hit[i]=0; } }
-static void crowd(void) { u8 i,k,y,a,l; pos++; k=1+(p1&3);
-	for (i=0;i<nact;i++) { a=xx[i]+=vx[i]; y=yy[i]+(vy[i]>>1); if (y>200) y=0; if (!(p1&1)) vy[i]++; if (vy[i]>=0&&y>=kind[i]) { y=kind[i]; vy[i]=-(s8)(5+(rnd()&7)); if (y<20) vy[i]=0; } yy[i]=y; tim[i]++; if (hit[i]) hit[i]--; else { u8 b=i+k; if (b>=nact) b-=nact; if ((u8)(xx[b]-a+9)<18&&(u8)(yy[b]-y+9)<18&&!hit[b]) { s8 t=vx[i]; vx[i]=vx[b]; vx[b]=t; hit[i]=hit[b]=15; if (!(rnd()&3)) bang=3; } } }
-	k=first_; if (k>=nact) k=0; first_=k+5; for (i=0;i<nact;i++) { if (k>=nact) k=0; a=xx[k]; if (!(a>=W&&a<240)) obj(CRIT+(hit[k]>9?1:tim[k]>>2&3),a>239?(s16)a-256:a,yy[k]-15,vx[k]<0); k++; }
-	for (i=0;i<N_CRYS;i++) { a=(u8)(pos+i*37); if (a<W-8) obj(CRYS+((u8)(p1+i*3)>>2&3),a,14+((s8)sn((u8)(p1*2+i*20))>>4),0); }
-	FILL(0,BAND1,-(s16)(pic>>2)); FILL(BAND1,BAND2,-(s16)(pic>>1)); FILL(BAND2,BAND3,-(s16)pic); a=(u8)(pic<<2); for (l=BAND3;l<H-8;l+=LS) { LINE(-(s16)pic+((s8)sn(a)>>4),0); a+=11*LS; } }
+static INL void jump(u8 i) { u8 y; s8 v=vy[i]; xx[i]+=vx[i]; y=yy[i]+(v>>1); if (y>200) y=0; if (!(p1&1)) v++; if (v>=0&&y>=kind[i]) { y=kind[i]; v=-(s8)(5+(rnd()&7)); if (y<20) v=0; } vy[i]=v; yy[i]=y; tim[i]++; }
+static INL void push(u8 i,u8 b) { s8 t; if ((u8)(xx[b]-xx[i]+9)<18&&(u8)(yy[b]-yy[i]+9)<18&&!hit[b]) { t=vx[i]; vx[i]=vx[b]; vx[b]=t; hit[i]=hit[b]=15; if (!(rnd()&3)) bang=3; } }
+static INL void show_figure(u8 k) { u8 a=xx[k],p; if (a>=W&&a<240) return; p=hit[k]>9?1:tim[k]>>2&3; obj(CRIT+p,a>239?(s16)a-256:(s16)a,(s16)yy[k]-15,vx[k]<0); }
+static INL void figures(void) { u8 i,b,k=1+(p1&3); for (i=0;i<nact;i++) { jump(i); if (hit[i]) hit[i]--; else { b=i+k; if (b>=nact) b-=nact; push(i,b); } } k=first_; if (k>=nact) k=0; first_=k+5; for (i=nact;i;i--) { if (k>=nact) k=0; show_figure(k); k++; } }
+static INL void crystals(void) { u8 i,a,t=p1; for (i=0;i<N_CRYS;i++) { a=(u8)(pos+i*37); if (a<W-8) obj(CRYS+((u8)t>>2&3),a,14+((s8)sn((u8)(p1*2+i*20))>>4),0); t+=3; } }
+static INL void water(void) { u8 a=(u8)(pic<<2),l; for (l=BAND3;l<H-8;l+=LS) { LINE(-(s16)pic+((s8)sn(a)>>4),0); a+=11*LS; } }
+static void crowd(void) { pos++; figures(); crystals(); FILL(0,BAND1,-(s16)(pic>>2)); FILL(BAND1,BAND2,-(s16)(pic>>1)); FILL(BAND2,BAND3,-(s16)pic); water(); }
 
 /* BATTLE: through a maze, one ray for each column */
 #define wall(x,y) maze[(u8)((u8)((y)<<4)|(u8)(x))]
@@ -103,8 +119,12 @@ static void draw_walls(void) { u8 r,k,i,h,t,up; for (r=0;r<H/8-1;r++) { if (r<MI
 #define HORIZ (MID*8)
 #define ZB(x) ((x)>>3)
 #endif
-static FAR void battle_things(void) { u8 i,j,n=0,s,f; s16 x,y,z,l; s8 c=cs(yaw>>1),e=sn(yaw>>1); static s16 dl[MAX]; static u8 dz_[MAX];
-	for (i=0;i<nact;i++) { if (i>=N_ROBOTS&&!tim[i]) continue; x=(bx[i]-(s16)px)>>4; y=(by[i]-(s16)pz)>>4; if (x>120||x<-120||y>120||y<-120) continue; z=(x*c+y*e)>>7; if (z<8) continue; l=(y*c-x*e)>>2; if (l<0?-l>z*22:l>z*22) continue; if (z>250) continue; dz_[i]=(u8)z; dl[i]=l; for (j=n;j&&dz_[ord[j-1]]>(u8)z;j--) ord[j]=ord[j-1]; ord[j]=i; n++; }
+static FAR void battle_things(void) { u8 i,j,n=0,s,f; s16 x,y,z,l; s8 c=cs(yaw>>1),e=sn(yaw>>1); 
+#ifndef dl
+	static s16 dl[MAX]; static u8 dz_[MAX];
+#endif
+
+	for (i=0;i<nact;i++) { if (i>=N_ROBOTS&&!tim[i]) continue; x=(bx[i]-(s16)px)>>4; y=(by[i]-(s16)pz)>>4; if (x>250||x<-250||y>250||y<-250) continue; x>>=1; y>>=1; z=(muls((s8)x,c)+muls((s8)y,e))>>6; if (z<8) continue; l=(muls((s8)y,c)-muls((s8)x,e))>>1; if (l<0?-l>z*22:l>z*22) continue; if (z>250) continue; dz_[i]=(u8)z; dl[i]=l; for (j=n;j&&dz_[ord[j-1]]>(u8)z;j--) ord[j]=ord[j-1]; ord[j]=i; n++; }
 	for (j=0;j<n;j++) { i=ord[j]; z=dz_[i]; x=W/2+smul(dl[i],side_[(u8)z>>1]); if (x<2||x>=W-2) continue; if (zb[(u8)ZB(x)]<(u8)z) continue; f=high[(u8)z]; if (i<N_ROBOTS) { s=rsize[(u8)z]; if (hit[i]&2) continue; obj(ROBOT+s,x-(SIZEPX[s]>>1),HORIZ+f-SIZEPX[s],0); } else obj(SPARK,x-4,HORIZ-(s16)kind[i]+(tim[i]),0); } }
 
 /* ---- pages with letters: a line is 12 points high, every second one stands half in one row and half in the next */

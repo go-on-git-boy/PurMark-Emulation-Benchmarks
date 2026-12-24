@@ -1,6 +1,6 @@
-# Game and Watch Core Benchmark, version 1
+# Game and Watch Core Benchmark, version 2
 
-**[Download Game and Watch Benchmark.mgw](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/game-and-watch/Game%20and%20Watch%20Benchmark.mgw)** (514 KB, for the emulator gw-libretro, called Game & Watch in RetroArch)
+**[Download Game and Watch Benchmark.mgw](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/game-and-watch/Game%20and%20Watch%20Benchmark.mgw)** (492 KB, for the emulator gw-libretro, called Game & Watch in RetroArch)
 
 No other file is needed. It is only for this one emulator.
 
@@ -10,14 +10,23 @@ It plays by itself, needs no button, and stays on its result page. At full speed
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+*The time and speed in this picture are from a run without a speed limit. At full speed it shows 42 seconds and 100 %.*
+
+## New in version 2
+
+The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+- Trees, cars and saucers are seen twice as far away, in one more size.
+- FLIGHT: 44 trees (before: 22), 12 saucers (6), 120 flakes (60). RACE: 12 cars (6), 44 trees (22). CROWD: 68 figures (34), 16 crystals (8). BATTLE: 120 rays and strips of wall (60), 32 robots (16), up to 10 shown at once (6).
+
 ## The scenes
 
 | Scene | What it loads |
 |---|---|
-| FLIGHT | fields in 42 strips, hills, clouds that let light through, 22 trees, saucers and shots, 60 flakes |
-| RACE | a road that bends, in 42 strips, 22 trees and 6 cars |
-| CROWD | 34 figures that run, jump and push each other on a moving floor, turning crystals |
-| BATTLE | a maze, one ray for each of 60 columns, walls of stones, robots, shots |
+| FLIGHT | fields in 42 strips that move by themselves, hills, clouds that let light through, 44 trees, 12 saucers and shots, 120 flakes |
+| RACE | a road that bends, in 42 strips, 44 trees and 12 cars, sorted by distance |
+| CROWD | 68 figures that run, jump and push each other on a moving floor, 16 turning crystals |
+| BATTLE | a maze, one ray for each of 120 columns, walls of stones, 32 robots, shots |
 
 Real Game & Watch devices can't run other programs. This emulator doesn't imitate their chips: it plays small programs in the language Lua that put pictures on a
 background. This game is such a program, and gives the emulator much more to do than the usual games.
@@ -29,7 +38,7 @@ Each scene has 630 steps, 60 a second.
 - **PICTURES MADE:** always 630 in every scene.
 - **REAL TIME:** whole seconds for all four scenes, by the real clock. 42 is full speed.
 - **SPEED:** 4200 divided by that time. One second more or less changes it by 2 or 3 %.
-- **CHECK:** made from everything that moves. **Version 1 has to show `A3327B5C`**, and "as it should be". Another number means that the engine calculated something
+- **CHECK:** made from everything that moves. **Version 2 has to show `7DD9A47B`**, and "as it should be". Another number means that the engine calculated something
   differently.
 
 The scenes stay the same within a version. **Compare only results of the same version**, and with the same settings of the emulator.

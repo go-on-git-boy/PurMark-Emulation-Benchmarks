@@ -24,9 +24,9 @@ SHIP=["...XX...","...XX...","...XX...","..XXXX..","..XXXX..","..XXXX..",".XXXXXX
 o=com("FLIGHT")
 o+="\tali 256\nufo:\n"+by([0]*12+rows(UF)[::-1]+[0]*20)
 o+=tab("ship",[0]*4+rows(SHIP)[::-1]+[0]*4)
-LZ=[min(255,round(1500/(y+4))) for y in range(56)][::-1]; o+=tab("landz",LZ)
-PG=["ATARI 2600","BENCHMARK 1","","FOUR SCENES","10 SECONDS","EACH","","TIME IT FROM","FLIGHT TO","THE RESULTS",""]
-RS=["ATARI 2600","BENCHMARK 1","","FLIGHT   60","RACE     60","CROWD    60","BATTLE    6","42 SEC=100%","SAME RUN:",None,""]
+LZ=[min(255,round(1500/(y+4))) for y in range(45)][::-1]; o+=tab("landz",LZ)
+PG=["ATARI 2600","BENCHMARK 2","","FOUR SCENES","10 SECONDS","EACH","","TIME IT FROM","FLIGHT TO","THE RESULTS",""]
+RS=["ATARI 2600","BENCHMARK 2","","FLIGHT   60","RACE     60","CROWD    60","BATTLE    6","42 SEC=100%","SAME RUN:",None,""]
 seen={}
 def line(s):
     global o
@@ -37,8 +37,8 @@ o+="pglo:\t.byte "+",".join("<"+s for s in pg+rs)+"\npghi:\t.byte "+",".join(">"
 o+=f"T_RIGHT={seen['RIGHT']}\nT_WRONG={seen['WRONG']}\nT_LATE={seen['LATE']}\n"
 o+=tab("hexrow",[int(F3[c][r],16)<<1 for c in "0123456789ABCDEF" for r in range(4,-1,-1)])
 open("t0.inc","w").write(o)
-# ---- bank 2: CROWD. 4 frames of 16 lines with 4 empty ones around
-o=com("CROWD")+"\tali 256\nman:\n"+by(sum(([0]*4+[v for v in rows(m)[::-1] for _ in (0,1)]+[0]*4 for m in MAN),[]))
+# ---- bank 2: CROWD. 4 frames of 8 lines with 2 empty ones around
+o=com("CROWD")+"\tali 256\nman:\n"+by(sum(([0]*2+rows(m)[::-1]+[0]*2 for m in MAN),[]))
 open("t2.inc","w").write(o)
 # ---- bank 1: RACE. 60 rows of 2 lines, row 59 is the horizon. 9 bends
 o=com("RACE"); N=60

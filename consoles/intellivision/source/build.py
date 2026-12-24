@@ -7,20 +7,20 @@ from common import *
 from logic import LOGIC
 EXP=int(sys.argv[2],16) if len(sys.argv)>2 else int(open("check.txt").read(),16)
 m=Mini(cp1610.Cpu())
-N=8; FN=5; CN=8; NC=5; NR=3; NCOL=20
-STEPS=[200,120,200,63]; TK=[3,5,3,10]
-m.consts(N=N,FN=FN,CN=CN,NC=NC,NR=NR,NCOL=NCOL,XL=8,XH=152,XR=127,YH=48,YR=31,HX=10,HY=8,FL=4,CWID=168,SLOW=0,MEET=8,STEP=48,E0=EXP>>24,E1=EXP>>16&255,E2=EXP>>8&255,E3=EXP&255)
+N=8; FN=5; CN=8; NC=5; NR=6; NCOL=20
+TK=[2,3,2,5]; SEC=[60//t for t in TK]      # 60ths of a second for a picture, pictures a second
+m.consts(N=N,FN=FN,CN=CN,NC=NC,NR=NR,NCOL=NCOL,XL=8,XH=152,XR=127,YH=48,YR=31,HX=10,HY=8,FL=4,CWID=168,SLOW=0,MEET=8,STEP=16,E0=EXP>>24,E1=EXP>>16&255,E2=EXP>>8&255,E3=EXP&255)
 m.array(x=N,y=N,vx=N,vy=N,h=N,mid=12,late=4,low=4,sq=80,arg=6)
-m.alias(ph=("x",4),pl=("x+4",4),qh=("y",4),ql=("y+4",4),way=("vx",4),gb=("sq",40),rh=("sq",20),rk=("sq+20",20),wk=("sq+40",20))
+m.alias(ph=("x",8),pl=("vy",8),qh=("y",8),ql=("mid",8),way=("vx",8),gb=("sq",72),rh=("sq",20),rk=("sq+20",20),wk=("sq+40",20))
 m.table("SIN",[63*math.sin(a*math.pi/16) for a in range(40)]); m.table("maze",MAZE); m.table("LANE",[-26,0,26,-26])
 m.table("LANDZ",[round(1500/(k+5)) for k in range(40)])
 ZR=[min(255,round(900/(k+3)-55)) for k in range(12)]; m.table("ZR",ZR); W=[round(1+k*1.3) for k in range(12)]; m.table("RW",W)
 def yz(z): return max(0,min(47,round((900/(z+55)-3)*4)))
 m.table("CY",[yz(z) for z in range(256)]); m.table("CW",[min(127,round((4+yz(z)*1.3)*128/64)) for z in range(256)])
-PH=[min(40,max(1,round(40*7/(d+3)))) for d in range(64)]; m.table("PH",PH)
+PHQ=[min(40,max(1,round(40*7/(d/4+3)))) for d in range(256)]      # half the height of a wall, by its distance in 32nds of a field
 def psgn(f): return round(3579545/32/f)
 f=[psgn(hz(n)) for n in TUNE]; m.table("TL",[v&255 for v in f]); m.table("TH",[v>>8 for v in f]); f=[psgn(hz(n)/2) for n in BASS]; m.table("BL",[v&255 for v in f]); m.table("BH",[v>>8 for v in f])
-m.table("STEPS",STEPS); m.table("TK",TK); m.table("SEC",[20,12,20,6]); m.table("BARN",[s//10 for s in STEPS])
+m.table("TK",TK); m.table("SEC",SEC)
 # ---- 8 by 8 pictures
 def b8(rows): return [sum(1<<(7-i) for i,c in enumerate(r[:8].ljust(8,".")) if c in "#X") for r in (rows+["........"]*8)[:8]]
 P={}
@@ -41,15 +41,15 @@ PN=list(P)
 NAME=["FLIGHT","RACE","CROWD","BATTLE"]
 def hud(k): return ["c"+c for c in NAME[k].ljust(6," ").replace(" ","")]+["none"]*(6-len(NAME[k]))+["barE","barF"]
 # sets of pictures for the 64 places of the picture memory. The last 8: name and bar
-SETS=[["none"]*5+["ufo","ship","cloud"], ["none","car","car2","tree","tree2","full"], ["none","none","man0","man1","man2","man3","floor","full"], ["none"]+[f"up{k}" for k in range(1,8)]+["brick"]+[f"dn{k}" for k in range(1,8)]+["rob","rob2"]]
+SETS=[["none"]*9+["ufo","ship","cloud"], ["none","car","car2","tree","tree2","full"], ["none"]*4+["man0","man1","man2","man3","floor","full"], ["none"]+[f"up{k}" for k in range(1,8)]+["brick"]+[f"dn{k}" for k in range(1,8)]+["rob","rob2"]]
 SETS=[s+["none"]*(56-len(s))+hud(k) for k,s in enumerate(SETS)]+[["none"]+["c"+c for c in CH]]
 SETS[4]+=["none"]*(64-len(SETS[4]))
 def words(v): return "".join("\tdw "+",".join(str(int(x)&0xFFFF) for x in v[i:i+16])+"\n" for i in range(0,len(v),16))
-TXT=["INTELLIVISION","BENCHMARK 1","FOUR SCENES OF","10 SECONDS EACH.","NOTHING TO PRESS.","TAKE THE TIME FROM","FLIGHT TO RESULTS.","SCENE    FPS   LOW","FLIGHT","RACE","CROWD","BATTLE","FULL    20 12 20 6","SPEED IN % = 4200/","SECONDS","SAME RUN","AS IT SHOULD BE","NOT AS IT SHOULD BE"]
+TXT=["INTELLIVISION","BENCHMARK 2","FOUR SCENES OF","10 SECONDS EACH.","NOTHING TO PRESS.","TAKE THE TIME FROM","FLIGHT TO RESULTS.","SCENE    FPS   LOW","FLIGHT","RACE","CROWD","BATTLE","FULL    "+" ".join(map(str,SEC)),"SPEED IN % = 4200/","SECONDS","SAME RUN","AS IT SHOULD BE","NOT AS IT SHOULD BE"]
 def code(c): return 0 if c==" " else CH.index(c)+1
-m.c.extern=dict(cell=["p","g","f","b"],row=["p","n","g","f","b"],mob=["n","x","y","g","c","s"],gset=["s"],psg=["r","v"],mul=["u","v"],land=[],flush=[],text=["p","t"],now=[],rays=["n"],paint=[],road=["k","l","r","m"],squares=["k"],sky=["k"],div=[])
+m.c.extern=dict(fleet=["a","b"],men=["a"],cell=["p","g","f","b"],row=["p","n","g","f","b"],mob=["n","x","y","g","c","s"],gset=["s"],psg=["r","v"],mul=["u","v"],land=[],flush=[],text=["p","t"],now=[],rays=[],paint=[],road=["k"],curve=["b"],squares=["k"],sky=["k"],div=[])
 for k,v in m.c.extern.items(): m.alias(**{f"{k}_{a}":(f"arg+{i}",0) for i,a in enumerate(v)})
-m.var("tick","tock","gq","show","mode")
+m.var("q","sd","dp","grass","edge","dash","tick","tock","gq","show","mode")
 m.code(LOGIC)
 m.code('''
 def music():
@@ -75,32 +75,23 @@ def hud(k):
 def fly_in():
     row(20,100,55,7,13) 
     for i in range(5): row(120+(i<<4)+(i<<2),20,i,5,4)
-    row(220,20,4,5,4); cell(44,7,7,13); cell(45,7,7,13); cell(52,7,7,13); cell(90,7,7,13); cell(76,7,7,13); cell(77,7,7,13)
+    row(220,20,4,5,4); 
+    for i in range(10): a=i+i; cell(a+40,5,1,13); cell(a+41,6,1,13); cell(a+80,7,3,13); cell(a+81,8,3,13)
+    cell(24,11,7,13); cell(25,11,7,13); cell(33,11,7,13); cell(68,11,7,13); cell(76,11,7,13); cell(77,11,7,13)
 def fly_out():
-    land(); gq=5
+    land(); fleet((step>>1)&15,(-step)&15); gq=9
     for i in down(FN):
         if h[i]!=0: c=2
         else: c=6
-        if x[i]<160: mob(i,x[i]+8,y[i]+18,5,c,2)
+        if x[i]<160: mob(i,x[i]+8,y[i]+18,9,c,2)
     a=asr(SIN[(step>>2)&31])
-    for i in down(3): mob(5+i,a+60+(i<<4)+(i<<3),80+((i&1)<<3),6,SHC[i],6)
+    for i in down(3): mob(5+i,a+60+(i<<4)+(i<<3),80+((i&1)<<3),10,SHC[i],6)
     flush()
 def race_in():
     sky(0)
 def race_out():
-    d=bend-128; d=asr(d,2); a=0; e=0
-    for i in down(12): mid[i]=a; a=a+asr(e,2); e=e+asr(d,1)
-    for k in range(6):
-        for j in range(2):
-            i=(k<<1)+j; a=20+asr(mid[i],2); b=RW[i]; z=ZR[i]+pos
-            if z&16: grass=5
-            else: grass=4
-            if z&8: edge=6
-            else: edge=2
-            if z&16: dash=6
-            else: dash=0
-            road(j,a-b,b+b,a)
-        squares(k)
+    curve(bend)
+    for k in range(6): road(k+k); road(k+k+1); squares(k)
     for i in down(NC):
         d=y[i]; c=CY[d]; k=c>>2; a=mul(x[i]-128,CW[d]); a=84+mid[k]+a
         if c>24: mob(i,a-4,60+48-8-0+c-40-4+8,1,CC[i],2)
@@ -116,36 +107,32 @@ def race_out():
         else: mob(5+i,a,b,4,4,0)
     flush()
 def crowd_in():
-    row(20,220,0,7,1)
-    for i in range(5):
-        a=FLR[i]; row(a,20,6,5,11)
-        if i!=4:
-            for j in range(5): cell(a-20+(j<<2)+(i&1),(i+j)&1,MCOL[(i+j)&3],1)
+    for i in range(11): row(20+(i<<4)+(i<<2),20,i&3,ROWC[i],1)
+    for i in range(5): row(FLR[i],20,8,5,11)
 def crowd_out():
-    a=((step>>2)&3)<<3; b=a^16
-    for i in down(8): gb[i]=MANP[a+i]; gb[i+8]=MANP[b+i]
-    gq=2
+    men(step>>1)
+    gq=4
     for i in down(CN):
         a=vy[i]>>2; b=0
         if neg(vx[i]): b=1
-        d=FLY[i&3]-HOPT[h[i]]; mob(i,x[i],d,2+(a&3),MCOL[(i>>1)&3]+0,b)
+        d=FLY[i&3]-HOPT[h[i]]; mob(i,x[i],d,4+(a&3),MCOL[(i>>1)&3]+0,b)
     flush()
 def battle_in(): row(20,220,0,0,0)
 def battle_out():
-    rays(0); music(); rays(10); music(); paint(); music()
+    rays(); music(); paint(); music()
     for g in range(1,NR+1):
-        a=seen(g); b=(g<<1)-2; ok=0
-        if a<54 and dp<50:
+        a=seen(g); b=g-1; ok=0
+        if a<54 and dp<62:
             a=a+(a>>2)
             if right: c=80+a
             else: c=80-a
             if c<156 and c>=4:
                 if dp<=rk[c>>3]&127: ok=1
         if ok:
-            if dp<10: mob(b,c,45,16,7,4); mob(b+1,0,0,0,0,0)
-            elif dp<20: mob(b,c+4,48,16,7,3); mob(b+1,0,0,0,0,0)
-            else: mob(b,c+4,52,16,7,5); mob(b+1,0,0,0,0,0)
-        else: mob(b,0,0,0,0,0); mob(b+1,0,0,0,0,0)
+            if dp<10: mob(b,c,45,16,7,4)
+            elif dp<20: mob(b,c+4,48,16,7,3)
+            else: mob(b,c+4,52,16,7,5)
+        else: mob(b,0,0,0,0,0)
     flush()
 def scene(k):
     begin(k); scn=k
@@ -153,12 +140,12 @@ def scene(k):
     elif k==1: race_start(); hud(1); race_in(); race_out()
     elif k==2: crowd_start(); hud(2); crowd_in(); crowd_out()
     else: battle_start(); hud(3); battle_in(); battle_out()
-    show=1; barp=8; barn=0
+    show=1; barp=8
     while tick!=30 or tock!=0:
         # half a second at rest; the clock was set to 0 before
         music()
-    last=tick; step=0; from1=tick; secs=0; worst=0; used=0
-    while step!=STEPS[k]:
+    last=tick; step=0; from1=tick; secs=0; worst=0; used=0; n10=0
+    while n10!=10:
         if k==0: fly_step(); fly_out()
         elif k==1: race_step(); race_out()
         elif k==2: crowd_step(); crowd_out()
@@ -170,11 +157,11 @@ def scene(k):
         a=tick-last
         if a>used: used=a
         while tick-last<TK[k]: music()
-        last=tick; step+=1; barn+=1; secs+=1
+        last=tick; step+=1; secs+=1
         if secs==SEC[k]:
             a=tick-from1; from1=tick; secs=0
             if a>worst: worst=a
-        if barn==BARN[k] and barp<18: barn=0; cell(barp,63,7,0); barp+=1
+            n10+=1; cell(barp,63,7,0); barp+=1
     low[k]=worst; late[k]=used
     while tock<2 or tock==2 and tick<118: music()
     tick=0; tock=0
@@ -216,10 +203,14 @@ def main():
     for q2 in range(4): scene(q2)
     result()
 ''')
-m.table("SHC",[2,7,3]); m.table("CC",[2,6,7,1,3]); m.table("MCOL",[6,7,2,3]); m.table("FLR",[60,100,140,180,220]); m.table("FLY",[8+48,8+48-16+0,0,0]); m.tab["FLY"]=[8*2+8+8,8*4+16,8*6+16,8*8+16]
+m.table("ROWC",[7,6,0,7,0,3,0,2,0,7,0]); m.table("SHC",[2,7,3]); m.table("CC",[2,6,7,1,3]); m.table("MCOL",[6,7,2,3]); m.table("FLR",[60,100,140,180,220]); m.table("FLY",[8+48,8+48-16+0,0,0]); m.tab["FLY"]=[8*2+8+8,8*4+16,8*6+16,8*8+16]
 m.tab["FLY"]=[24,40,56,72]; m.tab["FLR"]=[60,100,140,180,220]
-m.table("HOPT",[0,2,4,5,6,7,8,8,8,8,7,6,5,4,2,1]); m.table("MANP",sum((P[f"man{k}"] for k in range(4)),[])); m.table("FPSN",[20,12,20,6])
-dirs=[round(64*(math.cos(a*math.pi/16)-math.sin(a*math.pi/16)*(k-9.5)/9.5*.75)) for a in range(32) for k in range(NCOL)]
+m.table("HOPT",[0,2,4,5,6,7,8,8,8,8,7,6,5,4,2,1]); m.table("MANP",sum((P[f"man{k}"] for k in range(4)),[])); m.table("FPSN",SEC)
+dirs=[32*(math.cos(a*math.pi/16)-math.sin(a*math.pi/16)*(k-9.5)/9.5*.75) for a in range(32) for k in range(NCOL)]
+dirs=[min(2000,round(1024/max(.5,abs(d))))+(0 if d>=0 else 0x8000) for d in dirs]      # the way along the ray from one field to the next, a field is 32; the highest bit: backwards
+def rot(row,w,n): return ((row>>n)|(row<<(w-n)))&((1<<w)-1)
+FLT=[(rot(v<<8,16,n)>>(8-8*t))&255 for n in range(16) for t in range(2) for v in b8(["...XX...","..XXXX..",".XXXXXX.",".X.XX.X.",".XXXXXX.","..X..X..","........","........"])]
+MENR=[rot(P[f"man{(n>>1)&3}"][i],8,n) for n in range(8) for i in range(8)]; MENL=[rot(int(f"{P[f'man{(n>>1)&3}'][i]:08b}"[::-1],2),8,-n%8) for n in range(8) for i in range(8)]
 ASM='''
 	org $5000
 	dw lo(zero),hi(zero),lo(zero),hi(zero),lo(main0),hi(main0),lo(zero),hi(zero),lo(ones),hi(ones),lo(name0),hi(name0)
@@ -227,7 +218,8 @@ ASM='''
 zero:	dw 0,0
 ones:	dw 1,1,1,1,1
 name0:	dw 126,66,69,78,67,72,77,65,82,75,0
-main0:	dis			; the console's own program starts what stands behind the name
+main0:	dis
+	nop			; (without it FreeIntv takes the file for another game's kind of cartridge, by the sum of its first words). The console's own program starts what stands behind the name
 	mvii #$323,sp
 	mvii #$102,r4		; empty memory
 	clrr r0
@@ -273,49 +265,42 @@ isr:	mvi show,r0
 	mvi tock,r0
 	incr r0
 	mvo r0,tock
-@4:	mvii #$2F0,r4		; the figures
-	clrr r1
-	mvi mfl,r0
+@4:	pshr r5
+	mvi mfl,r0		; the figures
 	tstr r0
 	beq @6
-	mvii #24,r2
 	mvii #mshow,r4
-@5:	mvi@ r4,r0
-	mvo@ r0,r1
-	incr r1
+	clrr r5
+	mvii #3,r2
+@5:	copy8
 	decr r2
 	bneq @5
 @6:	mvi gq,r2		; new pictures: gq of 8 bytes
 	tstr r2
 	beq @8
-	sll r2,2
-	sll r2
 	mvii #gb,r4
-	mvii #$3800,r1
-@7:	mvi@ r4,r0
-	mvo@ r0,r1
-	incr r1
+	mvii #$3800,r5
+@7:	copy8
 	decr r2
 	bneq @7
 	mvo r2,gq
-@8:	jr r5
+@8:	pulr pc
 ; the figures are put down in mnew and shown together
 mob:	pshr r5
 	mvi mob_n,r1
 	addi #mnew,r1
+	mvi mob_s,r3
+	addi #sizx,r3
 	mvi mob_x,r0
 	tstr r0
 	beq @1
 	addi #$200,r0
-	mvi mob_s,r2
-	addi #sizx,r2
-	add@ r2,r0
+	add@ r3,r0
 @1:	mvo@ r0,r1
 	addi #8,r1
-	mvi mob_y,r0
-	mvi mob_s,r2
-	addi #sizy,r2
-	add@ r2,r0
+	addi #sizy-sizx,r3
+	mvi@ r3,r0
+	add mob_y,r0
 	mvo@ r0,r1
 	addi #8,r1
 	mvi mob_g,r0
@@ -331,13 +316,10 @@ flush:	pshr r5
 	clrr r0
 	mvo r0,mfl
 	mvii #mnew,r4
-	mvii #mshow,r1
-	mvii #24,r2
-@1:	mvi@ r4,r0
-	mvo@ r0,r1
-	incr r1
-	decr r2
-	bneq @1
+	mvii #mshow,r5
+	copy8
+	copy8
+	copy8
 	mvii #1,r0
 	mvo r0,mfl
 	pulr pc
@@ -429,18 +411,71 @@ mul:	pshr r5
 	bnc @2
 	xori #255,r2
 	incr r2
-@2:	mvii #7,r4
-@3:	sarc r1
-	bnc @4
-	addr r2,r0
-@4:	slr r0
-	decr r4
-	bneq @3
-	andi #128,r3
+@2:
+'''+"".join(f"\tsarc r1\n\tbnc @m{k}\n\taddr r2,r0\n@m{k}:\tslr r0\n" for k in range(7))+'''	andi #128,r3
 	beq @5
 	negr r0
 	andi #255,r0
 @5:	pulr pc
+; two rows of saucers behind the clouds, a and b: how far to the right, 0 to 15. Into gb behind the 40 lines of the land
+fleet:	pshr r5
+	mvii #gb+40,r5
+	mvi fleet_a,r0
+	sll r0,2
+	sll r0,2
+	addi #FLT,r0
+	movr r0,r4
+	copy8
+	copy8
+	mvi fleet_b,r0
+	sll r0,2
+	sll r0,2
+	addi #FLT,r0
+	movr r0,r4
+	copy8
+	copy8
+	pulr pc
+; the walking rows: to the right and to the left, two of each half a step apart. a: how far
+men:	pshr r5
+	mvii #gb,r5
+	mvi men_a,r2
+	movr r2,r0
+	andi #7,r0
+	sll r0,2
+	sll r0
+	addi #MENR,r0
+	movr r0,r4
+	copy8
+	movr r2,r0
+	andi #7,r0
+	sll r0,2
+	sll r0
+	addi #MENL,r0
+	movr r0,r4
+	copy8
+	addi #4,r2
+	movr r2,r0
+	andi #7,r0
+	sll r0,2
+	sll r0
+	addi #MENR,r0
+	movr r0,r4
+	copy8
+	movr r2,r0
+	andi #7,r0
+	sll r0,2
+	sll r0
+	addi #MENL,r0
+	movr r0,r4
+	copy8
+	pulr pc
+; q: 64 times sd by dp
+div:	pshr r5
+	mvi sd,r0
+	mvi dp,r1
+	clrr r2
+'''+"".join(f"\tsll r2\n\tsll r0\n\tcmpr r1,r0\n\tbnc @d{k}\n\tsubr r1,r0\n\tincr r2\n" if k==0 else f"@d{k-1}:\tsll r2\n\tsll r0\n\tcmpr r1,r0\n\tbnc @d{k}\n\tsubr r1,r0\n\tincr r2\n" for k in range(6))+'''@d5:	mvo r2,q
+	pulr pc
 ; stripes of the land: 40 lines
 land:	pshr r5
 	mvii #LANDZ,r4
@@ -457,70 +492,154 @@ land:	pshr r5
 	decr r2
 	bneq @1
 	pulr pc
-; one row of the road into sq+40*k: grass, edge, road, edge, grass, and the middle. l: left end, r: how wide, m: middle. All in squares of 4 points
+; one row of the road into sq (upper) or sq+20 (lower): grass, edge, road, edge, grass, and the middle. l: left end, r: how wide, m: middle, in squares of 4 points.
+; k: which row, 0 to 11. The stripes come from its distance and pos
+; Each place holds the two squares of one sign: the left one and 8 times the right one. The road itself is 0
 road:	pshr r5
-	mvii #sq,r4
+	mvii #sq,r3
 	mvi road_k,r0
-	tstr r0
+	andi #1,r0
 	beq @1
-	addi #40,r4
-@1:	pshr r4
+	addi #20,r3
+@1:	mvi road_k,r1
+	movr r1,r2
+	addi #mid,r1
+	mvi@ r1,r0
+	xori #128,r0
+	subi #128,r0
+	sar r0,2
+	addi #20,r0
+	mvo r0,rmid
+	addi #RW-mid,r1
+	mvi@ r1,r1
+	subr r1,r0
+	mvo r0,rleft
+	addr r1,r0
+	addr r1,r0
+	mvo r0,rright
+	addi #ZR,r2
+	mvi@ r2,r0
+	add pos,r0
+	mvii #6,r1
+	mvii #6,r2
+	andi #8,r0
+	bneq @8
+	mvii #2,r1
+@8:	mvo r1,edge
+	mvi road_k,r1
+	addi #ZR,r1
+	mvi@ r1,r0
+	add pos,r0
+	mvii #5,r1
+	andi #16,r0
+	bneq @9
+	decr r1
+	clrr r2
+@9:	mvo r1,grass
+	mvo r2,dash
 	mvi grass,r0
-	mvii #40,r2
+	movr r0,r1
+	sll r1,2
+	sll r1
+	mvo r1,grass8
+	addr r1,r0
+	movr r3,r4
+	mvii #20,r2
 	jsr r5,run
-	pulr r4
-	pshr r4
-	mvi road_l,r1
+	mvi rleft,r1
 	xori #128,r1
 	subi #128,r1
-	mvi road_r,r2
+	mvi rright,r2
+	xori #128,r2
+	subi #128,r2
+	sar r1
+	sar r2
+	subr r1,r2
+	incr r2
 	clrr r0
 	jsr r5,part
-	pulr r4
-	pshr r4
-	mvi road_l,r1
-	xori #128,r1
-	subi #128,r1
 	mvi edge,r0
-	mvii #1,r2
-	pshr r1
-	jsr r5,part
-	pulr r1
-	pulr r4
-	pshr r4
-	add road_r,r1
-	mvii #1,r2
-	mvi edge,r0
-	jsr r5,part
-	pulr r4
-	mvi dash,r0
+	movr r0,r2
+	sll r2,2
+	sll r2
+	mvi rleft,r1
+	jsr r5,@odd
+	b @2
+	add grass,r2
+	mvo@ r2,r1
+	sub grass,r2
+	b @3
+@2:	mvo@ r0,r1
+@3:	mvi rright,r1
+	jsr r5,@odd
+	b @4
+	mvo@ r2,r1
+	b @5
+@4:	mvi edge,r0
+	add grass8,r0
+	mvo@ r0,r1
+@5:	mvi dash,r0
 	tstr r0
-	beq @2
-	mvi road_m,r1
-	xori #128,r1
-	subi #128,r1
-	mvii #1,r2
-	jsr r5,part
-@2:	pulr pc
-part:	pshr r5			; r2 squares from r1 on, those inside of 0 to 39
+	beq @6
+	mvi rmid,r1
+	jsr r5,@odd
+	b @7
+	sll r0,2
+	sll r0
+@7:	add@ r1,r0
+	mvo@ r0,r1
+@6:	pulr pc
+; r1: a square. Outside of the picture: to a place that nobody looks at. Its sign into r1; an even square goes on behind the call, an odd one two words later
+@odd:	cmpi #40,r1
+	bc @o1
+	sarc r1
+	bc @o2
+	addr r3,r1
+	jr r5
+@o1:	mvii #spare,r1
+	jr r5
+@o2:	addr r3,r1
+	incr r5
+	incr r5
+	jr r5
+part:	pshr r5			; r2 signs from r1 on, those inside of 0 to 19
 	tstr r1
 	bpl @1
 	addr r1,r2
 	clrr r1
-@1:	tstr r2
-	ble @3
-	movr r1,r3
-	addr r2,r3
-	subi #40,r3
+@1:	movr r1,r4
+	addr r2,r4
+	subi #20,r4
 	ble @2
-	subr r3,r2
+	subr r4,r2
+@2:	tstr r2
 	ble @3
-@2:	addr r1,r4
+	movr r3,r4
+	addr r1,r4
 	jsr r5,run
 @3:	pulr pc
-run:	mvii #runend,r3	; into the row of commands so that r2 of them are left
-	subr r2,r3
-	jr r3
+; how far each of the 12 rows is moved aside by the bend, into mid
+curve:	pshr r5
+	mvi curve_b,r3
+	subi #128,r3
+	sar r3,2
+	sar r3
+	clrr r1
+	clrr r2
+	mvii #mid,r4
+	mvii #12,r5
+@1:	mvo@ r1,r4
+	movr r2,r0
+	sar r0,2
+	addr r0,r1
+	addr r3,r2
+	decr r5
+	bneq @1
+	pulr pc
+run:	pshr r5
+	mvii #runend,r5	; into the row of commands so that r2 of them are left
+	subr r2,r5
+	jr r5
 	mvo@ r0,r4
 	mvo@ r0,r4
 	mvo@ r0,r4
@@ -541,27 +660,7 @@ run:	mvii #runend,r3	; into the row of commands so that r2 of them are left
 	mvo@ r0,r4
 	mvo@ r0,r4
 	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-	mvo@ r0,r4
-runend:	jr r5
+runend:	pulr pc
 ; two rows of squares into the row 6+k of the screen
 squares: pshr r5
 	mvi squares_k,r0
@@ -571,29 +670,9 @@ squares: pshr r5
 	sll r3,2
 	addi #$200+120,r3
 	mvii #sq,r4
-	mvii #20,r2
-@1:	mvi@ r4,r0
-	mvi@ r4,r1
-	pshr r2
-	sll r1,2
-	sll r1
-	addr r1,r0
-	movr r4,r1
-	addi #39,r1
-	mvi@ r1,r2
-	decr r1
-	mvi@ r1,r1
-	swap r1
-	slr r1,2
-	addr r1,r0
-	addi #high,r2
-	add@ r2,r0
-	mvo@ r0,r3
-	incr r3
-	pulr r2
-	decr r2
-	bneq @1
-	pulr pc
+	mvii #sq+20,r5
+	mvii #LOWER,r2
+'''+"\tmvi@ r5,r1\n\taddr r2,r1\n\tmvi@ r1,r0\n\tadd@ r4,r0\n\tmvo@ r0,r3\n\tincr r3\n"*20+'''	pulr pc
 sky:	mvii #$200+20,r4
 	mvii #$1249,r0
 	mvii #80,r1
@@ -609,12 +688,11 @@ sky:	mvii #$200+20,r4
 	bneq @2
 	jr r5
 hills:	dw 4681,12361,12577,12580,12556,12553,12361,4681,4681,12553,12577,12556,4873,4681,12361,12553,12577,12580,12556,4873
-high:	dw $1000,$1200,$1400,$1600,$3000,$3200,$3400,$3600
-; ten rays from column n on, steps of a quarter of a field
+; a ray for each of the 20 columns. It goes from field to field: r1 and r2 are its lengths to the next upright and the next level border, r3 the field
 rays:	pshr r5
-	mvi rays_n,r0
+	clrr r0
 	mvo r0,col
-@1:	mvi yaw,r0
+	mvi yaw,r0
 	jsr r5,dir
 	mvo r0,wdx
 	mvi yaw,r0
@@ -622,129 +700,236 @@ rays:	pshr r5
 	andi #31,r0
 	jsr r5,dir
 	mvo r0,wdy
-	mvi ph,r1
-	swap r1
-	add pl,r1
-	mvi qh,r2
-	swap r2
-	add ql,r2
-	clrr r3
-@2:	incr r3
-	add wdx,r1
-	movr r1,r0
-	swap r0
-	andi #15,r0
-	movr r0,r4
-	movr r2,r0
-	andi #$F00,r0
+	mvi pl,r0
 	slr r0,2
 	slr r0,2
-	addr r0,r4
-	addi #maze,r4
-	mvi@ r4,r0
+	mvo r0,rfx
+	mvi ql,r0
+	slr r0,2
+	slr r0,2
+	mvo r0,rfy
+rnext:	mvi wdx,r4
+	mvi@ r4,r1		; across
+	mvo r4,wdx
+	mvi rfx,r0
+	jsr r5,frac
+	movr r1,r4
+	movr r2,r3
+	mvi wdy,r5
+	mvi@ r5,r1		; and down
+	mvo r5,wdy
+	mvi rfy,r0
+	jsr r5,frac
+	movr r1,r5
+	pshr r2
+	movr r3,r1
+	mvi qh,r3
+	sll r3,2
+	sll r3,2
+	add ph,r3
+	addi #maze,r3
+	pulr r2
+	tstr r5
+	bmi rayup
+	tstr r4
+	bpl raypp
+	andi #$7FFF,r4
+	b raymp
+raypp:	cmpr r1,r2
+	blt rayppy
+	incr r3
+	mvi@ r3,r0
 	tstr r0
-	bneq @3
-	add wdy,r2
-	movr r1,r0
-	swap r0
-	andi #15,r0
-	movr r0,r4
-	movr r2,r0
-	andi #$F00,r0
-	slr r0,2
-	slr r0,2
-	addr r0,r4
-	addi #maze,r4
-	mvi@ r4,r0
+	bneq rayx
+	addr r4,r1
+	b raypp
+rayppy:	addi #16,r3
+	mvi@ r3,r0
 	tstr r0
-	bneq @4
-	cmpi #31,r3
-	bneq @2
-	incr r0
-@4:	addi #64,r0		; the other sort of side
-@3:	mvi col,r1
-	addi #rk,r1
-	sll r3			; 8ths of a field
-	cmpi #64,r0
-	bnc @5
-	addi #128,r3
-@5:	mvo@ r3,r1
-	andi #127,r3
-	addi #PH,r3
-	mvi@ r3,r2
-	addi #rh-rk,r1
-	mvo@ r2,r1
-	andi #63,r0		; the colour: sort and side
-	decr r0
-	beq @6
+	bneq rayy
+	addr r5,r2
+	b raypp
+raymp:	cmpr r1,r2
+	blt raympy
+	decr r3
+	mvi@ r3,r0
+	tstr r0
+	bneq rayx
+	addr r4,r1
+	b raymp
+raympy:	addi #16,r3
+	mvi@ r3,r0
+	tstr r0
+	bneq rayy
+	addr r5,r2
+	b raymp
+rayup:	andi #$7FFF,r5
+	tstr r4
+	bpl raypm
+	andi #$7FFF,r4
+	b raymm
+raypm:	cmpr r1,r2
+	blt raypmy
+	incr r3
+	mvi@ r3,r0
+	tstr r0
+	bneq rayx
+	addr r4,r1
+	b raypm
+raypmy:	subi #16,r3
+	mvi@ r3,r0
+	tstr r0
+	bneq rayy
+	addr r5,r2
+	b raypm
+raymm:	cmpr r1,r2
+	blt raymmy
+	decr r3
+	mvi@ r3,r0
+	tstr r0
+	bneq rayx
+	addr r4,r1
+	b raymm
+raymmy:	subi #16,r3
+	mvi@ r3,r0
+	tstr r0
+	bneq rayy
+	addr r5,r2
+	b raymm
+rayy:	movr r2,r1
+	decr r0			; the colour: sort and side
+	beq rayz
 	mvii #2,r0
-@6:	addi #wk-rh,r1
-	mvi col,r2
-	mvi@ r1,r3
-	mvo@ r0,r1
+rayz:	incr r0
+	mvii #128,r3
+	b rayh
+rayx:	clrr r3
+	decr r0
+	beq rayh
+	mvii #2,r0
+rayh:	mvi col,r2
+	addi #wk,r2
+	mvo@ r0,r2
+	cmpi #255,r1
+	blt @1
+	mvii #255,r1
+@1:	movr r1,r4
+	addi #PHQ,r4
+	mvi@ r4,r0
+	addi #rh-wk,r2
+	mvo@ r0,r2
+	slr r1,2
+	addr r3,r1
+	addi #rk-rh,r2
+	mvo@ r1,r2
 	mvi col,r0
 	incr r0
 	mvo r0,col
-	sub rays_n,r0
-	cmpi #10,r0
-	bneq @1
+	cmpi #20,r0
+	bneq rnext
+	pulr pc
+; r1: the length of a field along the ray, highest bit: backwards. r0: where in the field, 16ths. r2: the length to its border
+frac:	pshr r5
+	movr r1,r5
+	tstr r1
+	bmi @1
+	negr r0
+	addi #16,r0
+@1:	andi #$7FFF,r1
+	clrr r2
+	sarc r0
+	bnc @2
+	addr r1,r2
+@2:	slr r2
+	sarc r0
+	bnc @3
+	addr r1,r2
+@3:	slr r2
+	sarc r0
+	bnc @4
+	addr r1,r2
+@4:	slr r2
+	sarc r0
+	bnc @5
+	addr r1,r2
+@5:	slr r2
+	sarc r0			; the whole field
+	bnc @6
+	addr r1,r2
+@6:	movr r5,r1
 	pulr pc
 dir:	pshr r5
 	movr r0,r1		; 20 times the yaw
 	sll r1,2
 	addr r0,r1
 	sll r1,2
-	add col,r1
 	addi #dirs,r1
-	mvi@ r1,r0
+	movr r1,r0
 	pulr pc
-; the walls: a column of the screen from the middle (between the rows 5 and 6) up and down
+; the walls: a column of the screen from the middle (between the rows 5 and 6) up and down: whole signs, a part, empty ones
 paint:	pshr r5
 	clrr r0
 	mvo r0,col
 @1:	mvi col,r1
 	addi #wk,r1
 	mvi@ r1,r2
-	addi #rk-wk,r1
-	mvi@ r1,r0
-	andi #128,r0
-	beq @2
-	incr r2
-@2:	addi #wcol,r2
-	mvi@ r2,r0
-	mvo r0,wfg		; colour in front
-	addi #rh-rk,r1
-	mvi@ r1,r2		; half the height
+	addi #rh-wk,r1
+	mvi@ r1,r5		; half the height
+	addi #wcol,r2
+	mvi@ r2,r2
 	mvi col,r3
 	addi #$200+100,r3	; up from row 5
-	mvi col,r4
-	addi #$200+120,r4	; down from row 6
-	mvii #5,r1
-@3:	movr r2,r0
-	cmpi #8,r0
-	bnc @4
-	mvii #8,r0
-@4:	subr r0,r2
+	movr r3,r4
+	addi #20,r4		; down from row 6
+	movr r2,r0
+	addi #$840,r0
+	mvo r2,wfg
+	movr r5,r1
+	slr r1,2
+	slr r1
 	pshr r1
+	movr r5,r1
+	andi #7,r1
+	mvo r1,wpart
+	pulr r5
+	mvii #5,r1
+	subr r5,r1
+	mvo r1,wrest
 	movr r0,r1
+	addi #$1600,r1		; brown below
+	tstr r5
+	beq @3
+@2:	mvo@ r0,r3
+	subi #20,r3
+	mvo@ r1,r4
+	addi #19,r4
+	decr r5
+	bneq @2
+@3:	mvi wrest,r5
+	tstr r5
+	beq @7
+	mvi wpart,r0
 	sll r0,2
 	sll r0
+	beq @4
 	addi #$800,r0
 	add wfg,r0
 	mvo@ r0,r3
+	addi #$1640,r0		; hangs down
+	mvo@ r0,r4
 	subi #20,r3
-	addi #$1600,r0		; brown below
-	cmpi #8,r1
-	beq @5
-	tstr r1
-	beq @5
-	addi #64,r0		; hangs down
-@5:	mvo@ r0,r4
 	addi #19,r4
-	pulr r1
-	decr r1
-	bneq @3
-	mvii #$1E00,r0
+	decr r5
+	beq @7
+@4:	mvii #$800,r0
+	mvii #$1E00,r1
+@5:	mvo@ r0,r3
+	subi #20,r3
+	mvo@ r1,r4
+	addi #19,r4
+	decr r5
+	bneq @5
+@7:	mvii #$1E00,r0
 	mvo@ r0,r4
 	mvi col,r0
 	incr r0
@@ -756,7 +941,7 @@ wcol:	dw 2,3,5,4
 '''
 for v,l in (("col",1),("mfl",1)): m.names.add(v); m.vars.append((v,l))
 used={n for n in m.tab}
-t="\n".join(m.ali)+"\nmshow = $2F0\nwdx = $308\nwdy = $309\nwfg = $30A\nmnew = $30B\n"+ASM+m.text()+"".join(f"{n}:\n{words(v)}" for n,v in m.tab.items())+"romend:\n\torg $D000\ndirs:\n"+words(dirs)
+t="\n".join(m.ali)+"\nmshow = $2F0\ngrass8 = sq+40\nspare = sq+41\nrfx = sq+60\nrfy = sq+61\nwpart = sq+62\nwrest = sq+63\nrleft = sq+64\nrright = sq+65\nrmid = sq+66\nwdx = $308\nwdy = $309\nwfg = $30A\nmnew = $30B\n"+ASM.replace("\tcopy8\n","\tmvi@ r4,r0\n\tmvo@ r0,r5\n"*8)+m.text()+"".join(f"{n}:\n{words(v)}" for n,v in m.tab.items())+"romend:\n\torg $D000\ndirs:\n"+words(dirs)+"PHQ:\n"+words(PHQ)+"FLT:\n"+words(FLT)+"MENR:\n"+words(MENR)+"MENL:\n"+words(MENL)+"LOWER:\n"+words([((v&7)<<6)+[0x1000,0x1200,0x1400,0x1600,0x3000,0x3200,0x3400,0x3600][v>>3] for v in range(64)])
 t+="".join(f"g_{i}:\n{words(P[n])}" for i,n in enumerate(PN))+"sets:\n"+"".join("\tdw "+",".join(f"g_{PN.index(n)}" for n in s)+"\n" for s in SETS)
 t+="texts:\tdw "+",".join(f"t_{i}" for i in range(len(TXT)))+"\n"+"".join(f"t_{i}:\n{words([code(c) for c in s]+[99])}" for i,s in enumerate(TXT))+"romend2:\n"
 t+="\torg $102\n"+"".join(f"{n}:\tds {l}\n" for n,l in m.vars)+"varend:\n"

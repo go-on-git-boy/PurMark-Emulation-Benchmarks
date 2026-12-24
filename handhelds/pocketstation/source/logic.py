@@ -11,17 +11,17 @@ def side(v,s):
     return CX+mulh(v,s)
 def flight():
     cam=cam+SIN[(step<<1)&255]; pos+=2; hx=(cam>>4)
-    pl=pl+2
+    pl+=1
     if pl>=GAP: pl-=GAP; first-=1; tx[first&(NT-1)]=rnd()
     land()
     for k in down(3): spr(((cam>>2)+CLX[k])&127,CLY[k]+32,P_cloud)
     for k in range(NU):
         # saucers come nearer and swing
-        uz[k]=uz[k]+1
+        uz[k]=uz[k]+(step+k&1)
         if uz[k]>=64: uz[k]=rnd()&15
         z=uz[k]; u=SIN[(step<<2)+(k<<5)&255]<<2; u=u+UX[k]; x=side(u,SIZE[z]); y=HZ+32-6-mulh(SIZE[z],UY); add(x)
         if boom[k]: boom[k]-=1; spr(x,y,P_boom); continue
-        spr(x,y,UFO[z>>4]); m=x-sx+8
+        spr(x,y,UFO[z>>3]); m=x-sx+8
         if sz<64 and m<16 and z>=sz: boom[k]=5; sz=64; score+=1; add(score); noise=6
     for k in range(NT):
         z=pl+GAPS[k]; i=(first+k)&(NT-1); u=tx[i]-cam
@@ -29,7 +29,7 @@ def flight():
             pass
         if z<62: x=side(u,SIZE[z]); m=x-CX+REACH; add(x)
         else: m=255
-        if m<REACH+REACH: spr(x,HZ+32+LINE[z],TREE[z>>4])
+        if m<REACH+REACH: spr(x,HZ+32+LINE[z],TREE[z>>3])
     shx=CX+SIN[(step<<1)+64&255]; shy=SHY+(SIN[(step<<2)&255]>>7)+(SIN[(step<<2)&255]&3)
     if sz>=64:
         if step&3==0: sz=62; sx=shx; noise=3
@@ -52,7 +52,7 @@ def race():
     k=(turn<<2)+(pos>>6)&15; ch0=CURVEH[k]; cl0=CURVEL[k]; k=(k+1)&15; ch1=CURVEH[k]; cl1=CURVEL[k]
     hx=hx+(ch0>>7)+(1 if cl0 and not neg(ch0) else 0) if step&1 else hx
     lean=0; road()
-    pl+=3
+    pl+=1+(step&1)
     if pl>=GAP: pl-=GAP; first-=1; tx[first&(NT-1)]=rnd()&31
     for k in range(NT):
         z=pl+GAPS[k]; i=(first+k)&(NT-1)
@@ -61,7 +61,7 @@ def race():
             if i&1: x=mid[d]+m
             else: x=mid[d]-m
             add(x); m=x-CX+REACH
-            if m<REACH+REACH: spr(x,HZ+32+d,TREE[z>>4])
+            if m<REACH+REACH: spr(x,HZ+32+d,TREE[z>>3])
     for k in range(NC):
         # the other cars: some are slower, some faster
         cz[k]=cz[k]+CARV[(step>>4)+k&7]
@@ -73,7 +73,7 @@ def race():
             t=cz[at_]; cz[at_]=cz[at_-1]; cz[at_-1]=t; t=lane[at_]; lane[at_]=lane[at_-1]; lane[at_-1]=t; at_-=1
     for k in range(NC):
         z=cz[k]; d=LINE[z]; x=side(lane[k]<<1,SIZE[z]); x=x+mid[d]-CX; add(x); m=x-CX+REACH
-        if m<REACH+REACH: spr(x,HZ+32+d,CAR[z>>4])
+        if m<REACH+REACH: spr(x,HZ+32+d,CAR[z>>3])
     x=CX+(ch0<<2)+(cl0>>6)+(SIN[(step<<3)&255]>>7&1); spr(x,H+32-FOOT,P_me); add(x)
 def crowd():
     pos+=1; k=(pos>>1)&7; t=(pos&7)<<3
@@ -98,7 +98,8 @@ def crowd():
                     else: mvx[i]=255; mvx[j]=1
                     if a>=NEAR: mvy[i]=1; mvy[j]=255
                     else: mvy[i]=255; mvy[j]=1
-                    hop[i]=15; score+=1; noise=2
+                    hop[i]=15; score+=1
+                    if step&15==0: noise=2
     for i in range(1,NM):
         # the hindmost first
         j=i
@@ -144,8 +145,8 @@ def battle():
 def scene():
     cam=0; pos=0; hx=0; pl=0; first=0; sz=64; sx=0; score=0; seed=77; turn=0; noise=0; fire=0; px=24; pxl=0; py=24; pyl=0; look=48; spin=244; aim=0; gone=0; bar=0
     for i in range(NT): tx[i]=rnd()&31
-    for i in range(NU): uz[i]=i<<4; boom[i]=0
-    for i in range(NC): cz[i]=5+(i<<3); lane[i]=(rnd()&63)-32
+    for i in range(NU): uz[i]=(i<<4)&63; boom[i]=0
+    for i in range(NC): cz[i]=CARZ[i]; lane[i]=(rnd()&63)-32
     for i in range(NM): mx[i]=LEFTM+(i<<3)&63; my[i]=TOPM+(rnd()&31); mvx[i]=(rnd()&2)-1; mvy[i]=(rnd()&2)-1; hop[i]=0
     for i in range(NB): rob[i]=FREE[i<<2]; hit[i]=0
     low=255; count=0; second=0; start()
@@ -335,5 +336,7 @@ RAY='''def ray():
         if MAZE[m]: break
         if m==rob[0] and seen[0]==255: seen[0]=n; at_c[0]=c
         if m==rob[1] and seen[1]==255: seen[1]=n; at_c[1]=c
+        if m==rob[2] and seen[2]==255: seen[2]=n; at_c[2]=c
+        if m==rob[3] and seen[3]==255: seen[3]=n; at_c[3]=c
         n+=1
 '''

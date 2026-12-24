@@ -2,13 +2,14 @@
 	.include "com.inc"
 	.zeropage
 	.org own
-N=8
+S=7			; strips of the sky, two sorts of saucers in each
+N=2*S
 ax:	.res N
 vx:	.res N
 ay:	.res N			; how far down in its strip, 0 to 11
 vy:	.res N
 gl:	.res N			; low part of the picture's place
-hit:	.res 4
+hit:	.res S
 pos:	.res 1
 shx:	.res 1
 shy:	.res 1
@@ -39,7 +40,7 @@ title:	lda #0
 	txa
 @2:	sta own,x
 	inx
-	cpx #60
+	cpx #85
 	bne @2
 	sta late
 	sta tick
@@ -60,7 +61,7 @@ title:	lda #0
 	adc #16
 	sta ax,x
 	jsr rnd
-	and #7
+	and #1
 	clc
 	adc #1			; never 0: it would go on upwards for ever
 	sta ay,x
@@ -92,7 +93,7 @@ strip:	ldx bi
 	sta WSYNC
 	lda gl,x
 	sta p0
-	lda gl+4,x
+	lda gl+S,x
 	sta p1
 	lda #>ufo
 	sta p0+1
@@ -112,9 +113,9 @@ strip:	ldx bi
 	lda ax,x
 	setx 0
 	ldx bi
-	lda ax+4,x
+	lda ax+S,x
 	setx 1
-	ldy #20
+	ldy #12
 	sta WSYNC
 	sta HMOVE
 @3:	sta WSYNC
@@ -125,10 +126,9 @@ strip:	ldx bi
 	dey
 	bpl @3
 	sta WSYNC
-	sta WSYNC
 	inc bi
 	lda bi
-	cmp #4
+	cmp #S
 	bne strip
 ; the land
 	lda shx
@@ -150,7 +150,7 @@ strip:	ldx bi
 	ldy #$1E
 	sty COLUP1
 	tax
-	ldy #55
+	ldy #44
 @4:	sta WSYNC
 	stx COLUBK
 	lda t1
@@ -197,10 +197,10 @@ strip:	ldx bi
 	jmp goto
 @8:	jmp frame
 pm:	.byte 1,$FF
-nz0:	.byte 1,0,3,0		; one ship, two or three
-nz1:	.byte 0,2,0,1
-co0:	.byte $36,$56,$26,$76
-co1:	.byte $0C,$C8,$0C,$48
+nz0:	.byte 3,6,3,6,3,6,3	; three of each sort, near together or further apart: more the chip can't do
+nz1:	.byte 6,3,6,3,6,3,6
+co0:	.byte $36,$56,$26,$76,$46,$5C,$32
+co1:	.byte $0C,$C8,$0E,$48,$DA,$0A,$CC
 lcol:	.byte $C4
 	.res 15
 	.byte $C8
@@ -229,7 +229,7 @@ sim:	dec pos
 	adc vy,x
 	sta ay,x
 	beq @5
-	cmp #11
+	cmp #3
 	bcc @7
 	lda #$FF
 	bne @6
@@ -241,14 +241,14 @@ sim:	dec pos
 	sta gl,x
 	dex
 	bpl @1
-	ldx #3
+	ldx #S-1
 @8:	lda hit,x
 	beq @9
 	dec hit,x
 	jmp @11
 @9:	lda ax,x
 	sec
-	sbc ax+4,x
+	sbc ax+S,x
 	clc
 	adc #10
 	cmp #20
@@ -261,7 +261,7 @@ sim:	dec pos
 	lda pm,y
 	sta vx,x
 	eor #$FE
-	sta vx+4,x
+	sta vx+S,x
 @11:	dex
 	bpl @8
 	lda step		; the own ships go to and fro

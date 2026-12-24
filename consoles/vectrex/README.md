@@ -1,6 +1,6 @@
-# Vectrex Benchmark, version 1
+# Vectrex Benchmark, version 2
 
-**[Download Vectrex Benchmark.vec](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/vectrex/Vectrex%20Benchmark.vec)** (16 KB, for the Vectrex)
+**[Download Vectrex Benchmark.vec](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/vectrex/Vectrex%20Benchmark.vec)** (32 KB, for the Vectrex)
 
 **It says "© GCE 1983" at the start, but GCE didn't make it.** The console starts only cartridges that contain this line. It is the only text of
 the maker in the file, and it isn't true for this game: that was made in 2026 and has the license below.
@@ -15,6 +15,21 @@ time, so it can't know how long a run really took. At full speed it is 42 second
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is much heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+The number after "at" is how many new pictures the game makes a second.
+
+| Scene | Version 1 | Version 2 |
+|---|---|---|
+| FLIGHT | 9 saucers and 3 ships | 18 saucers and 3 ships |
+| RACE | 5 cars and 6 trees | 10 cars and 9 trees |
+| CROWD | 10 figures | 20 figures |
+| BATTLE | 20 columns of view and 3 robots at 4.7 | 40 columns, a third more view distance and 5 robots at 16.6 |
+
+Lines are now drawn by routines of our own that take about half the time of the console's. More would make pictures late: the closest scene has about 1,800 of 45,000 steps of the processor left.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
@@ -22,7 +37,7 @@ time, so it can't know how long a run really took. At full speed it is 42 second
 | FLIGHT | 33 | a ground of lines, saucers, ships, explosions |
 | RACE | 33 | a road that bends, cars and trees |
 | CROWD | 33 | figures that run, jump and push each other on several floors |
-| BATTLE | 4.7 | a maze, one ray for each strip of the picture, robots |
+| BATTLE | 16.6 | a maze, one ray for each strip of the picture, robots |
 
 Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed. The pictures a second are what the
 old console can do. They don't mean that the emulator is slow.
@@ -33,7 +48,7 @@ The letters look thin and flicker a little in some emulators.
 
 - **Speed in per cent = 4200 / your measured seconds.**
 - **FPS:** fixed numbers. They are left out if a picture was late.
-- **Check number:** made from everything that moves. **Version 1 has to show `E43D0EF8`**, and "as it should be". Another number means that the emulator
+- **Check number:** made from everything that moves. **Version 2 has to show `EAA1D1A8`**, and "as it should be". Another number means that the emulator
   calculated something differently.
 
 The scenes stay the same within a version. **Compare only results of the same version.**

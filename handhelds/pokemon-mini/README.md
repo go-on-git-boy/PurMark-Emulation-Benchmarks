@@ -1,4 +1,4 @@
-# Pokemon mini Benchmark, version 1
+# Pokemon mini Benchmark, version 2
 
 **[Download Pokemon mini Benchmark.min](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/pokemon-mini/Pokemon%20mini%20Benchmark.min)** (64 KB, for the Pokémon mini)
 
@@ -9,18 +9,28 @@ time, so it can't know how long a run really took. At full speed it takes 42.2 s
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+- Trees, cars and saucers are seen twice as far away, in more sizes.
+- FLIGHT: 16 trees (before: 8), 6 saucers (4). RACE: 8 cars (4), 16 trees (8). CROWD: 18 figures (12). BATTLE: 4 robots (2), rays reach half as far again.
+- The hills have a second row and trees. The console can show 24 small things, more isn't possible.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 12 | land with stripes that come nearer, hills, clouds, trees, a ship and others |
-| RACE | 9 | a road that bends, cars and trees, sorted by distance |
-| CROWD | 12 | figures that run, jump and push each other |
-| BATTLE | 6 | a maze, one ray for each column, walls in two shades, robots |
+| FLIGHT | 12 | land with stripes that come nearer, two rows of hills, clouds, 16 trees, a ship and 6 saucers |
+| RACE | 9 | a road that bends, 8 cars and 16 trees, sorted by distance |
+| CROWD | 12 | 18 figures that run, jump and push each other |
+| BATTLE | 6 | a maze, one ray for each column, walls in two shades, 4 robots |
 
 Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
 The display has only 96 by 64 points, black or light. Grey things in the picture come from quick changes between the two.
+
+In BATTLE a robot can stand in front of the scene's name for a moment. It has no effect on the result.
 
 ## The result page
 
@@ -28,7 +38,7 @@ The display has only 96 by 64 points, black or light. Grey things in the picture
 |---|---|
 | (your watch) | 42.2 seconds are 100 %. The result page doesn't show this. **Speed in per cent = 4220 / your measured seconds.** |
 | FPS | The fewest pictures a second in each scene, in the console's own time, **not the speed of the emulator**. They should be 12, 09, 12 and 06. Less means that the emulated console itself couldn't keep up. |
-| CHECK | A number made from everything that moves and from every ray of the maze. **Version 1 has to show `5ECC131D`**, and "as it should be". Another number means that the emulator calculated something differently. |
+| CHECK | A number made from everything that moves and from every ray of the maze. **Version 2 has to show `0ADBA254`**, and "as it should be". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 

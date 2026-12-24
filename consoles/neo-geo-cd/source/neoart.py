@@ -10,7 +10,7 @@ def square(px): # 256 numbers 0 to 15
     return bytes(o)
 def scenes(g):
     W,H,LAND,LH,arr,define,near=(g[k] for k in ("W","H","LAND","LH","arr","define","near")); Bs=g["Bs"]; X=320
-    P,far=backs(X,H,LAND,LH,Bs,g["floors"],lambda l:2+l*X*.42/LH,512); S=bytearray(128); stat=bytearray(); th=[]; nid=0
+    P,far=backs(X,H,LAND,LH,Bs,g["floors"],lambda l:2+l*X*.42/LH,512,1); S=bytearray(128); stat=bytearray(); th=[]; nid=0
     def words(n,cols): arr(n,"u16",[neoc(c) for c in cols])
     new=lambda:len(S)//128
     for n in range(4):

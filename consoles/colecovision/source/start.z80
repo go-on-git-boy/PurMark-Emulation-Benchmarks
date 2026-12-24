@@ -1,6 +1,8 @@
 ; ColecoVision: header, start and the fast drawing. No interrupts: the picture counter reads the video chip's status register.
 	.module start
 	.globl _main,_tick,_poll,_vaddr,_vcopy,_vfill,_land,_roadrow,_rb,_ray,_wallrow,_vput,_note,_sound
+	.globl _roadw,_roadz,_landz,_JUMP,_step
+	.globl _vx,_vy,_timer,_hit,_mid,_out4,_landcol,_mid2,_rowprep,_crowdstep,_flysprites,_crowdsprites,_hillrow,_roadmid,_ax,_ay,_FY,_FC
 	.globl s__INITIALIZER,s__INITIALIZED,l__INITIALIZER,_rh,_rt
 	.area _HEADER (ABS)
 	.org 0x8000
@@ -68,9 +70,20 @@ _ck8::	.ds 4
 _wrow::	.ds 1
 	.area _INITIALIZED
 	.area _BSS
+NFIG=30
+_vx::	.ds NFIG		; these four in this order: crowdstep counts on it
+_vy::	.ds NFIG
+_timer::.ds NFIG
+_hit::	.ds NFIG
+_ax::	.ds 2*NFIG
+_ay::	.ds 2*NFIG
+_mid::	.ds 48
 _rh::	.ds 32
 _rt::	.ds 32
 _rb::	.ds 129
+rr:	.ds 1
+rr2:	.ds 2
+saveix:	.ds 2
 pair:	.ds 1
 kerb:	.ds 1
 grass:	.ds 1
@@ -125,6 +138,217 @@ _vfill::ld a,(_vn)
 	nop
 	djnz 1$
 	ret
+; one sprite: 4 bytes from b8
+_out4::	ld hl,#_b8
+	ld c,#0xBE
+	outi
+	nop
+	nop
+	nop
+	outi
+	nop
+	nop
+	nop
+	outi
+	nop
+	nop
+	nop
+	outi
+	ret
+; one of the 4 rows of the hills, a: how many signs they have gone by, l: first sign of the row
+_hillrow::
+	ld e,a
+	ld d,l
+	ld b,#32
+1$:	ld a,e
+	and a,#31
+	or a,d
+	out (0xBE),a
+	inc e
+	djnz 1$
+	ret
+; the 16 saucers, 2 sprites each, a: which one first
+NFLY=16
+_flysprites::
+	ld (rr),a
+	ld b,#NFLY
+1$:	push bc
+	ld a,(rr)
+	ld e,a
+	ld d,#0
+	ld l,a
+	ld h,d
+	add hl,hl
+	ld bc,#_ay
+	add hl,bc
+	ld a,(hl)
+	dec a
+	ld bc,#_ax-_ay
+	add hl,bc
+	ld c,(hl)
+	ld b,a
+	ld hl,#_hit
+	add hl,de
+	ld a,(hl)
+	or a,a
+	ld l,#14
+	jr z,2$
+	ld l,#8
+2$:	ld h,#0
+	call four
+	ld hl,#_timer
+	add hl,de
+	ld a,(hl)
+	and a,#8
+	ld hl,#0x040B
+	jr z,3$
+	ld l,#7
+3$:	call four
+	ld a,e
+	inc a
+	cp a,#NFLY
+	jr c,4$
+	xor a,a
+4$:	ld (rr),a
+	pop bc
+	djnz 1$
+	ret
+four:	ld a,b			; b: line, c: column, h: picture, l: colour
+	out (0xBE),a
+	ld a,c
+	nop
+	nop
+	nop
+	out (0xBE),a
+	ld a,h
+	nop
+	nop
+	nop
+	out (0xBE),a
+	ld a,l
+	nop
+	nop
+	nop
+	out (0xBE),a
+	ret
+; all figures, a: which one first
+_crowdsprites::
+	push ix
+	ld (rr),a
+	ld b,#NFIG
+1$:	push bc
+	ld a,(rr)
+	ld e,a
+	ld d,#0
+	ld ix,#_vx
+	add ix,de
+	ld l,a
+	ld h,d
+	add hl,hl
+	ld bc,#_ax
+	add hl,bc
+	ld c,(hl)
+	ld de,#_ay-_ax
+	add hl,de
+	ld e,(hl)		; floor
+	ld d,#0
+	ld hl,#_FY
+	add hl,de
+	ld a,(hl)
+	sub a,NFIG(ix)
+	dec a
+	ld b,a
+	ld hl,#_FC
+	add hl,de
+	ld l,(hl)
+	ld a,2*NFIG(ix)
+	and a,#12
+	bit 7,0(ix)
+	jr z,2$
+	or a,#16
+2$:	ld h,a
+	call four
+	ld a,(rr)
+	inc a
+	cp a,#NFIG
+	jr c,3$
+	xor a,a
+3$:	ld (rr),a
+	pop bc
+	djnz 1$
+	pop ix
+	ret
+; the middle of all 48 pairs of lines from below, hl: how the road bends
+_roadmid::
+	ld (rr2),hl
+	ld hl,#128*32
+	ld de,#0
+	ld b,#48
+1$:	push bc
+	add hl,de
+	push hl
+	ld hl,(rr2)
+	add hl,de
+	ex de,hl
+	pop hl
+	push de
+	push hl
+	ld a,h
+	or a,a
+	jp p,2$
+	ld l,#0
+	jr 4$
+2$:	cp a,#0x20
+	jr c,3$
+	ld l,#255
+	jr 4$
+3$:	add hl,hl
+	add hl,hl
+	add hl,hl
+	ld l,h
+4$:	ld a,b
+	dec a
+	call _mid2
+	pop hl
+	pop de
+	pop bc
+	ld a,b
+	and a,#7
+	call z,_poll
+	djnz 1$
+	ret
+; colours of 8 lines of land into b8, a: first line, l: how far. Gives 1 if one has changed; rb keeps them
+_landcol::
+	ld c,l
+	ld e,a
+	ld d,#0
+	ld iy,#_b8
+	ld b,#0x08
+	ld (saveix),ix
+	ld ix,#0
+1$:	ld hl,#_landz
+	add hl,de
+	ld a,(hl)
+	add a,c
+	and a,#16
+	ld a,#0x3C
+	jr z,2$
+	ld a,#0x23
+2$:	ld 0(iy),a
+	inc iy
+	ld hl,#_rb
+	add hl,de
+	cp a,(hl)
+	jr z,3$
+	ld (hl),a
+	inc ix
+3$:	inc e
+	djnz 1$
+	push ix
+	pop hl
+	ld ix,(saveix)
+	ld a,l
+	ret
 _land::	ld e,#32
 	ld c,#0xBE
 1$:	ld hl,#_b8
@@ -134,6 +358,250 @@ _land::	ld e,#32
 	jp nz,2$
 	dec e
 	jr nz,1$
+	ret
+; new middle of a pair of lines: take the old edges away, draw the new ones. a: pair, l: middle
+_mid2::	ld c,l
+	ld e,a
+	ld d,#0
+	ld hl,#_roadw
+	add hl,de
+	ld b,(hl)
+	ld hl,#_mid
+	add hl,de
+	ld a,e
+	rrca
+	rrca
+	and a,#0x3F
+	add a,#0x4C
+	ld d,a			; high part of the place
+	ld a,(hl)
+	ld (hl),c
+	ld l,a			; old middle
+	ld h,e			; the pair
+	ld a,e
+	and a,#3
+	add a,a
+	ld e,a			; low part
+	ld a,l
+	cp a,c
+	jr nz,1$
+	ld a,(_step)
+	or a,a
+	ret nz
+1$:	ld a,l
+	sub a,b
+	jr nc,2$
+	xor a,a
+2$:	call place
+	xor a,a
+	out (0xBE),a
+	ld a,l
+	add a,b
+	jr nc,3$
+	ld a,#255
+3$:	call place
+	xor a,a
+	out (0xBE),a
+	ld a,l
+	call place
+	xor a,a
+	out (0xBE),a
+	ld l,h			; l: the pair
+	ld a,c
+	sub a,b
+	jr nc,4$
+	xor a,a
+4$:	push af
+	call place
+	pop af
+	call part
+	out (0xBE),a
+	ld a,c
+	add a,b
+	jr nc,5$
+	ld a,#255
+5$:	push af
+	call place
+	pop af
+	call part
+	cpl
+	out (0xBE),a
+	ld a,c
+	call place
+	ld a,l
+	cp a,#20
+	ld a,#0x10
+	jr c,6$
+	ld a,#0x3C
+6$:	out (0xBE),a
+	ret
+place:	and a,#0xF8
+	or a,e
+	out (0xBF),a
+	ld a,d
+	nop
+	out (0xBF),a
+	ret
+part:	and a,#7		; 255, 127, 63 ... 1
+	ld h,a
+	ld a,#255
+	ret z
+1$:	srl a
+	dec h
+	jr nz,1$
+	ret
+; edges and colours of 4 pairs of lines for roadrow. a: first pair, l: how far
+_rowprep::
+	push ix
+	ld c,l
+	ld e,a
+	ld d,#0
+	ld ix,#_cl
+	ld b,#4
+1$:	ld hl,#_mid
+	add hl,de
+	ld a,(hl)
+	ld hl,#_roadw
+	add hl,de
+	push af
+	sub a,(hl)
+	jr nc,2$
+	xor a,a
+2$:	rrca
+	rrca
+	rrca
+	and a,#31
+	ld 0(ix),a
+	pop af
+	add a,(hl)
+	jr nc,3$
+	ld a,#255
+3$:	rrca
+	rrca
+	rrca
+	and a,#31
+	cp a,0(ix)
+	jr nz,5$
+	or a,a
+	jr z,4$
+	dec 0(ix)
+	jr 5$
+4$:	inc a
+5$:	ld 4(ix),a
+	ld hl,#_roadz
+	add hl,de
+	ld a,(hl)
+	add a,c
+	ld l,a
+	ld a,#0x23
+	bit 5,l
+	jr z,6$
+	ld a,#0x2C
+6$:	ld 12(ix),a
+	ld a,#0xE8
+	bit 3,l
+	jr z,7$
+	ld a,#0xEF
+7$:	ld 16(ix),a
+	inc ix
+	inc e
+	djnz 1$
+	pop ix
+	ret
+; one step of all figures, places in rb: the same as crowd_step in sim.h
+_crowdstep::
+	push ix
+	ld ix,#_vx
+	ld iy,#_rb
+	ld b,#NFIG/5
+1$:	push bc
+	push iy
+	pop hl
+	ld b,#5
+2$:	ld a,(hl)
+	add a,0(ix)
+	ld (hl),a
+	ld e,a			; x
+	inc 2*NFIG(ix)
+	ld a,3*NFIG(ix)
+	or a,a
+	jr z,3$
+	dec a
+	ld 3*NFIG(ix),a
+	push hl
+	ld hl,#_JUMP
+	add a,l
+	ld l,a
+	jr nc,21$
+	inc h
+21$:	ld a,(hl)
+	pop hl
+	ld NFIG(ix),a
+	jr 9$
+3$:	ld a,2*NFIG(ix)
+	and a,#63
+	cp a,#7
+	jr nz,4$
+	ld 3*NFIG(ix),#15
+	jr 9$
+4$:	ld a,(_step)
+	xor a,2*NFIG(ix)
+	rrca
+	jr c,9$
+	push hl
+	push bc
+	ld c,b			; c: itself
+	push iy
+	pop hl
+	ld b,#5
+	ld a,e
+	sub a,#10
+	ld d,a
+5$:	ld a,(hl)
+	sub a,d
+	cp a,#21
+	jr nc,7$
+	ld a,b
+	cp a,c
+	jr z,7$
+	push de
+	push hl
+	ld de,#_hit-_rb
+	add hl,de
+	ld a,(hl)
+	or a,a
+	jr nz,6$
+	ld (hl),#15
+	pop hl
+	pop de
+	ld a,0(ix)		; away from the other
+	bit 7,a
+	jr z,51$
+	neg
+51$:	ld d,a
+	ld a,(hl)
+	cp a,e
+	ld a,d
+	jr c,52$
+	neg
+52$:	ld 0(ix),a
+	jr 8$
+6$:	pop hl
+	pop de
+7$:	inc hl
+	djnz 5$
+8$:	pop bc
+	pop hl
+9$:	inc hl
+	inc ix
+	dec b
+	jp nz,2$
+	push hl
+	pop iy
+	pop bc
+	dec b
+	jp nz,1$
+	pop ix
 	ret
 ; one row of the road: first the colours of 4 pairs of lines in 32 columns, then out
 _roadrow::
@@ -221,56 +689,61 @@ _roadrow::
 	out (0xBE),a
 	djnz 10$
 	ret
-; a ray: steps of an eighth of a field until a wall. x in hl, y in de
-_ray::	ld hl,(_rx)
-	ld de,(_ry)
-	ld b,#0
-1$:	inc b
-	push bc
-	ld bc,(_dx)
-	add hl,bc
-	pop bc
-	call cell
+; a ray: steps of an eighth of a field until a wall. rx: 256 is a field; ry: 16 times that, so that its field stands in the high half
+; hl: x, de: its step, b: field of y (times 16), c: steps; the other set: hl: y, de: its step, b: the maze
+_ray::	ld hl,(_ry)
+	ld de,(_dy)
+	ld b,#0x81
+	ld a,h
+	and a,#0xF0
+	exx
+	ld b,a
+	ld c,#0
+	ld hl,(_rx)
+	ld de,(_dx)
+1$:	inc c
+	add hl,de
+	ld a,b
+	or a,h
+	exx
+	ld c,a
+	ld a,(bc)
+	or a,a
 	jr nz,2$
-	push bc
-	ld bc,(_dy)
-	ex de,hl
-	add hl,bc
-	ex de,hl
-	pop bc
-	call cell
+	add hl,de
+	ld a,h
+	and a,#0xF0
+	exx
+	ld b,a
+	or a,h
+	exx
+	ld c,a
+	ld a,(bc)
+	exx
+	or a,a
 	jr z,1$
-	ld c,#0x90		; hit on a side that looks along y
+	ld b,#0x90		; hit on a side that looks along y
 	jr 3$
-2$:	ld c,#0x80
+2$:	exx
+	ld b,#0x80
 3$:	cp a,#1
 	jr z,4$
-	set 5,c
-4$:	ld a,c
+	set 5,b
+4$:	ld a,b
 	ld (_rtyp),a
-	ld a,b
+	ld a,c
 	ld (_rdep),a
-	ret
-cell:	ld a,d
-	add a,a
-	add a,a
-	add a,a
-	add a,a
-	or a,h
-	push hl
-	ld l,a
-	ld h,#0x81
-	ld a,(hl)
-	pop hl
-	or a,a
 	ret
 ; one row of the maze: from the height of the wall in every column
 _wallrow::
 	ld hl,#_rh
-	ld de,#32
+	ld de,#_rt
 	ld a,(_wrow)
 	ld c,a
 	ld b,#32
+	ld a,(_rdep)
+	or a,a
+	jr nz,5$
 1$:	ld a,(hl)
 	sub a,c
 	jr z,4$
@@ -278,23 +751,34 @@ _wallrow::
 	cp a,#8
 	jr c,2$
 	ld a,#8
-2$:	dec a
-	push hl
-	add hl,de
+2$:	ex de,hl
 	add a,(hl)
-	pop hl
-	push hl
-	ld hl,#_rdep
-	bit 0,(hl)
-	pop hl
-	jr z,3$
-	add a,#8
+	ex de,hl
+	dec a
 3$:	out (0xBE),a
 	inc hl
+	inc e			; rt lies within one page
 	djnz 1$
 	ret
-4$:	ld a,(_rdep)
-	add a,#192
-	jr 3$
+4$:	ld a,#192
+	jp 3$
+5$:	ld a,(hl)
+	sub a,c
+	jr z,8$
+	jr c,8$
+	cp a,#8
+	jr c,6$
+	ld a,#8
+6$:	ex de,hl
+	add a,(hl)
+	ex de,hl
+	add a,#7
+7$:	out (0xBE),a
+	inc hl
+	inc e
+	djnz 5$
+	ret
+8$:	ld a,#193
+	jp 7$
 _note::	out (0xFF),a
 	ret

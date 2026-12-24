@@ -12,4 +12,4 @@ for l in open('game.ihx'):
     if r[3]==0 and r[0]: a=(r[1]<<8|r[2])-0x8000; assert a>=0; b[a:a+r[0]]=r[4:4+r[0]]; top=max(top,a+r[0])
 assert len(b)==32768; open(sys.argv[1],'wb').write(b); print('program',top,'of 32768')
 P
-grep -E "^ .*(l__DATA|l__BSS|s__BSS|s__DATA)" game.map | head; cd /; rm -r $B
+[ -z "$KEEP" ] || cp game.map game.rst *.lst "$KEEP"/; grep -E "^ .*(l__DATA|l__BSS|s__BSS|s__DATA)" game.map | head; cd /; rm -r $B

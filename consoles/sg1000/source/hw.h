@@ -4,7 +4,15 @@ __sfr __at 0xBF VC; __sfr __at 0xBE VD; __sfr __at 0x7F PSG;
 #define EI __asm__("ei")
 volatile u16 tick,shown_; volatile u8 ready; u8 every,song,bang,first_; u8* lp; static u8 sc,nt,r1,bs,bs_now; u8 ns,ocol; s16 ox,oy; __at(0xC300) u8 sat[128]; __at(0xC2C0) u8 hh[32]; __at(0xC2E0) u8 ss[32]; u8 w_t,w_add,w_bg,w_full;
 #define HHSS
-static u8 band[LH];
+/* the lines of FLIGHT and RACE and the places of BATTLE's things share their memory: 1 KB is all there is */
+#define B_MAX (N_ROBOTS+N_SPARKS)
+static union { struct { u8 b[LH],r[LH]; } l; struct { s16 x[B_MAX],y[B_MAX],d[B_MAX]; u8 z[B_MAX]; } t; } both;
+#define band both.l.b
+#define rx_ both.l.r
+#define bx both.t.x
+#define by both.t.y
+#define dl both.t.d
+#define dz_ both.t.z
 static void reg(u8 r,u8 v) { VC=v; VC=0x80|r; }
 static void addr(u16 a) { VC=(u8)a; VC=(u8)(a>>8)|0x40; }
 void otir16_(u8 n,const u8* from) __sdcccall(1) __naked { (void)from; (void)n; __asm

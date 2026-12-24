@@ -1,4 +1,4 @@
-# ColecoVision Benchmark, version 1
+# ColecoVision Benchmark, version 2
 
 **[Download ColecoVision Benchmark.col](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/colecovision/ColecoVision%20Benchmark.col)** (32 KB, for the ColecoVision)
 
@@ -12,14 +12,29 @@ time, so it can't know how long a run really took. At full speed it is 42 second
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is much heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
+
+The number after "at" is how many new pictures the game makes a second.
+
+| Scene | Version 1 | Version 2 |
+|---|---|---|
+| FLIGHT | 10 saucers at 20 | 16 saucers (with them all 32 figures of the chip are used) and moving hills at 30 |
+| RACE | 6 cars and 8 trees at 6 | 12 cars and 12 trees at 7.5 |
+| CROWD | 24 figures at 30 | 30 figures at 60 |
+| BATTLE | 6 robots, view 16 rows high at 8.5 | 12 robots, view 20 rows high at 10 |
+
+Most of the drawing is now written in Z80 assembler. The screen is dark while a scene is made ready.
+
 ## The scenes
 
 | Scene | Pictures a second | What it does |
 |---|---|---|
-| FLIGHT | 20 | a ground of stripes that comes nearer, saucers and ships |
-| RACE | 6 | a road that bends, bent line by line, cars, striped land |
-| CROWD | 30 | figures that run, jump and push each other on several floors |
-| BATTLE | 8.5 | a maze, one ray for each strip of the picture, robots |
+| FLIGHT | 30 | a ground of stripes that comes nearer, saucers and ships |
+| RACE | 7.5 | a road that bends, bent line by line, cars, striped land |
+| CROWD | 60 | figures that run, jump and push each other on several floors |
+| BATTLE | 10 | a maze, one ray for each strip of the picture, robots |
 
 Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed. The pictures a second are what the
 old console can do. They don't mean that the emulator is slow.
@@ -31,7 +46,7 @@ The cartridge asks the console to leave out its title page.
 
 - **Speed in per cent = 4200 / your measured seconds.**
 - **FPS, LOWEST:** Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above (the lowest are rounded). Less means that the emulated console itself couldn't keep up.
-- **Check number:** made from everything that moves. **Version 1 has to show `2D8BDBF9`**, and "as it should be". Another number means that the emulator
+- **Check number:** made from everything that moves. **Version 2 has to show `01598877`**, and "as it should be". Another number means that the emulator
   calculated something differently.
 
 The scenes stay the same within a version. **Compare only results of the same version.**

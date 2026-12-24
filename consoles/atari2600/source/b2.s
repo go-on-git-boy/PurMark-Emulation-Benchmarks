@@ -1,13 +1,13 @@
-; bank 2: CROWD: six floors, two sorts of figures on each, one to three of a kind
+; bank 2: CROWD: ten floors, two sorts of figures on each, three of a kind
 	.include "com.inc"
 	.zeropage
 	.org own
-N=12
+S=10
+N=2*S
 ax:	.res N
 vx:	.res N
-tm:	.res N
 gl:	.res N
-hop:	.res 6
+hop:	.res S
 bi:	.res 1
 p0:	.res 2
 p1:	.res 2
@@ -31,7 +31,6 @@ main:	lda #0
 	and #127
 	sta ax,x
 	jsr rnd
-	sta tm,x
 	and #3
 	tay
 	lda sp,y
@@ -52,7 +51,7 @@ strip:	ldx bi
 	sta COLUBK
 	lda gl,x
 	sta p0
-	lda gl+6,x
+	lda gl+S,x
 	sta p1
 	lda #>man
 	sta p0+1
@@ -67,14 +66,14 @@ strip:	ldx bi
 	sta COLUP1
 	lda vx,x
 	sta REFP0
-	lda vx+6,x
+	lda vx+S,x
 	sta REFP1
 	lda ax,x
 	setx 0
 	ldx bi
-	lda ax+6,x
+	lda ax+S,x
 	setx 1
-	ldy #19
+	ldy #9
 	sta WSYNC
 	sta HMOVE
 @3:	sta WSYNC
@@ -93,13 +92,9 @@ strip:	ldx bi
 	lda #$24
 	sta WSYNC
 	sta COLUBK
-	sta WSYNC
-	lda #$22
-	sta WSYNC
-	sta COLUBK
 	inc bi
 	lda bi
-	cmp #6
+	cmp #S
 	beq @4
 	jmp strip
 @4:
@@ -122,14 +117,14 @@ strip:	ldx bi
 	jmp goto
 @8:	jmp frame
 sp:	.byte 1,$FF,1,$FF
-nz0:	.byte 3,6,1,3,6,2
-nz1:	.byte 2,1,6,3,2,6
-co0:	.byte $1C,$9C,$3A,$CC,$5C,$1A
-co1:	.byte $4C,$2A,$0E,$9A,$1E,$AC
+nz0:	.byte 3,6,3,6,3,6,3,6,3,6
+nz1:	.byte 6,3,6,6,3,3,6,3,6,6
+co0:	.byte $1C,$9C,$3A,$CC,$5C,$1A,$4C,$DA,$0E,$3C
+co1:	.byte $4C,$2A,$0E,$9A,$1E,$AC,$C8,$2C,$6C,$9E
+ahead:	.byte 3,17,9,30,22,12,27,5,14,20,25,8,1,19,11,29,6,24,15,31
 ; one step: run, hop, turn round where two meet
 sim:	ldx #N-1
-@1:	inc tm,x
-	lda step		; two of three steps are walked
+@1:	lda step		; two of three steps are walked
 	and #1
 	bne @3
 	lda ax,x
@@ -142,7 +137,9 @@ sim:	ldx #N-1
 	bcc @2
 	lda #159
 @2:	sta ax,x
-@3:	lda tm,x
+@3:	lda ahead,x		; not all of them in step
+	clc
+	adc step
 	lsr
 	lsr
 	lsr
@@ -152,7 +149,7 @@ sim:	ldx #N-1
 	sta gl,x
 	dex
 	bpl @1
-	ldx #5
+	ldx #S-1
 @4:	lda hop,x
 	beq @5
 	dec hop,x
@@ -165,7 +162,7 @@ sim:	ldx #N-1
 	jmp @7
 @5:	lda ax,x
 	sec
-	sbc ax+6,x
+	sbc ax+S,x
 	clc
 	adc #8
 	cmp #16
@@ -178,7 +175,7 @@ sim:	ldx #N-1
 	lda sp,y
 	sta vx,x
 	eor #$FE
-	sta vx+6,x
+	sta vx+S,x
 @7:	dex
 	bpl @4
 	lda step
@@ -190,7 +187,7 @@ sim:	ldx #N-1
 	jsr sum
 	lda vx,x
 	jmp sum
-frm:	.byte 4,28,52,76
-jump:	.byte 1,2,4,4,4,4,2,1
+frm:	.byte 2,14,26,38
+jump:	.byte 1,1,2,2,2,2,1,1
 	.include "t2.inc"
 	.include "end.inc"

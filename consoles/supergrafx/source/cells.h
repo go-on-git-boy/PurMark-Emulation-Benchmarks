@@ -1,4 +1,5 @@
 /* cells.h : a picture in front is a list of the console's own small ones; for every console */
+#ifndef OWN_CELLS
 #ifndef obj
 static void obj(u8 id,s16 x,s16 y,u8 flip) { const u8* p; u8 n,a,w; s16 cx,cy; if (y<=-CELL_H*2||y>=H) return;
 #ifdef MIRRORED
@@ -22,6 +23,7 @@ static const ST* const STAT[4]={stat0,stat1,stat2,stat3}; static u8 bar_n;
 static void status(u8 n) { u8 i; const ST* s=STAT[n]; sc=n; for (i=0;i<W/8;i++) put_ent(i,H/8-1,s[i<1?1:i<7?i+1:i<W/8-11||i>W/8-2?1:8]); bar_n=0; }
 static u8 ba,bt; /* the change to the bar, made when the picture changes */
 static void bar(void) { if (bar_n<80) { bar_n+=2; ba=W/8-11+((bar_n-1)>>3); bt=8+(((bar_n-1)&7)+1); } }
+#endif
 /* ---- music: a step every 7 pictures; called 60 times a second */
 #ifndef BEAT
 #define BEAT 7

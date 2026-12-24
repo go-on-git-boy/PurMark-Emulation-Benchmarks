@@ -11,12 +11,17 @@
 #define sn(a) ((s8)sine[(u8)(a)])
 #define cs(a) ((s8)sine[(u8)((u8)(a)+64)])
 extern CONST u8 sine[256], maze[256];
-static u16 rs, step, ch, ck, pos, px, pz, begin; static u8 nact, scn, yaw, turn; static s16 bend; /* cc65: zero page up to the pop */
+ZP u16 step; static ZP u16 rs, ch, ck, pos, px, pz, begin; static ZP u8 nact, scn, yaw, turn; static ZP s16 bend;
+#ifdef CRV
 static s8 vx[MAXN], vy[MAXN]; static u8 timer[MAXN], hit[MAXN];
-#ifdef __CC65__
-#pragma bss-name(pop)
+#else
+extern s8 vx[MAXN], vy[MAXN]; extern u8 timer[MAXN], hit[MAXN]; void crowdstep(void);
 #endif
+#ifdef CRV
 static s16 ax[MAXN], ay[MAXN];
+#else
+extern s16 ax[MAXN], ay[MAXN];
+#endif
 static u16 fps[4]; static u8 low[4];
 static u8 rnd(void) { rs=(u16)(rs*13u+0x3DB5u); rs^=rs>>9; return (u8)((u8)rs^(u8)(rs>>8)); }
 #define absd(a) ((a)<0?-(a):(a))
@@ -27,19 +32,25 @@ static void flight_step(void) { u8 i,k; s16 d,x,y; pos+=FSPEED;
 	for (i=0;i<NFLY;++i) { x=ax[i]+vx[i]; y=ay[i]; if (x<4) { x=4; vx[i]=-vx[i]; } else if (x>FW-20) { x=FW-20; vx[i]=-vx[i]; } if (++timer[i]&1) { y+=vy[i]; if (y<FT) { y=FT; vy[i]=-vy[i]; } else if (y>FT+FH) { y=FT+FH; vy[i]=-vy[i]; } } ax[i]=x; ay[i]=y; }
 	POLL; i=(u8)step%NFLY; x=ax[i]; y=ay[i]; if (hit[i]) hit[i]-=1; for (k=0;k<NFLY;++k) if (k!=i) { d=ax[k]-x; if (d<14&&d>-14) { d=ay[k]-y; if (d<10&&d>-10) { hit[i]=3; hit[k]=3; vx[i]=-vx[i]; vy[k]=-vy[k]; } } } }
 
+#define near rb /* the lowest byte is enough */
 /* RACE: cars in lanes and trees beside the road. ay: how far, ax: how far from the middle */
 static void race_start(void) { u8 i; nact=NCAR+NTREE; pos=0; bend=0; for (i=0;i<nact;++i) { hit[i]=0; timer[i]=rnd(); if (i<NCAR) { ay[i]=20+(s16)i*(FAR/NCAR); ax[i]=((s16)(i%3)-1)*40; vx[i]=0; vy[i]=1+(i&3); } else { ay[i]=(s16)(i-NCAR)*(FAR/NTREE)+10; ax[i]=(i&1)?100:-100; vx[i]=0; vy[i]=5; } } }
-static void race_step(void) { u8 i,k; s16 d; pos+=RSPEED; bend=sn((u8)(step*(HZ/20)/(STEPS[1]/200+1)))>>1; bend+=sn((u8)(pos>>4))>>2;
+static void race_step(void) { u8 i,k,v; s16 d; pos+=RSPEED; bend=sn((u8)(step*(HZ/20)/(STEPS[1]/200+1)))>>1; bend+=sn((u8)(pos>>4))>>2;
 	for (i=0;i<nact;++i) { d=ay[i]-vy[i]*RMUL; if (d<4) { d+=FAR-8; if (i<NCAR) vy[i]=1+(rnd()&3); } ay[i]=d; }
-	POLL; for (i=0;i<NCAR;++i) { if (hit[i]) hit[i]-=1; else if (!(++timer[i]&15)) vx[i]=(rnd()&1)?2:-2; ax[i]+=vx[i]; if (ax[i]>52) { ax[i]=52; vx[i]=0; } else if (ax[i]<-52) { ax[i]=-52; vx[i]=0; }
-		for (k=i+1;k<NCAR;++k) { d=ay[i]-ay[k]; if (d<12&&d>-12) { d=ax[i]-ax[k]; if (d<24&&d>-24&&!hit[i]) { hit[i]=10; if (d<0) { vx[i]=-3; vx[k]=3; } else { vx[i]=3; vx[k]=-3; } } } } } }
+	POLL; for (i=0;i<NCAR;++i) near[i]=(u8)ay[i];
+	for (i=0;i<NCAR;++i) { if (hit[i]) hit[i]-=1; else if (!(++timer[i]&15)) vx[i]=(rnd()&1)?2:-2; ax[i]+=vx[i]; if (ax[i]>52) { ax[i]=52; vx[i]=0; } else if (ax[i]<-52) { ax[i]=-52; vx[i]=0; }
+		v=near[i]+11; for (k=i+1;k<NCAR;++k) { if ((u8)(v-near[k])>22) continue; d=ay[i]-ay[k]; if (d<12&&d>-12) { d=ax[i]-ax[k]; if (d<24&&d>-24&&!hit[i]) { hit[i]=10; if (d<0) { vx[i]=-3; vx[k]=3; } else { vx[i]=3; vx[k]=-3; } } } } } }
 
 /* CROWD: figures on floors that run, jump and push. ay: floor, vy: height of the jump */
-static CONST u8 JUMP[16]={0,4,8,11,13,15,16,16,16,16,15,13,11,8,4,0};
+CONST u8 JUMP[16]={0,4,8,11,13,15,16,16,16,16,15,13,11,8,4,0};
 #define PER (NFIG/FLOORS)
 static void crowd_start(void) { u8 i; nact=NFIG; for (i=0;i<NFIG;++i) { ay[i]=i/PER; ax[i]=(s16)(i%PER)*(CW/PER)+(rnd()&7); vx[i]=(rnd()&1)?1:-1; if (rnd()&1) vx[i]*=2; timer[i]=rnd(); vy[i]=0; hit[i]=0; } }
-static void crowd_step(void) { u8 i,k,b,e; s16 x,d; s8 v; for (b=0;b<NFIG;b=e) { e=b+PER; POLL; for (i=b;i<e;++i) { v=vx[i]; x=ax[i]+v; if (x>=CW) x-=CW; else if (x<0) x+=CW; ax[i]=x; ++timer[i]; if (hit[i]) { hit[i]-=1; vy[i]=JUMP[hit[i]]; continue; } if ((timer[i]&63)==7) { hit[i]=15; continue; }
-			if ((timer[i]^(u8)step)&1) continue; for (k=b;k<e;++k) if (k!=i) { d=ax[k]-x; if (d<11&&d>-11&&!hit[k]) { vx[i]=d<0?absd(v):-absd(v); hit[k]=15; break; } } } } }
+#ifdef CRV
+static void crowd_step(void) { u8 i,k,b,e,w,x; s8 v; for (b=0;b<NFIG;b=e) { e=b+PER; POLL; for (i=b;i<e;++i) near[i]=(u8)ax[i]; for (i=b;i<e;++i) { v=vx[i]; x=near[i]+(u8)v; near[i]=x; ax[i]=x; ++timer[i]; if (hit[i]) { hit[i]-=1; vy[i]=JUMP[hit[i]]; continue; } if ((timer[i]&63)==7) { hit[i]=15; continue; }
+			if ((timer[i]^(u8)step)&1) continue; w=x-10; for (k=b;k<e;++k) if ((u8)(near[k]-w)<21&&k!=i&&!hit[k]) { { vx[i]=near[k]<x?absd(v):-absd(v); hit[k]=15; break; } } } } }
+#else
+static void crowd_step(void) { u8 i; for (i=0;i<NFIG;++i) near[i]=(u8)ax[i]; crowdstep(); for (i=0;i<NFIG;++i) ax[i]=near[i]; }
+#endif
 
 /* BATTLE: a walk through a maze of 16 by 16 fields; 256 is one field */
 #define wall(x,y) maze[(u8)((u8)((y)>>4)&0xF0|(u8)((x)>>8))]
