@@ -19,7 +19,6 @@ if kind=="naomi":
         +[("315-6146.bin",b"\x18\xfe".ljust(2048,b"\0"))]+[(n,b"\x18\xfe".ljust(16384,b"\0")) for n in ("sp5001.bin","sp5001-a.bin","sp5001-b.bin","sp5002-a.bin","315-6215.bin")]+[("main_eeprom.bin",bytes(128)),("x76f100_eeprom.bin",bytes(132)),("315-6188.ic31",bytes(8244))]) # MAME asks for the button board's programs too: here they only wait
 elif kind=="naomi2":
     b=boot.ljust(1<<21,b"\0"); put("naomi2",[(f"epr-2360{k}.ic27",b) for k in ("5b","5c","7b","7c","8b","8c","9b","5c_multi")])
-    open(f"{out}/Naomi 2 Benchmark.bin","wb").write(c.ljust(1<<20,b"\xff"))
     put("wldrider",[("epr-23622.ic22",c.ljust(1<<22,b"\xff"))]+[(f"mpr-{23610+i}.ic{i}",bytes(1<<24)) for i in range(1,11)])
 else:
     b=boot.ljust(1<<17,b"\0"); put("awbios",[("bios0.ic23",b),("bios1.ic23",b),("fpr-24363.ic48",b*4)])
