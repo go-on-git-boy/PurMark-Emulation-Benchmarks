@@ -5,6 +5,8 @@
 **The emulator needs the computer's own system file (`ql.js 0000.ic33`, `ql.js 8000.ic34` and `ipc8049.ic24`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
 
+**For MAME take the other file,** see "Where it runs".
+
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
 **Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
