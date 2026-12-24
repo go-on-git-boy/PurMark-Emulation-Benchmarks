@@ -1,0 +1,1 @@
+package javax.microedition.lcdui.game; import javax.microedition.lcdui.*; public abstract class GameCanvas extends Canvas { protected GameCanvas(boolean b) { } protected Graphics getGraphics() { return null; } public void paint(Graphics g) { } public void flushGraphics() { } }

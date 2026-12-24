@@ -1,0 +1,1 @@
+package javax.microedition.lcdui; public class Graphics { Graphics() { } public void setColor(int c) { } public void fillRect(int x,int y,int w,int h) { } public void drawRGB(int[] a,int o,int s,int x,int y,int w,int h,boolean p) { } }

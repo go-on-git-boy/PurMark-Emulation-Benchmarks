@@ -1,0 +1,8 @@
+MIDlet-1: Java Phone Benchmark, /icon.png, Benchmark
+MIDlet-Name: Java Phone Benchmark
+MIDlet-Version: 1.0.0
+MIDlet-Vendor: Emulator Benchmark ROMs
+MicroEdition-Configuration: CLDC-1.0
+MicroEdition-Profile: MIDP-2.0
+MIDlet-Jar-URL: Java%20Phone%20Benchmark.jar
+MIDlet-Jar-Size: 28011

@@ -1,0 +1,1 @@
+package javax.microedition.media; public final class Manager { private Manager() { } public static Player createPlayer(java.io.InputStream s,String t) throws java.io.IOException,MediaException { return null; } }
