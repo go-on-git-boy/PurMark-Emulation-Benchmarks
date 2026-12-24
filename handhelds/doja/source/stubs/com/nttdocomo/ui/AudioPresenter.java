@@ -1,0 +1,1 @@
+package com.nttdocomo.ui; public class AudioPresenter { public static AudioPresenter getAudioPresenter() { return null; } public void setSound(MediaSound s) { } public void play() { } public void stop() { } }
