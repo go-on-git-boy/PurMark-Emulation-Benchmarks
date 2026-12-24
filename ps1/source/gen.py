@@ -17,19 +17,23 @@ A=np.zeros((256,256),int); pal=[]
 def c15(c,stp=0): r,g,b=[min(31,max(0,int(v*31.99))) for v in c]; v=r|g<<5|b<<10|stp<<15; return v or (0x8000 if stp==0 else 0x8000)
 def ramp(a,b,stp=0,first0=False): return [0 if first0 and i==0 else c15([a[k]+(b[k]-a[k])*i/15 for k in range(3)],stp) for i in range(16)]
 def cell(n,v,p): x,y=n%4*64,n//4*64; A[y:y+64,x:x+64]=np.clip(v,0,15).astype(int); pal.append(p)
-Y,X=np.mgrid[0:64,0:64]; n1=fr(64,64,4,20); n2=fr(64,64,16,30,2)
-cell(0,(n1*.4+n2*.6)*15,ramp((.08,.2,.05),(.5,.75,.25)))
-cell(1,(n1*.7+n2*.3)*15,ramp((.2,.16,.13),(.8,.72,.65)))
-cell(2,np.where((X>=30)&(X<34)&(Y<36),15,3+n2*6),ramp((.12,.12,.14),(.62,.62,.66))[:15]+[c15((1,1,.9))])
-b=((Y%16<2)|((X+(Y//16%2)*16)%32<2)); cell(3,np.where(b,1,6+n2*9),ramp((.15,.1,.08),(.85,.5,.35)))
-q=((X%32<1)|(Y%32<1)); riv=((X%32-4)**2+(Y%32-4)**2<3); cell(4,np.where(q,2,np.where(riv,15,8+n1*5)),ramp((.1,.1,.12),(1,1,1)))
-cell(5,np.where((Y>8)&(Y<24)&(X>6)&(X<58),1+(X+Y)%13//5*2,np.where((Y>52),2,11+n2*3)),ramp((.05,.05,.1),(1,1,1)))
-d=np.abs(X-31.5)+n2*9; w=np.where(Y<52,(Y%18)*1.0+Y*.3+4,4); cell(6,np.where(d<w,np.where(Y<52,2+n2*12,1),0),[0,c15((.4,.26,.14))]+[c15((.05+i*.02,.2+i*.045,.06+i*.012)) for i in range(14)])
-g=np.clip(1-np.hypot(X-31.5,Y-31.5)/31.5,0,1); cell(7,g*g*15.9,ramp((0,0,0),(1,1,1),1,True))
-q=((X//32+Y//32)&1); cell(8,np.where((X%32<1)|(Y%32<1),3,6+q*4+n2*5),ramp((.1,.1,.12),(.95,.92,.85)))
-f=np.full((64,64),12.); f[(np.hypot(X-20,Y-26)<5)|(np.hypot(X-44,Y-26)<5)]=1; f[(Y>42)&(Y<46)&(X>20)&(X<44)]=3; f[Y<12]=4; cell(9,f+n2*2-1,ramp((.12,.08,.05),(1,.95,.9)))
-cell(10,(n1*.6+n2*.5)*15,ramp((.05,.15,.4),(.6,.85,1)))
-s=fr(64,64,4,50,3)*g*2.6; cell(11,np.clip(s,0,1)*15.9,ramp((.1,.1,.1),(1,1,1),1,True))
+def cells(S,cell): # a picture is S by S, drawn with the measures of 64 by 64
+ Y,X=np.mgrid[0:S,0:S]*64/S; X=X if S>64 else X.astype(int); Y=Y if S>64 else Y.astype(int); m=int(S>64); n1=fr(S,S,4,20,3+m); n2=fr(S,S,16,30,2+m)
+ cell(0,(n1*.4+n2*.6)*15,ramp((.08,.2,.05),(.5,.75,.25)))
+ cell(1,(n1*.7+n2*.3)*15,ramp((.2,.16,.13),(.8,.72,.65)))
+ cell(2,np.where((X>=30)&(X<34)&(Y<36),15,3+n2*6),ramp((.12,.12,.14),(.62,.62,.66))[:15]+[c15((1,1,.9))])
+ b=((Y%16<2)|((X+((Y//16).astype(int)%2)*16)%32<2)); cell(3,np.where(b,1,6+n2*9),ramp((.15,.1,.08),(.85,.5,.35)))
+ q=((X%32<1)|(Y%32<1)); riv=((X%32-4)**2+(Y%32-4)**2<3); cell(4,np.where(q,2,np.where(riv,15,8+n1*5)),ramp((.1,.1,.12),(1,1,1)))
+ cell(5,np.where((Y>8)&(Y<24)&(X>6)&(X<58),1+(X+Y).astype(int)%13//5*2,np.where((Y>52),2,11+n2*3)),ramp((.05,.05,.1),(1,1,1)))
+ d=np.abs(X-31.5)+n2*9; w=np.where(Y<52,(Y%18)*1.0+Y*.3+4,4); cell(6,np.where(d<w,np.where(Y<52,2+n2*12,1),0),[0,c15((.4,.26,.14))]+[c15((.05+i*.02,.2+i*.045,.06+i*.012)) for i in range(14)])
+ g=np.clip(1-np.hypot(X-31.5,Y-31.5)/31.5,0,1); cell(7,g*g*15.9,ramp((0,0,0),(1,1,1),1,True))
+ q=((X//32+Y//32).astype(int)&1); cell(8,np.where((X%32<1)|(Y%32<1),3,6+q*4+n2*5),ramp((.1,.1,.12),(.95,.92,.85)))
+ f=np.full((S,S),12.); f[(np.hypot(X-20,Y-26)<5)|(np.hypot(X-44,Y-26)<5)]=1; f[(Y>42)&(Y<46)&(X>20)&(X<44)]=3; f[Y<12]=4; cell(9,f+n2*2-1,ramp((.12,.08,.05),(1,.95,.9)))
+ cell(10,(n1*.6+n2*.5)*15,ramp((.05,.15,.4),(.6,.85,1)))
+ s=fr(S,S,4,50,3+m)*g*2.6; cell(11,np.clip(s,0,1)*15.9,ramp((.1,.1,.1),(1,1,1),1,True))
+cells(64,cell); B=np.zeros((256,768),int) # and the same 12 pictures at 128 by 128 for the higher levels
+def cell2(n,v,p): x,y=n%2*128+n//4*256,n//2%2*128; B[y:y+128,x:x+128]=np.clip(v,0,15).astype(int)
+cells(128,cell2); arr("large","u16",[sum(int(B[y,x+k])<<(4*k) for k in range(4)) for y in range(256) for x in range(0,768,4)])
 src=open("letters.py").read(); L={m.group(1) or m.group(2):m.group(3) for m in re.finditer(r"(?:'(.)'|\"(.)\"):\"([0-9A-F ]+)\"",src)}
 F=np.zeros((64,256),int)
 for c in range(32,96):
@@ -104,7 +108,7 @@ for f in range(16):
             for j,i in ((0,0),(0,8),(8,0),(8,8)): w+=block(l[y+j:y+j+8,x+i:x+i+8]-128)
     w+=[0xFE00]*(-len(w)%64); fat.append(len(film)); film+=w
 fat.append(len(film)); arr("film_at","u32",fat); o.append("static const u16 film[] __attribute__((aligned(4)))={"+",".join(map(str,film))+"};")
-print("/* made by gen.py */\n"+"\n".join(o).replace("static const u16 atlas[]","static const u16 atlas[] __attribute__((aligned(4)))").replace("static const u16 sky[]","static const u16 sky[] __attribute__((aligned(4)))").replace("static const u8 spu[]","static const u8 spu[] __attribute__((aligned(4)))").replace("u8 film_q[]","u8 film_q[] __attribute__((aligned(4)))").replace("s16 film_cos[]","s16 film_cos[] __attribute__((aligned(4)))"))
+print("/* made by gen.py */\n"+"\n".join(o).replace("static const u16 atlas[]","static const u16 atlas[] __attribute__((aligned(4)))").replace("static const u16 large[]","static const u16 large[] __attribute__((aligned(4)))").replace("static const u16 sky[]","static const u16 sky[] __attribute__((aligned(4)))").replace("static const u8 spu[]","static const u8 spu[] __attribute__((aligned(4)))").replace("u8 film_q[]","u8 film_q[] __attribute__((aligned(4)))").replace("s16 film_cos[]","s16 film_cos[] __attribute__((aligned(4)))"))
 import sys
 print("film",len(film)*2,"spu",len(ad),file=sys.stderr)
 if len(sys.argv)>1:
