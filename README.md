@@ -20,6 +20,7 @@ They may come along with consoles and games, also with ones that are sold ([deta
 | Dreamcast | [Dreamcast Benchmark](dreamcast/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/dreamcast/Dreamcast%20Benchmark.zip)) | 3D stage, large fighters unpacked for every move, see-through effects over the whole screen, music | 46 seconds |
 | Nintendo 64 | [N64 Benchmark](n64/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/n64/N64%20Benchmark.z64)) | landscape, many figures, see-through effects, four views at once, 24 voices of sound | 46 seconds |
 | PC-FX | [PC-FX Benchmark](pcfx/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/pcfx/PC-FX%20Benchmark.zip)) | turned and tilted landscape, road, crowd of figures in front of a film, a maze drawn ray by ray, 8 voices of sound | 46 seconds, timed with a watch |
+| PlayStation 1 | [PlayStation Benchmark](ps1/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/ps1/PlayStation%20Benchmark.zip)) | landscape with ships and clouds, race with a mirror, crowd of jointed figures, machines in front of a film, about 20 voices of sound | 46 seconds, timed with a watch |
 | PSP | [PSP Benchmark](psp/) ([download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/psp/PSP%20Benchmark.iso)) | landscape, many figures, see-through effects, colliding balls, 28 voices of sound | 46 seconds |
 
 ## How to run a benchmark
@@ -34,7 +35,7 @@ Turn off fast forward, and note the emulator's version and settings with your re
 
 The games for the Dreamcast, the N64 and the PSP read the device's own clock through the emulator, so their results also show when
 the whole emulated console runs too slowly. The games for the Jaguar, the Arduboy, the BBC Micro, the
-Commander X16, the Commodore 64 and 128 and the PC-FX don't have such a clock, so time their runs with a watch.
+Commander X16, the Commodore 64 and 128, the PC-FX and the PlayStation 1 don't have such a clock, so time their runs with a watch.
 Do the same if a result page says NO CLOCK, because then the emulator doesn't pass the clock on. Each game's page says how long a
 run takes at full speed.
 
