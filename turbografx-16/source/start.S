@@ -1,0 +1,212 @@
+; start.s : start of the program, the interrupts, copying. TurboGrafx-16 and SuperGrafx
+#ifdef SGX		/* the game is on the second picture chip, behind the first; the registers are used from 0x200 on, so that no short address is made of them */
+#define VDC 0x10
+#else
+#define VDC 0
+#endif
+	.section .zp.bss,"aw",@nobits
+	.global tick,shown_,ready,back,l_from,l_to,by_,took,ln
+tick:	.space 2
+shown_:	.space 2
+ready:	.space 1
+back:	.space 1
+took:	.space 1
+ln:	.space 1
+lend:	.space 1
+px_:	.space 2
+pb_:	.space 2
+base:	.space 1
+	.section .noinit,"aw",@nobits
+	.global xl,bb,nxt
+l_from:	.space 2
+l_to:	.space 2
+by_:	.space 2
+	.section .lines,"aw",@nobits
+	.p2align 8
+xl:	.space 512
+bb:	.space 512
+nxt:	.space 256
+	.section .start,"ax",@progbits
+	.global _start
+_start:	sei
+	csh
+	cld
+	lda #0xff
+	tam #1
+	lda #0xf8
+	tam #2
+	ldx #0xff
+	txs
+	lda #1
+	tam #16
+	inc
+	tam #32
+	inc
+	tam #64
+	lda #4
+	tam #4
+	inc
+	tam #8
+	stz 0x2000
+	.byte 0x73		; tii: clear the memory
+	.short 0x2000,0x2001,0x1fff
+	lda #<__stack
+	sta __rc0
+	lda #>__stack
+	sta __rc1
+	ldx #0
+1:	lda __data_load,x
+	sta __data_run,x
+	inx
+	cpx #<__data_size
+	bne 1b
+	stz 0x0c01
+#ifdef SGX
+	lda #1
+	sta 0x20e
+#endif
+	lda #5
+	sta 0x1402
+	stz 0x1403
+	lda 0x200+VDC+0
+	jmp main
+	.global window
+window:	tam #4
+	inc
+	tam #8
+	rts
+	.global copy		; from: __rc2/3, how many: a, x
+copy:	sta .Lt+5
+	stx .Lt+6
+	lda __rc2
+	sta .Lt+1
+	lda __rc3
+	sta .Lt+2
+	jmp .Lt
+#ifdef SGX
+	.global copyfront	; the second half of the things in front, for the first chip
+copyfront:
+	.byte 0xe3
+	.short sat+512,2,512
+	rts
+#endif
+	.section .data.ramcode,"awx",@progbits
+.Lt:	.byte 0xe3		; tia
+	.short 0x1111,VDC+2,0x1111
+	rts
+	.section .start,"ax",@progbits
+; the display chip: 0x20 the end of the picture, 0x04 a line
+irq1:	pha
+	phx
+	phy
+	lda 0x200+VDC+0
+	bit #0x20
+	bne frame
+	bit #0x04
+	beq 9f
+	ldy mos8(ln)
+	st0 #7
+	lda (px_),y
+	sta 0x200+VDC+2
+	st2 #0
+	st0 #8
+	tya			; asked for a line early, shown from the next one on, which adds 1
+	dec a
+	sta 0x200+VDC+2
+	lda (pb_),y
+	sta 0x200+VDC+3
+	lda nxt,y
+	sta mos8(ln)
+	tay
+	cpy mos8(lend)
+	bcs 8f
+	st0 #6
+	tya
+	clc
+	adc #62
+	sta 0x200+VDC+2
+	cla
+	rol a
+	sta 0x200+VDC+3
+	bra 7f
+8:	st0 #6
+	st1 #0
+	st2 #0
+7:	st0 #2
+9:	ply
+	plx
+	pla
+	rti
+frame:	inc mos8(tick)
+	bne 1f
+	inc mos8(tick+1)
+1:	lda mos8(ready)
+	beq 3f
+	sec
+	lda mos8(tick)
+	sbc mos8(shown_)
+	cmp every
+	bcc 3f
+	lda mos8(back)
+	tax
+	ora #>xl
+	sta mos8(px_+1)
+	txa
+	ora #>bb
+	sta mos8(pb_+1)
+	stz mos8(px_)
+	stz mos8(pb_)
+	lda l_from,x
+	sta mos8(lnf)
+	lda l_to,x
+	sta mos8(lend)
+	lda by_,x
+	sta mos8(base)
+	txa
+	eor #1
+	sta mos8(back)
+	inc mos8(took)
+3:	lda mos8(lnf)		; the lines begin again
+	sta mos8(ln)
+	cmp #250
+	beq 4f
+	st0 #6
+	clc
+	adc #62
+	sta 0x200+VDC+2
+	cla
+	rol a
+	sta 0x200+VDC+3
+	bra 5f
+4:	st0 #6
+	st1 #0
+	st2 #0
+5:	st0 #7
+	lda (px_)
+	sta 0x200+VDC+2
+	st2 #0
+	st0 #8
+	st1 #0
+	lda mos8(base)
+	ldx mos8(base)
+	beq 6f
+	lda #1
+6:	sta 0x200+VDC+3
+	lda #>.Lret		; the C part is an interrupt function of its own and ends with rti
+	pha
+	lda #<.Lret
+	pha
+	php
+	jmp vblank_c
+.Lret:
+	ply
+	plx
+	pla
+	rti
+irq2:
+timer:	sta 0x1403
+	rti
+	.section .zp.bss,"aw",@nobits
+lnf:	.space 1
+	.section .vec,"a",@progbits
+	.short irq2,irq1,timer,_start,_start
