@@ -3,10 +3,13 @@
 #ifndef PART
 #define PART -1
 #endif
-#define VERSION 1
+#define VERSION 2
+#ifndef HEAVY
+#define HEAVY 1 /* 0: as heavy as version 1 was, only for comparing */
+#endif
 #include "game.h"
 #include "assets.h"
-static const u32 EXPECT[2]={0x2507D39B,0xE5F27F51};
+static const u32 EXPECT=0xE5F27F51;
 #define STEPS 600
 #define SLOT 630
 #define SETUP 28
@@ -14,7 +17,7 @@ static const u32 EXPECT[2]={0x2507D39B,0xE5F27F51};
 #define PLANE_B 0xE000
 #define THINGS 0xF800
 #define SHIFT 0xFC00
-volatile u16 tick,hint_on; const u16* volatile hint_from; static int lev;
+volatile u16 tick,hint_on; const u16* volatile hint_from; enum { lev=HEAVY };
 void* memset(void* d,int c,unsigned long n) { u8* p=d; while (n--) *p++=c; return d; }
 void* memcpy(void* d,const void* s,unsigned long n) { u8* p=d; const u8* q=s; while (n--) *p++=*q++; return d; }
 static void reg(int r,int v) { VDP=0x8000|r<<8|v; }
@@ -150,7 +153,6 @@ static void large_(u16 x,u16 y,u16 from,u16 n) { for (;n;--n,++from,x+=2) for (u
 static void off_(void) { hint_on=0; road_=0; part_=4; reg(1,0x34); reg(0,4); reg(11,3); }
 static void page(void) { frame(); off_(); reg(16,1); reg(12,0x81); reg(7,0); wipe(PLANE_A,4096); wipe(PLANE_B,4096); wipe(SHIFT,896); wipe(THINGS,8); wipe(0,32); VDPL=0x40000010; DATA=0; DATA=0; TILES(32,letters); TILES(96,large); TILES(224,halves); colours(pal_page); }
 static void page_on(void) { frame(); reg(1,0x74); }
-static u16 keys(void) { static u16 up_; /* which were up the last time */ volatile u8* p=(u8*)0xA10003; p[6]=0x40; *p=0x40; __asm__ volatile("nop\n nop\n nop"); u16 a=*p&0x3F; *p=0; __asm__ volatile("nop\n nop\n nop"); a|=(*p&0x30)<<2; *p=0x40; a^=255; u16 n=a&up_; up_=~a; return n; } /* 4 left, 8 right, 0x80 START */
 static u32 check; static u16 fps[4],low[4]; static u32 total;
 #ifdef TIME
 static u16 most[4]; static u32 mean[4];
@@ -164,27 +166,21 @@ static void scene(u16 n) { u16 start=tick,from,last,worst=99,ticks=n==3?BY(4,5):
 #endif
 		if ((s16)(tick-last-ticks)>=0) frame(); else until(last+ticks); show(n); last=tick; if (++i==sec) { u16 t=last-from,f=(60*sec/ticks)/t; f=(u16)(60*sec)/t; if (f<worst) worst=f; from=last; i=0; } }
 	off_(); u16 t=tick-start-SETUP; fps[n]=(steps*600u+t/2)/t; low[n]=worst; for (i=0;i<nact;++i) { Act* a=&act[i]; check=(check<<5|check>>27)^(u16)a->x; check=check*31+(u16)a->y; check=(check<<7|check>>25)+(u16)a->vx+a->timer; } if (n==0) { for (i=0;i<15360;i+=4) check=(check<<1|check>>31)^*(u32*)(pic[0]+i); check+=px>>8; } if (n==3) { for (i=0;i<20480;i+=4) check=(check<<1|check>>31)^*(u32*)(pic[0]+i); check+=(u32)bx_<<8^bz_; } if (PART<0) { until(start+SLOT); total+=(u16)(tick-start); } }
-static void title(int l) { colour=1; large_(13,2,0,7); large_(11,5,8,9); colour=0; text(5,6,"FOUR SCENES OF 10 SECONDS."); text(5,7,"IT PLAYS BY ITSELF, NOTHING TO"); text(5,8,"PRESS."); colour=2; text(5,10,"TAKE THE TIME WITH A WATCH FROM"); text(5,11,"THE FIRST SCENE TO THE RESULTS."); colour=1; text(16,13,"LEVEL"); text(22,13,l?"2":"1"); colour=0; text(8,14,"LEFT AND RIGHT CHANGE IT"); colour=3; text(5,16,"VERSION"); right(14,16,VERSION,0); }
+static void title(void) { colour=1; large_(13,2,0,7); large_(11,5,8,9); colour=0; text(5,6,"FOUR SCENES OF 10 SECONDS."); text(5,7,"IT PLAYS BY ITSELF, NOTHING TO"); text(5,8,"PRESS."); colour=2; text(5,10,"TAKE THE TIME WITH A WATCH FROM"); text(5,11,"THE FIRST SCENE TO THE RESULTS."); colour=3; text(5,16,"VERSION"); right(14,16,VERSION,0); }
 #define SECOND 599 /* pictures in ten seconds: the console makes 59.92 a second */
-static void result(void) { page(); colour=1; text(3,1,"GENESIS BENCHMARK: LEVEL"); text(28,1,lev?"2":"1"); colour=3; text(3,3,"SCENE        CONSOLE FPS   LOWEST"); colour=0; for (u16 i=0;i<4;++i) { static const char* const NAME[4]={"FLIGHT","RACE","CROWD","BATTLE"}; text(3,4+i,NAME[i]); right(27,4+i,fps[i],1); right(36,4+i,low[i],0); }
+static void result(void) { page(); colour=1; text(3,1,"GENESIS BENCHMARK"); colour=3; text(3,3,"SCENE        CONSOLE FPS   LOWEST"); colour=0; for (u16 i=0;i<4;++i) { static const char* const NAME[4]={"FLIGHT","RACE","CROWD","BATTLE"}; text(3,4+i,NAME[i]); right(27,4+i,fps[i],1); right(36,4+i,low[i],0); }
 	text(3,9,"AT FULL SPEED:"); colour=1; right(22,9,total*100/SECOND,1); colour=0; text(23,9,"SECONDS."); text(3,10,"YOUR SPEED IN PER CENT ="); colour=1; { char b[12]; char* p=num(b+12,total*1000/SECOND,0); text(3,11,p); text(3+(b+11-p)+1,11,"/ SECONDS BY WATCH"); }
-	if (!lev) { text(3,13,"90 PER CENT IS UP TO"); right(28,13,total*10000/(SECOND*90),1); text(3,14,"SECONDS. THEN PRESS START FOR"); text(3,15,"LEVEL 2, IT IS HARDER."); } else { text(3,13,"THE HARDEST LEVEL. LESS CONSOLE"); text(3,14,"FPS THAN 60 30 60 12 IS THE"); text(3,15,"CONSOLE'S OWN LIMIT."); }
-	colour=3; text(3,16,"SAME RUN CHECK"); { char h[9]; for (int i=0;i<8;++i) { int q=check>>(28-i*4)&15; h[i]=q<10?'0'+q:'A'+q-10; } h[8]=0; colour=0; text(18,16,h); } colour=check==EXPECT[lev]?3:1; text(3,17,check==EXPECT[lev]?"AS IT SHOULD BE":"NOT AS IT SHOULD BE");
+	text(3,13,"LESS CONSOLE FPS THAN 60 30 60 12"); text(3,14,"IS THE CONSOLE'S OWN LIMIT, NOT A"); text(3,15,"SLOW EMULATOR.");
+	colour=3; text(3,16,"SAME RUN CHECK"); { char h[9]; for (int i=0;i<8;++i) { int q=check>>(28-i*4)&15; h[i]=q<10?'0'+q:'A'+q-10; } h[8]=0; colour=0; text(18,16,h); } colour=check==EXPECT?3:1; text(3,17,check==EXPECT?"AS IT SHOULD BE":"NOT AS IT SHOULD BE");
 #ifdef TIME
 	colour=2; for (int i=0;i<4;++i) { right(9+i*8,0,most[i],0); right(9+i*8,2,mean[i]/(i==3?BY(150,120):i==1?BY(600,300):STEPS),0); } if (PART>=0) for (int i=0;i<8;++i) right(4+i*5,8,part_time[i]/(PART==3?BY(150,120):PART==1?BY(600,300):STEPS),0);
 #endif
 	page_on(); }
-static void level(int l) { lev=l; song(1+l); }
 int main(void) { part_=4; static const u8 R[19]={4,0x34,0x30,0x3C,7,0x7C,0,0,0,0,255,3,0x81,0x3F,0,2,1,0,0}; for (int i=0;i<19;++i) reg(i,R[i]); wipe(0,65532); VDPL=0xC0000000; for (int i=0;i<64;++i) DATA=0; sound_on(); __asm__ volatile("move.w #0x2000,%sr");
-#ifdef LEVEL
-	int l=LEVEL-1;
-#else
-	int l=0;
-#endif
-	if (PART>=0) { level(l);
+	if (PART>=0) { song(1+lev);
 #ifdef TIME
 		scene(PART); result(); for (;;);
 #endif
 		for (;;) scene(PART); }
-	page(); title(l); page_on(); for (int i=0;i<240;++i) { frame(); u16 k=keys(); if (k&12) { l=k&8?1:0; i=0; title(l); } if (k&0x80) break; }
-	for (;;) { level(l); check=total=0; for (u16 k=0;k<4;++k) scene(k); song(0); result(); u16 k; do { frame(); k=keys(); } while (!(k&0x80)||l); l=1; } }
+	page(); title(); page_on(); for (int i=0;i<240;++i) frame();
+	song(1+lev); check=total=0; for (u16 k=0;k<4;++k) scene(k); song(0); result(); for (;;) frame(); }

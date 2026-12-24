@@ -6,7 +6,7 @@ typedef unsigned char u8; typedef unsigned int u16;
 #define A1 (*(volatile u8*)0x4002)
 #define D1 (*(volatile u8*)0x4003)
 #define PSG (*(volatile u8*)0x7F11)
-volatile __at(0x1F00) u8 mode; /* 0 silence, 1 level 1, 2 level 2 */ volatile __at(0x1F01) u8 bang; /* a noise the game asks for */
+volatile __at(0x1F00) u8 mode; /* 0 silence, 1 as in version 1, 2 since version 2 */ volatile __at(0x1F01) u8 bang; /* a noise the game asks for */
 static const u8* from; static u16 left; static u8 beat,s,was,nv; static u8 vol[4];
 static void ym(u8 a,u8 d) { while (A0&0x80); A0=a; while (A0&0x80); D0_=d; } static void ym2(u8 a,u8 d) { while (A0&0x80); A1=a; while (A0&0x80); D1=d; }
 /* own instruments: for the four parts of a voice: multiple, loudness, attack, decay, second decay, sustain/release; and how they are joined */

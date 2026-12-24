@@ -1,5 +1,5 @@
 #!/bin/bash
-# build.sh OUT.gen [-DPART=n] [-DLEVEL=2] : needs gcc-m68k-linux-gnu, sdcc, python3, python3-pil
+# build.sh OUT.md [-DPART=n] : needs gcc-m68k-linux-gnu, sdcc, python3, python3-pil
 set -e; O=$(realpath -m "$1"); shift; cd "$(dirname "$0")"; mkdir -p build; P=m68k-linux-gnu-
 python3 gen.py 2>/dev/null
 sdasz80 -o build/zstart.rel zstart.s; sdcc -mz80 --opt-code-speed -c sound.c -o build/sound.rel; sdcc -mz80 --no-std-crt0 --code-loc 0x40 --data-loc 0x1C00 -o build/z80.ihx build/zstart.rel build/sound.rel; ${P}objcopy -I ihex -O binary build/z80.ihx build/z80.bin; [ "$(stat -c %s build/z80.bin)" -le 7168 ]

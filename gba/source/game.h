@@ -5,8 +5,11 @@ typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; ty
 #define VRAM 0x06000000
 #define IW __attribute__((section(".iwram"),long_call))
 #define EW __attribute__((section(".ewram"),aligned(4)))
-extern volatile u32 tick; extern int lev;
-#define BY(a,b) (lev?(b):(a)) /* how much in level 1 and in level 2 */
+#ifndef HEAVY
+#define HEAVY 1 /* 0: as heavy as version 1 was, only for comparing */
+#endif
+extern volatile u32 tick; enum { lev=HEAVY };
+#define BY(a,b) (lev?(b):(a)) /* how much in version 1 and in version 2 */
 /* fast.c: lies in the fast memory, as ARM code */
 typedef struct { const s8* p; u32 pos,step,end; s32 vol,fade; u32 loop; } Voice; extern Voice voice[12];
 typedef struct { s16 pa,pb,pc,pd; s32 x,y; s16 qa,qb,qc,qd; s32 u,v; } Line; /* two turned layers in one line of the picture */

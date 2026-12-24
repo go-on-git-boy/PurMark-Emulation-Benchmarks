@@ -1,5 +1,5 @@
 #!/bin/bash
-# build.sh OUT.gba [-DPART=n] [-DLEVEL=2] : needs gcc-arm-none-eabi, python3, python3-pil
+# build.sh OUT.gba [-DPART=n] : needs gcc-arm-none-eabi, python3, python3-pil
 set -e; cd "$(dirname "$0")"; O=$(realpath -m "$1"); shift; mkdir -p build; P=arm-none-eabi-
 python3 gen.py
 F="-mcpu=arm7tdmi -mthumb-interwork -O2 -ffreestanding -fno-strict-aliasing -fomit-frame-pointer -fno-tree-loop-distribute-patterns -Wall -Wno-parentheses -Wno-misleading-indentation -Wno-unused-variable"

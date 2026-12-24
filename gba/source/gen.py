@@ -134,7 +134,7 @@ def ufo():
     im,d=canvas(); e=lambda a,b,c,f,k:d.ellipse((a*8,b*8,c*8,f*8),fill=rgb(k)); e(18,8,46,44,"204080"); e(20,10,44,40,"60c0ff"); e(23,13,33,24,"ffffff"); e(2,26,62,52,"405070"); e(2,24,62,46,"a0b8d8"); e(6,25,58,40,"d0e0f0"); e(18,22,46,36,"7090c0")
     for x in (6,18,30,42,52): e(x,38,x+6,44,"ffb030"); e(x+2,39,x+4,42,"ffffc0")
     return im
-c=[0]*16384 # clouds for level 2, colours 48 to 63
+c=[0]*16384 # clouds, new in version 2, colours 48 to 63
 for y in range(128):
     for x in range(128):
         v=sum(math.sin((x*a+y*b)*2*math.pi/128+f)*g_ for a,b,f,g_ in ((1,2,0,1),(2,-1,1,.8),(-2,3,2,.6),(4,3,3,.5),(5,-4,4,.4),(9,7,5,.25),(-11,8,1,.2))); c[y*128+x]=49+max(0,min(14,int(v*4+5+((x&1)*2+(y&1)*3)%4*.25)))
@@ -198,7 +198,7 @@ def tex(k):
 WP=[[tuple(int(b*(.15+i*.06)) for b in base) for i in range(16)] for base in ((255,110,70),(150,180,220),(200,140,70),(110,190,150))]
 WP[3][15]=(120,255,240); WP[3][13]=(10,60,60); WP[1][14]=(255,230,150)
 arr("walls","u8",[v+16+16*k for k in range(4) for v in tex(k)])
-wn=random.Random(3) # and for level 2 at 64 by 64, with more in it
+wn=random.Random(3) # and for version 2 at 64 by 64, with more in it
 arr("walls2","u8",[(c if c<4 or c in (13,15) or k==1 and c==14 else max(4,min(14 if k!=1 else 13,c+wn.choice((-1,0,0,1)))))+16+16*k for k in range(4) for t in (tex(k),) for x in range(64) for y in range(64) for c in (t[x//2*32+y//2],)])
 fl=random.Random(9); arr("flat","u8",[(2 if x%16==0 or y%16==0 else 6+(x//16+y//16)%2*4+fl.randrange(3)) for y in range(32) for x in range(32)]+[(12 if (x%16-8)**2+(y%16-8)**2<9 else 3 if x%16==0 or y%16==0 else 5+fl.randrange(3)) for y in range(32) for x in range(32)])
 B={0:HUD}

@@ -5,12 +5,12 @@ typedef unsigned u32; typedef volatile unsigned vu32; typedef unsigned short u16
 #ifndef PART
 #define PART -1
 #endif
-#ifndef LEVELS /* with -DLEVEL=2 it starts at level 2 */
-#define LEVELS 2
+#ifndef HEAVY
+#define HEAVY 1 /* 0: as heavy as version 1 was, only for comparing */
 #endif
-static const unsigned EXPECT[2]={0xF59001C5u,0x13165293u};
-static int lev; /* 0: level 1, 1: level 2 */
-#define BY(a,b) (lev?(b):(a)) /* how much of a thing in level 1 and in level 2: as much as a real console can just hold with 60 60 30 30 pictures a second */
+static const unsigned EXPECT=0x13165293u;
+enum { lev=HEAVY };
+#define BY(a,b) (lev?(b):(a)) /* how much of a thing in version 1 and since version 3: as much as a real console can just hold with 60 60 30 30 pictures a second */
 static const short STEPS[4]={600,600,300,300};
 #define R32(a) (*(vu32*)(0x1F800000|(a)))
 #define R16(a) (*(vu16*)(0x1F800000|(a)))
@@ -105,7 +105,7 @@ static void model(const Model* m,const M* r,u32 rgb,int cell,int flags) { M w,l;
 static const V3 cubn[9]={{-K,-K,-K},{K,-K,-K},{-K,K,-K},{K,K,-K},{-K,-K,K},{K,-K,K},{-K,K,K},{K,K,K}}; static const u8 cubf[6][4]={{0,1,2,3},{5,4,7,6},{4,0,6,2},{1,5,3,7},{4,5,0,1},{2,3,6,7}};
 #define BOX(n,x0,x1,y0,y1,z0,z1) static const V3 n##v[9]={{x0,y0,z0},{x1,y0,z0},{x0,y1,z0},{x1,y1,z0},{x0,y0,z1},{x1,y0,z1},{x0,y1,z1},{x1,y1,z1}}; static const Model n={8,6,n##v,cubn,cubf}
 
-/* ---- time and buttons nobody presses ---- */
+/* ---- time ---- */
 static u32 hb,last; static u32 lines(void) { u16 n=R16(0x1110); hb+=(u16)(n-(u16)last); last=n; return hb; } /* lines of the television since the start: 263 for a picture */
 static void vblank(void) { R32(0x1070)=~1u; while (!(R32(0x1070)&1)); lines(); }
 static u32 flip; static int step,sc,rate=2; /* rate: how many pictures of the television one step lasts */ static void music(void);
@@ -152,16 +152,12 @@ static u32 total; static void scene(int k) { u32 t0,from,t; int worst=999,sec; r
 	fps[k]=(STEPS[k]*15780u*10+(lines()-t0)/2)/(lines()-t0); low[k]=worst; for (int i=0;i<nact;i++) { Act* a=&act[i]; ch=(ch<<1|ch>>31)^a->x; ck=(ck<<1|ck>>31)+a->y+ch; ch+=a->z*31+a->a; ck^=ch<<3; } ck+=rs; rate=2; if (PART>=0) return; while (lines()-first<165207u-200) { page(0); end(); } total+=lines()-first; }
 /* ---- a button: the first controller, asked on the pages with text only */
 static int swap(int v) { for (int i=0;i<4000&&!(R16(0x1044)&1);i++); *(volatile u8*)0x1F801040=v; for (int i=0;i<4000&&!(R16(0x1044)&2);i++); int r=*(volatile u8*)0x1F801040; for (int i=0;i<300;i++) (void)R16(0x1044); return r; }
-static u32 buttons(void) { static u32 before=0xFFFF; R16(0x104A)=0x40; R16(0x104A)=0; R16(0x1048)=0x0D; R16(0x104E)=0x88; R16(0x104A)=0x1003; for (int i=0;i<300;i++) (void)R16(0x1044); swap(1); int id=swap(0x42),a=swap(0); u32 v=0; if (a==0x5A&&id!=0xFF) { v=swap(0); v|=swap(0)<<8; v^=0xFFFF; } R16(0x104A)=0; u32 n=v&~before; before=v; return n; } /* those pressed since the last time */
-#define START 8
-#define RIGHT 0x20
-#define LEFT 0x80
-static void level(int l) { wide=l>0;  lev=big=l; otn=l?1640:1304; farz=l?12700:9000; GP1=0x03000001; GP1=0x08000001|wide<<1; rate=2; for (int i=0;i<2;i++) { page(0); end(); } GP1=0x03000000; }
+static void level(void) { wide=big=lev; otn=lev?1640:1304; farz=lev?12700:9000; GP1=0x03000001; GP1=0x08000001|wide<<1; rate=2; for (int i=0;i<2;i++) { page(0); end(); } GP1=0x03000000; }
 static u32 v; static char* secs(char* e,u32 l,int per) { return num(e,(l/16*160+per/2)/per,1); } /* lines of the television as seconds: 15734 are one */
-static void result(void) { char b[16]; page(0x401808); text(24,14,0x40FFFF,"PLAYSTATION BENCHMARK: LEVEL"); text(256,14,0x40FFFF,num(b+16,lev+1,0)); text(24,36,0xE0A060,"SCENE        PS1 FPS    LOWEST"); for (int i=0;i<4;i++) { int y=52+i*12; text(24,y,0x808080,NAME[i]); char* p=num(b+16,fps[i],1); text(184-(int)(b+15-p)*8,y,0x808080,p); p=num(b+16,low[i],0); text(264-(int)(b+15-p)*8,y,0x808080,p); }
+static void result(void) { char b[16]; page(0x401808); text(24,14,0x40FFFF,"PLAYSTATION BENCHMARK"); text(24,36,0xE0A060,"SCENE        PS1 FPS    LOWEST"); for (int i=0;i<4;i++) { int y=52+i*12; text(24,y,0x808080,NAME[i]); char* p=num(b+16,fps[i],1); text(184-(int)(b+15-p)*8,y,0x808080,p); p=num(b+16,low[i],0); text(264-(int)(b+15-p)*8,y,0x808080,p); }
 	text(24,106,0x808080,"AT FULL SPEED THIS RUN LASTS"); text(256,106,0x40FFFF,secs(b+16,total,15734)); text(24,118,0x808080,"SECONDS. YOUR SPEED IN PER CENT ="); { char* p=num(b+16,(total/16*1600+7867)/15734,0); text(24,130,0x40FFFF,p); text(24+(int)(b+15-p)*8,130,0x40FFFF," / SECONDS BY WATCH"); }
-	if (lev<LEVELS-1) { text(24,150,0x40C0FF,"90 PER CENT OR MORE? THAT IS UP TO"); text(24,162,0x40C0FF,secs(b+16,total,14161)); text(64,162,0x40C0FF,"SECONDS. THEN PRESS START"); text(24,174,0x40C0FF,"FOR LEVEL 2, WHICH IS HARDER."); } else { text(24,150,0x40C0FF,"THE HARDEST LEVEL. LESS FPS THAN"); text(24,162,0x40C0FF,"60 60 30 30 IS THE CONSOLE'S LIMIT,"); text(24,174,0x40C0FF,"NOT A SLOW EMULATOR."); }
-	text(24,194,0xE0A060,"SAME RUN CHECK"); for (int i=0;i<8;i++) { int q=v>>(28-i*4)&15; b[i]=q<10?'0'+q:'A'+q-10; } b[8]=0; text(152,194,0x808080,b); text(24,206,v==EXPECT[lev]?0x40C040:0x4040FF,v==EXPECT[lev]?"AS IT SHOULD BE":"NOT AS IT SHOULD BE"); text(24,222,0x906040,"VERSION 2"); mode(2,10);
+	text(24,150,0x40C0FF,"LESS FPS THAN 60 60 30 30 IS THE"); text(24,162,0x40C0FF,"CONSOLE'S OWN LIMIT, NOT A SLOW"); text(24,174,0x40C0FF,"EMULATOR.");
+	text(24,194,0xE0A060,"SAME RUN CHECK"); for (int i=0;i<8;i++) { int q=v>>(28-i*4)&15; b[i]=q<10?'0'+q:'A'+q-10; } b[8]=0; text(152,194,0x808080,b); text(24,206,v==EXPECT?0x40C040:0x4040FF,v==EXPECT?"AS IT SHOULD BE":"NOT AS IT SHOULD BE"); text(24,222,0x906040,"VERSION 3"); mode(2,10);
 #ifdef DEBUG
 	for (int i=0;i<4;i++) { text(110+i*50,222,0x808080,num(b+16,us[i],0)); text(110+i*50,208,0x808080,num(b+16,ug[i],0)); }
 #endif
@@ -169,9 +165,7 @@ static void result(void) { char b[16]; page(0x401808); text(24,14,0x40FFFF,"PLAY
 int main(void) { R32(0x1074)=0; R32(0x1070)=0; R32(0x10F0)=0x0FEDCBA9; GP1=0; GP1=0x08000001; GP1=0x06C60260; GP1=0x07040010; GP1=0x04000002; R16(0x1114)=0x100; last=R16(0x1110); GP0=0xE6000000; GP0=0x02000000; GP0=0; GP0=479<<16|1008;
 	load(640,0,64,256,atlas); load(704,0,128,256,sky); load(832,0,192,256,large); { static u16 c[256+16] __attribute__((aligned(4))); for (int i=0;i<256;i++) c[i]=i<13*16?atlas_pal[i]:0; load(320,480,256,1,c); load(512,481,256,1,sky_pal); } sound(); volume(0x3000); buf=0;
 	for (int i=0;i<2;i++) { page(0); end(); } GP1=0x03000000;
-#ifdef LEVEL
-	level(LEVEL-1);
-#endif
+	level();
 	if (PART>=0) for (;;) scene(PART);
-	int l=lev; for (int i=0;i<120;i++) { u32 q=buttons(); if (q&LEFT&&l) l--; if (q&RIGHT&&l<LEVELS-1) l++; if (q&(LEFT|RIGHT)) i=0; if (q&START) break; char b[4]; page(0x401808); text(72,40,0x40FFFF,"PLAYSTATION BENCHMARK"); text(40,76,0x808080,"FOUR SCENES, 10 SECONDS EACH."); text(16,92,0x808080,"IT PLAYS BY ITSELF, NOTHING TO PRESS."); text(16,120,0xE0A060,"TAKE THE TIME WITH A WATCH FROM THE"); text(16,134,0xE0A060,"FIRST SCENE TO THE RESULT PAGE."); text(128,166,0x40C0FF,"LEVEL"); text(176,166,0x40C0FF,num(b+4,l+1,0)); text(64,180,0x808080,"LEFT AND RIGHT CHANGE IT"); text(16,214,0x906040,"VERSION 2"); mode(2,10); end(); }
-	for (;;) { level(l); total=0; ch=ck=0; for (int k=0;k<4;k++) scene(k); v=ch^(ck<<7|ck>>25); song=0; R16(0x1D8C)=0xFFFF; R16(0x1D8E)=0xFF; int go=0; while (!go) { result(); go=buttons()&START&&l<LEVELS-1; } l++; } }
+	for (int i=0;i<120;i++) { page(0x401808); text(72,40,0x40FFFF,"PLAYSTATION BENCHMARK"); text(40,76,0x808080,"FOUR SCENES, 10 SECONDS EACH."); text(16,92,0x808080,"IT PLAYS BY ITSELF, NOTHING TO PRESS."); text(16,120,0xE0A060,"TAKE THE TIME WITH A WATCH FROM THE"); text(16,134,0xE0A060,"FIRST SCENE TO THE RESULT PAGE."); text(16,214,0x906040,"VERSION 3"); mode(2,10); end(); }
+	level(); total=0; ch=ck=0; for (int k=0;k<4;k++) scene(k); v=ch^(ck<<7|ck>>25); song=0; R16(0x1D8C)=0xFFFF; R16(0x1D8E)=0xFF; for (;;) result(); }

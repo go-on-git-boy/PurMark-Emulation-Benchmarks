@@ -3,10 +3,10 @@
 #ifndef PART
 #define PART -1
 #endif
-#define VERSION 1
+#define VERSION 2
 #include "game.h"
 #include "assets.h"
-static const u32 EXPECT[2]={0xBFA46B1D,0x59E58809};
+static const u32 EXPECT=0x59E58809;
 static const u16 STEPS_[2][4]={{600,600,600,300},{600,600,600,200}}; static const u8 TICKS[2][4]={{1,1,1,2},{1,1,1,3}};
 #define STEPS STEPS_[lev]
 #define SLOT 630
@@ -48,7 +48,7 @@ static void perline0(const void* t,u32 to,int words) { R16(0xBA)=0; const u32* p
 static void perline3(const u16* t,u32 to) { R16(0xDE)=0; *(volatile u16*)to=t[0]; R32(0xD4)=(u32)(t+1); R32(0xD8)=to; R32(0xDC)=0xA2600001; }
 static void sky(int high) { SEND(TILES(2),sky_t); SEND(MAP(28),sky_m); R16(0x0A)=0x5C0B; R16(0x16)=high; }
 
-/* flakes that fly by in level 2: places in space, turned and scaled like the land */
+/* flakes that fly by since version 2: places in space, turned and scaled like the land */
 static s16 snow[92][3]; static void flakes(int n) { int c=fine[(heading&1023)+256]>>7,s=fine[heading&1023]>>7; for (int i=0;i<n;++i) { int x=(s16)(snow[i][0]-(px>>1)),z=(s16)(snow[i][2]-(pz>>1)); x=(x&4095)-2048; z=(z&4095)-2048; snow[i][1]=snow[i][1]+9&2047; int d=(x*s-z*c)>>7,l=(x*c+z*s)>>7; if (d<90) continue; int k=inverse[d]>>4,X=120+(l*k>>9),Y=64+((snow[i][1]-900)*k>>10); if (X<0||X>239||Y<0||Y>150) continue; int big=d<500; obj(X,Y,0,big,512+(big?108:112),6,0x400,0); } }
 
 /* FLIGHT: over a turning land, things that all turn */
@@ -101,12 +101,14 @@ static void battle_out(void) { maze_out((u16*)(VRAM+(page_?0xA000:0)),px,pz,yaw)
 static void battle_show(void) { copy(0x07000000,oam,1024); R16(0)=0x1444|page_; page_^=0x10; }
 
 /* ---- pages with letters */
-static int colour; static void text(int x,int y,const char* t) { u16* m=(u16*)MAP(24)+y*32+x; while (*t) *m++=(*t++-32)|colour<<12; }
+/* a line of text is 12 points high: every second one stands half in one row and half in the next, with letters cut in two (HALF) */
+#define HALF 256
+static int colour; static void row_of(int x,int y,const char* t,int first) { u16* m=(u16*)MAP(24)+y*32+x; while (*t) *m++=(*t++-32+first)|colour<<12; }
+static void text(int x,int y,const char* t) { int k=y*3>>1; if (y&1) { row_of(x,k,t,HALF); row_of(x,k+1,t,HALF+64); } else row_of(x,k,t,0); }
 static char* num(char* e,u32 v,int point) { *--e=0; int k=0; do { *--e='0'+v%10; v/=10; if (++k==point) *--e='.'; } while (v||k<=point); return e; }
 static void right(int x,int y,u32 v,int point) { char b[12],*p=num(b+12,v,point); text(x-(b+11-p),y,p); }
 static void large_(int x,int y,int from,int n) { for (;n;--n,++from,x+=2) { u16* m=(u16*)MAP(24)+y*32+x; int t=64+from*4|colour<<12; m[0]=t; m[1]=t+1; m[32]=t+2; m[33]=t+3; } }
-static void page(void) { frame(); stop(); R16(0)=0; R16(0x50)=0; R16(0x10)=R16(0x12)=0; wipe(MAP(24),2048); SEND(TILES(0),letters); SEND(TILES(0)+2048,large); SEND(PAL,pal_page); R16(0x08)=0x1800; }
-static u32 keys(void) { static u32 before=0x3FF; u32 v=~R16(0x130)&0x3FF,n=v&~before; before=v; return n; }
+static void page(void) { frame(); stop(); R16(0)=0; R16(0x50)=0; R16(0x10)=0; R16(0x12)=510; wipe(MAP(24),2048); SEND(TILES(0),letters); SEND(TILES(0)+2048,large); { volatile u32 *a=(volatile u32*)(TILES(0)+HALF*32),*b=a+512; const u32* f=(const u32*)letters; for (int i=0;i<64;++i,f+=8,a+=8,b+=8) for (int k=0;k<4;++k) { a[k]=0; a[k+4]=f[k]; b[k]=f[k+4]; b[k+4]=0; } } SEND(PAL,pal_page); R16(0x08)=0x1800; }
 static u32 check; static u16 fps[4],low[4]; static u32 total;
 #ifdef TIME
 static u16 most[4]; static u32 mean[4];
@@ -119,23 +121,17 @@ static void scene(int n) { u32 start=tick,from,last; u32 worst=99; int sec=60/TI
 #endif
 		until(last+TICKS[lev][n]); if (tick-last>TICKS[lev][n]&&R16(6)<160) frame(); if (n==3) battle_show(); last=tick; if (++i==sec) { u32 t=last-from,f=60*sec/t; if (f<worst) worst=f; from=last; i=0; } }
 	stop(); R16(0)=0; *(volatile u16*)PAL=0; u32 t=tick-start-SETUP; fps[n]=(STEPS[n]*600u+t/2)/t; low[n]=worst; for (i=0;i<nact;++i) { Act* a=&act[i]; check=(check<<5|check>>27)^(u16)a->x; check=check*31+(u16)a->y; check=(check<<7|check>>25)+(u16)a->vx+a->timer; } check+=px; check^=(u32)pz<<8; if (PART<0) { until(start+SLOT); total+=tick-start; } }
-static void title(int l) { colour=1; large_(12,1,0,3); large_(6,4,4,9); colour=0; text(1,7,"FOUR SCENES OF 10 SECONDS."); text(1,8,"IT PLAYS BY ITSELF, NOTHING"); text(1,9,"TO PRESS."); colour=2; text(1,11,"TAKE THE TIME WITH A WATCH"); text(1,12,"FROM THE FIRST SCENE TO THE"); text(1,13,"RESULTS."); colour=1; text(11,15,"LEVEL"); text(17,15,l?"2":"1"); colour=0; text(3,16,"LEFT AND RIGHT CHANGE IT"); colour=3; text(1,18,"VERSION"); right(10,18,VERSION,0); }
-static void result(void) { page(); colour=1; text(1,1,"GBA BENCHMARK: LEVEL"); text(22,1,lev?"2":"1"); colour=3; text(1,3,"SCENE        GBA FPS  LOWEST"); colour=0; for (int i=0;i<4;++i) { text(1,4+i,NAME[i]); right(21,4+i,fps[i],1); right(29,4+i,low[i],0); }
-	text(1,9,"AT FULL SPEED:"); colour=1; right(20,9,total*100/597,1); colour=0; text(21,9,"SECONDS."); text(1,10,"YOUR SPEED IN PER CENT ="); colour=1; { char b[12]; int x=1; char* p=num(b+12,total*1000/597,0); text(x,11,p); text(x+(b+11-p)+1,11,"/ SECONDS BY WATCH"); }
-	if (!lev) { text(1,13,"90 PER CENT IS UP TO"); right(26,13,total*1000/5375,1); text(1,14,"SECONDS. THEN PRESS START"); text(1,15,"FOR LEVEL 2, IT IS HARDER."); } else { text(1,13,"THE HARDEST LEVEL. LESS FPS"); text(1,14,"THAN 60 60 60 20 IS THE"); text(1,15,"CONSOLE'S LIMIT."); }
-	colour=3; text(1,17,"SAME RUN CHECK"); { char h[9]; for (int i=0;i<8;++i) { int q=check>>(28-i*4)&15; h[i]=q<10?'0'+q:'A'+q-10; } h[8]=0; colour=0; text(16,17,h); } colour=check==EXPECT[lev]?4:5; text(1,18,check==EXPECT[lev]?"AS IT SHOULD BE":"NOT AS IT SHOULD BE");
+static void title(void) { colour=1; large_(12,1,0,3); large_(6,4,4,9); colour=0; text(1,5,"FOUR SCENES OF 10 SECONDS."); text(1,6,"IT PLAYS BY ITSELF, NOTHING"); text(1,7,"TO PRESS."); colour=2; text(1,8,"TAKE THE TIME WITH A WATCH"); text(1,9,"FROM THE FIRST SCENE TO THE"); text(1,10,"RESULTS."); colour=3; text(1,12,"VERSION"); right(10,12,VERSION,0); }
+static void result(void) { page(); colour=1; text(1,0,"GBA BENCHMARK, VERSION"); right(25,0,VERSION,0); colour=3; text(1,1,"SCENE        GBA FPS  LOWEST"); colour=0; for (int i=0;i<4;++i) { text(1,2+i,NAME[i]); right(21,2+i,fps[i],1); right(29,2+i,low[i],0); }
+	text(1,6,"AT FULL SPEED:"); colour=1; right(20,6,total*100/597,1); colour=0; text(21,6,"SECONDS."); text(1,7,"YOUR SPEED IN PER CENT ="); colour=1; { char b[12]; int x=1; char* p=num(b+12,total*1000/597,0); text(x,8,p); text(x+(b+11-p)+1,8,"/ SECONDS BY WATCH"); }
+	text(1,9,"LESS FPS THAN 60 60 60 20 IS"); text(1,10,"THE CONSOLE'S OWN LIMIT.");
+	colour=3; text(1,11,"SAME RUN CHECK"); { char h[9]; for (int i=0;i<8;++i) { int q=check>>(28-i*4)&15; h[i]=q<10?'0'+q:'A'+q-10; } h[8]=0; colour=0; text(16,11,h); } colour=check==EXPECT?4:5; text(1,12,check==EXPECT?"AS IT SHOULD BE":"NOT AS IT SHOULD BE");
 #ifdef TIME
-	colour=5; for (int i=0;i<4;++i) { right(6+i*7,19,most[i],0); right(6+i*7,18,mean[i]/STEPS[i],0); }
+	colour=5; for (int i=0;i<4;++i) { right(20+i*3,12,most[i],0);  }
 #endif
 	R16(0)=0x0100; }
-static void level(int l) { lev=l; sound_mode(1); }
 int main(void) { R16(0)=0x80; R16(0x208)=0; waves=wave; wave_from=wave_at; tune_=tune; bass_=bass; high_=high; inverse_=inverse; texstep_=texstep; fine_=fine; ray_=ray;
 	extern void irq(void); *(volatile u32*)0x03007FFC=(u32)irq; R16(4)=8; R16(0x200)=1; R16(0x84)=0x80; R16(0x82)=0x0B0E; R16(0x208)=1;
-#ifdef LEVEL
-	int l=LEVEL-1;
-#else
-	int l=0;
-#endif
-	level(l); if (PART>=0) for (;;) scene(PART);
-	sound_mode(0); page(); title(l); R16(0)=0x0100; for (int i=0;i<240;++i) { frame(); u32 k=keys(); if (k&0x30) { l=k&0x10?1:0; i=0; title(l); } if (k&8) break; }
-	for (;;) { level(l); check=total=0; for (int k=0;k<4;++k) scene(k); sound_mode(0); result(); u32 k; do { frame(); k=keys(); } while (!(k&8)||l); l=1; } }
+	sound_mode(1); if (PART>=0) for (;;) scene(PART);
+	sound_mode(0); page(); title(); R16(0)=0x0100; for (int i=0;i<240;++i) frame();
+	sound_mode(1); check=total=0; for (int k=0;k<4;++k) scene(k); sound_mode(0); result(); for (;;) frame(); }
