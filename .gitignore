@@ -1,4 +1,6 @@
 *.elf
+!/consoles/ps2/PlayStation 2 Benchmark.elf
+!/computers/amiga-powerpc/Amiga PowerPC Benchmark.elf
 /consoles/dreamcast/Dreamcast Benchmark/
 /handhelds/arduboy/Arduboy Benchmark.hex
 /consoles/pcfx/PC-FX Benchmark.*

@@ -48,7 +48,7 @@ It has not been run in another emulator. An Anbernic RG35XX SP has no emulator f
 
 ## Build
 
-`bash source/build.sh` on Ubuntu 24.04 with gcc-powerpc-linux-gnu 13, python3, numpy and Pillow. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+`bash source/build.sh` on Ubuntu 24.04 with gcc-powerpc-linux-gnu 13, python3, numpy and Pillow. Builds on two computers gave the same file.
 
 ## License
 
