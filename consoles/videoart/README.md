@@ -47,7 +47,7 @@ Full runs in MAME 0.289 and 0.264 on a computer gave the right number. Start it 
 mame videoart -cart "VideoArt Benchmark.bin"
 ```
 
-It has not been run on a handheld, and we haven't estimated its load there.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.8 seconds from the first scene to the result page, full speed is 42, with at most 100 % of one processor core, in the core MAME. **It only started in two of three tries there**, else the screen stayed black. A second whole run took 43.3 seconds, with at most 79 %. It has not been run on a real console.
 
 <details>
 <summary><b>Build</b></summary>

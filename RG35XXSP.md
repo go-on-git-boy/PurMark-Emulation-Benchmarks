@@ -97,6 +97,7 @@ which makes most runs about 0.4 seconds longer. The time of the Vectrex wasn't n
 | [Commodore Plus/4](computers/plus4/)<br>version 2 | VICE xplus4<br>43.2 seconds, full speed is 42 | 34 % |
 | [Commodore VIC-20](computers/vic20/)<br>version 2 | VICE xvic<br>42.2 seconds, full speed is 42 | 37 % |
 | [CreatiVision](consoles/creativision/)<br>version 2 | JollyCV, with our fix and a speed repair ([its page](consoles/creativision/) says more)<br>41.8 seconds, full speed is 42 | 36 % |
+| [Entex Adventure Vision](consoles/adventure-vision/)<br>version 1 | MAME<br>42.5 seconds, full speed is 42 | 60 % |
 | [Game Boy](handhelds/gb/)<br>version 2 | Gambatte<br>42.5 seconds, full speed is 42.2 | 19 % |
 | [Game Boy Advance](handhelds/gba/)<br>version 2 | most likely mGBA (not noted)<br>42.6 seconds, full speed is 42.2 | 64 % |
 | [Game Boy Color](handhelds/gbc/)<br>version 1 | Gambatte<br>42.6 seconds, full speed is 42.2 | 29 % |
@@ -104,6 +105,8 @@ which makes most runs about 0.4 seconds longer. The time of the Vectrex wasn't n
 | [GameTank](consoles/gametank/)<br>version 2 | GameTank<br>41.8 seconds, full speed is 42 | 28 % |
 | [Genesis](consoles/genesis/)<br>version 2 | PicoDrive<br>42.4 seconds, full speed is 42 | 37 % |
 | [Intellivision](consoles/intellivision/)<br>version 2 | FreeIntv, with our own start program<br>42.6 seconds, full speed is 42 | 13 % |
+| [Interton VC 4000](consoles/vc4000/)<br>version 1 | MAME<br>41.7 seconds, full speed is 42 | 35 % |
+| [LJN VideoArt](consoles/videoart/)<br>version 1 | MAME<br>42.8 seconds, full speed is 42. It starts only two times in three | 100 % |
 | [Master System](consoles/sms/)<br>version 2 | PicoDrive<br>42.4 seconds, full speed is 42.2 | 14 % |
 | [MSX](computers/msx/)<br>version 2 | blueMSX, with C-BIOS<br>42.9 seconds, full speed is 42 | 24 % |
 | [My Vision](consoles/my-vision/)<br>version 1 | JollyCV<br>43.2 seconds, full speed is 42.2 | 22 % |

@@ -1,12 +1,14 @@
-# letters.py > font.h : the benchmark letters, drawn here for these games (5 by 7 squares, made one square thicker). 64 signs from space to underscore, 12 rows of 8 bits, lowest bit on the left
+# letters.py > font.h : the benchmark letters, drawn here for these games (5 by 7 squares, made one square thicker). 96 signs from space to the small letters, 12 rows of 8 bits, lowest bit on the left
 L={
 ' ':"0 0 0 0 0 0 0",'!':"4 4 4 4 4 0 4",'"':"A A A 0 0 0 0",'#':"A A 1F A 1F A A",'$':"4 F 14 E 5 1E 4",'%':"19 1A 2 4 8 B 13",'&':"C 12 14 8 15 12 D","'":"4 4 8 0 0 0 0",'(':"2 4 8 8 8 4 2",')':"8 4 2 2 2 4 8",'*':"0 A 4 1F 4 A 0",'+':"0 4 4 1F 4 4 0",',':"0 0 0 0 4 4 8",'-':"0 0 0 1F 0 0 0",'.':"0 0 0 0 0 4 4",'/':"1 1 2 4 8 10 10",
 '0':"E 11 11 11 11 11 E",'1':"4 C 4 4 4 4 E",'2':"E 11 1 6 8 10 1F",'3':"1E 1 1 E 1 1 1E",'4':"2 6 A 12 1F 2 2",'5':"1F 10 1E 1 1 11 E",'6':"6 8 10 1E 11 11 E",'7':"1F 1 2 2 4 4 4",'8':"E 11 11 E 11 11 E",'9':"E 11 11 F 1 2 C",':':"0 4 4 0 4 4 0",';':"0 4 4 0 4 4 8",'<':"1 2 4 8 4 2 1",'=':"0 0 1F 0 1F 0 0",'>':"10 8 4 2 4 8 10",'?':"E 11 1 6 4 0 4",
 '@':"E 11 17 15 17 10 E",'A':"4 A 11 11 1F 11 11",'B':"1E 11 11 1E 11 11 1E",'C':"F 10 10 10 10 10 F",'D':"1E 11 11 11 11 11 1E",'E':"1F 10 10 1E 10 10 1F",'F':"1F 10 10 1E 10 10 10",'G':"F 10 10 13 11 11 F",'H':"11 11 11 1F 11 11 11",'I':"E 4 4 4 4 4 E",'J':"1 1 1 1 1 11 E",'K':"11 12 14 18 14 12 11",'L':"10 10 10 10 10 10 1F",'M':"11 1B 15 15 11 11 11",'N':"11 19 19 15 13 13 11",'O':"E 11 11 11 11 11 E",
 'P':"1E 11 11 1E 10 10 10",'Q':"E 11 11 11 15 12 D",'R':"1E 11 11 1E 14 12 11",'S':"F 10 10 E 1 1 1E",'T':"1F 4 4 4 4 4 4",'U':"11 11 11 11 11 11 E",'V':"11 11 11 11 A A 4",'W':"11 11 11 15 15 1B 11",'X':"11 11 A 4 A 11 11",'Y':"11 11 A 4 4 4 4",'Z':"1F 1 2 4 8 10 1F",'[':"E 8 8 8 8 8 E",'\\':"10 10 8 4 2 1 1",']':"E 2 2 2 2 2 E",'^':"4 A 11 0 0 0 0",'_':"0 0 0 0 0 0 1F"}
+L.update({'a':"0 0 E 1 F 11 F",'b':"10 10 1E 11 11 11 1E",'c':"0 0 F 10 10 10 F",'d':"1 1 F 11 11 11 F",'e':"0 0 E 11 1F 10 E",'f':"6 8 1E 8 8 8 8",'g':"0 0 F 11 F 1 E",'h':"10 10 1E 11 11 11 11",'i':"4 0 C 4 4 4 E",'j':"2 0 2 2 2 12 C",'k':"10 10 12 14 18 14 12",'l':"C 4 4 4 4 4 E",'m':"0 0 1A 15 15 15 15",'n':"0 0 1E 11 11 11 11",'o':"0 0 E 11 11 11 E",'p':"0 0 1E 11 1E 10 10",'q':"0 0 F 11 F 1 1",'r':"0 0 16 18 10 10 10",'s':"0 0 F 10 E 1 1E",'t':"8 8 1E 8 8 8 6",'u':"0 0 11 11 11 11 F",'v':"0 0 11 11 11 A 4",'w':"0 0 11 11 15 15 A",'x':"0 0 11 A 4 A 11",'y':"0 0 11 11 F 1 E",'z':"0 0 1F 2 4 8 1F"})
 def rows(c):
+    if c not in L: return [0]*12
     o=[0,0]
     for h in L[c].split():
-        v=int(h,16); r=sum(1<<i for i in range(5) if v>>(4-i)&1); o.append(r|r<<1 if c not in 'MNW#%&@$' else r)
+        v=int(h,16); r=sum(1<<i for i in range(5) if v>>(4-i)&1); o.append(r|r<<1 if c not in 'MNW#%&@$mwaesgk' else r)
     return o+[0]*3
-print("/* made by letters.py, own letters */\nstatic const unsigned char font[64][12]={"+",\n".join("{"+",".join(map(str,rows(chr(32+i))))+"}" for i in range(64))+"};")
+print("/* made by letters.py, own letters */\nstatic const unsigned char font[96][12]={"+",\n".join("{"+",".join(map(str,rows(chr(32+i))))+"}" for i in range(96))+"};")

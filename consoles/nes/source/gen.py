@@ -1,201 +1,253 @@
-# gen.py : draws everything the game shows and calculates its tables: assets.h, chr.bin (the pictures of the cartridge), drums.bin. Own drawings, made by the lines below
-import math,random,re,sys,subprocess
-from PIL import Image,ImageDraw
-OUT_=["/* made by gen.py */"]; CHR=[]; BANK={}
-def arr(n,t,v): v=list(v); OUT_.append(f"static const {t} {n}[{len(v)}]={{{','.join(map(str,v))}}};")
-def rgb(h): return tuple(int(h[i:i+2],16) for i in (0,2,4))
-def tile(px,w,x,y): return bytes(sum((px[(y+j)*w+x+i]>>k&1)<<(7-i) for i in range(8)) for k in (0,1) for j in range(8)) # 2 bits a point
-def bank(name,b,size=1024):
+# gen.py : draws everything the game shows and calculates its tables: assets.h, chr.bin (the pictures of the cartridge), notes.s. Own drawings, made by the lines below
+import math,random,re,sys,subprocess,numpy as np
+from cat import *
+from PIL import Image
+OUT_=["/* made by gen.py */"]; CHR=[]; BANK={}; LOOK={} # LOOK: only for looking at the drawings: see look.py
+def arr(n,t,v,at=""): v=list(v); OUT_.append(f"static const {t} {at} {n}[{len(v)}]={{{','.join(str(int(x)) for x in v)}}};")
+def bank(name,b):
     """a piece of the picture memory, in steps of 1 KB"""
-    b=bytes(b); b+=bytes(-len(b)%size); BANK[name]=len(CHR); CHR.extend(b[i:i+1024] for i in range(0,len(b),1024)); OUT_.append(f"#define B_{name} {BANK[name]}")
-def quant(im,pal):
-    im=im.convert("RGBA"); return [0 if p[3]<128 else 1+min(range(len(pal)),key=lambda k:sum((a-b)**2 for a,b in zip(pal[k],p[:3]))) for p in im.get_flattened_data()]
-def tall(px,w,h): return b"".join(tile(px,w,x,y+k) for y in range(0,h,16) for x in range(0,w,8) for k in (0,8)) # things in front: 8 by 16 each
-# ---- things, drawn 8 times too large in a square of 64
-def canvas(): im=Image.new("RGBA",(512,512)); return im,ImageDraw.Draw(im)
-def sc(p): return [(x*8,y*8) for x,y in p]
-def car():
-    im,d=canvas(); e=lambda a,b,c,f,k:d.ellipse((a*8,b*8,c*8,f*8),fill=rgb(k)); q=lambda a,b,c,f,k,r=3:d.rounded_rectangle((a*8,b*8,c*8,f*8),r*8,fill=rgb(k))
-    e(6,55,58,63,"202028"); q(7,44,18,62,"181818"); q(46,44,57,62,"181818"); d.polygon(sc([(15,30),(20,16),(44,16),(49,30)]),fill=rgb("a01020")); d.polygon(sc([(19,29),(22,19),(42,19),(45,29)]),fill=rgb("80c0f0")); d.polygon(sc([(19,29),(22,19),(30,19),(25,29)]),fill=rgb("d0f0ff"))
-    q(5,28,59,53,"d02030",6); q(8,30,56,37,"ff6060",3); q(5,46,59,56,"801020",3); q(9,38,20,44,"ffe060",2); q(44,38,55,44,"ffe060",2); q(24,40,40,47,"f0f0f0",1); q(14,24,50,28,"801020",1); q(22,53,28,57,"606068",1); q(36,53,42,57,"606068",1); return im
-def tree():
-    im,d=canvas(); d.rectangle((28*8,40*8,36*8,63*8),fill=rgb("704020")); d.rectangle((28*8,40*8,31*8,63*8),fill=rgb("a06030"))
-    for x,y,r,c in ((32,28,20,"105020"),(20,34,14,"105020"),(44,34,14,"105020"),(32,18,15,"107030"),(22,28,13,"209040"),(40,24,13,"107030"),(28,16,10,"30b050"),(20,26,7,"60d060"),(30,12,6,"60d060"),(40,20,5,"30b050")): d.ellipse(((x-r)*8,(y-r)*8,(x+r)*8,(y+r)*8),fill=rgb(c))
-    return im
-def ship(b):
-    im,d=canvas(); f=lambda c,*p:d.polygon(sc(p),fill=rgb(c)); f("405070",(2,36),(32,24),(62,36),(56,42),(32,36),(8,42)); f("7090c0",(2,36),(32,24),(32,31),(8,40)); f("c03040",(2,36),(9,33),(11,39),(7,42)); f("c03040",(62,36),(55,33),(53,39),(57,42)); f("a0b8d8",(24,18),(32,10),(40,18),(41,44),(23,44)); f("d0e0f0",(24,18),(32,10),(32,44),(25,44)); f("204080",(27,18),(32,13),(37,18),(36,26),(28,26)); f("60c0ff",(28,18),(32,14),(32,25),(29,25)); f("c03040",(30,4),(34,4),(35,22),(29,22))
-    for x in (22,36): d.ellipse((x*8,40*8,(x+7)*8,48*8),fill=rgb("ffb030")); d.ellipse(((x+2)*8,42*8,(x+5)*8,46*8),fill=rgb("ffffc0"))
-    return im.rotate(b,Image.BICUBIC)
-def critter(k):
-    im,d=canvas(); s=math.sin(k*math.pi/2); c=math.cos(k*math.pi/2); y=abs(s)*3; e=lambda a,b,x,f,h:d.ellipse((a*8,(b-y)*8,x*8,(f-y)*8),fill=rgb(h))
-    for sgn,h in ((1,"903010"),(-1,"c05018")):
-        x=30+sgn*s*12; d.line(sc([(32,46-y),(x,56-y),(x+2,60-max(0,sgn*c)*6)]),fill=rgb(h),width=52); d.ellipse(((x-3)*8,(56-max(0,sgn*c)*6)*8,(x+11)*8,(63-max(0,sgn*c)*6)*8),fill=rgb("402818"))
-    e(12,8,52,54,"e07020"); e(15,10,46,42,"ff9830"); e(20,28,50,53,"ffd890"); e(30,14,44,32,"ffffff"); e(42,15,54,31,"ffffff"); e(37,19,44,30,"181828"); e(48,20,54,29,"181828"); e(44,32,56,40,"c03030"); d.polygon(sc([(18,14-y),(14,2-y),(28,9-y)]),fill=rgb("e07020")); d.polygon(sc([(38,9-y),(48,1-y),(48,14-y)]),fill=rgb("e07020")); d.line(sc([(16,34-y),(8-s*5,42-y+s*4)]),fill=rgb("c05018"),width=44); return im
-def robot(hit):
-    im,d=canvas(); q=lambda a,b,c,f,k,r=2:d.rounded_rectangle((a*8,b*8,c*8,f*8),r*8,fill=rgb(k)); q(18,46,28,62,"404858"); q(36,46,46,62,"404858"); q(14,57,29,63,"282c38"); q(35,57,50,63,"282c38"); q(4,24,14,48,"586478"); q(50,24,60,48,"586478"); q(12,20,52,50,"788498",5); q(16,22,34,46,"a8b4c4",4); q(20,28,44,42,"303848"); q(24,31,40,39,"ff4030" if not hit else "ffffff"); q(20,4,44,20,"8894a8",4); q(23,8,41,14,"101018"); q(25,9,31,13,"ffd040"); q(33,9,39,13,"ffd040"); d.line(sc([(32,4),(32,0)]),fill=rgb("c0c8d8"),width=16)
-    return Image.blend(im,Image.composite(Image.new("RGBA",im.size,(255,255,255,255)),Image.new("RGBA",im.size),im.split()[3]),.55) if hit else im
-def crystal(k):
-    im,d=canvas(); w=(26,17,5,17)[k]; f=lambda c,*p:d.polygon(sc(p),fill=rgb(c)); f("20a0c0",(32,2),(32+w,22),(32,62),(32-w,22)); f("80f0ff",(32,2),(32-w,22),(32,62)); f("ffffff",(32,2),(32-w*.4,22),(32+w*.4,22)); return im
-def small(im,n,w,h): # n large, standing on the middle of the lower edge of a box
-    a=im.resize((n,n),Image.BOX if n<64 else Image.LANCZOS); o=Image.new("RGBA",(w,h)); o.paste(a,((w-n)//2,h-n)); return o
-# ---- letters: 8 by 8 for the pages, the names of the scenes
+    b=bytes(b); b+=bytes(-len(b)%1024)
+    if name.startswith("t_") and len(CHR)&1: CHR.append(bytes(1024)) # the chip takes these in pieces of 2 KB
+    BANK[name]=len(CHR); CHR.extend(b[i:i+1024] for i in range(0,len(b),1024)); OUT_.append(f"#define B_{name} {BANK[name]}"); print(f"{name:10s} at {BANK[name]:3d}, {len(b)//1024} KB",file=sys.stderr)
+W8=np.array([128,64,32,16,8,4,2,1])
+def code(t): return bytes(((t&1)*W8).sum(1).astype("u1"))+bytes(((t>>1)*W8).sum(1).astype("u1")) # 8 by 8 numbers from 0 to 3 -> 16 bytes
+def cells(a): h,w=a.shape; return a.reshape(h//8,8,w//8,8).transpose(0,2,1,3).reshape(-1,8,8)
+def allc(a): return b"".join(code(t) for t in cells(a))
+def tall(a): h,w=a.shape; return b"".join(code(a[y+k:y+k+8,x:x+8]) for y in range(0,h,16) for x in range(0,w,8) for k in (0,8)) # things in front: 8 by 16 each
+def few(C,n,fix=0):
+    """cells C to at most n different ones: the most alike are made the same. The first is always empty"""
+    U=[np.zeros((8,8),np.uint8)]; idx=[]; cnt=[9999]; key={U[0].tobytes():0}
+    for c in C:
+        k=c.tobytes()
+        if k not in key: key[k]=len(U); U.append(c); cnt.append(0)
+        idx.append(key[k]); cnt[key[k]]+=1
+    U=np.array(U); m=len(U); cnt=np.array(cnt,float); idx=np.array(idx); full=m
+    if m>n:
+        lum=np.array([0,1,2,3.2]); F=lum[U].reshape(m,64); B=np.stack([F.reshape(m,8,8)[:,y:y+4,x:x+4].mean((1,2)) for y in (0,4) for x in (0,4)],1)
+        D=((F[:,None]-F[None])**2).sum(2)+16*((B[:,None]-B[None])**2).sum(2)*2; np.fill_diagonal(D,1e9); to=np.arange(m); live=np.ones(m,bool)
+        while live.sum()>n:
+            K=D*np.minimum(cnt[:,None],cnt[None]); K[~live]=1e12; K[:,~live]=1e12; i,j=divmod(int(K.argmin()),m); 
+            if cnt[i]<cnt[j]: i,j=j,i
+            to[to==j]=i; cnt[i]+=cnt[j]; live[j]=False
+        new=np.cumsum(live)-1; idx=new[to[idx]]; U=U[live]
+    print("   cells",len(C),"different",full,"kept",len(U),file=sys.stderr); return b"".join(code(u) for u in U),idx,U
+BAY=np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]])/16+1/32
+def bayer(h,w): return np.tile(BAY,(h//4+1,w//4+1))[:h,:w]
+def ramp(a,y0,y1,c,x0=0,x1=None): # from nothing at y0 to colour c at y1
+    h,w=a.shape; x1=x1 or w; y=np.arange(h)[:,None]; t=np.clip((y-y0)/(y1-y0),0,1); m=(t>bayer(h,w)); m[:,:x0]=False; m[:,x1:]=False; a[m]=c
+# ---- letters: 8 by 8 for the pages
 F=[list(map(int,x.split(","))) for x in re.findall(r"^\{([\d,]+)\}",subprocess.run([sys.executable,"letters.py"],capture_output=True,text=True).stdout.replace("font[64][12]={{","\n{"),re.M)]
 F=[r for r in F if len(r)==12]; assert len(F)==64
-glyph=lambda c:[F[ord(c)-32][2+y]>>x&1 for y in range(8) for x in range(8)]
-FONT=[glyph(chr(32+i)) for i in range(64)]
-bank("font",b"".join(tile(f,8,0,0) for f in FONT)+b"".join(tile([0]*32+f[:32],8,0,0) for f in FONT)+b"".join(tile(f[32:]+[0]*32,8,0,0) for f in FONT)) # whole, and the upper and lower half for lines of text that stand between two rows
-def big(c): f=glyph(c); p=[f[y//2*8+x//2] for y in range(16) for x in range(16)]; return b"".join(tile(p,16,x,y) for y in (0,8) for x in (0,8))
-bank("large",bytes(16)+b"".join(map(big,"NESBENCHMARK")))
-# the line below the scenes: letters white on black; nine signs nobody needs are the pieces of the bar
-st=[tile([2 if v else 1 for v in glyph(chr(32+i))],8,0,0) for i in range(64)]; BAR=[3,4,6,32,59,60,61,62,63]
-for n,k in enumerate(BAR): st[k]=tile([1 if y in (0,7) else 3 if x<n else (2 if y in (1,6) else 1) for y in range(8) for x in range(8)],8,0,0)
-bank("status",b"".join(st)); arr("bar_tiles","u8",BAR)
-# ---- the sky with hills: 64 by 14 tiles
-W,H=512,112; s=[0]*(W*H); w=lambda x,k,p:math.sin(x*2*math.pi*k/W+p)
-for x in range(W):
-    a=70+w(x,5,1)*8+w(x,7,2)*5+w(x,17,0)*2; b=88+w(x,2,4)*7+w(x,6,1)*4+w(x,13,3)*2
-    for y in range(H):
-        c=0
-        if y>a and y>=64: c=2 if y<a+2 else 1 if (x*3+y*5)%8 else 2
-        if y>b: c=2 if y<b+1 else 3 if (x+y*2)%4 else 1
-        s[y*W+x]=c
-for i in range(12):
-    cx=(i*61)%W; cy=10+(i*29)%40; n=random.Random(i)
-    for k in range(5):
-        ox=n.randrange(-16,17); r=n.randrange(3,8)
-        for y in range(-r,r//2):
-            for x in range(-r*2,r*2):
-                if x*x/4+y*y<r*r and 0<=cy+y<62: s[(cy+y)*W+(cx+ox+x)%W]=1 if y<0 else 2
-def tiles(px,w,h):
-    T=[bytes(16)]; M={T[0]:0}; m=[]
-    for y in range(0,h,8):
-        for x in range(0,w,8):
-            a=tile(px,w,x,y)
-            if a not in M: M[a]=len(T); T.append(a)
-            m.append(M[a])
-    print(len(T),"tiles",file=sys.stderr); assert len(T)<=256; return b"".join(T),m
-T,m=tiles(s,W,H); bank("sky",T,4096); arr("sky_m","u8",m)
-# ---- FLIGHT: the land. For every line of tiles one KB of pictures, 512 points wide; 8 steps forward until it repeats
-def world(u,w,N,fine_):
-    """land: u from 0 to 1, w in squares of land, both repeating (w after 2)"""
-    v=w/2; q=random.Random(int(u*N)*31+int(w)*7+N); fx=u*N%1; fy=w%1; c=q.choice((1,1,2,2,3)); river=(.3+.03*math.sin(v*2*math.pi)); road=.72+.015*math.sin(v*2*math.pi+1)
-    if fine_ and c==2 and int(fx*8)&1: c=1
-    if fine_ and c==3 and int(fy*6)&1: c=2
-    if fx<.06 or fy<.09: c=3 if c!=3 else 1
-    if abs(u-river)<.045: c=0
-    if abs(u-road)<.012*(1 if fine_ else 1.6): c=3
-    return c
-for lv,rows,b,N in ((1,8,14,5),(2,11,8,9)):
-    d=b""; n=rows*8
-    for ph in range(8):
-        p=[0]*(512*n)
-        for i in range(n):
-            size=256*(i+b)/(n-1+b); w=6.5*N/(i+b)*(1 if lv==1 else 1.3)+ph/4
-            for x in range(512): p[i*512+x]=world(((x-256)/size)%1,w%2,N,lv==2)
-        d+=b"".join(tile(p,512,x,y) for y in range(0,n,8) for x in range(0,512,8))
-    bank(f"land{lv}",d); OUT_.append(f"#define LAND_DIV{lv} {n-1+b}\n#define LAND_B{lv} {b}")
-# ---- RACE: the road, 512 by 88, twice: the second time with other colours
-def road(alt):
-    p=[0]*(512*88)
-    for y in range(88):
-        h=(y+3)*1.35; n=(y+3)*.14
+FONT=[np.array([[F[i][2+y]>>x&1 for x in range(8)] for y in range(8)],np.uint8) for i in range(64)]; Z=np.zeros((8,8),np.uint8)
+bank("font",b"".join(code(f) for f in FONT)+b"".join(code(np.vstack([Z[:4],f[:4]])) for f in FONT)+b"".join(code(np.vstack([f[4:],Z[:4]])) for f in FONT)) # whole, and the upper and lower half for lines of text that stand between two rows
+bank("dark",code(np.ones((8,8),np.uint8))*64)
+UP=144 # height of the upper part of a scene; below it 88 lines that move by themselves
+# ---- FLIGHT: every head comes out of the mouth of the one before, for ever
+Q=.60; PH=16
+def tower(t):
+    P=Pic(128,96); H=[]
+    for k in range(-1,7): z=Q**(k+1-t); H.append((66+math.sin(k*2.2-t*2.2+1)*7*min(1,z),8+120*z-6*z,58*z))
+    for k in range(len(H)-1,-1,-1):
+        x,y,s=H[k]
+        if s<1.2: continue
+        head(P,x,y,s,mouth=.75,roll=.10*math.sin((k-t)*2.2),lid=.5,simple=s<30,whisk=1 if s>9 else 0,stripes=s>9)
+        if k+1<len(H): # its neck: out of the mouth, round the side, up to the next head
+            u,v,r=H[k+1]; L=bez([(x,y+s*.72),(x+s*1.5,y+s*.95),(x+s*1.45,y-s*.75),(u,v+r*.55)],18)
+            for w,c in ((r*.62+1.3,INK),(r*.62-.7,FUR)):
+                for i in range(len(L)-1): f=1-.25*i/len(L); P.line(L[i:i+2],max(.8,w*f*1.25),c)
+            for i in range(2,len(L)-2,2): a,b=L[i],L[i+1]; l=math.hypot(b[0]-a[0],b[1]-a[1]) or 1; n=r*.26; P.line([(a[0]-(b[1]-a[1])/l*n,a[1]+(b[0]-a[0])/l*n),(a[0]+(b[1]-a[1])/l*n,a[1]-(b[0]-a[0])/l*n)],max(.5,r*.06),DARK)
+            head(P,u,v,r,mouth=.75,roll=.10*math.sin((k+1-t)*2.2),lid=.5,simple=r<30,whisk=1 if r>9 else 0,stripes=r>9)
+    return pick(P.small(),(0x0F,0x27,0x37))
+C_F=(0x04,0x0F,0x27,0x37); C_S=(0x04,0x15,0x27,0x25)
+TW=[]
+for p in range(PH): a=tower(p/PH); b=np.zeros((UP,128),np.uint8); ramp(b,100,162,2); b=b[48:]; a=np.where(a==0,b,a); TW.append(a)
+bank("tower",b"".join(allc(a) for a in TW))
+S_=np.zeros((UP,512),np.uint8); ramp(S_,100,162,2)
+P=Pic(512,UP)
+for i,x in enumerate((30,226,286,482)): # the people who are the mountains; strings go up from them
+    h=(66,54,60,50)[i]; s=(29,25,27,23)[i]; P.poly([(x-s*1.5,UP),(x-s*1.2,UP-h*.5),(x-s*.75,UP-h*.9),(x,UP-h),(x+s*.75,UP-h*.9),(x+s*1.2,UP-h*.5),(x+s*1.5,UP)],0x15)
+    for e in (-1,1): P.oval(x+e*s*.36,UP-h*.62,s*.2,s*.13,0x04); P.oval(x+e*s*.36,UP-h*.58,s*.1,s*.07,0x25)
+    P.poly([(x-2,UP-h*.5),(x+3,UP-h*.5),(x+4,UP-h*.26),(x-4,UP-h*.26)],0x25); P.oval(x,UP-h*.13,s*.34,s*.1,0x04)
+    P.line([(x,UP-h),(x+(10 if i&1 else -10),0)],.9,0x25)
+a=pick(P.small(),C_S[1:],0x04,edge=.4); m=P.small().min(2)<255; S_=np.where(a>0,a,S_); k=(P.small()==0x04).sum(2)>SS*SS*.5; S_[k]=0
+r=random.Random(4)
+for i in range(34): x,y=r.randrange(512),r.randrange(10,98); S_[y,x]=3 if i%3 else 1
+for x0,y0,l in ((54,48,30),(200,62,24),(300,40,34),(440,58,30)):
+    for i in range(l): 
+        for j in range(5):
+            q=x0+i-l//2; d=((i-l/2)/(l/2))**2+((j-2.5)/2.6)**2
+            if d<1 and (j<3 or (i+j)&1): S_[y0+j,q%512]=3 if j<2 else 1
+S_[:, 64:192]=0; b=np.zeros((UP,128),np.uint8); S_[:48,64:192]=0
+u=cells(S_); T,ix,U=few([c for i,c in enumerate(u) if not (8<=i%64<24 and i//64>=6)],64); bank("fsky",T)
+m=[]; it=iter(ix)
+for i in range(18*64): m.append(64+(i//64-6)*16+(i%64-8) if 8<=i%64<24 and i//64>=6 else int(next(it)))
+arr("fsky_m","u8",m,"O0"); LOOK["fsky"]=(U,m,TW,C_S,C_F)
+# the land: loudspeakers in a desert. For every line of cells one KB of pictures, 512 points wide; 6 steps forward for one square, the next square is the same one place further
+LN=8; LB=7; LPH=6
+def world(u,w):
+    a=u*LN; f=a%1; g=w%1; box=(int(math.floor(a))+int(math.floor(w)))&1
+    if not box: return 2 if (f*5+g*3)%1>.16 else 1
+    if min(f,1-f)<.07 or min(g,1-g)<.10: return 0
+    r=math.hypot(f-.5,g-.5)*2
+    return 3 if r<.26 else 1 if r<.52 else 3 if r<.64 else 1 if r<.80 else 2 if r<.88 else 1
+LAND=[]
+for ph in range(LPH):
+    p=np.zeros((88,512),np.uint8)
+    for i in range(88):
+        size=256*(i+LB)/(87+LB); w=6.2*LN/(i+LB)*1.15+ph/LPH; h=6.2*LN/(i+LB+.99)*1.15+ph/LPH
         for x in range(512):
-            d=abs(x-255.5); c=2 if alt else 1
-            if (x*5+y*3)%16==0: c=1
-            if d<h+n: c=0 if alt else 3
-            if d<h: c=3
-            if d<max(.6,h*.03) and not alt: c=0
-            if y>4 and abs(d-h*.93)<max(.5,h*.015): c=0
-            p[y*512+x]=c
+            v=[world((x+q-256)/size%1,w+(h-w)*e) for q in (.25,.75) for e in (.2,.7)]; p[i,x]=max(set(v),key=lambda k:(v.count(k),k))
+    LAND.append(p)
+bank("land",b"".join(allc(p) for p in LAND)); OUT_.append(f"#define LAND_DIV {87+LB}\n#define LAND_B {LB}\n#define LAND_N {LN}\n#define LAND_PH {LPH}"); LOOK["land"]=(LAND[0],(0x04,0x0F,0x17,0x37))
+# ---- RACE: the road is a tongue between two rows of teeth, 512 by 88, twice: the second time the gaps between the teeth
+def road(alt):
+    p=np.zeros((88,512),np.uint8); r=random.Random(3)
+    for y in range(88):
+        h=(y+3)*1.30; t=(y+3)*.30; s=(y+3)*.09
+        for x in range(512):
+            d=abs(x-255.5); c=1 if (x*3+y*5+alt*2)%7<2 else 0
+            if d<h+t+s: c=1
+            if d<h+t: c=(3 if h+s<d<h+t-s*.6 else 1) if not alt else (1 if (x+y)&1 else 0)
+            if d<h: c=2
+            if d<h and (x*7+y*(5+alt*2))%23==0: c=1
+            if h*.80<d<h and (x+y)%3==0: c=1
+            if d<max(.7,h*.035): c=1
+            if max(.7,h*.035)<=d<h*.07 and (x+y)&1: c=1
+            p[y,x]=c
     return p
-bank("road",b"".join(tile(p,512,x,y) for p in (road(0),road(1)) for y in range(0,88,8) for x in range(0,512,8)))
-# ---- CROWD: platforms, 32 by 16 tiles, and water in four steps
-p=[0]*(256*128); w2=lambda x,k,ph:math.sin(x*2*math.pi*k/256+ph)
-for x in range(256):
-    for lv,(k,ph) in enumerate(((2,0),(3,1),(2,2.6),(0,1.6))):
-        v=w2(x,k,ph) if lv<3 else 1
-        if v>-.35:
-            t=32+32*lv
-            for y in range(t,min(128,t+3+int(9*(v+.35)**.5))): p[y*256+x]=1 if y<t+2 else 2 if y<t+4+(x*7%3) or (x*5+y*3)%7==0 else 3
-T,m=tiles(p,256,128); assert len(T)<=192*16; bank("floors",T,3072); arr("floors_m","u8",m)
-bank("water",b"".join((b"".join(tile([(1 if math.sin((x+k*8)*math.pi/16)+math.sin((r*8+y)*.9+x*math.pi/8)*.7>.9 else 2 if (x*3+(r*8+y)*5)%8<2+r else 3) for y in range(8) for x in range(32)],32,x,0) for r in range(4) for x in (0,8,16,24))+bytes(1024))[:1024] for k in range(4)))
-# ---- BATTLE: 4 points wide halves of a wall. Upper and lower half of the picture have their own set with the same numbers
-def half(t,parity,x,y): # t: bit 1 dark, bit 0 the joint between two stones
-    c=2 if t&2 else 1
-    return 0 if y==(0 if parity else 4) or (t&1 and x==0 and (y<4)==bool(parity)) else c
-def wall_tiles(low):
-    o=[bytes(16)]; o.append(tile([3 if (x+y*2)%4==0 else 0 for y in range(8) for x in range(8)],8,0,0)); o.append(tile([3 if (x+y)%2 else 0 for y in range(8) for x in range(8)],8,0,0)); o.append(tile([3]*64,8,0,0)) # 0 to 3: ceiling or floor, from far to near
-    for parity in (0,1):
-        for a in range(4):
-            for b in range(4): o.append(tile([half(a if x<4 else b,parity,x&3,y) for y in range(8) for x in range(8)],8,0,0))
-    # 36 on: the edge of a wall, 0 2 4 6 8 points high on each side, light or dark on each side; behind it the ceiling
-    for sh in range(4):
-        for a in range(5):
-            for b in range(5):
-                q=[]
-                for y in range(8):
-                    for x in range(8): h=(a if x<4 else b)*2; dk=sh>>(0 if x<4 else 1)&1; yy=y if low else 7-y; q.append((2 if dk else 1) if yy<h else (3 if (x+y)%2 else 0))
-                o.append(tile(q,8,0,0))
-    assert len(o)<=256; return b"".join(o)
-bank("wall_up",wall_tiles(0),4096); bank("wall_low",wall_tiles(1),4096)
-lvl=[]
-for h in range(65): lvl+=[max(0,min(8,h-(7-i)*8))//2 for i in range(8)]
-arr("level_of","u8",lvl)
-# ---- things in front, 4 KB for each scene; three colours each
-SHIP3=[rgb(x) for x in ("304880","a0b8d8","f03040")]; CAR3=[rgb(x) for x in ("301018","d02030","f0e0d0")]; TREE3=[rgb(x) for x in ("704020","107030","50c050")]; CRIT3=[rgb(x) for x in ("402010","e07020","ffe0b0")]; ROBO3=[rgb(x) for x in ("282c38","788498","ffd040")]; CRYS3=[rgb(x) for x in ("20a0c0","80f0ff","ffffff")]
-def ufo():
-    im,d=canvas(); e=lambda a,b,c,f,k:d.ellipse((a*8,b*8,c*8,f*8),fill=rgb(k)); e(18,8,46,44,"204080"); e(20,10,44,40,"60c0ff"); e(23,13,33,24,"ffffff"); e(2,26,62,52,"405070"); e(2,24,62,46,"a0b8d8"); e(6,25,58,40,"d0e0f0"); e(18,22,46,36,"7090c0")
-    for x in (6,18,30,42,52): e(x,38,x+6,44,"ffb030"); e(x+2,39,x+4,42,"ffffc0")
-    return im
+RD=[road(0),road(1)]; bank("road",b"".join(allc(p) for p in RD)); LOOK["road"]=(RD,(0x04,0x15,0x25,0x37))
+def filmeye(w,h,look,lid,frame=1): # an eye on a screen
+    P=Pic(w,h,0x0F); P.box(3,3,w-3,h-3,0x25); cx,cy=w/2,h/2; P.oval(cx,cy,w*.42,h*.34,0x30); P.oval(cx+look*w*.16,cy,h*.24,h*.27,0x1B); P.oval(cx+look*w*.16,cy,h*.12,h*.14,0x0F); P.oval(cx+look*w*.16+2.5,cy-3,1.8,1.8,0x30)
+    if lid>0: P.poly([(3,3),(w-3,3)]+[(cx+w*.47*math.cos(i*math.pi/16),cy-h*.44+h*.88*lid+(-h*.05*math.sin(i*math.pi/16))) for i in range(17)],0x25); P.line([(cx+w*.42*math.cos(i*math.pi/16),cy-h*.44+h*.88*lid+(-h*.05*math.sin(i*math.pi/16))) for i in range(17)],1.4,0x0F)
+    return P
+C_R=(0x04,0x15,0x27,0x25); C_E=(0x04,0x0F,0x30,0x1B)
+def eyecells(look,lid):
+    P=filmeye(96,48,look,lid); im=np.asarray(P.im).copy(); im[im==0x25]=0x30 if 0 else 0x04; P.im=Image.fromarray(im); a=pick(P.small(),(0x0F,0x30,0x1B),0x04); return a # the skin is the sky
+EY=[eyecells(l,k) for l,k in ((-1,.4),(-.5,.42),(0,.45),(.5,.42),(1,.4),(.3,.75),(0,1.0),(-.3,.75))]
+bank("eye",b"".join(allc(a)+bytes(1024*2-72*16) for a in EY))
+S_=np.zeros((UP,512),np.uint8); ramp(S_,70,150,2)
+for n in range(7): # clouds like meat
+    r=random.Random(n+40); cx,cy=n*73+20,20+n*31%90
+    for k in range(6):
+        ox=r.randrange(-24,25); q=r.randrange(3,8)
+        for y in range(-q,q//2+1):
+            for x in range(-q*3,q*3+1):
+                if x*x/9+y*y<q*q and 0<=cy+y<UP: S_[cy+y,(cx+ox+x)%512]=3 if y<0 else 1
+for x in range(512): # hills at the end of the throat
+    a=130+math.sin(x*2*math.pi*3/512)*6+math.sin(x*2*math.pi*7/512+1)*3
+    for y in range(int(a),UP): S_[y,x]=1 if y>a+1 else 3
+u=cells(S_); EX,EYR=10,5+1; hole=lambda i:EX<=i%64<EX+12 and EYR+0<=i//64<EYR+6
+T,ix,U=few([c for i,c in enumerate(u) if not hole(i)],128); bank("rsky",T); m=[]; it=iter(ix)
+for i in range(18*64): m.append(128+(i//64-EYR)*12+(i%64-EX) if hole(i) else int(next(it)))
+arr("rsky_m","u8",m,"O1"); OUT_.append(f"#define EX {EX}"); LOOK["rsky"]=(U,m,EY,C_R,C_E)
+# ---- CROWD: a microphone tells jokes; what holds it is the comedian
+C_W=(0x0F,0x07,0x16,0x27); C_V=C_W; C_G=(0x0F,0x00,0x10,0x30); C_M=(0x0F,0x15,0x25,0x30)
+wall=np.zeros((UP,256),np.uint8)
+for y in range(UP):
+    for x in range(256):
+        r=y//8; b=(x+(r&1)*8)//16; c=0 if y%8==7 or (x+(r&1)*8)%16==15 else 1; lit=abs(x-128)<(22+y*.36)
+        if c and lit: c=2 if (x+y)&1 or (b*7+r*3)%5<3 else 1
+        if c and lit and abs(x-128)<(12+y*.26) and (x*3+y)%4==0: c=3
+        if c and not lit and (b*5+r*11)%7==0 and (x+y)&1: c=0
+        if y>=128: c=2 if y<130 else (1 if (x//16+(y>136))&1 else 2) if y%8<7 else 0
+        wall[y,x]=c
+def curtain(x,y): k=(x+3*math.sin(y/17))%13; return 0 if k<1.6 else 1 if k<5 else 2 if k<9.5 else 3 if k<11 else 1
+def mic(o): # 64 by 64: the head of the microphone and its mouth
+    P=Pic(64,64); P.oval(32,27,20,22,0x00)
+    for i in range(-5,6):
+        for e in (-1,1): P.line([(32+i*6-14,27+e*22),(32+i*6+14,27-e*22)],1.1,0x30)
+    m=P.small(); yy,xx=np.mgrid[0:64,0:64]; ball=((xx-31.5)/20)**2+((yy-27)/22)**2<1
+    a=pick(m,(0x00,0x10,0x30)); a[~ball]=0; a[(((xx-31.5)/20)**2+((yy-27)/22)**2>.84)&ball]=1; a[47:52,20:44]=2; a[49,20:44]=3; a[52:64,26:38]=1; a[52:64,28:30]=3
+    # the mouth has other colours, so it stands in whole squares of 16: 16..48 by 16..48
+    M=Pic(64,64); q=2+10*o; M.oval(32,31,15.5,6+q*.72,0x15); M.oval(32,29.6,13.5,4+q*.72,0x25); M.oval(32,31,11.5,max(.8,q*.86),0x0F)
+    if o>.25: M.poly([(22+i*20/8,31-q*.62*math.sin(math.pi*(i+.8)/9.6)) for i in range(9)]+[(41,31-q*.12),(23,31-q*.12)],0x30); M.oval(32,31+q*.55,7,q*.32,0x15)
+    b=pick(M.small(),(0x15,0x25,0x30),0x0F); hit=(M.small()!=255).sum(2)>30; s=a[16:48,16:48]; t=b[16:48,16:48]; h=hit[16:48,16:48]; g=np.where(s>=2,3,0); a[16:48,16:48]=np.where(h,t,g); return a
+MI=[mic(k/7) for k in range(8)]; bank("mic",b"".join(allc(a) for a in MI))
+St=wall.copy(); At=np.zeros((9,16),int) # which colours each square of 16 has: 0 wall, 1 curtain, 2 grey, 3 mouth
+for x in list(range(0,48))+list(range(208,256)):
+    for y in range(0,UP): St[y,x]=curtain(x,y) if y<134 or (x+y)&1 else 0
 
-def rot(im,a,n,w,h):
-    o=Image.new("RGBA",(w,h)); o.paste(im.resize((n*4,n*4),Image.LANCZOS).rotate(-a,Image.BICUBIC).resize((n,n),Image.BOX),((w-n)//2,(h-n)//2)); return o
-AT={}
-def things(name,l):
-    d=b""
-    for n,im,pal in l: AT[n]=len(d)//16; d+=tall(quant(im,pal),im.width,im.height)
-    print(name,len(d)//16,file=sys.stderr); assert len(d)<=4096; bank(name,d,4096)
-flake=Image.new("RGBA",(8,16)); ImageDraw.Draw(flake).rectangle((3,3,4,4),fill=(255,0,0,255))
-things("t_flight",[(f"SHIP{k}",rot(ship(0),(k-2)*11,30,32,32),SHIP3) for k in range(5)]+[(f"FOE{k}",rot(ship(0),k*22.5,18,16,16),SHIP3) for k in range(5)]+[("UFO",small(ufo(),16,16,16),SHIP3),("FLAKE",flake,SHIP3)])
-def sized(n,f,pal): return [(n+"32",small(f,32,32,32),pal),(n+"24",small(f,24,24,32),pal),(n+"16",small(f,16,16,16),pal),(n+"12",small(f,12,16,16),pal),(n+"8",small(f,8,8,16),pal),(n+"5",small(f,5,8,16),pal)]
-things("t_race",sized("CAR",car(),CAR3)+sized("TREE",tree(),TREE3))
-things("t_crowd",[(f"CRIT{k}",small(critter(k),16,16,16),CRIT3) for k in range(4)]+[(f"CRYS{k}",small(crystal(k),8,8,16),CRYS3) for k in range(4)])
-spark=Image.new("RGBA",(512,512)); d=ImageDraw.Draw(spark)
-for r,c in ((250,"20a0c0"),(180,"80f0ff"),(80,"ffffff")): d.polygon([(256+r*(1 if i&1 else .5)*math.cos(i*math.pi/6),256+r*(1 if i&1 else .5)*math.sin(i*math.pi/6)) for i in range(12)],fill=rgb(c))
-things("t_battle",sized("ROBOT",robot(0),ROBO3)+[("SPARK16",small(spark,14,16,16),CRYS3),("SPARK8",small(spark,8,8,16),CRYS3)])
-for n,v in AT.items(): OUT_.append(f"#define {n} {v}")
-MZ=["1111111111111111","1000000100000001","1000000100000001","1000100000010001","1000000100000001","1110111110111011","1000000100000001","1000000100000001","1001000000010001","1000000100000001","1000000100000001","1110111110111011","1000000100000001","1000100000010001","1000000100000001","1111111111111111"]
-arr("maze","u8",[int(c) for r in MZ for c in r]); OUT_[-1]=OUT_[-1].replace("static ","")
-s_=lambda a,n,k: round(k*math.sin(a*2*math.pi/n))
-arr("sine","s8",[s_(a,256,127) for a in range(320)])
-# rays: 512 directions in a full turn
-D_=[min(0x7FFF,round(256/max(1e-6,abs(math.cos(a*2*math.pi/512))))) for a in range(129)] # from one line to the next across, 8 bits behind the point
-arr("delta_l","u8",[v&255 for v in D_]); arr("delta_h","u8",[v>>8 for v in D_])
-arr("sin9","s8",[s_(a,512,127) for a in range(640)])
-for n,k in ((1,28),(2,56)): arr(f"fan{n}","s8",[round(math.atan((i-(k-1)/2)/(k/2)*.75)*512/2/math.pi) for i in range(k)])
-for n,k in (("side_",19*128),("high_",928),("up_",14*256)): arr(n,"u8",[min(255,k//max(z,1)) for z in range(256)]) # divided by the distance, for the robots
-LOG=lambda v:round(math.log2(v)*24)
-arr("log_","u8",[0]+[LOG(v) for v in range(1,256)]) # 24 steps for each doubling
-for n,k in ((1,28),(2,56)): arr(f"flat{n}","u8",[max(0,round(-24*math.log2(math.cos(math.atan((i-(k-1)/2)/(k/2)*.75))))) for i in range(k)])
-arr("high","u8",[min(64,max(1,round(58*256/2**((i+128)/24)))) for i in range(0,256)]) # half the height of a wall at a distance given by its logarithm
-FAR=5000
-for lv,b in ((1,12),(2,6)): arr(f"deep{lv}","u8",[min(255,round(FAR/(i*4+b)/2)) for i in range(88)]) # in steps of 2
-for lv,b in ((1,12),(2,6)): arr(f"row{lv}","u8",[max(0,min(87,round((FAR/max(z*4,1)-b)/4))) for z in range(256)]); arr(f"wide{lv}","u8",[min(255,round(1.35*(max(0,min(87,(FAR/max(z*4,1)-b)/4))+3))) for z in range(256)])
-# ---- sound
-hz=lambda v:261.6*2**(v/12); per=lambda v,n:round(1789773/(n*hz(v))-1)
-TUNE=[0,7,12,7,15,12,7,3, -4,3,8,3,12,8,3,0, -2,5,10,5,14,10,5,2, -5,2,7,2,11,7,2,-1]; BASS=[-24,-24,-28,-28,-26,-26,-29,-29]
-o=[]
-def z(n,v,k): o.append(f"{n}: .byte "+",".join(str(x>>k&255) for x in v))
-P=[per(v,16) for v in TUNE]; Q=[per(v+7,16) for v in TUNE]; B=[per(v+12,32) for v in BASS]
-for n,v in (("tune",P),("second",Q),("bass",B)): z(n+"_l",v,0); z(n+"_h",v,8)
-SQ=[i*i//4 for i in range(512)]; z("square_l",SQ,0); z("square_h",SQ,8) # a product of two bytes is the difference of two squares
-z("idy",[(y&0xF8)<<2&255 for y in range(256)],0); z("page",[y>>6 for y in range(256)],0)
-open("notes.s","w").write("\n".join([".p2align 8"]+o[-4:]+o[:-4])+"\n")
-def dpcm(f,n):
-    l=64; r=[]
-    for i in range(n*8): b=f(i/(n*8))*60+64>l; l+=2 if b else -2; l=max(0,min(127,l)); r.append(b)
-    return bytes(sum(r[i+k]<<k for k in range(8)) for i in range(0,n*8,8))
-no=random.Random(5); N_=[no.uniform(-1,1) for _ in range(4000)]
-drums=dpcm(lambda t:math.sin(2*math.pi*16*t**.5)*(1-t),241)+bytes(15)+dpcm(lambda t:(N_[int(t*1500)]*.8+.4*math.sin(t*150))*(1-t)**2,257)
-open("drums.bin","wb").write(drums)
-assert len(CHR)<=256; print(len(CHR),"KB",file=sys.stderr); CHR+= [bytes(1024)]*(256-len(CHR)); open("chr.bin","wb").write(b"".join(CHR)); open("assets.h","w").write("\n".join(OUT_)+"\n")
+for x in range(48,208): # the short curtain above
+    for y in range(16): St[y,x]=curtain(x,y) if y<9+4*abs(math.sin(x*math.pi/32)) else 0
+G=Pic(256,UP); cx=128; GR=0x10; V=34
+G.poly([(cx-13,V+104),(cx-11,V+88),(cx-7,V+80),(cx+7,V+80),(cx+11,V+88),(cx+13,V+104)],GR); G.line([(cx+10,V+98),(cx+19,V+94),(cx+20,V+84)],3,GR)
+for e in (-1,1): G.line([(cx+e*9,V+86),(cx+e*8,V+74),(cx+e*2.5,V+62)],4.6,INK); G.line([(cx+e*9,V+86),(cx+e*8,V+74),(cx+e*2.5,V+62)],3.4,GR)
+head(G,cx,V+80,11.5,fur=GR,dark=0x00,eye=0x30,iris=0x00,simple=1,whisk=0,stripes=1)
+for e in (-1,1): G.oval(cx+e*6,V+103,4.5,2.6,0x30)
+g=pick(G.small(),(0x00,0x10,0x30),None,edge=.4); hit=(G.small()!=255).sum(2)>26; St[16:138,94:162]=0; St[16:138,92:94]=3; St[16:138,162:164]=3; box=(slice(96,144),slice(96,160)); St[box]=np.where(hit[box],g[box],0); St[139:142,96:160]=np.where(g[139:142,96:160]>0,g[139:142,96:160],1); At[6:9,6:10]=2
+u=cells(St); MX,MYR=12,4; hole=lambda i:MX<=i%32<MX+8 and 4<=i//32<12; At[1:6,6:10]=2; At[3:5,7:9]=3
+T,ix,U=few([c for i,c in enumerate(u) if not hole(i)],192); bank("club",T); m=[]; it=iter(ix)
+for i in range(18*32): m.append(192+(i//32-4)*8+(i%32-MX) if hole(i) else int(next(it)))
+arr("club_m","u8",m,"O2")
+def attr(A): A=np.vstack([A,np.full((16-len(A),16),3)]); return [int(A[y,x]|A[y,x+1]<<2|A[y+1,x]<<4|A[y+1,x+1]<<6) for y in range(0,16,2) for x in range(0,16,2)]
+LOOK["club"]=(U,m,MI,At,(C_W,C_V,C_G,C_M))
+# the audience: one cat, many times. Three rows: 16, 24 and 40 points high. Every line of cells has its own KB: 32, 21 and 16 different pieces
+A_P=(0x13,0x03,0x28); C_A=(0x0F,0x03,0x13,0x28)
+def seat(w,h,s,yaw,up,lid,back=0):
+    P=Pic(w,h); cx=w/2; cy=h-s*.55-up if h<=24 else 17-up
+    P.poly([(cx-s*1.05,h),(cx-s*.95,cy+s*.75),(cx,cy+s*.4),(cx+s*.95,cy+s*.75),(cx+s*1.05,h)],0x03)
+    head(P,cx,cy,s,yaw=yaw,lid=lid,fur=0x13,dark=0x03,eye=0x28,iris=0x0F,simple=1,whisk=0,stripes=s>9,out=0x0F,look=yaw)
+    im=np.asarray(P.im).copy(); im[im==0x25]=0x03; P.im=Image.fromarray(im); a=pick(P.small(),(0x03,0x13,0x28)); k=(P.small()==0x0F).sum(2)>30; a[k]=0; return a
+AW=[]; r1=[seat(16,16,6.6,(y-1.5)/1.5,u,l) for l in (.45,1.0) for u in (0,1.5,3,4.5) for y in range(4)]                       # 32: yaw + 4 up + 16 shut
+r2=[seat(24,24,9.6,(y-1.5)/1.5,u*2.2,.45) for u in range(4) for y in range(4)]+[seat(24,24,9.6,(y-1.5)/1.5,0,1) for y in range(4)]+[seat(24,24,9.6,0,8,.1)] # 21: yaw + 4 up, 16 on shut
+r3=[seat(32,48,14.5,(y-1.5)/1.5,u*3,.45) for u in range(3) for y in range(4)]+[seat(32,48,14.5,(y-1.5)/1.5,0,1) for y in range(4)]                        # 16: yaw + 4 up, 12 on shut
+def kb(R,w,row): b=b"".join(code(a[row*8:row*8+8,x:x+8]) for a in R for x in range(0,w,8)); return b+bytes(1024-len(b))
+bank("seats",b"".join(kb(r1,16,k) for k in range(2))+b"".join(kb(r2,24,k) for k in range(3))+b"".join(kb(r3,32,k) for k in range(6))); LOOK["seats"]=((r1,r2,r3),C_A)
+# ---- BATTLE: the band plays at its own funeral
+C_1=(0x0F,0x00,0x10,0x30); C_2=(0x0F,0x15,0x30,0x1B); C_3=(0x0F,0x07,0x27,0x30); 
+def band(f):
+    a=np.zeros((UP,256),np.uint8); A=np.zeros((9,16),int); kick=(1.0,.5,.2,.0)[f]; nod=(5,2,0,2)[f]
+    def put(P,x,y,pal,k): q=pick(P.small(),pal[1:],None,edge=.42); ink=(P.small()==0x0F).sum(2)>30; q[ink]=0; a[y:y+P.h,x:x+P.w]=q; A[y//16:(y+P.h+15)//16,x//16:(x+P.w)//16]=k
+    for e in range(4): # four screens
+        P=filmeye(48,32,(-.8,-.2,.4,.9)[f]*(1 if e&1 else -1),(.35,.35,.45,.6)[(f+e)%4]); im=np.asarray(P.im).copy(); im[im==0x25]=0x15; P.im=Image.fromarray(im); put(P,(32,80,128,176)[e],32,C_2,1)
+    for x in (0,224): # loudspeakers that push
+        P=Pic(32,112,0x0F); P.box(1,1,31,111,0x00); P.box(3,3,29,109,0x0F)
+        for y,r in ((15,7),(42,12.5),(82,13)): r+=kick*1.6; P.oval(16,y,r,r,0x10); P.oval(16,y,r-1.8,r-1.8,0x00); P.oval(16,y,r*.62,r*.62,0x0F); P.oval(16,y,r*.40+kick*2,r*.40+kick*2,0x30 if kick>.4 else 0x10)
+        put(P,x,16,C_1,0)
+    def guitar(P,x,y,e): 
+        P.line([(x-e*6,y+3),(x+e*13,y-9)],1.6,0x30); P.poly([(x-e*12,y+1),(x-e*3,y-1),(x-e*1,y+4),(x-e*6,y+10),(x-e*8,y+5)],0x16 if 0 else 0x10); P.oval(x+e*13,y-9,2.2,1.6,0x10)
+    B=[]
+    P=Pic(32,48); y=20+nod; P.oval(16,y-6,8,8,0x30); P.box(12,y,20,y+5,0x30); [P.oval(16+e*3.2,y-6,2.2,2.6,0x0F) for e in (-1,1)]; [P.line([(13+i*2,y+1),(13+i*2,y+4)],.6,0x0F) for i in range(4)]; P.line([(16,y+5),(16,42)],2,0x30); [P.line([(9,28+i*4),(23,28+i*4)],1.4,0x10) for i in range(3)]; [P.line([(16,41),(16+e*5,48)],2,0x30) for e in (-1,1)]; guitar(P,16,34,1); B.append((P,64,C_1,0)) # a skeleton
+    P=Pic(32,48); y=18+nod; P.poly([(4,48),(6,24),(16,20),(26,24),(28,48)],0x00); P.oval(16,y-4,7,8,0x30); P.poly([(8,y-6),(9,y-13),(23,y-13),(24,y-6),(16,y-8)],0x00); [P.oval(16+e*3,y-4,1.6,1.2,0x0F) for e in (-1,1)]; [P.poly([(16+e*3.4,y),(16+e*1.4,y),(16+e*2.4,y+4)],0x0F) for e in (-1,1)]; guitar(P,16,33,1); B.append((P,96,C_1,0)) # a vampire: its coat is grey
+    P=Pic(32,48); y=(8,6,4,6)[f]; P.poly([(6,y+36),(7,y+12),(10,y+4),(16,y+1),(22,y+4),(25,y+12),(26,y+36),(22,y+31),(18,y+36),(14,y+31),(10,y+36)],0x30); [P.oval(16+e*4,y+12,1.8,2.6,0x0F) for e in (-1,1)]; P.oval(16,y+20,2.6,3.6 if f<2 else 1.8,0x0F); P.line([(25,y+18),(30,y+12+f)],2.4,0x30); P.line([(7,y+18),(2,y+12+f)],2.4,0x30); B.append((P,128,C_1,0)) # a ghost sings
+    P=Pic(32,48); y=19+nod; P.box(9,24,23,42,0x00); [P.box(16+e*4-2,41,16+e*4+2,48,0x10) for e in (-1,1)]; P.box(9,y-13,23,y+3,0x1B); P.box(9,y-13,23,y-9,0x0F); [P.oval(16+e*3.4,y-5,2.2,2,0x30) for e in (-1,1)]; P.line([(12,y),(20,y)],1,0x0F); im=np.asarray(P.im).copy(); im[im==0x00]=0x15; im[im==0x10]=0x1B; P.im=Image.fromarray(im); P.d=ImageDraw.Draw(P.im); guitar(P,16,34,-1); im=np.asarray(P.im).copy(); im[im==0x10]=0x30; P.im=Image.fromarray(im); B.append((P,160,C_2,1)) # a zombie
+    for P,x,pal,k in B: put(P,x,80,pal,k)
+    for i,x in enumerate((48,192)): # torches
+        P=Pic(16,48); P.poly([(5,48),(6,26),(10,26),(11,48)],0x07); w=(0,1,-1,.5)[f]*(1 if i else -1); P.poly([(3,27),(4+w,17),(8+w*2,8+f%2*3),(12+w,17),(13,27)],0x27); P.poly([(6,27),(7+w,19),(8+w,16),(10,27)],0x30); put(P,x,80,C_3,2)
+    P=Pic(256,16,0x07); 
+    for x in range(0,256,16): P.box(x,2,x+15,15,0x27 if (x>>4)&1 else 0x07)
+    P.box(0,0,256,1.6,0x30); P.box(0,14.4,256,16,0x0F); put(P,0,128,C_3,2); 
+    for x in range(0,256,8): # what holds the lights
+        for y in range(16): a[y,x:x+8]=[1 if (q+y)%8==0 or (q-y)%8==0 or y in(1,14) else 0 for q in range(8)]
+    P=Pic(64,16) 
+    return a,A
+BN=[band(f) for f in range(4)]; At=BN[0][1]; ref=None; TT=[]; MM=[]
+# one map for all four steps: a cell is the same place in all of them, so its number may only be shared by cells that are alike in all four
+C4=np.stack([cells(b[0]) for b in BN],1); L4=[c.reshape(8*4,8) for c in C4]
+key={bytes(256//8*8):0}; idx=[]; U4=[np.zeros((32,8),np.uint8)]
+for c in L4:
+    k=c.tobytes()
+    if k not in key: key[k]=len(U4); U4.append(c)
+    idx.append(key[k])
+print("   band",len(U4),file=sys.stderr); assert len(U4)<=256,len(U4)
+bank("band",b"".join(b"".join(code(u[f*8:f*8+8]) for u in U4)+bytes((256-len(U4))*16) for f in range(4))); arr("band_m","u8",idx,"O3"); arr("band_a","u8",attr(At),"O3"); arr("club_a","u8",attr(LOOK["club"][3]),"O2"); LOOK["band"]=(BN,(C_1,C_2,C_3))
+def neck(alt): # seven strings from the coffin to us
+    p=np.zeros((88,512),np.uint8)
+    for y in range(88):
+        h=(y+5)*1.32
+        for x in range(512):
+            d=(x-255.5)/h; c=0
+            if abs(d)<1.0: c=1 if ((x*5+y*3)%7<3)^bool(alt) else 0
+            if 1.0<=abs(d)<1.05: c=1
+            if 1.05<abs(d) and (x*3+y*7)%31==0: c=1
+            p[y,x]=c
+        if alt: # the fret
+            for x in range(512):
+                if abs((x-255.5)/h)<1.0: p[y,x]=1 if (x+y)&1 else 2
+        for i in range(7):
+            q=255.5+(i-3)*h*.285; w=max(.55,h*(.012+.004*i)); a=int(round(q-w)); b=max(a+1,int(round(q+w)))
+            for x in range(a,b): p[y,x]=2 if i==6 else 3
+            if i>2 and b-a>2 and y%2: p[y,b-1]=2 if i<6 else 3
+    return p
+NK=[neck(0),neck(1)]; bank("neck",b"".join(allc(p) for p in NK)); LOOK["neck"]=(NK,(0x0F,0x07,0x28,0x30))
+exec(open("gen2.py").read())
