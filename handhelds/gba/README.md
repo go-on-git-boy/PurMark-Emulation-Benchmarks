@@ -53,7 +53,7 @@ All these full runs were made on computers, without a BIOS file, and gave the ri
 - RetroArch's official x86 cores: gpSP, mGBA, VBA Next, Beetle GBA and VBA-M
 - gpSP v1.1.0 (6d362f6), arm64 build
 
-- On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.6 seconds from the first scene to the result page instead of 42.2, with at most 64 % of one processor core, in the core gpSP. Our [faster build of gpSP](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/gba-gpsp) hasn't been run there yet. The benchmark has not been run on a real Game Boy Advance.
+- On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.6 seconds from the first scene to the result page instead of 42.2, with at most 64 % of one processor core, in the core gpSP. Our [faster build of gpSP](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/gba-gpsp) hasn't been run there yet, and neither has our [faster mGBA](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/gba-mgba). The benchmark has not been run on a real Game Boy Advance.
 - The place for the maker's logo in the head of the cartridge is empty, because that logo is copyrighted. A real console refuses to start such a
   cartridge, and so may an emulator that starts with the original BIOS. Emulators without a BIOS file start it.
 
