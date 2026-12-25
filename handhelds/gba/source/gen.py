@@ -214,7 +214,7 @@ def numbers():
 def song():
     # ---- the music: 448 values for each of 60 pictures a second, 8 bits, left and right apart. What gets lost by the 8 bits goes on to the next value
     RATE=26880; SEC=46.2; x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","music.wav","-t",str(SEC),"-af",f"aresample={RATE}:filter_size=64:cutoff=0.95","-f","f32le","-ac","2","-"],stdout=-1,check=True).stdout,"<f4").reshape(-1,2)[:int(SEC*RATE)]
-    g=121/np.abs(x).max(); print("music louder by %.2f"%g,file=sys.stderr); y_=x*g; o=np.zeros(y_.shape,np.int8)
+    g=min(263.515,121/np.abs(x).max()); print("music louder by %.2f"%g,file=sys.stderr); y_=x*g; o=np.zeros(y_.shape,np.int8)
     for c in range(2):
         e=0.; v=y_[:,c].tolist(); r=[0]*len(v)
         for i,a_ in enumerate(v): w=a_-e; k=round(w); e=(k-w)*.8; r[i]=k
