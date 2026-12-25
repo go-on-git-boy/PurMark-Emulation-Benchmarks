@@ -1,32 +1,17 @@
-# logo.py : the name PurMark, drawn from strokes (our own letters). picture(h): RGBA, h points high and 4 times as wide. The peaks of the M are cat ears
-import math
-from PIL import Image,ImageDraw,ImageFilter,ImageChops
-def arc(cx,cy,rx,ry,a,b,n=48): return [(cx+rx*math.cos(math.radians(a+(b-a)*i/n)),cy+ry*math.sin(math.radians(a+(b-a)*i/n))) for i in range(n+1)]
-LETTERS=[(.80,[[(0,1),(0,.04)],[(0,.04)]+arc(.27,.31,.27,.27,-90,90)+[(0,.58)]]),
- (.70,[[(0,.42)]+arc(.22,.78,.22,.22,180,0)+[(.44,.42),(.44,1)]]),
- (.52,[[(0,.42),(0,1)],[(0,.68)]+arc(.24,.68,.24,.24,180,280)]),
- (1.12,[[(0,1),(.02,.06),(.42,.66),(.82,.06),(.84,1)]]),
- (.74,[arc(.23,.72,.23,.27,0,360),[(.46,.42),(.46,1)]]),
- (.52,[[(0,.42),(0,1)],[(0,.68)]+arc(.24,.68,.24,.24,180,280)]),
- (.60,[[(0,.0),(0,1)],[(.42,.44),(.02,.76)],[(.14,.68),(.44,1)]])]
-def grow(m,r): # many small steps give the same as one large one, much faster
-    while r>0: k=min(r,2); m=m.filter(ImageFilter.MaxFilter(2*k+1)); r-=k
-    return m
-def masks(h,ss=4,smooth=False):
-    H=h*ss; W=H*4; u=H*.66; x0=(W-u*(sum(a for a,_ in LETTERS)-.12))/2+u*.02; y0=H*.21; m=Image.new('L',(W,H)); d=ImageDraw.Draw(m); e=Image.new('L',(W,H)); q=ImageDraw.Draw(e); w=u*.2; x=x0+w/2
-    for k,(a,S) in enumerate(LETTERS):
-        for s in S:
-            P=[(x+p[0]*u,y0+p[1]*u) for p in s]; d.line(P,fill=255,width=int(w),joint='curve')
-            for p in P: d.ellipse((p[0]-w/2,p[1]-w/2,p[0]+w/2,p[1]+w/2),fill=255)
-        if k==3:
-            for s,cx in ((1,.02),(-1,.82)):
-                T=lambda pts:[(x+(cx+s*a_)*u,y0+b_*u) for a_,b_ in pts]; d.polygon(T([(-.12,.36),(-.10,-.30),(.30,.20),(.16,.36)]),fill=255); q.polygon(T([(-.045,.16),(-.055,-.17),(.17,.13)]),fill=255)
-        x+=a*u
-    if smooth: m=m.filter(ImageFilter.GaussianBlur(H*.016)).point(lambda v:min(255,max(0,(v-112)*8)))
-    f=lambda i:i.resize((h*4,h),Image.LANCZOS); o=grow(m,int(H*.045)//2); return f(m),f(e),f(o)
-def picture(h,smooth=False): # smooth: for large pictures, rounds the corners where the strokes meet
-    m,e,o=masks(h,smooth=smooth); g=Image.new('RGB',(4*h,h)); d=ImageDraw.Draw(g)
-    for y in range(h): t=min(1,max(0,(y/h-.1)/.8)); k=(1,.93,.62) if t<.12 else (1,.82,.25) if t<.5 else (.93,.62,.2) if t<.56 else (1,.75-.35*(t-.56)/.44,.25-.1*t); d.line((0,y,4*h,y),fill=tuple(int(v*255) for v in k))
-    r=Image.new('RGBA',(4*h,h),(26,10,18,0)); r.paste((26,10,18,255),mask=o); r.paste(g,mask=m); r.paste((224,112,140,255),mask=e); r.putalpha(o); return r
-if __name__=='__main__':
-    import sys; picture(int(sys.argv[2])).save(sys.argv[1])
+# logo.py : the name PurMark as on the Dreamcast's title page: block letters, gold above and orange below, the M with the ears of a cat. picture(): numbers of 16 colours, 130 points wide
+import re,numpy as np
+from PIL import Image,ImageDraw
+G={'P': (0, 0, 31, 51, 51, 31, 3, 3, 3, 0, 0, 0), 'u': (0, 0, 0, 0, 51, 51, 51, 51, 62, 0, 0, 0), 'r': (0, 0, 0, 0, 31, 7, 3, 3, 3, 0, 0, 0), 'M': (0, 0, 17, 27, 21, 21, 17, 17, 17, 0, 0, 0), 'a': (0, 0, 0, 0, 14, 16, 30, 17, 30, 0, 0, 0), 'k': (0, 0, 1, 1, 9, 5, 3, 5, 9, 0, 0, 0)}
+def picture():
+    S=5.4; O=4; W,H=int(49*S*O/2)+16,int(17*S*O/2); m=Image.new('L',(W,H)); d=ImageDraw.Draw(m); f=S*O/2; y0=4*f
+    for i,ch in enumerate("PurMark"):
+        for fat in range(2):
+            if fat and ch in "Pur": continue
+            for y,r in enumerate(G[ch]):
+                for x in range(8):
+                    if r>>x&1: a=(i*7+x+fat*.8)*f; d.rectangle((a,y0+y*f,a+f-1,y0+y*f+f-1),fill=255)
+    e=Image.new('L',(W,H)); de=ImageDraw.Draw(m); dp=ImageDraw.Draw(e)
+    for k in range(2):
+        for inn in range(2): a=(21+(3.6 if k else -.2)+inn*.55)*f; w=(1.7 if inn else 2.8)*f; h=(1.7 if inn else 2.9)*f; Y=y0+2.5*f; (dp if inn else de).polygon([(a,Y),(a+w*(.75 if k else .25),Y-h),(a+w,Y)],fill=255)
+    f_=lambda i:np.asarray(i.resize((W//O,H//O),Image.LANCZOS)).astype(int); A,B=f_(m),f_(e); h,w=A.shape; o=np.zeros((h+2,w+2),int); o[2:,2:][A>100]=1; t=np.clip((np.arange(h)-y0/O)/(h-y0/O)*1.25,0,.999)[:,None]*np.ones((1,w)); v=np.where(B>110,14,np.where(A>150,2+(t*12).astype(int),np.where(A>90,1,0))); q=o[:h,:w]; q[v>0]=v[v>0]; return q[:,:128]
+def PAL(c): return [0,c((.12,.03,.06))]+[c((1,(216+(106-216)*i/11)/255,(80+(24-80)*i/11)/255)) for i in range(12)]+[c((.88,.44,.55))]*2

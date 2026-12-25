@@ -6,25 +6,25 @@
 #ifndef HARD
 #define HARD 100
 #endif
-#define VERSION "5"
-#define EXPECT 0xC256355Fu        /* what the result page has to show; belongs to HARD 100 */
+#define VERSION "6"
+#define EXPECT 0xDF0A76C1u        /* what the result page has to show; belongs to HARD 100 */
 #define MORE(n) ((n)*HARD/100)
 
 /* FLIGHT */
-#define FLYERS MORE(5)            /* cats that already left */
-#define SPEAKERS MORE(2)          /* of 16 squares of the land, so many carry a loudspeaker */
-#define LAND 18                   /* squares of the land each way: 24 to 40 */
-#define CLOUDS MORE(10)
-#define FLIGHT_SPARKS MORE(150)
+#define SPEAKER_ROWS MORE(14)     /* rows of 13 loudspeakers, 16 at most; the Dreamcast version has 17 */
+#define CLOSE_HEADS 2             /* heads of the chain with all their teeth: 1 to 5 */
+#define CLOUDS MORE(8)
 /* RACE */
-#define CARS MORE(8)
-#define DRIVERS 3                 /* how many cars stand on each other: 1 to 5 */
-#define VIEW 32                   /* pieces of the road: 24 to 56 */
-#define RACE_SPARKS MORE(120)
+#define TEETH MORE(45)            /* pairs along the road, as in the Dreamcast version */
+#define TOWER(car) ((car)<2?4:(car)<4?3:2) /* how many cars drive each other, as there */
+#define CLOSE_TOWERS 2            /* towers whose lower cars have all their parts: 0 to 6 */
+#define PUFFS MORE(2)
 /* CROWD */
-#define SEATS 12
-#define ROWS MORE(6)
-#define CROWD_SPARKS MORE(100)
+#define CAT_ROWS 13               /* rows of cats, 13 at most */
+#define FINE_ROWS MORE(4)         /* so many of them have fur */
+#define SMOKE MORE(4)
+#define FLYING_DUST MORE(24)
 /* BATTLE */
-#define DANCERS MORE(7)
-#define BATTLE_SPARKS MORE(60)
+#define PIT_ROWS MORE(4)
+#define LIGHTS MORE(12)
+#define FLAMES MORE(2)
