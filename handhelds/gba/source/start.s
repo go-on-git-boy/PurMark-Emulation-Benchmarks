@@ -4,12 +4,12 @@
 	.global _start
 _start:	b	begin
 	.space	156
-	.ascii	"GBABENCHMARK"	@ name
+	.ascii	"PURMARK GBA "	@ name
 	.ascii	"ZZBE"		@ code
 	.ascii	"ZZ"
 	.byte	0x96,0,0
 	.space	7
-	.byte	1		@ version
+	.byte	4		@ version
 	.byte	0		@ check of the head, put in by build.sh
 	.space	2
 begin:	mov	r0,#0x12	@ stack for interrupts
@@ -55,5 +55,4 @@ irq:	mov	r3,#0x04000000		@ only the start of the pause between two pictures
 	ldr	r1,[r3]
 	add	r1,r1,#1
 	str	r1,[r3]
-	ldr	r3,=play
-	bx	r3
+	bx	lr
