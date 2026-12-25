@@ -1,75 +1,75 @@
-# Game Boy Benchmark, version 2
+# Game Boy Benchmark, version 3
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Game Boy Benchmark.gb](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/gb/Game%20Boy%20Benchmark.gb)** (128 KB, for the first Game Boy, in grey shades)
+**[Download Game Boy Benchmark.gb](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/gb/Game%20Boy%20Benchmark.gb)** (8 MB, for the first Game Boy, in grey shades)
 
-**It runs only in emulators that start without the console's own start program (boot ROM).** That program looks for the maker's logo in the
-cartridge, and this file leaves the logo out on purpose, because it isn't ours. A real console refuses it for the same reason.
+The same show as the [Dreamcast version](../../consoles/dreamcast/) of PurMark: its scenes, figures, camera, colors, order and timing, drawn as clean pixel art in four greys.
 
-It plays by itself, needs no button and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
-
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The console has no clock that shows
-the real time, so the game can't know how long a run really took. At full speed it takes 42.2 seconds.
+It plays by itself, needs no button and stays on its result page.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.**
+The game has no clock that shows the real time, so it can't know how long a run really took. At full speed it takes 42.2 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-<details>
-<summary><b>New in version 2</b></summary>
-
-It is twice as heavy as version 1: the land and the road are seen about twice as far, more things move, and the maze is drawn twice as fine.
-There are no levels to choose any more. **Results of version 1 can't be compared with these.**
-
-</details>
-
 ## The scenes
 
-| Scene | Pictures a second | What it does |
+| Scene | What happens | What it loads |
 |---|---|---|
-| FLIGHT | 60 | land in perspective, every line moves by itself and changes its shades, ships, saucers, 40 flakes |
-| RACE | 30 | a road bent line by line, 10 cars and 16 trees in several sizes |
-| CROWD | 60 | 20 figures that run, jump and push each other, parts of the picture that move at different speeds, water in waves |
-| BATTLE | 12 | a maze, one ray for each of 40 columns, walls with stones, robots |
+| FLIGHT | a chain of cats, each out of the mouth of the one below | 600 pictures drawn beforehand, sent while they are shown: 113 of 360 squares are new in every picture |
+| RACE | every car is driven by a smaller car, on a tongue between teeth | the same, with a fast road |
+| CROWD | the microphone tells the jokes, its stand is the comedian | the same, with a full audience |
+| BATTLE | the band plays at its own funeral, kittens hang on the strings | the same, with light and fire |
 
-FLIGHT, RACE and CROWD change place and shades between two lines of the picture. An emulator without exact timing shows torn lines there.
-It can hardly get heavier, because the scenes already fill 84 to 94 % of the console's time. With more to do, the console would only show fewer
-pictures a second.
+There are no words in the scenes, only a bar that shows how far each one is. Each scene always has the same steps, whatever the speed.
 
-Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
+<details>
+<summary><b>What differs from the Dreamcast version</b></summary>
 
-**Parts of some figures are missing at times.** The console can show only 10 sprites in one line. That is how it works and not a fault of the emulator.
+- **The pictures were drawn on a computer, with the program of the Dreamcast version.** The console has no 3D. So this game measures copying, tiles, sprites and sound, not 3D calculation.
+- 160 x 144 points. Every material has one color in three steps of light. Fur, wood and smoke are left out.
+- Four greys, chosen for each scene so that figures stand out. The light rays over the stage in BATTLE are left out, because they hid the band.
+- At most 20 sparks at once, the Dreamcast has 96.
+- No score and no last result: the cartridge has no save memory.
+- The picture is black for a quarter of a second between two scenes.
+- The recorded music has some hiss (9198 numbers a second).
+
+</details>
 
 ## The result page
 
 | Name | Meaning |
 |---|---|
-| 42.2 SECONDS = 100 % | How long the run took in the console's own time. A slow emulator doesn't change this number, but your watch then shows more. **Speed in per cent = this time x 100 / your measured seconds.** |
-| FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be 60, 30, 60 and 12. Less means that the emulated console itself couldn't keep up. |
-| CHECK | A number made from everything that moves and from every ray of the maze. **Version 2 has to show `25293BC3`**, and "as it should be". Another number means that the emulator calculated something differently. |
+| 42.2 SECONDS = 100 % | **Speed in per cent = 4220 / your measured seconds.** |
+| FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be 59.7 and 60 in every scene. Less means that the emulated console itself couldn't keep up. |
+| SAME RUN | A number that shows whether every run is the same. **Version 3 has to show `7BCBE930`**, the same as SHOULD BE below it. Another number means that the emulator calculated something differently. |
 
-The scenes stay the same within a version. **Compare only results of the same version.**
+**Compare only results of the same version.** Version 3 has new scenes, so its numbers can't be compared with those of older versions.
 
-It can't show the real speed without a watch, pictures that the emulator leaves out, or faults in the picture itself. It doesn't test the
-functions of the Game Boy Color, save memory or other cartridge chips.
+It can't show the real speed without a watch, pictures that the emulator leaves out, or faults in the picture itself.
 
 ## Where it runs
 
-Full runs were made on computers in RetroArch's official x86 cores, and gave the right CHECK: Gambatte, SameBoy, mGBA, Gearboy and VBA-M.
-
-On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.5 seconds from the first scene to the result page instead of 42.2, with at most 19 % of one processor core, in the core Gambatte. It has not been run on a real console.
+- **It runs only in emulators that start without the console's own start program (boot ROM).** That program looks for the maker's logo in the cartridge, and this file leaves the logo out on purpose, because it isn't ours. A real console refuses it for the same reason.
+- Full runs on computers gave the right number and full picture rate in Gambatte (x86 and arm64), SameBoy, Gearboy, mGBA and VBA-M.
+- By calculation an Anbernic RG35XX SP needs about 10 % of one processor core for it, with Gambatte.
+- **Version 3 has not been run on a handheld yet.** Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
+- mGBA plays it much louder than the others, so turn it down there.
+- Nobody has listened to it yet.
 
 <details>
 <summary><b>Build</b></summary>
 
-`bash source/build.sh "Game Boy Benchmark.gb"` on Ubuntu 24.04 with the packages `sdcc` (4.2), `python3` and `python3-pil`. This gives exactly
-the file above. Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring, or `-DHEAVY=0` to make it as heavy as version 1.
+`bash source/build.sh OUTFOLDER` on Ubuntu 24.04 with `gcc`, `python3`, `python3-numpy`, `python3-scipy` and `python3-pil`. It makes the Game Boy and the Game Boy Color file, exactly the ones for download.
+Another compiler or kind of processor can round differently. Then the check number is another one.
 
 </details>
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
-The program, pictures, letters, tables, sounds and tune were all made for this game. It isn't made or approved by Nintendo.
+The program, scenes, cat, band, pictures and letters were made for this game. No logo or program of the console's maker was copied, and the game isn't made or approved by Nintendo.
 
-One part by others is linked into it: the multiply and divide helpers of the SDCC compiler, under the GPL with a linking exception, which allows
-using them in programs with any license ([SDCC](https://sdcc.sourceforge.net/)).
+- **Music:** "RIFFAGE" by go-on-git-boy (guitar recorded, drums programmed), under the same license.
+- **Sounds in CROWD:** [Gastric Distress](https://opengameart.org/content/gastric-distress) by LFA, public domain (CC0).
+- **Cars:** drawn from the models of [Starter Kit Racing](https://github.com/KenneyNL/Starter-Kit-Racing) by Kenney, public domain (CC0).

@@ -1,0 +1,347 @@
+# scenes.gsl : what happens in the scenes, 60 times a second, on the Super FX chip. A language of its own (gsu.py), written like Python; 16 bits with sign. fr counts the steps.
+# Where everything stands comes from the Dreamcast version: gen.py runs its scenes and writes down places and pictures. Here they are enlarged, painted and moved
+
+def begin():
+    """ibt r0,#T_BANK
+romb
+ibt r0,#0
+cmode"""
+    out = 0x800 + ((fr & 1) << 11)
+    obj = out
+    objend = out + 512
+    half = HB
+    nr = 0
+    rp = out + 0x222
+    nd = 0
+    jl = LST
+    dp = out + 0x262
+    bright = 15
+    if fr < 15: bright = fr
+    if fr > fend: bright = fend + 15 - fr
+    # eight dark lines at the top: time for sending pictures
+    bt = out + 0x2F0
+    mw[lsr(bt,1)] = 0x8008
+    mw[lsr(bt,1) + 1] = 1 + (bright << 8)
+    mw[lsr(bt,1) + 2] = 0
+    reg2(0x4352, 0x3000 + ((fr & 1) << 12) + 0x2F0)
+    p3 = t_mod3[fr]
+    # which half of the sheet is painted in this step, and in the next
+    q3 = t_par[fr]
+    fy = q3 << 7
+    mo = 128 - fy
+    scb = 8 + (t_par[fr + 1] << 4)
+
+def reg2(ra, rw):        # two registers side by side
+    reg(ra, rw)
+    reg(ra + 1, lsr(rw,8))
+
+def regt(ra, rw):        # one register that is written twice
+    reg(ra, rw)
+    reg(ra, lsr(rw,8))
+
+def finish(mask):
+    reg(0x420C, mask)
+    mb[out + 0x220] = nr
+    mw[lsr(dp,1) + 3] = 0
+    oam()
+    jobs()
+
+def sound(n):
+    snd = n
+
+def first(ps):           # the lists of a scene
+    """ibt r0,#T_BANK
+romb
+ibt r0,#0
+cmode"""
+    fend = 584
+    snd = 0
+    scb = 8
+    evb = t_scene[ps]
+    ng = t_scene[ps + 1]
+    for i in range(16):
+        mw[A_gr // 2 + i * 4] = t_heads[ps * 4 + i]
+        mw[A_gr // 2 + i * 4 + 2] = 0
+    fb = t_scene[ps + 2]
+    fa = t_scene[ps + 7]
+    sb_ = t_scene[ps + 3]
+    sa_ = t_scene[ps + 4]
+    pb2 = t_scene[ps + 5]
+    pa2 = t_scene[ps + 6]
+
+def value(pn_):          # number pn_ of this step
+    pb = pb2
+    pa = pa2 + pn_ * 1280 + fr * 2
+    peek()
+
+def seats():             # the audience: thirteen rows, the far ones first
+    if p3 == 0:
+        nextb()
+        if pv == 255:
+            fb = fb + 1
+            fa = 0x8800
+            nextb()
+        hops()
+        nextb()
+        eyes = pv
+    rows = 5
+    if p3 == 1: rows = 3
+    if p3 == 2: rows = 2
+    for rw_ in range(rows):
+        nextw()
+        sx_ = pv
+        nextw()
+        sd_ = pv
+        nextb()
+        sy = pv - 16
+        nextb()
+        ik = pv
+        nextb()
+        hs = pv
+        nextb()
+        rr = (pv & 15) * 33
+        ih = lsr(pv,4) << 3
+        seat()
+
+def ground(ps, pg, mp_):      # painting takes three steps. pg: rows of tiles
+    if p3 == 0:
+        wa = 0x2000 + (q3 << 15)
+        wn = pg << 8
+        wipe()
+        wa = wa + 0x2000
+        wipe()
+    if ps == 16: seats()
+    else: gnd()
+    # a painting is sent in the step that ends it and in the two after that; then its half of the sheet is free again
+    pk = p3 + 1
+    qk = q3 ^ 1
+    if p3 == 2:
+        pk = 0
+        qk = q3
+    z_ = 0x2000 + (qk << 15)
+    v_ = 0
+    if qk: v_ = t_tb[ps >> 3]
+    db = 0x70
+    pk += ps
+    if ps == 0 and fr > 376 and fr < 380:    # the cut in FLIGHT: the tower needs the time
+        return
+    for j in range(t_si[pk], t_si[pk + 1]):
+        dv = v_ + t_gd[j]
+        ds = z_ + t_gs[j]
+        dn = t_gn[j]
+        dma()
+    if p3 == 1: reg(0x2107, mp_ + ((q3 ^ 1) << 2))
+
+# ---- TITLE: a cat is being measured
+def main_title0():
+    first(32)
+    fend = 32000
+
+def bright_():           # pages: no dark lines at the top
+    mw[lsr(bt,1)] = 0x0001 + (bright << 8)
+    mw[lsr(bt,1) + 1] = 0
+
+def main_title():
+    begin()
+    bright_()
+    fr_ = fr
+    if fr < 0 or fr > 630: fr_ = 630
+    kf = fr
+    fr = fr_
+    rt = out + 0x300
+    value(0)
+    h3 = pv
+    value(1)
+    h1 = pv
+    fr = kf
+    mb[rt] = 60
+    mb[rt + 1] = h3
+    mb[rt + 2] = hib(h3)
+    mb[rt + 3] = 255
+    mb[rt + 4] = 255
+    mb[rt + 5] = 255
+    h2 = 0
+    wa = rt + 6
+    wn = 127
+    """iwt r0,#t_roll
+sms (lt),r0"""
+    hlin()
+    reg2(0x4332, 0x3000 + ((fr & 1) << 12) + 0x300)
+    finish(0x6C)
+
+# ---- FLIGHT: a cat falls upward out of its own mouth, over a land of loudspeakers
+def main_flight0():
+    first(0)
+
+def main_flight():
+    begin()
+    act()
+    sw = SP_DOT
+    dots()
+    ground(0, 11, 0x50)
+    value(0)
+    regt(0x210F, pv)
+    value(1)
+    regt(0x2110, pv)
+    regt(0x2111, fr >> 1)
+    regt(0x2112, 0)
+    finish(0x64)
+
+# ---- RACE: a road made of tongue between teeth
+def main_race0():
+    first(8)
+
+def main_race():
+    begin()
+    sw = SP_DOT
+    dots()
+    act()
+    ground(8, 16, 0x28)
+    # the colours of the road change places
+    dv = 0x8020
+    value(3)
+    ds = CY_A + pv
+    db = CY_B
+    dn = 160
+    dma()
+    rt = out + 0x300
+    value(2)
+    mb[rt] = 96
+    mb[rt + 1] = pv
+    mb[rt + 2] = hib(pv)
+    mb[rt + 3] = 255
+    mb[rt + 4] = 255
+    mb[rt + 5] = 255
+    value(0)
+    h1 = pv
+    value(1)
+    h2 = pv
+    wa = rt + 6
+    h3 = 32
+    wn = 127
+    """iwt r0,#t_iz
+sms (lt),r0"""
+    hlin()
+    reg2(0x4332, 0x3000 + ((fr & 1) << 12) + 0x300)
+    finish(0x68)
+
+# ---- CROWD: the microphone tells the jokes, the comedian is its stand, one cat sits there many times
+def main_crowd0():
+    first(16)
+
+def main_crowd():
+    begin()
+    sw = SP_DOT
+    dots()
+    act()
+    ground(16, 10, 0x28)
+    value(0)
+    regt(0x210F, pv)
+    value(1)
+    regt(0x2110, pv)
+    # the ray that wanders, and below it the smoke
+    rt = out + 0x300
+    mb[rt + 1] = 0x80 + 84
+    value(2)
+    h1 = pv
+    h2 = 0
+    value(3)
+    h3 = pv
+    wa = rt + 2
+    wn = 84
+    """iwt r0,#t_ray
+sms (lt),r0"""
+    hlin()
+    value(4)
+    rt = rt + 2 + 336
+    mb[rt] = 127
+    mb[rt + 1] = pv
+    mb[rt + 2] = hib(pv)
+    mb[rt + 3] = 255
+    mb[rt + 4] = 255
+    mb[rt + 5] = 0
+    reg2(0x4332, 0x3000 + ((fr & 1) << 12) + 0x301)
+    finish(0x68)
+
+# ---- BATTLE: a band plays its own funeral
+def main_battle0():
+    first(24)
+
+def main_battle():
+    begin()
+    sw = SP_DOT
+    dots()
+    act()
+    ground(24, 5, 0x1C)
+    # the fire
+    dv = FI_C
+    value(4)
+    ds = FI_A + pv
+    db = FI_B
+    dn = 32
+    dma()
+    # the stage: what is near moves more
+    rt = out + 0x300
+    value(1)
+    hy_ = pv
+    value(0)
+    h3 = pv
+    mb[rt] = 97
+    mb[rt + 1] = pv
+    mb[rt + 2] = hib(pv)
+    mb[rt + 3] = hy_
+    mb[rt + 4] = hib(hy_)
+    mb[rt + 5] = 255
+    value(2)
+    h1 = pv
+    h2 = 0
+    wa = rt + 6
+    wn = 127
+    """iwt r0,#t_deck
+sms (lt),r0"""
+    hlin()
+    for i in range(127):
+        mw[lsr(rt,1) + 4 + i * 2] = hy_
+    reg2(0x4332, 0x3000 + ((fr & 1) << 12) + 0x300)
+    # the beams swing
+    rt = rt + 0x208
+    mb[rt + 1] = 0xFF
+    h3 = h3 - 32
+    value(3)
+    h1 = pv
+    wa = rt + 2
+    """iwt r0,#t_beam
+sms (lt),r0"""
+    hlin()
+    reg2(0x4342, 0x3000 + ((fr & 1) << 12) + 0x509)
+    finish(0x78)
+
+# ---- RESULTS: the numbers, seen from inside the mouth, which closes
+def band_(n):
+    mb[rt] = n
+    mb[rt + 1] = z_
+    mb[rt + 2] = hib(z_)
+    rt += 3
+
+def main_result():
+    begin()
+    bright_()
+    d_ = 0
+    if fr >= 0 and fr < 180: d_ = 39 - (fr * 14 >> 6)
+    rt = out + 0x300
+    z_ = d_ - 1
+    band_(112 - d_)
+    k = 112 - d_
+    n_ = d_ * 2
+    while n_ > 0:
+        g_ = n_
+        if g_ > 6: g_ = 6      # the tongue between the teeth, again and again
+        z_ = 104 - k
+        band_(g_)
+        k += g_
+        n_ -= g_
+    z_ = -1 - d_
+    band_(100)
+    mb[rt] = 0
+    reg2(0x4332, 0x3000 + ((fr & 1) << 12) + 0x300)
+    finish(0x68)

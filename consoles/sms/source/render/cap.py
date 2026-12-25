@@ -1,0 +1,26 @@
+# cap.py HOSTDIR : makes cap, which draws the Dreamcast master (shared-look/reference/render) with a camera that stands still, and single layers of it
+import sys,os,re,subprocess,shutil
+H=sys.argv[1]; s=open(H+'/build/scenes.h').read()
+s=re.sub(r'( )view\((.*?)\);',lambda m:m[1]+'{ float T_=T; if (TCAM>=0) T=TCAM; view('+m[2]+'); T=T_; }',s)
+assert s.count('TCAM>=0')==4,s.count('TCAM>=0')
+s=s.replace('travel=T*4;','travel=(TRAV>=0?TRAV:T)*4;').replace('travel=T*22;','travel=(TRAV>=0?TRAV:T)*22;')
+a='if (!seen(x,s*.5f,z,s)) continue;'; assert a in s; s=s.replace(a,a+' if (z<ZNEAR) continue;')
+a='for (int i=0;i<FLYING_DUST;i++)'; assert a in s; s=s.replace(a,'for (int i=0;i<(NOBITS?0:FLYING_DUST);i++)')
+a='if ((T>3.3f&&T<5)||T>9.2f) { hdr'; assert a in s; s=s.replace(a,'if (!NOBITS&&((T>3.3f&&T<5)||T>9.2f)) { hdr')
+a='add_(glow,4,4); for (int i=0;i<96;i++)'; assert a in s; s=s.replace(a,'add_(glow,4,4); for (int i=0;i<(NOBITS?0:96);i++)')
+s=s.replace('mist(T,1); mist(T,0);','if (!NOMIST) { mist(TRAV>=0?TRAV:T,1); mist(TRAV>=0?TRAV:T,0); }')
+a='float laugh=(T>3.2f'; assert a in s; s=s.replace(a,'if (STILL) T=5; float laugh=!STILL&&(T>3.2f'); s=s.replace('float laugh=!STILL&&(T>3.2f&&T<3.9f)||T>9.2f?','float laugh=!STILL&&((T>3.2f&&T<3.9f)||T>9.2f)?')
+a='screens_back(RACE,T); MARK(4);'; assert a in s; s=s.replace(a,'MARK(4); screens_back(RACE,T);')
+a='screens_front(part,T);\n'; assert a in s; s=s.replace(a,'screens_front(part,T); if (LIDS) return;\n')
+for a,b in (('smoke(T,1); smoke(T,0);','if (!NOSMOKE) { smoke(RT,1); smoke(RT,0); }'),('ice(T,1); ice(T,0);','ice(RT,1); ice(RT,0);'),('v3(fsin(T*.21f)*.4f,1,7.6f),1,4.6f','v3(fsin(RT*.21f)*.4f,1,7.6f),1,4.6f'),('v3(fsin(T*.1f)*6,0,-4)','v3(fsin(RT*.1f)*6,0,-4)'),('s=fsin(T*(.17f+i*.013f)+i*.3f)','s=fsin(RT*(.17f+i*.013f)+i*.3f)')): assert a in s,a; s=s.replace(a,b)
+a='car((i+k)%3,k>0||i>0'; assert a in s; s=s.replace(a,'part_=100+i*40+k*8; '+a)
+a='amp(&p,.22f+.2f*b'; assert a in s; s=s.replace(a,'part_=(k&7)*13+i+1000; if (z>=ZFAR) continue; '+a)
+s='#define RT (RAYT>=0?RAYT:T)\n'+s
+os.makedirs(H+'/build2',exist_ok=True)
+for f in os.listdir(H+'/build'): shutil.copy(H+'/build/'+f,H+'/build2/'+f)
+open(H+'/build2/scenes.h','w').write(s)
+for f in ('show.h','mouth.h'):
+    if os.path.exists(H+'/build2/'+f): t=open(H+'/build2/'+f).read(); t=t.replace('eol(); fontlist(); logo(','eol(); if (NOTEXT) return; fontlist(); logo('); open(H+'/build2/'+f,'w').write(t)
+c=open(H+'/host.c').read().replace('"build/','"build2/').replace('static float XM[16]','static float TCAM=-1,TRAV=-1,ZNEAR=-99,ZFAR=999; static float RAYT=-1; static int NOTEXT,NOSMOKE,NOBITS,NOMIST,STILL,LIDS; static float XM[16]')
+c=c.replace('begin_(); int over','begin_(); TCAM=getenv("TCAM")?atof(getenv("TCAM")):-1; TRAV=getenv("TRAV")?atof(getenv("TRAV")):-1; ZNEAR=getenv("ZNEAR")?atof(getenv("ZNEAR")):-99; NOBITS=env("NOBITS",0); NOTEXT=env("NOTEXT",0); NOSMOKE=env("NOSMOKE",0); RAYT=getenv("RAYT")?atof(getenv("RAYT")):-1; ZFAR=getenv("ZFAR")?atof(getenv("ZFAR")):999; NOMIST=env("NOMIST",0); LIDS=env("LIDS",0); STILL=env("STILL",0); only0=env("ONLY0",0); only1=env("ONLY1",1<<30); int over')
+c=c.replace('void texel(u32 h2,u32 tcw,float u,float v,float* o) { int us','void texel(u32 h2,u32 tcw,float u,float v,float* o) { if (h2>>15&1) v=v<0?0:v>.999f?.999f:v; if (h2>>16&1) u=u<0?0:u>.999f?.999f:u; int us'); assert 'h2>>15&1' in c; open(H+'/cap.c','w').write(c); subprocess.run(['gcc','-O3','-march=native','-ffast-math','-w','-fno-strict-aliasing','cap.c','-o','cap','-lm'],cwd=H,check=True)

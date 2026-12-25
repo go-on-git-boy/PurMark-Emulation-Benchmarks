@@ -1,7 +1,7 @@
 OUTPUT_FORMAT("elf32-m68k")
-_rom_end = 0x100000;
+_rom_end = 0x400000;
 MEMORY { rom (rx) : ORIGIN = 0, LENGTH = 4M
- ram (rwx) : ORIGIN = 0xFF0000, LENGTH = 63K }
+ ram (rwx) : ORIGIN = 0xFFFF8000, LENGTH = 31K }
 SECTIONS {
  .text : { build/start.o(.text) *(.text .text.*) *(.rodata .rodata.*) *(.data2) . = ALIGN(4); } > rom
  .data : { *(.data .data.*) } > rom

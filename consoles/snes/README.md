@@ -1,83 +1,79 @@
-# SNES Benchmark, version 3
+# SNES Benchmark, version 4
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download SNES Benchmark.sfc](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/snes/SNES%20Benchmark.sfc)** (1 MB, for the Super Nintendo or Super Famicom)
+**[Download SNES Benchmark.sfc](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/snes/SNES%20Benchmark.sfc)** (2 MB, for the Super Nintendo or Super Famicom)
 
+The same show as the [Dreamcast version](../dreamcast/) of PurMark: its scenes, figures, camera, colors, order and timing, at 60 pictures a second in every scene (version 3: 13 to 30).
 It is a cartridge with the **Super FX chip** (GSU-2, 64 KB of work RAM, no battery). An emulator without that chip can't run it.
 
-It needs no button and stays on its result screen. A run takes **46 seconds** at full speed, from the title page to the results.
+It plays by itself, needs no button and stays on its result page.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.**
+The game has no clock that shows the real time, so it can't know how long a run really took. At full speed it takes 42 seconds.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result screen.** The game only knows the emulated
-console's time, not the real one. At full speed it is 42 to 47 seconds, and the result screen shows which for your emulator.
-
-![The title page, the four scenes and the result screen](pictures.png)
-
-<details>
-<summary><b>New in version 3</b></summary>
-
-The Super FX chip still stood idle for part of the time in version 2. Now that time is filled. **Results of versions 1 and 2 can't be compared.**
-
-- BATTLE: twice as many rays (240, so walls are one point wide), floor and ceiling with textures, moving mist, and 20 pictures a second instead of 15. The Super FX chip also sorts the robots and sparks and hides them behind the walls.
-- FLIGHT: 13 flames and shields on top of the ships instead of 8.
-- RACE: a third picture on up to three of the nearest cars and trees.
-- CROWD: 12 figures with a hat or stars on top instead of 8.
-- The result screen shows how long the run takes at full speed, because that depends on the emulator now.
-- Repaired: version 2 mixed up the pictures of cars and trees when the console was late.
-
-</details>
+![The title page, the four scenes and the result page](pictures.png)
 
 ## The scenes
 
-Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
-
-| Scene | Steps | What it loads |
+| Scene | What happens | What it loads |
 |---|---|---|
-| FLIGHT | 300, made for 30 a second | mode 7 land with a new matrix on every line, 30 pictures that the Super FX chip turns and scales anew in every step, haze made by adding colours, a change of video mode within the picture |
-| RACE | 300, made for 30 a second | a road that is shifted and recoloured on every line, sky with haze, 72 cars and trees that the Super FX chip sorts, projects and draws |
-| CROWD | 300, made for 30 a second | 100 figures that run, jump and bump into each other and 12 crystals, all 128 sprites of the console in use, three moving layers, a beam of light made of a window and added colours |
-| BATTLE | 200, made for 20 a second | a maze with textured walls, floor and ceiling drawn by the Super FX chip (240 rays, 240 x 160 points), mist over it made by adding colours, robots and sparks as sprites |
+| FLIGHT | a chain of cats, each out of the mouth of the one below | loudspeakers painted anew 20 times a second and the chain of cats, both enlarged by the Super FX chip, added colors |
+| RACE | every car is driven by a smaller car, on a tongue between teeth | a road moved on every line, teeth and stacks of cars enlarged by the Super FX chip |
+| CROWD | the microphone tells the jokes, its stand is the comedian | about 130 cats painted anew 20 times a second, a ray of light bent on every line, added colors |
+| BATTLE | the band plays at its own funeral, kittens hang on the strings | fire, 4 musicians, 7 hanging cats, beams of light, a floor moved on every line |
 
-All scenes play a tune on all 8 voices of the sound chip with echo. A program on the sound processor plays it.
+There are no words in the scenes, only a bar that shows how far each one is. Each scene always has the same steps, whatever the speed.
 
-## The result screen
+<details>
+<summary><b>What differs from the Dreamcast version</b></summary>
+
+- The camera doesn't tilt.
+- The eyes on the screens of BATTLE stay still.
+- Far figures are drawn anew a few times a second and only moved in between.
+- The top 8 lines are dark in the scenes. The console needs that time for sending pictures.
+
+</details>
+
+## The result page
 
 | Name | Meaning |
 |---|---|
-| AT FULL SPEED | How long the run took in the emulated console's own time: 42.0 seconds in Snes9x, 43.0 in Mednafen's core Supafaust, 47.3 in bsnes, Mesen-S and Mednafen's other core. These three count the time of the Super FX chip more exactly, and BATTLE is slower there. A slow emulator doesn't change this number. |
-| SCORE | That time x 1000 / your measured seconds. 1000 is full speed. |
-| GAME FPS, lowest | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. 30, 30, 30, and for BATTLE 19.6 in Snes9x, 17.9 in Supafaust and 13 in the more exact ones. They depend on how exactly the emulator counts the time of the Super FX chip. |
-| SAME RUN CHECK | A number made from the positions of everything that moves. **Version 3 has to show `EF4803C0`** and "as it should be". Another number means that the emulator calculated something differently. |
+| FULL SPEED | How long the run took in the console's own time: 42.0 seconds. |
+| YOUR SPEED | **Speed in per cent = 4200 / your measured seconds.** |
+| GAME FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be 60 in every scene. Less means that the emulated console itself couldn't keep up. |
+| SAME RUN CHECK | A number that shows whether every run is the same. **Version 4 has to show `88CE65BD`**. Another number means that the emulator calculated something differently. |
 
-The scenes stay the same within a version, so compare only results of the same version.
+**Compare only results of the same version.** Version 4 has new scenes, so its numbers can't be compared with those of older versions.
 
-It can't show the real speed without a watch, or pictures that the emulator leaves out.
+It can't show the real speed without a watch, pictures that the emulator leaves out, or faults in the picture itself.
 
 ## Where it runs
 
-- Run on computers, in these emulators of the libretro project: Snes9x, Snes9x 2010, bsnes, Mesen-S and both SNES cores of
-  Mednafen. All full runs gave the right SAME RUN CHECK.
-- Our [Snes9x core with a faster Super FX chip](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/snes-snes9x) gave the right number too, on a computer.
-- We estimate the load on one core of an Anbernic RG35XX SP with the usual Snes9x: FLIGHT 73 %, RACE 62 %, CROWD 75 %, BATTLE 66 %. That is a calculation, not a measurement.
-- **Version 3 has not been run on a handheld yet.** Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.4 seconds from the first scene to the result page instead of 42, with at most 72 % of one processor core, in the core Snes9x.
-- It has not been run on a real console, and nobody has listened to version 3 yet.
-- It is made for consoles with 60 pictures a second. One with 50 would take about 50 seconds from the first scene to the results.
-- Where many sprites meet on one line, the console itself leaves some of them out (32 sprites or 34 tiles on a line).
+- Full runs on computers gave the right number and 60 pictures a second in Snes9x (x86 and arm64), Snes9x 2010, bsnes, Mesen-S and both SNES cores of Mednafen.
+- By calculation an Anbernic RG35XX SP needs 38 to 47 % of one processor core for it, with the usual Snes9x. Version 3 needed 49 to 59 % by the same method.
+- **Version 4 has not been run on a handheld yet.** Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
+- It is made for 60 pictures a second.
+- The console shows at most 32 sprites or 34 tiles in one line. Where many figures meet, a far one can be partly missing.
+- Nobody has listened to it yet, and it has not been run on a real console.
 
 <details>
 <summary><b>Build</b></summary>
 
-`LLVM_MOS=/path/to/llvm-mos bash source/build.sh "SNES Benchmark.sfc"` on Ubuntu 24.04 with the packages `python3` and `python3-pil`.
-The new file is put into the folder `source`. `LLVM_MOS` has to be the folder of the llvm-mos compiler, from a release of the llvm-mos SDK (used: clang 24.0.0git, commit 5421e27).
-This gives exactly the file above. With another version of the compiler it comes out a little different. Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
+`LLVM_MOS=/path/to/llvm-mos bash source/build.sh "SNES Benchmark.sfc"` on Ubuntu 24.04 with `gcc`, `python3`, `python3-numpy` and `python3-pil`.
+`LLVM_MOS` has to be the folder of the llvm-mos compiler, from a release of the llvm-mos SDK (used: clang 24.0.0git, commit 5421e27). This gives exactly the file above.
+Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
 
 </details>
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
-The program, the assembler for the Super FX chip, pictures, letters, sounds and tune were all made for this game. It contains no start-up code,
-logo or data of the console's maker.
+The program, scenes, cat, band, pictures and letters were made for this game. No logo or program of the console's maker was copied, and the game isn't made or approved by Nintendo.
 
-One part by others is linked into it: four small helpers of the llvm-mos SDK (multiply, divide, shift, fill), under the
+- **Music:** "RIFFAGE" by go-on-git-boy (guitar recorded, drums programmed), under the same license.
+- **Sounds in CROWD:** [Gastric Distress](https://opengameart.org/content/gastric-distress) by LFA, public domain (CC0).
+- **Cars:** drawn from the models of [Starter Kit Racing](https://github.com/KenneyNL/Starter-Kit-Racing) by Kenney, public domain (CC0).
+- **In the file, but not played:** [Meow](https://opengameart.org/content/meow) by IgnasD, [Cat Purr & Meow](https://opengameart.org/content/cat-purr-meow) by Kerzoven, [growl](https://opengameart.org/content/growl) (no name given) and [Group giggling](https://opengameart.org/content/group-giggling) by Nocturnal_Vanguard, all public domain (CC0).
+
+One part by others is linked into it: small helpers of the llvm-mos SDK, under the
 [Apache License 2.0 with LLVM Exceptions](https://llvm.org/LICENSE.txt).

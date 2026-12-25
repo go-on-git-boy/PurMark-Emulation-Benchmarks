@@ -1,358 +1,166 @@
-; gfx.gsu : what the Super FX chip draws. The program lies in the bank of the tables, so that one ROM bank does for all
-; ---- FLIGHT. Work RAM: 0 cosine, 2 sine of the view (1.15); 6 first bank of the pictures, 34 how many, 48 how many of them go on top of others; 64: 4 words each: place x|y<<8, size (64 or 32) and which picture<<8, angle 0 to 255, scale 8.8
-;      out: 512 numbers of the ground, two for each line, 1024 the others; 4096 or 32768 the pictures, 128 by 160
-flight:	iwt r0,#T_BANK | romb
-	lms r8,(0) | lms r9,(2)
-	iwt r14,#t_flat | iwt r1,#512 | iwt r2,#1024 | iwt r12,#127 | cache | move r13,r15
-	getb | inc r14 | to r5 | getbh | inc r14		; size of a point at this line
-	getb | inc r14 | to r7 | getbh | inc r14		; how far away
-	move r6,r8 | from r5 | fmult | stw (r1) | inc r1 | inc r1	; cos*size
-	from r7 | fmult | not | inc r0 | with r2 | add #2 | stw (r2) | dec r2 | dec r2	; -cos*far
-	move r6,r9 | from r7 | fmult | stw (r1) | inc r1 | inc r1	; sin*far
-	from r5 | fmult | stw (r2) | with r2 | add #4	; sin*size
-	loop | nop
-	; ---- things turned and scaled, for three scenes
-turn:	ibt r0,#1 | cmode		; every point is drawn, also the empty ones
-	iwt r0,#64 | sms (32),r0
-ship:	lms r10,(32) | to r1 | ldw (r10) | inc r10 | inc r10	; where to
-	from r1 | to r2 | hib | with r1 | lob
-	to r3 | ldw (r10) | inc r10 | inc r10
-	from r3 | to r5 | hib			; which picture
-	with r3 | lob				; its size
-	ldw (r10) | inc r10 | inc r10 | to r11 | ldw (r10) | inc r10 | inc r10 | sms (32),r10
-	add r0 | iwt r14,#t_sine | with r14 | add r0 | move r6,r11
-	to r7 | getb | inc r14 | with r7 | getbh | with r14 | add #15 | with r14 | add #15 | with r14 | add #15 | with r14 | add #15 | with r14 | add #15 | with r14 | add #15 | with r14 | add #15 | with r14 | add #15 | with r14 | add #7
-	getb | inc r14 | getbh			; r7 sine, r0 cosine
-	to r9 | fmult | with r9 | add r9		; cosine*scale
-	from r7 | to r10 | fmult | with r10 | add r10	; sine*scale
-	; the corner: middle of the picture - half of the way across - half of the way down
-	from r3 | lsr | move r6,r0
-	from r9 | lmult | move r7,r4		; half*cos
-	from r10 | lmult				; r4 half*sin
-	iwt r0,#$4000 | to r11 | sub r7 | with r11 | add r4	; u = 64 - c + s
-	iwt r0,#$C000 | sub r7 | sub r4 | sms (42),r0	; v = 192 - s - c
-	from r5 | lsr | sms (50),r0 | ibt r0,#0 | ror | with r11 | add r0	; the second picture of a bank is 128 further right
-	move r8,r11 | sms (36),r3 | sms (38),r1
-	lms r7,(42) | sms (40),r3
-	; r8 u, r7 v, r9 cos, r10 sin
-	lms r0,(50) | lms r5,(6) | add r5 | romb
-	cache
-row:	sms (44),r8 | sms (42),r7
-	lms r12,(36) | move r13,r15
-	to r14 | merge | with r8 | add r9 | with r7 | add r10 | getc | loop | plot
-	lms r1,(38) | inc r2
-	lms r8,(44) | with r8 | sub r10 | lms r7,(42) | with r7 | add r9
-	lms r3,(40) | dec r3 | sms (40),r3 | bne row | nop
-	rpix
-	iwt r0,#T_BANK | romb
-	lms r0,(34) | dec r0 | sms (34),r0 | beq done | nop
-	lms r5,(48) | sub r5 | bne more | nop
-	cmode | lms r0,(52) | sms (32),r0	; from here on the empty points stay as they are
-more:	iwt r15,#ship | nop
-done:	stop | nop
-; ---- BATTLE. Work RAM: 0, 2 place 8.8, 4 view 0 to 1023; out: 256 distance for every second of 240 columns, 4096 or 32768 the picture, 240 by 160
-	equ px,0 | equ pz,2 | equ yaw,4 | equ col,6 | equ tile,10 | equ ang,12 | equ perp,14 | equ list,16 | equ least,18
-battle:	iwt r0,#T_BANK | romb
-	ibt r0,#0 | sms (col),r0 | iwt r0,#1024 | sms (list),r0 | iwt r0,#160 | sms (least),r0
-ray:	lms r0,(col) | add r0 | move r3,r0 | iwt r5,#t_across | to r14 | add r5
-	getb | inc r14 | getbh | lms r5,(yaw) | add r5 | iwt r5,#1023 | and r5 | sms (ang),r0
-	add r0 | move r5,r0 | iwt r3,#t_dx | to r14 | add r3
-	to r7 | getb | inc r14 | with r7 | getbh
-	iwt r3,#t_dz | from r5 | to r14 | add r3
-	to r8 | getb | inc r14 | with r8 | getbh
-	lms r0,(pz) | hib | swap | lsr | lsr | lsr | move r10,r0 | lms r0,(px) | hib | or r10 | iwt r5,#t_maze | to r10 | add r5	; cell
-	; to the first border across
-	lms r3,(px) | with r3 | lob | ibt r9,#-1
-	iwt r0,#256 | lms r5,(ang) | add r5 | iwt r5,#512 | and r5 | bne west | nop
-	iwt r0,#256 | to r3 | sub r3 | ibt r9,#1
-west:	move r6,r3 | from r7 | lmult | with r4 | hib | lob | swap | to r3 | or r4
-	lms r5,(pz) | with r5 | lob | ibt r11,#-32
-	lms r0,(ang) | iwt r4,#512 | and r4 | bne north | nop
-	iwt r0,#256 | to r5 | sub r5 | ibt r11,#32
-north:	move r6,r5 | from r8 | lmult | with r4 | hib | lob | swap | to r5 | or r4
-	cache
-walk:	from r3 | cmp r5 | bcs goz | nop
-	with r10 | add r9 | move r14,r10 | with r3 | add r7 | getb | add #0 | beq walk | nop
-	with r3 | sub r7 | move r5,r3 | lms r6,(ang) | with r6 | add r6 | iwt r3,#t_sin4 | bra hit | nop
-goz:	with r10 | add r11 | move r14,r10 | with r5 | add r8 | getb | add #0 | beq walk | nop
-	with r5 | sub r8 | lms r6,(ang) | with r6 | add r6 | iwt r3,#t_sin4+512 | add #4
-hit:	; r5 distance, r0 wall 1 to 4 (+4 seen from the other side), r3 sine or cosine table
-	dec r0 | sms (tile),r0 | from r6 | to r14 | add r3 | to r6 | getb | inc r14 | with r6 | getbh
-	from r5 | fmult | add r0 | move r3,r0		; way along the wall, 8.8
-	lms r0,(tile) | sub #4 | bcs alongx | nop
-	lms r0,(pz) | bra along | add r3
-alongx:	lms r0,(px) | add r3
-along:	lob | lsr | lsr | swap | lsr | lsr | move r9,r0	; column of the wall *64
-	lms r0,(tile) | lob | swap | add r0 | add r0 | add r0 | add r0 | add r9 | iwt r9,#$8000 | with r9 | add r0
-	; straight distance, height
-	lms r0,(col) | add r0 | iwt r3,#t_fish | to r14 | add r3 | to r6 | getb | inc r14 | with r6 | getbh
-	from r5 | fmult | iwt r3,#4095 | cmp r3 | bcc nr | nop
-	move r0,r3
-nr:	move r5,r0 | lms r0,(col) | bic #1 | iwt r3,#256 | add r3 | from r5 | stw (r0)
-	from r5 | lsr | move r5,r0 | iwt r3,#t_high | from r5 | to r14 | add r3 | from r5 | add r5 | move r7,r0
-	getb | lms r3,(least) | cmp r3 | bcs taller | nop
-	sms (least),r0
-taller:	lms r1,(list) | from r9 | stw (r1) | inc r1 | inc r1 | from r7 | stw (r1) | inc r1 | inc r1 | sms (list),r1	; which column of which wall, how far
-	lms r0,(col) | inc r0 | sms (col),r0 | iwt r3,#240 | sub r3 | beq cast | nop
-	iwt r15,#ray | nop
-cast:
-	; floor and ceiling, two lines with every turn: 64 the sine, 66 the cosine, 68 the line counted from the middle, 70 and 72 the place in points of the pictures
-	lms r0,(yaw) | add r0 | iwt r3,#t_sin4 | to r14 | add r3 | to r7 | getb | inc r14 | with r7 | getbh | sms (64),r7
-	lms r0,(yaw) | add r0 | iwt r3,#t_sin4+512 | to r14 | add r3 | to r8 | getb | inc r14 | with r8 | getbh | sms (66),r8
-	lms r0,(px) | add r0 | add r0 | add r0 | add r0 | add r0 | add r0 | sms (70),r0
-	lms r0,(pz) | add r0 | add r0 | add r0 | add r0 | add r0 | add r0 | sms (72),r0
-	ibt r0,#1 | cmode | lms r0,(least) | to r11 | lsr | ibt r0,#80 | sub r11 | bne first | nop
-	iwt r15,#levels | nop
-first:	cache
-level:	iwt r0,#T_BANK | romb | from r11 | add r11 | iwt r3,#t_level | to r14 | add r3 | to r6 | getb | inc r14 | with r6 | getbh
-	lms r0,(66) | to r5 | fmult | lms r0,(64) | to r3 | fmult	; one point further ahead, *16
-	from r5 | asr | asr | asr | to r10 | asr | from r3 | not | inc r0 | asr | asr | asr | to r9 | asr
-	iwt r6,#23040 | from r5 | to r8 | fmult | from r3 | to r7 | fmult | iwt r6,#15360 | from r3 | fmult | with r8 | add r0 | from r5 | fmult | with r7 | sub r0
-	with r8 | add r8 | with r8 | add r8 | with r8 | add r8 | with r8 | add r8 | with r8 | add r8 | with r7 | add r7 | with r7 | add r7 | with r7 | add r7 | with r7 | add r7 | with r7 | add r7
-	lms r0,(70) | with r8 | add r0 | lms r0,(72) | with r7 | add r0 | move r5,r8 | move r6,r7
-	iwt r0,#t_floor_bank | romb | ibt r1,#0 | iwt r2,#80 | with r2 | add r11 | iwt r12,#240 | move r13,r15
-	to r14 | merge | with r8 | add r9 | with r7 | add r10 | getc | loop | plot
-	move r8,r5 | move r7,r6 | iwt r0,#t_ceiling_bank | romb | ibt r1,#0 | iwt r2,#79 | with r2 | sub r11 | iwt r12,#240 | move r13,r15
-	to r14 | merge | with r8 | add r9 | with r7 | add r10 | getc | loop | plot
-	inc r11 | ibt r0,#80 | sub r11 | bne again | nop
-	iwt r15,#levels | nop
-again:	iwt r15,#level | nop
-levels:	; the walls, column after column
-	iwt r0,#1024 | sms (list),r0 | ibt r0,#0 | sms (col),r0 | cache
-column:	iwt r0,#T_BANK | romb | lms r1,(list) | to r9 | ldw (r1) | inc r1 | inc r1 | to r7 | ldw (r1) | inc r1 | inc r1 | sms (list),r1
-	iwt r3,#t_high | from r7 | lsr | to r14 | add r3 | to r12 | getb
-	iwt r3,#t_step | from r7 | to r14 | add r3 | to r10 | getb | inc r14 | with r10 | getbh
-	iwt r3,#t_from | from r7 | to r14 | add r3 | to r8 | getb | inc r14 | with r8 | getbh
-	from r12 | lsr | iwt r2,#80 | with r2 | sub r0 | lms r1,(col)
-	iwt r0,#t_walls_bank | romb | move r13,r15
-	from r8 | hib | to r14 | or r9 | with r8 | add r10 | getc | plot | dec r1 | loop | inc r2
-	lms r0,(col) | inc r0 | sms (col),r0 | iwt r3,#240 | sub r3 | bne column | nop
-	rpix
-	; what is there to see, in order of its distance. 2048 places across, 2240 places down, 2432 a byte each: a spark is alive; out: 3264 which, column, distance*16, ends with -1
-	iwt r0,#T_BANK | romb | iwt r1,#2560 | iwt r12,#64 | ibt r0,#-1 | cache | move r13,r15
-	stw (r1) | inc r1 | loop | inc r1
-	ibt r3,#0
-look:	iwt r4,#64 | from r3 | cmp r4 | bcc lives | nop
-	from r3 | lsr | iwt r4,#2432 | add r4 | ldb (r0) | add #0 | bne lives | nop
-unseen1: iwt r15,#unseen | nop
-lives:	iwt r0,#2048 | add r3 | ldw (r0) | lms r4,(px) | to r7 | sub r4 | iwt r0,#2240 | add r3 | ldw (r0) | lms r4,(pz) | to r8 | sub r4
-	lms r6,(66) | from r7 | to r9 | fmult | from r8 | to r10 | fmult | lms r6,(64) | from r8 | fmult | with r9 | add r0 | from r7 | fmult | with r10 | sub r0
-	iwt r4,#40 | from r9 | cmp r4 | bcc unseen1 | nop
-	iwt r4,#2000 | from r9 | cmp r4 | bcs unseen0 | nop
-	from r10 | add #0 | bpl aside | nop
-	not | inc r0
-aside:	cmp r9 | bcs unseen0 | nop
-	from r9 | lsr | lsr | to r9 | lsr | from r9 | add r9 | iwt r4,#t_over | to r14 | add r4 | to r6 | getb | inc r14 | with r6 | getbh
-	from r10 | add r10 | move r4,r0 | add r0 | add r0 | add r4 | add r10 | fmult | iwt r4,#120 | add r4 | move r7,r0 | iwt r4,#240 | cmp r4 | bcs unseen0 | nop
-	from r7 | bic #1 | iwt r4,#256 | add r4 | ldw (r0) | add #15 | move r4,r9 | with r4 | add r4 | with r4 | add r4 | with r4 | add r4 | cmp r4 | bcs insight | nop
-unseen0: bra unseen | nop
-insight: iwt r0,#2880 | add r3 | from r7 | stw (r0) | iwt r0,#3072 | add r3 | from r9 | stw (r0)
-	from r9 | lsr | lsr | add r0 | iwt r4,#2560 | to r4 | add r4 | to r5 | ldw (r4) | from r3 | stw (r4) | iwt r0,#2688 | add r3 | from r5 | stw (r0)
-unseen:	inc r3 | inc r3 | iwt r0,#144 | sub r3 | beq order | nop
-	iwt r15,#look | nop
-order:	iwt r1,#2560 | iwt r2,#3264 | iwt r12,#64 | cache | move r13,r15
-	to r3 | ldw (r1)
-chain:	from r3 | add #0 | bmi chained | nop
-	from r3 | lsr | stw (r2) | inc r2 | inc r2 | iwt r0,#2880 | add r3 | ldw (r0) | stw (r2) | inc r2 | inc r2 | iwt r0,#3072 | add r3 | ldw (r0) | stw (r2) | inc r2 | inc r2
-	iwt r0,#2688 | add r3 | to r3 | ldw (r0) | bra chain | nop
-chained: inc r1 | loop | inc r1
-	ibt r0,#-1 | stw (r2) | stop | nop
-	equ obj,20 | equ big,24 | equ lit,26 | equ base,28 | equ top,30 | equ ts,42 | equ buck,44 | equ th,46 | equ cnt,54 | equ half,56 | equ sq,60 | equ extra,62
-; ---- CROWD, a beam of light, then the figures. Work RAM: 14 step, 16 list of sprites, the first 20 are there; 1152 place across, 1352 down*8, 1552 timer, 1652 hit, 1752 speed of 100 figures; 0 middle, 2 step to the next line, 4 half width of the beam, all *32; out: 512: 112 times 2, left, right
-beam:	lms r1,(0) | lms r2,(2) | lms r3,(4) | iwt r5,#255 | iwt r6,#512 | iwt r12,#112 | cache | move r13,r15
-	ibt r0,#2 | stb (r6) | inc r6
-	from r1 | add r3 | asr | asr | asr | asr | asr | move r8,r0 | bmi hide | nop
-	from r1 | sub r3 | asr | asr | asr | asr | asr | move r7,r0 | bpl left | nop
-	ibt r7,#0
-left:	from r5 | sub r7 | bmi hide | nop
-	from r5 | sub r8 | bpl right | nop
-	move r8,r5
-right:	from r7 | stb (r6) | inc r6 | from r8 | stb (r6) | bra down | inc r6
-hide:	ibt r0,#1 | stb (r6) | inc r6 | ibt r0,#0 | stb (r6) | inc r6
-down:	with r1 | add r2 | with r3 | add #15 | loop | inc r3
-	iwt r0,#T_BANK | romb | iwt r0,#2944 | sms (half),r0 | lms r0,(16) | iwt r3,#80 | add r3 | sms (obj),r0
-	iwt r0,#64 | sms (base),r0 | iwt r0,#200 | sms (top),r0 | sms (52),r0 | iwt r0,#29 | sms (34),r0 | ibt r0,#12 | sms (48),r0
-	; how they turn: the one of 64 first
-	ibt r3,#99
-	ibt r0,#0 | sms (cnt),r0 | link #4 | iwt r15,#dance | nop
-	; the small ones
-	ibt r3,#0
-small2:	link #4 | iwt r15,#where | nop
-	with r1 | sub #15 | dec r1 | iwt r0,#1652 | to r4 | add r3 | ldb (r4) | ibt r6,#9 | cmp r6 | bcs up | nop
-	iwt r0,#1552 | to r4 | add r3 | ldb (r4) | lsr | and #6
-	bra upp | nop
-up:	ibt r0,#2
-upp:	iwt r9,#$2340 | with r9 | add r0 | from r3 | lsr | and #6 | swap | with r9 | add r0
-	iwt r0,#1752 | to r4 | add r3 | ldb (r4) | iwt r4,#128 | and r4 | swap | lsr | to r9 | or r9
-	ibt r10,#0 | link #4 | iwt r15,#sprite | nop
-	inc r3 | ibt r0,#83 | sub r3 | bne small2 | nop
-	; 16 of 32
-	ibt r3,#83
-mids:	link #4 | iwt r15,#where | nop
-	with r5 | sub #8 | ibt r0,#29 | with r1 | sub r0 | lms r0,(cnt) | inc r0 | sms (cnt),r0 | move r7,r0
-	add r0 | add r0 | iwt r9,#t_place+46 | to r14 | add r9 | from r7 | and #6 | iwt r9,#$22 | add r9 | swap | to r9 | getb | inc r14 | with r9 | getbh | to r9 | or r9
-	ibt r10,#2 | link #4 | iwt r15,#sprite | nop
-	link #4 | iwt r15,#dance | nop
-	inc r3 | ibt r0,#99 | sub r3 | bne mids | nop
-	; the one of 64
-	ibt r3,#99 | link #4 | iwt r15,#where | nop
-	with r1 | sub #15 | with r1 | sub #15 | with r1 | sub #15 | with r1 | sub #15 | iwt r9,#$2200 | ibt r10,#2 | link #4 | iwt r15,#sprite | nop
-	ibt r7,#32 | with r5 | add r7 | with r9 | add #4 | link #4 | iwt r15,#sprite | nop
-	with r5 | sub r7 | with r1 | add r7 | ibt r0,#60 | to r9 | add r9 | link #4 | iwt r15,#sprite | nop
-	with r5 | add r7 | with r9 | add #4 | link #4 | iwt r15,#sprite | nop
-	; the rest of the list, then the small bits
-	lms r1,(obj) | lms r0,(16) | iwt r2,#512 | to r2 | add r2 | iwt r3,#$f000 | cache
-rest3:	from r1 | cmp r2 | beq packed3 | nop
-	from r3 | stw (r1) | inc r1 | bra rest3 | inc r1
-packed3: lms r3,(half) | iwt r4,#2944+108 | ibt r5,#0
-rest4:	from r3 | cmp r4 | beq pack3 | nop
-	from r5 | stb (r3) | bra rest4 | inc r3
-pack3:	with r2 | add #5 | iwt r12,#27 | link #4 | iwt r15,#pack | nop
-	iwt r15,#turn | nop
-	; r3 number of a figure: to r5 across, to r1 down
-where:	iwt r0,#1152 | add r3 | add r3 | to r5 | ldw (r0) | iwt r1,#200 | add r1 | ldw (r0) | lsr | lsr | lsr | move r1,r0 | jmp r11 | nop
-	; how a figure turns: r3 its number, (cnt) its place on the sheet
-dance:	lms r0,(cnt) | move r7,r0 | add r0 | add r0 | iwt r14,#t_place+44 | with r14 | add r0 | lms r2,(base) | getb | inc r14 | getbh | stw (r2) | inc r2 | inc r2 | move r10,r0
-	iwt r0,#1552 | to r4 | add r3 | to r8 | ldb (r4) | from r8 | lsr | lsr | and #1 | swap | ibt r6,#32 | from r7 | add #0 | bne d32 | nop
-	ibt r6,#64
-d32:	from r8 | lsr | lsr | and #1 | swap | or r6 | stw (r2) | inc r2 | inc r2 | sms (sq),r6
-	iwt r0,#1652 | to r4 | add r3 | ldb (r4) | iwt r6,#17 | add #0 | beq sway | nop
-	bra swung | mult r6
-sway:	from r8 | add r8 | add r0 | add r0 | lob | add r0 | iwt r14,#t_sine+1 | with r14 | add r0 | getbs | asr | asr | asr
-swung:	lob | stw (r2) | inc r2 | inc r2 | move r9,r0
-	from r8 | add r8 | add r8 | add r0 | lob | add r0 | iwt r14,#t_sine+1 | with r14 | add r0 | from r7 | add #0 | bne dsm | nop
-	getbs | asr | asr | iwt r4,#290 | bra dsc | add r4
-dsm:	getbs | asr | iwt r4,#540 | add r4
-dsc:	stw (r2) | inc r2 | inc r2 | sms (base),r2 | move r8,r0
-	from r7 | sub #12 | bcs dend | nop
-	lms r2,(top) | from r10 | stw (r2) | inc r2 | inc r2 | from r7 | and #1 | add #2 | swap | lms r6,(sq) | or r6 | stw (r2) | inc r2 | inc r2
-	from r7 | and #1 | beq d2 | nop
-	lms r0,(14) | add r0 | add r0 | add r0 | lms r6,(14) | add r6 | from r7 | to r9 | swap | with r9 | lsr | with r9 | lsr | with r9 | lsr | with r9 | lsr | add r9 | lob | move r9,r0
-d2:	from r9 | stw (r2) | inc r2 | inc r2 | from r8 | stw (r2) | inc r2 | inc r2 | sms (top),r2
-dend:	jmp r11 | nop
-; ---- RACE. Work RAM: 0 how far (a byte), 10 how far, 12 bend, 14 step, 16 list of sprites, the first 12 are there, 18 angle of the own car; 1152 the things
-;      out: 512: 112 times 1, shift, which half of the road; the list of sprites, 512 bytes and 32
-road:	iwt r0,#T_BANK | romb
-	; from near to far the bend adds up twice. 384: 57 numbers, the shift of every second line
-	iwt r1,#494 | iwt r12,#56 | lms r2,(12) | ibt r3,#0 | iwt r5,#128 | ibt r6,#30 | sms (496),r5
-	cache | move r13,r15
-	with r3 | add r2 | from r12 | cmp r6 | bpl o1 | nop
-	with r3 | add r2
-o1:	from r3 | hib | sex | with r5 | sub r0 | from r5 | stw (r1) | dec r1 | loop | dec r1
-	iwt r14,#t_zl | iwt r1,#384 | iwt r6,#512 | iwt r12,#56 | iwt r11,#1 | lms r5,(0)
-	cache | move r13,r15
-	to r2 | ldw (r1) | inc r1 | inc r1 | to r3 | ldw (r1)
-	from r2 | add r3 | asr | move r3,r0	; the line between
-	from r11 | stb (r6) | inc r6
-	from r2 | stb (r6) | inc r6 | from r2 | hib | stb (r6) | inc r6
-	getb | inc r14 | add r5 | iwt r4,#32 | and r4 | bne r1a | nop
-	iwt r0,#-113 | bra r1b | nop
-r1a:	iwt r0,#-1
-r1b:	stb (r6) | inc r6 | hib | stb (r6) | inc r6
-	from r11 | stb (r6) | inc r6
-	from r3 | stb (r6) | inc r6 | from r3 | hib | stb (r6) | inc r6
-	getb | inc r14 | add r5 | iwt r4,#32 | and r4 | bne r2a | nop
-	iwt r0,#-113 | bra r2b | nop
-r2a:	iwt r0,#-1
-r2b:	stb (r6) | inc r6 | hib | stb (r6) | loop | inc r6
-	; the things into 64 lists by their distance: 1728 the first of each list, 1856 the one that follows
-	iwt r1,#1728 | iwt r12,#64 | ibt r0,#-1 | cache | move r13,r15
-	stw (r1) | inc r1 | loop | inc r1
-	iwt r1,#1296 | iwt r2,#1856 | iwt r12,#72 | ibt r3,#0 | lms r4,(10) | iwt r5,#511 | iwt r6,#12 | iwt r7,#1728 | cache | move r13,r15
-	ldw (r1) | sub r4 | and r5 | cmp r6 | bcc far | nop
-	lsr | lsr | lsr | add r0 | to r8 | add r7 | to r9 | ldw (r8) | from r9 | stw (r2) | from r3 | stw (r8)
-far:	inc r1 | inc r1 | inc r2 | inc r2 | inc r3 | loop | inc r3
-	; the own car is the first picture
-	iwt r1,#64 | ibt r0,#0 | stw (r1) | inc r1 | inc r1 | iwt r0,#64 | stw (r1) | inc r1 | inc r1 | lms r0,(18) | stw (r1) | inc r1 | inc r1 | iwt r0,#270 | stw (r1) | inc r1 | inc r1 | sms (base),r1
-	iwt r2,#2816 | ibt r0,#0 | stw (r2) | inc r2 | inc r2 | iwt r0,#$240 | stw (r2) | inc r2 | inc r2 | lms r0,(18) | stw (r2) | inc r2 | inc r2 | iwt r0,#270 | stw (r2) | inc r2 | inc r2 | sms (top),r2
-	ibt r0,#1 | sms (cnt),r0 | sms (big),r0 | ibt r0,#0 | sms (lit),r0
-	; what is large and left of the edge, a byte for each sprite: 2944
-	iwt r1,#2944 | iwt r12,#8 | cache | move r13,r15
-	stb (r1) | loop | inc r1
-	ibt r0,#2 | iwt r12,#4 | move r13,r15
-	stb (r1) | loop | inc r1
-	sms (half),r1 | lms r0,(16) | add #15 | add #15 | add #15 | add #3 | sms (obj),r0
-	iwt r0,#1728 | sms (buck),r0
-nextb:	lms r1,(buck) | to r3 | ldw (r1) | inc r1 | inc r1 | sms (buck),r1
-nextt:	from r3 | add #0 | bpl one | nop
-	lms r1,(buck) | iwt r0,#1856 | sub r1 | beq ready | nop
-	iwt r15,#nextb | nop
-ready:	iwt r15,#listed | nop
-one:	sms (th),r3		; r3 is twice its number
-	iwt r0,#1296 | add r3 | ldw (r0) | lms r4,(10) | sub r4 | iwt r5,#511 | and r5 | lsr
-	iwt r5,#t_line | to r14 | add r5 | iwt r0,#1152 | add r3 | to r7 | ldw (r0) | to r1 | getb	; r1 line under the horizon, r7 place across
-	from r1 | add #0 | bne seen | nop
-	iwt r15,#skip | nop
-seen:	iwt r0,#1440 | add r3 | to r8 | ldw (r0)	; r8 colours, bit 0: a tree
-	from r1 | lsr | move r4,r0 | from r7 | asr | to r5 | mult r4 | from r5 | add r5 | add r5 | asr | asr | asr | asr | move r5,r0
-	from r8 | and #1 | beq car | nop
-	from r5 | asr | with r5 | add r0
-car:	from r5 | asr | move r5,r0 | from r4 | add r4 | iwt r6,#384 | to r6 | add r6 | ldw (r6) | with r5 | sub r0 | iwt r0,#256 | to r5 | add r5	; r5 middle across
-	ibt r0,#32 | add r5 | iwt r6,#320 | cmp r6 | bcc inside | nop
-	iwt r15,#skip | nop
-inside:	iwt r0,#t_big | to r14 | add r1 | ibt r6,#17 | getb | cmp r6 | bcs large | nop	; r0 size
-	; small: one of three pictures that lie ready
-small:	iwt r9,#320 | ibt r6,#15 | cmp r6 | bcs s1 | nop
-	inc r9 | inc r9 | ibt r6,#10 | cmp r6 | bcs s1 | nop
-	inc r9 | inc r9
-s1:	from r8 | and #1 | beq s2 | nop
-	with r9 | add #6
-s2:	from r8 | bic #1 | to r9 | or r9 | with r5 | sub #8 | ibt r0,#96 | to r1 | add r1 | ibt r10,#0 | link #4 | iwt r15,#sprite | nop
-	iwt r15,#skip | nop
-	; a picture of its own, 64 or 32 large
-large:	sms (ts),r0 | ibt r6,#33 | cmp r6 | bcc l32 | nop
-	lms r4,(big) | from r4 | sub #3 | beq l32a | nop
-	from r4 | add r4 | add r0 | iwt r6,#t_place | to r14 | add r6 | inc r4 | sms (big),r4 | ibt r6,#64 | bra place | nop
-l32a:	ibt r0,#32 | sms (ts),r0
-l32:	lms r4,(lit) | from r4 | sub #8 | beq none | nop
-	from r4 | add r4 | add r0 | iwt r6,#t_place+12 | to r14 | add r6 | inc r4 | sms (lit),r4 | ibt r6,#32 | bra place | nop
-none:	ibt r0,#15 | bra small | nop
-place:	sms (sq),r6 | to r2 | getb | inc r14 | with r2 | getbh | inc r14 | to r9 | getb | inc r14 | with r9 | getbh	; r2 place on the sheet, r9 its first tile
-	lms r11,(base) | from r2 | stw (r11) | from r11 | add #8 | sms (base),r0 | lms r10,(top) | from r2 | stw (r10) | from r10 | add #8 | sms (top),r0 | with r11 | add #2 | with r10 | add #2
-	from r8 | and #1 | swap | or r6 | stw (r11) | iwt r4,#512 | or r4 | stw (r10) | with r11 | add #2 | with r10 | add #2
-	; its angle: a tree sways and its leaves turn, a car leans into the bend
-	from r8 | and #1 | beq lean | nop
-	from r3 | add r3 | add r0 | add r0 | add r0 | move r3,r0 | lms r0,(14) | add r0 | add r0 | add r3 | lob | add r0 | iwt r4,#t_sine+1 | to r14 | add r4 | lms r4,(14) | getb | sex | asr | asr | asr | asr | lob | stw (r11)
-	from r4 | add r4 | add r4 | not | add r3 | lob | bra leant | stw (r10)
-lean:	iwt r0,#1584 | add r3 | ldw (r0) | lms r4,(12) | with r4 | asr | with r4 | asr | with r4 | asr | sub r4 | lob | stw (r11) | stw (r10)
-leant:	with r11 | add #2 | with r10 | add #2
-	lms r0,(ts) | add r0 | iwt r4,#t_scale | to r14 | add r4 | getb | inc r14 | getbh | stw (r11) | stw (r10)
-	lms r0,(cnt) | inc r0 | sms (cnt),r0
-	; its sprites: standing on its line
-	lms r0,(ts) | lsr | with r1 | sub r0 | lms r0,(sq) | lsr | with r1 | sub r0 | with r5 | sub r0 | ibt r0,#112 | to r1 | add r1 | from r8 | bic #1 | to r9 | or r9 | ibt r10,#2 | link #4 | iwt r15,#sprite | nop
-	lms r0,(sq) | ibt r6,#64 | sub r6 | bne skip | nop
-	ibt r7,#32 | with r5 | add r7 | with r9 | add #4 | link #4 | iwt r15,#sprite | nop
-	with r5 | sub r7 | with r1 | add r7 | ibt r0,#60 | to r9 | add r9 | link #4 | iwt r15,#sprite | nop
-	with r5 | add r7 | with r9 | add #4 | link #4 | iwt r15,#sprite | nop
-skip:	lms r3,(th) | iwt r0,#1856 | add r3 | to r3 | ldw (r0) | iwt r15,#nextt | nop
-	; one more sprite: r5 across, r1 down, r9 what, r10 2 if it is large
-sprite:	lms r2,(obj) | lms r0,(16) | iwt r6,#512 | add r6 | sub r2 | beq full | nop
-	dec r1 | from r5 | lob | move r6,r0 | from r1 | lob | swap | or r6 | stw (r2) | inc r1 | inc r2 | inc r2 | from r9 | stw (r2) | inc r2 | inc r2 | sms (obj),r2
-	from r5 | hib | and #1 | or r10 | lms r2,(half) | stb (r2) | inc r2 | sms (half),r2
-full:	jmp r11 | nop
-	; the rest of the list out of sight, then the small bits together
-listed:	lms r1,(obj) | lms r0,(16) | iwt r2,#512 | to r2 | add r2 | iwt r3,#$f000 | cache
-rest:	from r1 | cmp r2 | beq packed | nop
+; gfx.gsu : the parts for the Super FX chip that have to be fast. The scenes themselves are in scenes.gsl
+; ---- the rest of the list of sprites out of sight, then the small bits together
+oam:	lms r1,(obj) | lms r2,(objend) | iwt r3,#$f000 | cache
+rest:	from r1 | cmp r2 | beq pack0 | nop
 	from r3 | stw (r1) | inc r1 | bra rest | inc r1
-packed:	lms r3,(half) | iwt r4,#2944+128 | cache
-	ibt r5,#0
-rest2:	from r3 | cmp r4 | beq pack2 | nop
+pack0:	lms r3,(half) | iwt r4,#HB+128 | ibt r5,#0
+rest2:	from r3 | cmp r4 | beq pack | nop
 	from r5 | stb (r3) | bra rest2 | inc r3
-pack2:	iwt r12,#32
-	link #4 | iwt r15,#pack | nop
-	bra ready2 | nop
-pack:	iwt r3,#2944 | cache | move r13,r15
+pack:	iwt r12,#32 | iwt r3,#HB | cache | move r13,r15
 	to r5 | ldb (r3) | inc r3 | to r6 | ldb (r3) | inc r3 | to r7 | ldb (r3) | inc r3 | to r8 | ldb (r3) | inc r3
 	from r8 | add r8 | add r0 | or r7 | add r0 | add r0 | or r6 | add r0 | add r0 | or r5 | stb (r2) | loop | inc r2
 	jmp r11 | nop
-ready2:	; a third picture on top of the second, turned the other way, for the nearest ones: up to three, as many as there is time for
-	lms r0,(big) | add r0 | add r0 | lms r4,(lit) | add r4 | add r0 | move r4,r0 | ibt r0,#34 | sub r4 | bpl spare | nop
+; ---- one register for the interrupt to change: ra which, rv what
+reg:	lms r1,(rp) | lms r0,(ra) | stb (r1) | inc r1 | hib | stb (r1) | inc r1 | lms r0,(rv) | stb (r1) | inc r1 | sms (rp),r1 | lms r0,(nr) | inc r0 | sms (nr),r0 | jmp r11 | nop
+; ---- one piece of memory for the interrupt to send to the picture unit: dv where to (words), ds from where, db bank, dn how many bytes
+dma:	lms r1,(dp) | lms r0,(dv) | stw (r1) | with r1 | add #2 | lms r0,(ds) | stw (r1) | with r1 | add #2 | lms r0,(db) | stw (r1) | with r1 | add #2 | lms r0,(dn) | stw (r1) | with r1 | add #2 | sms (dp),r1 | lms r0,(nd) | inc r0 | sms (nd),r0 | jmp r11 | nop
+; ---- empties wn words from wa on
+wipe:	lms r1,(wa) | lms r12,(wn) | ibt r0,#0 | cache | move r13,r15
+	stw (r1) | inc r1 | loop | inc r1
+	jmp r11 | nop
+; ---- a word from another bank: pb, pa -> pv
+peek:	lms r0,(pb) | romb | lms r14,(pa) | getb | inc r14 | getbh | sms (pv),r0 | iwt r0,#T_BANK | romb | jmp r11 | nop
+; ---- draws zw by zh points of a picture at zx, zy. r5, r6 where in the picture, r9 how far from point to point. Bank and way of drawing are set before
+zoom:	lms r2,(zy) | lms r3,(zh) | lms r10,(zx) | lms r4,(zw) | cache
+zrow:	move r8,r5 | move r7,r6 | move r1,r10 | move r12,r4 | to r14 | merge | with r8 | add r9 | getc | move r13,r15
+	to r14 | merge | with r8 | add r9 | plot | loop | getc
+	with r6 | add r9 | inc r2 | dec r3 | bne zrow | nop
+	rpix | jmp r11 | nop
+; ---- the figures: evb, A_gr. Every group has 8 bytes: place in its list, cells, their bank, step of its last event
+act:	sms (aret),r11 | lms r0,(ng) | sms (gi),r0 | iwt r0,#A_gr | sms (gp),r0 | iwt r0,#LST | sms (jl),r0
+g1:	lms r10,(gp) | lms r0,(evb) | romb | to r14 | ldw (r10) | ibt r0,#0 | sms (due),r0
+	getb | inc r14 | to r5 | getbh | inc r14 | lms r0,(fr) | cmp r5 | beq g1a | nop
+	iwt r15,#g2 | nop
+g1a:	ibt r0,#1 | sms (due),r0 | getb | inc r14 | to r6 | getbh | inc r14 | to r7 | getb | inc r14 | to r8 | getb | inc r14 | to r9 | getb | inc r14
+	from r14 | stw (r10) | move r1,r10 | with r1 | add #2 | from r6 | stw (r1) | with r1 | add #2 | from r7 | stw (r1) | with r1 | add #2 | from r5 | stw (r1)
+	; what was drawn goes to the picture unit
+	from r9 | sub #0 | beq g2 | nop
+	from r8 | swap | add r0 | iwt r1,#OBJV | add r1 | sms (dv),r0
+	from r8 | swap | add r0 | add r0 | iwt r1,#MIRROR | add r1 | sms (ds),r0
+	from r9 | swap | add r0 | add r0 | sms (dn),r0
+	iwt r0,#$70 | sms (db),r0 | link #4 | iwt r15,#dma | nop
+g2:	cache | lms r10,(gp) | move r1,r10 | with r1 | add #4 | ldw (r1) | sub #0 | bne g2a | nop
+	iwt r15,#gnext | nop
+g2a:	romb | with r1 | sub #2 | to r14 | ldw (r1) | with r1 | add #4 | to r5 | ldw (r1) | lms r0,(fr) | sub r5 | sms (dt),r0
+	getb | inc r14 | sms (pn),r0
+p1:	lms r0,(pn) | dec r0 | bpl p1a | nop
+	iwt r15,#gnext | nop
+p1a:	sms (pn),r0
+	getb | inc r14 | to r1 | getbh | inc r14 | getb | inc r14 | to r2 | getbh | inc r14 | getb | inc r14 | to r7 | getbh | inc r14 | getb | inc r14 | to r8 | getbh | inc r14
+	lms r6,(dt) | from r7 | lmult | move r0,r4 | add r1 | asr | asr | asr | asr | asr | asr | move r1,r0
+	from r8 | lmult | move r0,r4 | add r2 | asr | asr | asr | asr | asr | asr | dec r0 | move r2,r0
+	; for the SAME RUN CHECK
+	lms r3,(c1) | from r3 | add r3 | add r0 | add r3 | add r1 | add r2 | sms (c1),r0 | lms r3,(c2) | xor r3 | move r3,r0 | add r0 | add r3 | inc r0 | sms (c2),r0
+	getb | inc r14 | getbh | inc r14 | sms (attr),r0 | getb | inc r14 | getbh | inc r14 | sms (scl),r0 | getb | inc r14 | getbh | inc r14 | sms (pu),r0 | getb | inc r14 | getbh | inc r14 | sms (pv),r0
+	getb | inc r14 | getbh | inc r14 | sms (bk),r0 | getb | inc r14 | sms (cn),r0
+c1_:	to r5 | getb | inc r14 | to r7 | getb | inc r14
+	from r5 | and #15 | add r0 | add r0 | add r0 | add r0 | move r3,r0 | iwt r0,#$f0 | and r5 | move r4,r0
+	lms r0,(due) | sub #0 | beq c2_ | nop
+	; its picture: place in the sheet, place in the picture
+	lms r10,(jl) | from r7 | and #7 | swap | lsr | lsr | lsr | lsr | move r8,r0 | iwt r0,#$78 | and r7 | add r0 | move r9,r0 | iwt r0,#128 | and r9 | or r8 | move r8,r0 | iwt r0,#112 | and r9 | lms r9,(mo) | add r9 | swap | or r8 | stw (r10) | with r10 | add #2
+	lms r6,(scl) | sms (keep4),r4 | from r3 | lmult | move r0,r4 | lms r5,(pu) | add r5 | stw (r10) | with r10 | add #2
+	lms r0,(keep4) | lmult | move r0,r4 | lms r5,(pv) | add r5 | stw (r10) | with r10 | add #2 | from r6 | stw (r10) | with r10 | add #2 | lms r0,(bk) | stw (r10) | with r10 | add #2 | sms (jl),r10
+	lms r4,(keep4)
+c2_:	from r1 | to r5 | add r3 | from r2 | to r6 | add r4
+	ibt r0,#15 | add r5 | iwt r4,#271 | cmp r4 | bcs c3_ | nop
+	ibt r0,#15 | add r6 | iwt r4,#239 | cmp r4 | bcs c3_ | nop
+	lms r10,(obj) | lms r4,(objend) | from r10 | cmp r4 | bcs c3_ | nop
+	from r5 | lob | move r4,r0 | from r6 | lob | swap | or r4 | stw (r10) | with r10 | add #2
+	from r7 | and #7 | add r0 | move r4,r0 | iwt r0,#$78 | and r7 | add r0 | add r0 | or r4 | lms r4,(attr) | or r4 | stw (r10) | with r10 | add #2 | sms (obj),r10
+	from r5 | hib | and #1 | lms r10,(half) | stb (r10) | inc r10 | sms (half),r10
+c3_:	lms r0,(cn) | dec r0 | sms (cn),r0 | beq c4_ | nop
+	iwt r15,#c1_ | nop
+c4_:	iwt r15,#p1 | nop
+gnext:	lms r0,(gp) | add #8 | sms (gp),r0 | lms r0,(gi) | dec r0 | sms (gi),r0 | beq gend | nop
+	iwt r15,#g1 | nop
+gend:	iwt r0,#T_BANK | romb | lms r11,(aret) | jmp r11 | nop
+; ---- draws the cells that are due
+jobs:	iwt r0,#LST | sms (jp),r0 | cache
+j1:	lms r10,(jp) | lms r0,(jl) | cmp r10 | bne j2 | nop
+	rpix | iwt r0,#T_BANK | romb | ibt r0,#0 | cmode | jmp r11 | nop
+j2:	to r1 | ldw (r10) | with r10 | add #2 | to r5 | ldw (r10) | with r10 | add #2 | to r6 | ldw (r10) | with r10 | add #2 | to r9 | ldw (r10) | with r10 | add #2 | ldw (r10) | with r10 | add #2 | sms (jp),r10
+	romb | hib | cmode | from r1 | to r10 | lob | from r1 | to r2 | hib | ibt r3,#16 | ibt r4,#16
+jw:	move r8,r5 | move r7,r6 | move r1,r10 | move r12,r4 | to r14 | merge | with r8 | add r9 | getc | move r13,r15
+	to r14 | merge | with r8 | add r9 | plot | loop | getc
+	with r6 | add r9 | inc r2 | dec r3 | bne jw | nop
+	bra j1 | nop
+; ---- paints the next part of the ground: fb, fa where the list goes on; fy: which half of the sheet
+gnd:	sms (gret),r11 | cache
+gn0:	lms r0,(fb) | romb | lms r14,(fa) | getb | inc r14 | iwt r1,#255 | cmp r1 | bne gn1 | nop
+	lms r0,(fb) | inc r0 | sms (fb),r0 | iwt r0,#$8800 | sms (fa),r0 | bra gn0 | nop
+gn1:	sms (fnn),r0 | sms (fa),r14
+gn2:	lms r0,(fnn) | dec r0 | bpl gn3 | nop
+	rpix | iwt r0,#T_BANK | romb | ibt r0,#0 | cmode | lms r11,(gret) | jmp r11 | nop
+gn3:	sms (fnn),r0 | lms r0,(fb) | romb | lms r14,(fa)
+	getb | inc r14 | sms (zx),r0 | getb | inc r14 | lms r1,(fy) | add r1 | sms (zy),r0 | to r5 | getb | inc r14 | to r8 | getb | inc r14 | ibt r6,#0 | ibt r7,#0 | from r5 | sex | bpl gn4 | nop
+	; only a part of it: size and where it begins
+	getb | inc r14 | sms (zw),r0 | getb | inc r14 | sms (zh),r0 | to r6 | getb | inc r14 | to r7 | getb | inc r14
+gn4:	sms (fa),r14 | move r3,r5 | iwt r0,#127 | and r5 | move r5,r0
+	from r5 | add r5 | add r0 | add r0 | iwt r1,#$8000 | to r14 | add r1 | getb | inc r14 | add r6 | swap | move r10,r0 | getb | inc r14 | add r7 | swap | move r7,r0 | to r1 | getb | inc r14 | to r2 | getb | inc r14
+	from r3 | sex | bmi gn5 | nop
+	; all of it: size of the picture times the magnification
+	to r3 | getb | inc r14 | to r9 | getb | from r8 | add r8 | iwt r4,#$8600 | to r14 | add r4 | getb | inc r14 | to r6 | getbh
+	from r3 | lmult | lob | swap | move r3,r0 | from r4 | hib | or r3 | bne gn6 | nop
+	ibt r0,#1
+gn6:	sms (zw),r0 | from r9 | lmult | lob | swap | move r3,r0 | from r4 | hib | or r3 | bne gn7 | nop
+	ibt r0,#1
+gn7:	sms (zh),r0
+gn5:	move r5,r10 | move r6,r7
+	from r8 | add r8 | iwt r3,#$8400 | to r14 | add r3 | getb | inc r14 | to r9 | getbh | from r9 | lsr | with r5 | add r0 | with r6 | add r0
+	from r1 | romb | from r2 | cmode | lms r2,(zy) | lms r3,(zh) | lms r10,(zx) | lms r4,(zw)
+gw:	move r8,r5 | move r7,r6 | move r1,r10 | move r12,r4 | to r14 | merge | with r8 | add r9 | getc | move r13,r15
+	to r14 | merge | with r8 | add r9 | plot | loop | getc
+	with r6 | add r9 | inc r2 | dec r3 | bne gw | nop
+	iwt r15,#gn2 | nop
+; ---- small sprites from a list: sb_, sa_: how many, then x, y and which picture
+dots:	lms r0,(sb_) | romb | lms r14,(sa_) | to r12 | getb | inc r14 | from r12 | sub #0 | beq dend | nop
+	lms r1,(obj) | lms r2,(half) | lms r3,(sw) | lms r9,(objend) | ibt r5,#0 | cache | move r13,r15
+	getb | inc r14 | getbh | inc r14 | to r7 | getb | inc r14 | from r1 | cmp r9 | bcs dskip | nop
+	bra ddo | nop
+dskip:	loop | nop
+	bra dend2 | nop
+ddo:	stw (r1)
+	inc r1 | inc r1 | from r7 | add r7 | add r3 | stw (r1) | inc r1 | inc r1 | from r5 | stb (r2) | loop | inc r2
+dend2:	sms (obj),r1 | sms (half),r2
+dend:	sms (sa_),r14 | iwt r0,#T_BANK | romb | jmp r11 | nop
+; ---- how far every line is moved for the camera: h1 to the side, h2 up, h3 what is added; at wa, for 127 lines
+hlin:	lms r14,(lt) | lms r7,(h1) | lms r8,(h2) | lms r9,(h3) | lms r1,(wa) | lms r12,(wn) | cache | move r13,r15
+	getb | inc r14 | to r6 | getbh | inc r14 | from r7 | fmult | add r9 | stw (r1) | inc r1 | inc r1 | from r8 | fmult | not | stw (r1) | inc r1 | loop | inc r1
+	ibt r0,#0 | jmp r11 | stw (r1)
+; ---- the next byte or word of the list at fb, fa -> pv
+nextb:	lms r0,(fb) | romb | lms r14,(fa) | getb | inc r14 | sms (pv),r0 | sms (fa),r14 | iwt r0,#T_BANK | romb | jmp r11 | nop
+nextw:	lms r0,(fb) | romb | lms r14,(fa) | getb | inc r14 | getbh | inc r14 | sms (pv),r0 | sms (fa),r14 | iwt r0,#T_BANK | romb | jmp r11 | nop
+; ---- how high every seat hops: 24 bytes of the list to $1900
+hops:	lms r0,(fb) | romb | lms r14,(fa) | iwt r1,#$1900 | ibt r12,#24 | cache | move r13,r15
+	getb | inc r14 | stb (r1) | loop | inc r1
+	sms (fa),r14 | iwt r0,#T_BANK | romb | jmp r11 | nop
+; ---- paints a row of 33 seats: the first at sx_/32, the next sd_/32 on, height sy, hops up to hs, all with magnification ik; nothing below line ih. rr: which seats; eyes: open or not
+seat:	cache | lms r0,(fb) | romb | lms r8,(ik) | from r8 | add r8 | iwt r4,#$8600 | to r14 | add r4 | getb | inc r14 | to r6 | getbh | sms (srk),r6
+	from r8 | add r8 | iwt r3,#$8400 | to r14 | add r3 | getb | inc r14 | to r9 | getbh
+	lms r0,(rr) | add r0 | iwt r1,#t_seat | add r1 | sms (srp),r0 | ibt r0,#33 | sms (srn),r0
+s1:	lms r1,(srn) | dec r1 | bpl s1a | nop
+	rpix | iwt r0,#T_BANK | romb | ibt r0,#0 | cmode | jmp r11 | nop
+s1a:	sms (srn),r1 | iwt r0,#T_BANK | romb | lms r14,(srp) | getb | inc r14 | to r5 | getb | inc r14 | sms (srp),r14
+	lms r1,(sx_) | lms r2,(sd_) | with r2 | add r1 | sms (sx_),r2 | sub #0 | beq s1 | nop
+	move r7,r0 | from r1 | asr | asr | asr | asr | asr | move r1,r0 | iwt r2,#60 | add r2 | iwt r2,#316 | cmp r2 | bcs s1 | nop
+	iwt r0,#$1900 | to r2 | add r5 | to r2 | ldb (r2) | lms r0,(hs) | umult r2 | hib | move r3,r0 | lms r0,(sy) | sub r3 | bpl s2 | nop
 	ibt r0,#0
-spare:	lsr | lsr | move r3,r0 | ibt r0,#3 | cmp r3 | bcs few | nop
+s2:	move r2,r0 | lms r0,(ih) | sub r2 | move r3,r0 | dec r0 | bmi s1 | nop
+	; the picture: where it lies, how large it is
+	lms r0,(fb) | romb | lms r0,(eyes) | add r7 | dec r0 | add r0 | add r0 | add r0 | iwt r5,#$8000 | to r14 | add r5
+	from r9 | to r10 | lsr | getb | inc r14 | swap | to r5 | add r10 | getb | inc r14 | swap | to r7 | add r10
+	to r8 | getb | inc r14 | getb | inc r14 | sms (srm),r0 | to r10 | getb | inc r14 | getb
+	lms r6,(srk) | lmult | lob | swap | move r12,r0 | from r4 | hib | or r12 | cmp r3 | bge s3 | nop
 	move r3,r0
-few:	sms (extra),r3 | from r3 | add #0 | beq drawn | nop
-	iwt r1,#2816 | lms r4,(cnt) | from r4 | add r4 | add r0 | add r0 | to r2 | add r1 | move r12,r3 | cache | move r13,r15
-	ldw (r1) | stw (r2) | inc r1 | inc r1 | inc r2 | inc r2 | ldw (r1) | stw (r2) | inc r1 | inc r1 | inc r2 | inc r2
-	ldw (r1) | not | lob | stw (r2) | inc r1 | inc r1 | inc r2 | inc r2 | ldw (r1) | move r4,r0 | lsr | lsr | add r4 | stw (r2) | inc r1 | inc r1 | inc r2 | loop | inc r2
-drawn:	lms r0,(cnt) | lms r4,(extra) | with r4 | add r0 | from r4 | sms (48),r4 | add r4 | sms (34),r0 | iwt r0,#2816 | sms (52),r0
-	iwt r15,#turn | nop
+s3:	from r10 | lmult | lob | swap | move r12,r0 | from r4 | hib | to r10 | or r12
+	from r1 | sub #0 | bpl s4 | nop
+	from r1 | not | inc r0 | move r6,r9 | lmult | with r5 | add r4 | with r10 | add r1 | ibt r1,#0
+s4:	iwt r0,#256 | sub r1 | cmp r10 | bge s5 | nop
+	move r10,r0
+s5:	lms r0,(fy) | with r2 | add r0 | from r3 | sub #1 | jbmi s1
+	from r10 | sub #1 | jbmi s1
+	from r8 | romb | lms r0,(srm) | cmode | move r4,r10 | move r10,r1 | move r6,r7
+strow:	move r8,r5 | move r7,r6 | move r1,r10 | move r12,r4 | to r14 | merge | with r8 | add r9 | getc | move r13,r15
+	to r14 | merge | with r8 | add r9 | plot | loop | getc
+	with r6 | add r9 | inc r2 | dec r3 | bne strow | nop
+	iwt r15,#s1 | nop
