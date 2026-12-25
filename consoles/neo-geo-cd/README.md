@@ -53,6 +53,8 @@ A full run in RetroArch's official x86 core on a computer gave the right CHECK: 
 the emulator. **With the console's own BIOS files it is untested**, and they may refuse the disc, because it holds none of the maker's files or logos.
 FBNeo wants those BIOS files, so the game is untested there too.
 
+Our [NeoCD core with faster sprites](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/neo-geo-cd-neocd) gave the right CHECK too, on a computer.
+
 It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
 
 ## Build
