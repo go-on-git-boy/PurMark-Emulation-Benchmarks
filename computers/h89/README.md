@@ -1,0 +1,68 @@
+# Heathkit H89 Benchmark, version 1
+
+**[Download Heathkit H89 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/h89/Heathkit%20H89%20Benchmark.bin)** (9 KB, a program for a Heathkit H89 or Zenith Z-89 with 16 KB)
+
+**The emulator needs the computer's own system file (2732_444-142_mtr90.u518, 2716_444-19_h17.u520, and four files of the terminal in it), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
+(`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
+
+It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
+
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
+how long a run really took. At full speed it is 42 seconds.
+
+![The title page, the four scenes and the result page](pictures.png)
+
+## The scenes
+
+| Scene | What it does |
+|---|---|
+| FLIGHT | a land of lines that is made up on the way, three craft that turn, three clouds |
+| RACE | a bending road drawn line by line, hills, four cars and your own |
+| CROWD | 12 figures that run, jump and push on two floors |
+| BATTLE | a maze, a ray for each of 32 columns, five robots |
+
+Sound: only the bell of the terminal at the beginning of each scene. Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
+
+**The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
+
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/h89/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- The computer has a terminal built in. The picture goes to it in letters over a serial line, at 9600 bits a second.
+- There is no disk. The file belongs at address 2200 (hex) and starts there.
+- The picture is made of 64 by 48 blocks. It is the smaller game that we also made for the ZX81.
+
+## The result page
+
+| Name | Meaning |
+|---|---|
+| SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
+| GAME FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. Full speed shows 1.5, 1.2, 1.7 and 0.9. |
+| SAME RUN CHECK | A number made from everything that moves. **Version 1 has to show `FA02C187`** and "as it should be". Another number means that the emulator calculated something differently. |
+
+The scenes stay the same within a version. **Compare only results of the same version.**
+
+It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
+
+## Where it runs
+
+Full runs in MAME 0.264 on two computers gave the right number. It has not been run in newer versions. Start it with:
+
+```sh
+mame h89 -autoboot_script "start in MAME.lua" -autoboot_delay 3
+```
+
+It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+
+It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
+
+## Build
+
+`Z88DK=FOLDER bash source/build.sh "Heathkit H89 Benchmark.bin"` with python3 and z88dk 2.4. This gives exactly the file above.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
+The program, pictures, letters, maze, sounds and tune were all made for our benchmark games. No logo or program of the maker is in it, and the game isn't made or approved by Heathkit.
+
+Parts by others that are linked into it:
+
+- the small counting routines of [z88dk](https://github.com/z88dk/z88dk), under the [Clarified Artistic License](https://github.com/z88dk/z88dk/blob/master/LICENSE)
