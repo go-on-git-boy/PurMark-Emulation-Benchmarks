@@ -71,8 +71,12 @@ static void race(void) { travel=now*V(22)/60; sun(RACE_L); focal(192); look(bend
 #undef U
 #define U 160 /* nothing is far away here: twice as fine */
 #include "jokes.h"
+#ifndef NOFART
+#define NOFART 0
+#endif
+static const u8 FART[6]={25,22,36,36,18,28}; /* how loud each of the six sounds is without the disc */
 static void crowd_in(void) { room_in(); }
-static void crowd(void) { if (!cd_ok) for (int i=0;i<(int)(sizeof JOKE/sizeof*JOKE);i++) if (step==JOKE[i][0]*2) hit(13,16+JOKE[i][1],1024*JOKE[i][2]/4096,JOKE[i][3]*110); /* without the disc the console says it itself */
+static void crowd(void) { if (!cd_ok) for (int i=0;i<(int)(sizeof JOKE/sizeof*JOKE);i++) if (step==JOKE[i][0]*2) hit(13,16+JOKE[i][1],1024*JOKE[i][2]/4096,NOFART?0:FART[JOKE[i][1]]*JOKE[i][3]*110/100); /* without the disc the console says it itself */
 	sun(CROWD_L); focal(225); s32 sw=W(.06f,0); look(-V(.8f)+MU(sw,V(2.4f)),-V(4.7f)-MU(W(.09f,0),V(.5f)),-V(11.2f),6-(sw*20>>12),8,0); fill(0x140A17); shade4(OTN-3,0,0,320,60,0x0A0205,0x140A17); room(); T(1)
 	int talk=MOUTH[now>>1]<<4; { M p,m,o_; s32 x=MU(W(.21f,0),V(.3f)); pose(&p,x,V(2.2f)+MU(W(1,0),V(.1f)),V(7.6f),W(.5f,0)*12>>12,4096); child(&m,&p,0,V(4.75f),-V(.6f),-31+(talk*30>>12),W(.17f,0)*92>>12,12+(W(.4f,0)*31>>12)); child(&o_,&m,0,V(.33f),-V(.12f),0,0,0); int k=F(.55f)+talk; for (int i=1;i<9;i+=3) o_.m[i]=o_.m[i]*k>>12; eye(); shadow_on(x+V(2.0f),-V(1.7f),V(11.8f),V(1.5f),V(2.2f)); dark_disc(x+V(.5f),V(.5f),V(8.2f),V(1.1f)); thing(&comedian,&p,4096); thing(&mic,&m,4096); thing(&micmouth,&o_,6300); child(&o_,&p,-V(.15f),V(1.75f),V(.25f)-V(.5f),-90,0,52); whiskers(&o_,V(1),0,0); }
 	T(2) /* the laughter */ { int a=now<180?0:now<480?(now-180)*4096/300:4096; s32 x=V(15)-MU(a,V(7.4f)),y=V(1.3f)+MU(ab(W(1.6f,0)),a<4096?V(.3f):V(.08f)); M p,l,q[2]; pose(&p,x,y,V(5.4f),-92-(a*31>>12),4096); l=p; int o_=F(.7f)+(ab(W(2.3f,0))*4/10); p.m[4]=p.m[4]*o_>>12; p.t[1]-=MU(4096-o_,V(2.4f)); for (int s=0;s<2;s++) child(&q[s],&l,s?V(.5f):-V(.5f),V(1.7f),0,a<4096?W(1.6f,s*512)*102>>12:0,0,0); eye(); if (now>150) { thing(&laughter,&p,5000); thing(&leg,&q[0],4096); thing(&leg,&q[1],4096); } }

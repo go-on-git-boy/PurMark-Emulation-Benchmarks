@@ -52,6 +52,8 @@ the most a Dreamcast shows. All scenes are equally loud.
 | SAME RUN CHECK | A number made from everything that moves by the game's rules. **Version 3 has to show `D4CAB48B`.** Another number means that the emulator calculated something differently. |
 | NO CLOCK | There is no memory card in any controller. Then only GAME FPS is known and nothing is kept, so time the run with a watch. |
 
+The file got quieter sounds in CROWD on December 25, 2026. The number and the version stay the same.
+
 **Compare only results of the same version.**
 
 If GAME FPS is below 60, look at Flycast's option "auto SH4 clock". It is on by default and slows the console's processor down when the device is too slow. Then a scene

@@ -40,6 +40,8 @@ There are no words in the scenes, only a bar that shows how far each one is.
 | GAME FPS, LOWEST | Pictures a second in the board's own time, and the fewest in one second, **not the speed of the emulator**. Full speed shows 60 everywhere. |
 | SAME RUN CHECK | A number made from everything that moves. **Version 3 has to show `D4CAB48B`.** Another number means that the emulator calculated something differently. |
 
+The file got quieter sounds in CROWD on December 25, 2026. The number and the version stay the same.
+
 **Compare only results of the same version.**
 
 If GAME FPS is below 60, look at Flycast's option "auto SH4 clock". It slows the board's processor down when the device is too slow.

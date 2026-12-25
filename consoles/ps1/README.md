@@ -46,6 +46,8 @@ There are no words in the scenes, only a bar that shows how far each one is. All
 | PS1 FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. The goal is 60 in every scene. Less means that the emulated console itself couldn't keep up. |
 | SAME RUN CHECK | A number made from everything that moves. **Version 6 has to show `DF0A76C1`.** It is white when it is right and red when it isn't. Another number means that the emulator calculated something differently. |
 
+The file got quieter sounds in CROWD on December 25, 2026. The number and the version stay the same.
+
 **Compare only results of the same version.** Version 6 has new scenes, so its numbers can't be compared with those of older versions.
 
 ## Where it runs
