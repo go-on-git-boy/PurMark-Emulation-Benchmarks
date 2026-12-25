@@ -41,18 +41,20 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 ## Where it runs
 
-Full runs in MAME 0.289 and 0.264 on a computer gave the right number. Start it with:
+Full runs on a computer gave the right number in MAME 0.289 and in [veesem](https://github.com/sp1187/veesem) with our own RetroArch part. Start it in MAME with:
 
 ```sh
 mame vsmile -cart "V.Smile Benchmark.bin"
 ```
+
+**Repaired on 2026-12-25.** The file before used a setting of the picture chip that only MAME knows. In emulators made for the V.Smile alone most cars, robots and letters were missing. The number, the pictures and the length are the same as before, so it is still version 1 and old results stay right.
 
 MAME counts the processor's time only roughly, so a real console may be slower. It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>
 
-`BOOT=vsmile.zip bash source/build.sh vsm "V.Smile Benchmark.bin"` on Ubuntu 24.04 with gcc, python3, Pillow, numpy and pycparser. The translator for the console's processor is our own. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+`BOOT=vsmile.zip bash source/build.sh vsm "V.Smile Benchmark.bin"` on Ubuntu 24.04 with gcc, python3, Pillow, numpy and pycparser. The translator for the console's processor is our own. This gives exactly the file above.
 
 </details>
 

@@ -100,7 +100,7 @@ def scenes(g):
                 q=o.reshape(-1,4); w=q[:,0]<<4|q[:,1]|q[:,2]<<12|q[:,3]<<8
             else: w=swap(o)
             t=(here()-SB)//wpt; assert (here()-SB)%wpt==0 and 0<t<65536; words(w); sz={8:0,16:1,32:2,64:3}[b]; bx=box(size) if nm!="CRYS" else 8
-            info+=[t,sz<<4|sz<<6|(0x2F01 if n==3 else 0x2003),p,(bx//2)*5//4-(p>>1),(12 if nm=="CRYS" else bx)-p,b-p]; nid+=1
+            info+=[t,sz<<4|sz<<6|(0x2F01 if n==3 else 0x2003),p,(bx//2)*5//4-(p>>1),(12 if nm=="CRYS" else bx)-p,b-p,b//2-160,128-b//2]; nid+=1
         if n<3: arr(f"pal{n}","u16",pl)
     arr("thing_","s16",[(v^0x8000)-0x8000 for v in info])
     # what stands in the line at the bottom and on the pages: letters of 6 by 8 and 12 by 18 (as 16 by 32), one colour
