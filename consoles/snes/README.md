@@ -52,7 +52,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 - Run on computers, in these emulators of the libretro project: Snes9x, Snes9x 2010, bsnes, Mesen-S and both SNES cores of
   Mednafen. All full runs gave the right SAME RUN CHECK. All except Mednafen's second core were also run as RetroArch's official x86 cores
   of 2026-12-24 with their default settings.
-- On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.4 seconds from the first scene to the result page instead of 42, with at most 72 % of one processor core, in the core Snes9x. It has not been run on a real console.
+- On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.4 seconds from the first scene to the result page instead of 42, with at most 72 % of one processor core, in the core Snes9x. Our [Snes9x core with a faster Super FX chip](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/snes-snes9x) hasn't been run there yet. The benchmark has not been run on a real console.
 - It is made for consoles with 60 pictures a second. One with 50 would take about 50 seconds from the first scene to the results.
 - Where many sprites meet on one line, the console itself leaves some of them out (32 sprites or 34 tiles on a line).
 
