@@ -1,5 +1,7 @@
 # LowRes NX Engine Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download LowRes NX Engine Benchmark.nx](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/lowresnx/LowRes%20NX%20Engine%20Benchmark.nx)** (47 KB, a program for LowRes NX)
 
 No other file is needed. The emulator shows its own start picture for about 3 seconds first.
@@ -11,11 +13,14 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 Every scene is worked out anew for every picture (60 a second) instead of every second one, and 16 shots instead of 8 in FLIGHT.
+
+</details>
 
 ## The scenes
 
@@ -47,9 +52,12 @@ We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 25 %, RACE 25 
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "LowRes NX Engine Benchmark.nx"` on Ubuntu 24.04 with python3 and numpy (2.5.3). This gives exactly the file above.
+
+</details>
 
 ## License
 

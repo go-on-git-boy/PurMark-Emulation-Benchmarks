@@ -1,5 +1,7 @@
 # NES Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download NES Benchmark.nes](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/nes/NES%20Benchmark.nes)** (288 KB, for the Nintendo Entertainment System / Famicom)
 
 It is a cartridge with the MMC3 chip (mapper 4), which most emulators know.
@@ -11,10 +13,13 @@ the real time, so the game can't know how long a run really took. At full speed,
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 It is much heavier than version 1, and there are no levels to choose any more: the one run is what level 2 was before.
 **Results of version 1 can't be compared with these.**
+
+</details>
 
 ## The scenes
 
@@ -59,11 +64,14 @@ All these full runs were made on computers and gave the right SAME RUN CHECK:
 On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.6 seconds from the first scene to the result page instead of 41.9, with at most 22 % of one processor core, in the core FCEUmm. It has not been run on a real console. It is made for consoles with 60 pictures a second (America, Japan). At 50
 (Europe) the seconds on the result page are wrong and lines are torn.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `LLVM_MOS=/path/to/llvm-mos bash source/build.sh "NES Benchmark.nes"` on Ubuntu 24.04 with the packages `python3` and `python3-pil`.
 `LLVM_MOS` has to be the folder of the llvm-mos compiler, from a release of the llvm-mos SDK. With another version of the compiler the file
 can come out a little different. Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring, or `-DHEAVY=0` to make it as heavy as version 1.
+
+</details>
 
 ## License
 

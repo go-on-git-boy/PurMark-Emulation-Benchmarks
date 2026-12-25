@@ -1,5 +1,7 @@
 # SPMP8000 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download SPMP8000 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/spmp8000/SPMP8000%20Benchmark.bin)** (3.0 MB, a game file for players and handhelds with the Sunplus SPMP8000 chip)
 
 Open it in RetroArch with the core SPMP8000Emu. No BIOS file is needed.
@@ -41,9 +43,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 By a rough estimate an Anbernic RG35XX SP is too slow for it: the emulator would need 150 to 180 % of one processor core. It has not been run on a handheld or on a real device. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh sp "SPMP8000 Benchmark.bin"` on Ubuntu 24.04 with clang, lld, llvm, python3 and Pillow. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

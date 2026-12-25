@@ -1,5 +1,7 @@
 # Wii U Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Wii U Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/wii-u/Wii%20U%20Benchmark.zip)** (346 KB, for a Nintendo Wii U)
 
 Unpack it. Open the `.rpx` in the emulator Cemu (File, Load). No system file and no keys are needed. The `.wuhb` is the same program for a real Wii U with Aroma, untested there.
@@ -42,9 +44,12 @@ A full run on a computer gave the right number in the official x86 libretro core
 
 It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` with devkitPro (devkitPPC r51, wut 1.9.2), or with Docker alone. The shaders were translated beforehand with [CafeGLSL](https://github.com/Exzap/CafeGLSL). Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

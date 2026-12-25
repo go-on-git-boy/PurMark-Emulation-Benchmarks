@@ -1,5 +1,7 @@
 # ABC 80 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download ABC 80 Benchmark.bac](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/abc80/ABC%2080%20Benchmark.bac)** (8 KB, a program for a Luxor ABC 80 with 16 KB)
 
 **The emulator needs the computer's own system file (za3506_9913.a5, sn74s263 and others), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -52,9 +54,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "ABC 80 Benchmark.bac"` on Ubuntu 24.04 with the packages sdcc 4.2.0 and python3. This gives exactly the file above. Another version of the tools can give a slightly different file.
+
+</details>
 
 ## License
 

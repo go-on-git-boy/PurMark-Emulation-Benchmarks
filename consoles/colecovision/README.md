@@ -1,5 +1,7 @@
 # ColecoVision Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download ColecoVision Benchmark.col](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/colecovision/ColecoVision%20Benchmark.col)** (32 KB, for the ColecoVision)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -12,7 +14,8 @@ time, so it can't know how long a run really took. At full speed it is 42 second
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is much heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
@@ -26,6 +29,8 @@ The number after "at" is how many new pictures the game makes a second.
 | BATTLE | 6 robots, view 16 rows high at 8.5 | 12 robots, view 20 rows high at 10 |
 
 Most of the drawing is now written in Z80 assembler. The screen is dark while a scene is made ready.
+
+</details>
 
 ## The scenes
 
@@ -61,9 +66,12 @@ On one handheld, an Anbernic RG35XX SP with our own system, it ran at full speed
 
 It has not been run on a real console yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build-coleco.sh "ColecoVision Benchmark.col"` on Ubuntu 24.04 with sdcc (4.2) and python3. This gives exactly the file above.
+
+</details>
 
 ## License
 

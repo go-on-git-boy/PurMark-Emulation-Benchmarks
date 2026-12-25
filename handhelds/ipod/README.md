@@ -1,5 +1,7 @@
 # iPod Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download ipod-benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/ipod/ipod-benchmark.bin)** (60 KB, for the iPod of 2004 (4th generation, gray screen), in the emulator Clicky)
 
 **For emulators only. Don't write it onto a real iPod.** Start it in [Clicky](https://github.com/daniel5151/clicky) with:
@@ -47,9 +49,12 @@ Four full runs on a computer gave the right number in Clicky, which we built fro
 
 It has not been run on a handheld or on a real iPod. Nobody has listened to its sound yet, and that computer had no sound device, so we don't know if Clicky plays it right.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/ipod/build.sh ipod-benchmark.bin` on Ubuntu 24.04 with gcc-arm-none-eabi, libnewlib-arm-none-eabi and python3. This gives exactly the file above.
+
+</details>
 
 ## License
 

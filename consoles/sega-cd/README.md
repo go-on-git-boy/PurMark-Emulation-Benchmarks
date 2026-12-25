@@ -1,5 +1,7 @@
 # Sega CD Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Sega CD Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/sega-cd/Sega%20CD%20Benchmark.zip)** (unpacked 1.2 MB, for the Sega CD / Mega CD)
 
 Unpack it and copy the folder `Sega CD Benchmark` to your Sega CD games. **Its three files `.cue`, `.bin` and `.gen` have to stay together.**
@@ -62,10 +64,13 @@ On one handheld, an Anbernic RG35XX SP with our own system, it ran with the righ
 PicoDrive draws small notches at the edges of strongly enlarged things in CROWD. That is a fault of this emulator, so the check number leaves out
 the lower part of the picture. Things that reach the upper edge of the picture are cut off there by the game itself.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh OUTDIR` on Ubuntu 24.04 with the packages `gcc-m68k-linux-gnu` (13), `sdcc` (4.2), `python3`, `python3-numpy` and `python3-pil`. This gives
 exactly the three files in the zip. Add `-DPART=2` to play one scene (0 to 3), for measuring.
+
+</details>
 
 ## License
 

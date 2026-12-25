@@ -1,5 +1,7 @@
 # Casio Loopy Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Casio Loopy Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/casio-loopy/Casio%20Loopy%20Benchmark.zip)** (212 KB, for the Casio Loopy, with our own start file)
 
 Unpack it. The console starts through a file of its own, which is copyrighted and not in this download. In its place we made `casloopy.zip`. It does nothing but start our game.
@@ -51,9 +53,12 @@ MAME is too heavy for most handhelds.
 
 It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `BOOT=casloopy.zip bash source/build.sh loopy "Casio Loopy Benchmark.bin"` on Ubuntu 24.04 with gcc-sh-elf (13.2), python3 and python3-pil. A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

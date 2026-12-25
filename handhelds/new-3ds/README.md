@@ -1,5 +1,7 @@
 # New 3DS Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download New 3DS Benchmark.3dsx](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/new-3ds/New%203DS%20Benchmark.3dsx)** (140 KB, for a New Nintendo 3DS)
 
 No system file is needed. It is meant for the emulator Azahar.
@@ -42,10 +44,13 @@ A full run on a computer gave the right number in RetroArch's official x86 core 
 
 It has not been run on a real console, where the sound may need the file `dspfirm.cdc` that home-made software usually asks for. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/3ds/build.sh "New 3DS Benchmark.3dsx" -DNEW3DS` with Docker, or inside the image devkitpro/devkitarm (devkitARM r68-1, libctru 2.7.0-1, citro3d 1.7.1-2). Two builds on the computer where it was made gave the same file.
 We haven't built it on a second one.
+
+</details>
 
 ## License
 

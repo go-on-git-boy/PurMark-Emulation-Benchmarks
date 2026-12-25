@@ -1,5 +1,7 @@
 # Namco System 22 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Namco System 22 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/namco-system-22/Namco%20System%2022%20Benchmark.zip)** (1.7 MB, for the Namco Super System 22, an arcade board of 1994 with an early kind of textured and shaded 3D)
 
 Unpack this zip, but not the zip in it. Put `tokyowar.zip` into MAME's rom folder, then `mame tokyowar`. In RetroArch open `tokyowar.zip`.
@@ -47,9 +49,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It has not been run on a handheld or on a real board. A real board would not start it, because Namco's own program sits inside its signal processors. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh OUTFOLDER` on Ubuntu 24.04 with gcc, g++-m68k-linux-gnu and python3. This gives exactly the `tokyowar.zip` in the download.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Sharp Zaurus Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download zsl5600.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/zaurus/zsl5600.zip)** (34 KB, for the Sharp Zaurus SL-5600, a pocket computer of 2003, in MAME)
 
 **Don't unpack or rename the download.** Put it alone in a folder:
@@ -51,9 +53,12 @@ Full runs in MAME 0.264 on two computers gave the right number. It is the same n
 
 It has not been run on a handheld or on a real Zaurus. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/zaurus/build.sh zsl5600.zip` on Ubuntu 24.04 with gcc-arm-none-eabi, libnewlib-arm-none-eabi and python3. This gives exactly the file above.
+
+</details>
 
 ## License
 

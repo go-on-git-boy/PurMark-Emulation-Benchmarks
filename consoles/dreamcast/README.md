@@ -1,5 +1,7 @@
 # Dreamcast Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Dreamcast Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/dreamcast/Dreamcast%20Benchmark.zip)** (unpacked 2 MB, NTSC, 640x480)
 
 Unpack it, copy the folder `Dreamcast Benchmark` to your Dreamcast games and open `Dreamcast Benchmark.gdi`. The three track files
@@ -12,7 +14,8 @@ to the results. Before the title page the screen is dark for a moment while the 
 
 *The numbers in this picture are from a busy computer, not from a handheld.*
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 It is much heavier than version 1. A big park of very many small pieces now lies around everything: boxes, ramps, posts, fences, trees,
 bushes and glass, with 96 different pictures of 128x128 points on them. It now makes 30 pictures a second instead of 60, as many games
@@ -28,6 +31,8 @@ Sent for one picture in the first scene, counted in the game:
 | Triangles | not counted | 16,700 to 18,900 | 26,700 |
 
 An emulator spends most of its time there on the number of pieces and on sorting them, so a lower resolution helps little.
+
+</details>
 
 ## The scenes
 
@@ -69,12 +74,15 @@ It can't show pictures that the emulator leaves out (frame skip), or how much sp
 - A real console would only start it from a device that reads .gdi images. That has not been tried. It may draw the park more slowly
   than the emulated one.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with the packages `gcc-sh4-linux-gnu` (13.3.0), `binutils-sh4-linux-gnu` and `python3`.
 This makes the folder `Dreamcast Benchmark` with exactly the game files of the download.
 `bash source/build.sh "../Scene 2" -DPART=2` repeats one scene (0 to 3) without an end, for measuring.
 `-DCOUNT` shows how many pieces and triangles each picture has.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Jaguar Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Jaguar Benchmark.j64](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/jaguar/Jaguar%20Benchmark.j64)** (1 MB, NTSC)
 
 It starts by itself, needs no button and stays on its result screen. A run takes **46 seconds** at full speed, from the title page
@@ -51,11 +53,14 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 - **2:** the picture is in the middle. In version 1 it was too far to the left and had a ragged edge in CROWD. The scenes are the same.
 - **1:** first version.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with the packages `gcc-m68k-linux-gnu` (13.3.0), `binutils-m68k-linux-gnu` and `python3`.
 This gives exactly the file above. `bash source/build.sh test.j64 -DPART=2` repeats one scene (0 to 3) without an end, for
 measuring.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Super Cassette Vision Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Super Cassette Vision Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/super-cassette-vision/Super%20Cassette%20Vision%20Benchmark.zip)** (17 KB, a cartridge for the Epoch Super Cassette Vision, with our own start file)
 
 Unpack it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `scv.zip`, which does nothing but start our game.
@@ -46,9 +48,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 By calculation EmuSCV needs only about 11 % of one processor core of an Anbernic RG35XX SP. It has not been run there yet, or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `BOOT=scv.zip bash source/build.sh "Super Cassette Vision Benchmark.bin"` with python3 alone. It writes the `.cart` file too. A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

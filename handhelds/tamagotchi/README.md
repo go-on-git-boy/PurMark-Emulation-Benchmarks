@@ -1,5 +1,7 @@
 # Tamagotchi Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Tamagotchi Benchmark.b](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/tamagotchi/Tamagotchi%20Benchmark.b)** (12 KB, a program for the first Tamagotchi (P1, 1996))
 
 In RetroArch with the core TamaLIBretro, open `Tamagotchi Benchmark.b`. No other file is needed. It takes the place of the toy's own program, which isn't in this download.
@@ -43,9 +45,12 @@ Full runs on a computer gave the right number in TamaLIBretro (official x86 vers
 
 It has not been run on a handheld or on a real Tamagotchi. By our estimate it needs about 1 per cent of one processor core of an Anbernic RG35XX SP. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Tamagotchi Benchmark.b"` with python3 alone. The translator for the processor (E0C6200) is our own. A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

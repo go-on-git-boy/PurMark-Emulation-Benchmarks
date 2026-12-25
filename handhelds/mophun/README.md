@@ -1,5 +1,7 @@
 # Mophun Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download load.mpn](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/mophun/load.mpn)** (192 KB, for Mophun, the game system of phones such as the Sony Ericsson T300 and T610, in the emulator MoRePhun)
 
 Put the file into an empty folder and start the emulator [MoRePhun](https://github.com/luca1991/morephun) from that folder. **Keep the name `load.mpn`,** because MoRePhun opens no other. No system file is needed.
@@ -41,9 +43,12 @@ Full runs in MoRePhun (version of July 2021, built from its source on Linux) on 
 
 It has not been run on a handheld or on a real phone.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/mophun/build.sh load.mpn` on Ubuntu 24.04 with gcc-riscv64-unknown-elf and python3. This gives exactly the file above. There is no free compiler for the processor that Mophun phones imitate. So the game is compiled for a RISC-V processor, and our own `rv2pip.py` translates the result.
+
+</details>
 
 ## License
 

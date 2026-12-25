@@ -1,5 +1,7 @@
 # Gamate Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Gamate Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/gamate/Gamate%20Benchmark.zip)** (56 KB, for the Bit Corporation Gamate, with our own start file)
 
 Unpack it. The console starts through a file of its own, which is copyrighted and not in this download. In its place we made `gamate.zip`. It says one word to the lock in the cartridge and starts our game, no other games. The word is the maker's name, because the lock asks for exactly that.
@@ -51,9 +53,12 @@ MAME is too heavy for most handhelds.
 
 It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `LLVM_MOS=/path/to/llvm-mos BOOT=gamate.zip bash source/build.sh gam "Gamate Benchmark.bin"` on Ubuntu 24.04 with llvm-mos (clang 24), python3 and python3-pil. Two builds on the computer where it was made gave the same file.
+
+</details>
 
 ## License
 

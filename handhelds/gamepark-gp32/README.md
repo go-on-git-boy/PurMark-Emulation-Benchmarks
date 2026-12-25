@@ -1,5 +1,7 @@
 # GP32 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download gp32.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/gamepark-gp32/gp32.zip)** (32 KB, for a GamePark GP32, in MAME)
 
 Start this zip itself, don't unpack it. Two rules:
@@ -45,9 +47,12 @@ A full run on a computer gave the right number in RetroArch's official x86 core 
 
 It has not been run on a handheld or on a real GP32, and there is no file for a real one here. Nobody has listened to its sound yet, only its loudness was measured. The short click at the very start comes from MAME.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/gp32/build.sh OUTFOLDER` with Docker, or inside the image devkitpro/devkitarm, and python3. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

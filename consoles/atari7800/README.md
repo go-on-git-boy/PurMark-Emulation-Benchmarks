@@ -1,5 +1,7 @@
 # Atari 7800 Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Atari 7800 Benchmark.a78](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/atari7800/Atari%207800%20Benchmark.a78)** (48 KB, for the Atari 7800)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -11,7 +13,8 @@ time, so it can't know how long a run really took. At full speed it is 42 second
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is much heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
@@ -25,6 +28,8 @@ The number after "at" is how many new pictures the game makes a second.
 | BATTLE | 6 robots at 8.5 | 16 robots at 11.9 |
 
 The picture chip's own time is the limit now: at most 20 figures in one line are shown, so in a crowded line some are left out for a moment.
+
+</details>
 
 ## The scenes
 
@@ -57,10 +62,13 @@ Full runs in RetroArch's official x86 cores on a computer gave the right check n
 
 On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.6 seconds from the first scene to the result page instead of 42, with at most 32 % of one processor core, in the core ProSystem. It has not been run on a real console. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `LLVM_MOS=/path/to/llvm-mos bash source/build.sh "Atari 7800 Benchmark.a78"` on Ubuntu 24.04 with python3. `LLVM_MOS` has to be the folder of the llvm-mos compiler, from a release
 of the llvm-mos SDK (used: clang 24.0.0git, commit a40207a). With another version of the compiler the file can come out a little different.
+
+</details>
 
 ## License
 

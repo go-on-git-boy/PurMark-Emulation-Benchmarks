@@ -1,5 +1,7 @@
 # SWTPC 6800 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download SWTPC 6800 Benchmark.s19](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/swtpc/SWTPC%206800%20Benchmark.s19)** (26 KB, a program in Motorola S records for a SWTPC 6800 with 32 KB and a serial card in place 1)
 
 **The emulator needs the computer's own system file (swtbug.bin), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -55,9 +57,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "SWTPC 6800 Benchmark.s19"` with python3, the C compiler [CC6303](https://github.com/zu2/CC6303) in `/opt/cc68`, and the assembler and linker of the [Fuzix-Bintools](https://github.com/EtchedPixels/Fuzix-Bintools) in `/opt/fcc`. This gives exactly the file above.
+
+</details>
 
 ## License
 

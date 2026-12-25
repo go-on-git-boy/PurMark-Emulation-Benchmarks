@@ -1,5 +1,7 @@
 # Apple Lisa Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Apple Lisa Benchmark.dc42](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/lisa/Apple%20Lisa%20Benchmark.dc42)** (409 KB, a disk of 400 KB for an Apple Lisa 2 with 512 KB or more)
 
 **An emulator needs the computer's own system files, which are copyrighted and not in this download.** We ran the game only with small start files of our own (`source/testrom/mkstart.py`). **It is untested with the real files.**
@@ -46,9 +48,12 @@ The disk should start by itself when the computer is switched on. It has not bee
 
 MAME doesn't connect the speaker of the Lisa, so the runs were silent. Nobody has listened to its sound yet. Its loudness was measured in a separate small test.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Apple Lisa Benchmark.dc42"` on Ubuntu 24.04 with gcc-m68k-linux-gnu, gcc, python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

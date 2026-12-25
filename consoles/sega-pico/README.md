@@ -1,5 +1,7 @@
 # Sega Pico Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Sega Pico Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/sega-pico/Sega%20Pico%20Benchmark.bin)** (1.0 MB, a cartridge for the Sega Pico)
 
 No BIOS is needed. The pen isn't used.
@@ -42,9 +44,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.2 seconds from the first scene to the result page instead of 42, with at most 31 % of one processor core, in the core PicoDrive. In CROWD the name of the scene showed only its last letter. It has not been run on a real Sega Pico. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Sega Pico Benchmark.bin"` on Ubuntu 24.04 with gcc-m68k-linux-gnu (13), python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

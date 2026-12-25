@@ -1,5 +1,7 @@
 # HP-85 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download HP-85 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/hp85/HP-85%20Benchmark.zip)** (5 KB, a plug-in ROM of 8 KB for an HP-85 with 16 KB)
 
 **The emulator needs the computer's own system file (romsys1.bin and five more), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -52,9 +54,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh hp85bench.bin` with python3. This gives exactly the `hp85bench.bin` in the download. Our own small program in `source/tiny` turns the game into the processor's code.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Apple Newton Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Apple Newton Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/newton/Apple%20Newton%20Benchmark.zip)** (46 KB, for the pocket computers Apple Newton MessagePad 2000 and 2100 of 1997, in the emulator Einstein)
 
 Unpack the zip and choose the file `717006` in the settings of [Einstein](https://github.com/pguyot/Einstein) as the ROM file. The other settings can stay as they are. No system file is needed.
@@ -46,9 +48,12 @@ Full runs in Einstein (development version of December 2026) on two computers ga
 
 It has not been run on a handheld or on a real Newton. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/newton/build.sh 717006` on Ubuntu 24.04 with gcc-arm-none-eabi and python3. This gives exactly the file in the download.
+
+</details>
 
 ## License
 

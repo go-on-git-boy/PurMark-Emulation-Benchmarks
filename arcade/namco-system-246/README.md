@@ -1,5 +1,7 @@
 # Namco System 246 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download System 246 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/namco-system-246/System%20246%20Benchmark.zip)** (193 KB, for the Namco System 246, an arcade board built from PlayStation 2 parts)
 
 Unpack it. It needs the program Play!, not its RetroArch core, which has no arcade part.
@@ -48,9 +50,12 @@ Full runs on a computer gave the right number with the code of Play! 0.30. For t
 
 It has not been run on a real board, which only starts cards signed by the maker. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with python3 and Docker. It uses the image ps2dev/ps2dev at a fixed version.  Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

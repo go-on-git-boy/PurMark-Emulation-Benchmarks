@@ -1,5 +1,7 @@
 # Midway Vegas Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Midway Vegas Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/midway-vegas/Midway%20Vegas%20Benchmark.zip)** (38 KB, for the Midway Vegas, an arcade board with a MIPS processor and 3dfx Voodoo 2 chips)
 
 Unpack this zip, but not the zip in it. Put `gauntleg.zip` and the folder `gauntleg` side by side into MAME's rom folder, then `mame gauntleg`. In RetroArch open `gauntleg.zip`, with the folder `gauntleg` beside it.
@@ -43,9 +45,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It has not been run on a handheld or on a real board. This board is very heavy to emulate, and we don't expect an Anbernic RG35XX SP to reach full speed. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash ../midway-seattle/source/build.sh vegas OUTFOLDER` on Ubuntu 24.04 with gcc-mipsel-linux-gnu and python3. The source is in the folder of the [Midway Seattle Benchmark](../midway-seattle/). A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

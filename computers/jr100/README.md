@@ -1,5 +1,7 @@
 # JR-100 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download JR-100 Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/jr100/JR-100%20Benchmark.prg)** (10 KB, a program for a National JR-100 with 16 KB)
 
 **The emulator needs the computer's own system file (jr100.ic5), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -53,9 +55,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "JR-100 Benchmark.prg"` with python3, the C compiler [CC6303](https://github.com/zu2/CC6303) in `/opt/cc68`, and the assembler and linker of the [Fuzix-Bintools](https://github.com/EtchedPixels/Fuzix-Bintools) in `/opt/fcc`. This gives exactly the file above.
+
+</details>
 
 ## License
 

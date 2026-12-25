@@ -1,5 +1,7 @@
 # Dreamcast VMU Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download VMU Benchmark.vms](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/dreamcast-vmu/VMU%20Benchmark.vms)** (17 KB, for the VMU, the Dreamcast's memory card with a display)
 
 It plays by itself, needs no button and no BIOS file, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -9,7 +11,8 @@ time, so it can't know how long a run really took. At full speed it takes 42.0 s
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
 
@@ -17,6 +20,8 @@ The one run is about twice as heavy as in version 1, or as much as the console c
 - FLIGHT: 16 trees (before: 8), 4 saucers (3). RACE: 6 cars (3), 16 trees (8). CROWD: 9 figures (6). BATTLE: 4 robots (2), rays reach half as far again.
 - The game's memory (240 bytes) is full, so more isn't possible.
 - The four robots cost time: BATTLE makes 3 pictures a second, before 4.
+
+</details>
 
 ## The scenes
 
@@ -54,10 +59,13 @@ A full run in RetroArch's official x86 core on a computer gave the right check n
 
 It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet, only the loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "VMU Benchmark.vms"` on any computer with `python3`, nothing else is needed. This gives exactly the file above.
 A second value after the file's name sets the expected check number, a third (0 to 3) repeats one scene without an end, for measuring.
+
+</details>
 
 ## License
 

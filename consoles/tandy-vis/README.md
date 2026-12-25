@@ -1,5 +1,7 @@
 # Tandy VIS Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Tandy VIS Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/tandy-vis/Tandy%20VIS%20Benchmark.zip)** (131 KB, a disc image with our own start file, for a Tandy or Memorex VIS)
 
 Unpack it. Put `start-file/vis.zip` into MAME's `roms` folder without unpacking that one, and start MAME with the disc image:
@@ -47,9 +49,12 @@ Full runs in MAME 0.264 on two computers gave the right number.
 
 It has not been run in another emulator, on a handheld or on a real console. A real one would probably be slower, because MAME leaves out some waiting for the picture memory and the disc drive. Nobody has listened to its sound yet, only its loudness was measured. The short click at the very start comes before the game runs.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `WATCOM=<folder> BOOT=vis.zip bash source/build.sh "Tandy VIS Benchmark.iso"` with [Open Watcom 2](https://github.com/open-watcom/open-watcom-v2), nasm, python3, Pillow and numpy. Two builds on the computer where it was made gave the same files. We haven't built it on a second one.
+
+</details>
 
 ## License
 

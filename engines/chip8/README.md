@@ -1,5 +1,7 @@
 # CHIP-8 Engine Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download CHIP-8 Engine Benchmark.xo8](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/chip8/CHIP-8%20Engine%20Benchmark.xo8)** (63 KB, for emulators that know XO-CHIP, the largest kind of CHIP-8)
 
 No other file is needed. An emulator for plain CHIP-8 can't run it.
@@ -45,9 +47,12 @@ A full run in RetroArch's official x86 core of JAXE on a computer gave the right
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "CHIP-8 Engine Benchmark.xo8"` on Ubuntu 24.04 with python3 and numpy (2.5.3). This gives exactly the file above.
+
+</details>
 
 ## License
 

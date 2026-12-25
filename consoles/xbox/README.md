@@ -1,5 +1,7 @@
 # Xbox Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Xbox Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/xbox/Xbox%20Benchmark.zip)** (122 KB, for the first Xbox (2001), a disc image with our own start files)
 
 **This console is far too heavy for an Anbernic RG35XX SP.** The game is meant for stronger devices.
@@ -43,9 +45,12 @@ A full run on a computer gave the right number in RetroArch's official x86 core 
 
 It has not been run on a real console, with a real BIOS, in xemu as a program of its own, or with Vulkan. Nobody has listened to its sound yet, only its loudness was measured. The game plays its music in two ways, because xemu lets only one of them be heard. If an emulator lets both be heard, it can sound like a short echo.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` with clang, lld, make, python3 and [nxdk](https://github.com/XboxDev/nxdk) (commit 112f0f4), built in `/nxdk`. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

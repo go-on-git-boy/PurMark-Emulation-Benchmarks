@@ -1,5 +1,7 @@
 # Colour Genie Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Colour Genie Benchmark.cas](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/genie/Colour%20Genie%20Benchmark.cas)** (21 KB, a tape file for an EACA Colour Genie with 32 KB)
 
 **The emulator needs the computer's own system file (`cg_rom1.z1` and others, and `cgenie1.fnt`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -48,9 +50,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Colour Genie Benchmark.cas"` on Ubuntu 24.04 with the packages sdcc, python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

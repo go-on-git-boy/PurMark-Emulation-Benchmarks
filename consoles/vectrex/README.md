@@ -1,5 +1,7 @@
 # Vectrex Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Vectrex Benchmark.vec](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/vectrex/Vectrex%20Benchmark.vec)** (32 KB, for the Vectrex)
 
 **It says "© GCE 1983" at the start, but GCE didn't make it.** The console starts only cartridges that contain this line. It is the only text of
@@ -15,7 +17,8 @@ time, so it can't know how long a run really took. At full speed it is 42 second
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is much heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
@@ -29,6 +32,8 @@ The number after "at" is how many new pictures the game makes a second.
 | BATTLE | 20 columns of view and 3 robots at 4.7 | 40 columns, a third more view distance and 5 robots at 16.6 |
 
 Lines are now drawn by routines of our own that take about half the time of the console's. More would make pictures late: the closest scene has about 1,800 of 45,000 steps of the processor left.
+
+</details>
 
 ## The scenes
 
@@ -63,9 +68,12 @@ On one handheld, an Anbernic RG35XX SP with our own system, it ran to its result
 
 It has not been run on a real console yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Vectrex Benchmark.vec"` on Ubuntu 24.04 with python3 and Python's own library. This gives exactly the file above.
+
+</details>
 
 ## License
 

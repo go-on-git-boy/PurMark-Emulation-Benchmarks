@@ -1,5 +1,7 @@
 # iPhone Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download iPhone Benchmark.ipa](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/iphone/iPhone%20Benchmark.ipa)** (45 KB, for the first iPhone and iPod touch and later ones up to the iPhone 5, and the emulator touchHLE)
 
 **Don't unpack the download**, it is the whole app. Open it in touchHLE. That program may say that there is no icon, which is true and does no harm.
@@ -42,9 +44,12 @@ Several full runs in touchHLE (its development version of December 2026) on a co
 
 It has not been run on a real iPhone. We don't know if touchHLE could run on an Anbernic RG35XX SP. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `LD=arm-apple-darwin11-ld NM=arm-apple-darwin11-nm bash source/iphone/build.sh "iPhone Benchmark.ipa"` on Ubuntu 24.04 with clang 18, python3, and the linker and `nm` of the free [cctools-port](https://github.com/tpoechtrager/cctools-port). We used cctools-port as of 2026-12-24 (commit `7c795a0`). Built on a second computer, the program came out the same except for the order of its list of names. Apple's development kit isn't needed.
+
+</details>
 
 ## License
 

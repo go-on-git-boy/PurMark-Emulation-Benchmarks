@@ -1,5 +1,7 @@
 # PC-8001 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download NEC PC-8001 Benchmark.cmt](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pc8001/NEC%20PC-8001%20Benchmark.cmt)** (20 KB, a tape file for a NEC PC-8001 with 32 KB)
 
 **The emulator needs the computer's own system file (`n80v110.rom`, `font.rom` and `disk.rom`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -49,9 +51,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "NEC PC-8001 Benchmark.cmt"` on Ubuntu 24.04 with the packages sdcc, python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

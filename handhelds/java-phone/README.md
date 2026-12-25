@@ -1,5 +1,7 @@
 # Java Phone Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Java Phone Benchmark.jar](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/java-phone/Java%20Phone%20Benchmark.jar)** (27 KB, for phones and emulators with Java (MIDP 2.0, CLDC 1.0))
 
 No other file is needed. A small [.jad file](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/java-phone/Java%20Phone%20Benchmark.jad) lies beside it for those that want one.
@@ -42,9 +44,12 @@ A full run on a computer in FreeJ2ME-Plus 1.53 (RetroArch 1.22.2) gave the right
 
 It has not been run on a handheld, or on a real phone, where most would be far too slow for it. Nobody has listened to its sound yet, only its loudness was measured. The core of SquirrelJME couldn't load the file.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `JDK8=/path/to/jdk8 bash source/java/build.sh "Java Phone Benchmark.jar"` with a JDK 8, ProGuard and python3. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

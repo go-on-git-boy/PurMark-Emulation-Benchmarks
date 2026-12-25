@@ -1,5 +1,7 @@
 # TIC-80 Engine Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download TIC-80 Engine Benchmark.tic](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/tic80/TIC-80%20Engine%20Benchmark.tic)** (65 KB, a cartridge for TIC-80)
 
 No other file is needed.
@@ -11,11 +13,14 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 Finer and wider land, longer view on the road, more cars, ships, figures and robots, pictures on floor and ceiling in BATTLE.
+
+</details>
 
 ## The scenes
 
@@ -48,9 +53,12 @@ We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 116 %, RACE 11
 
 It has not been run on a handheld yet. Our [TIC-80 core with a translator for Lua](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/tic80-tic80) ran it on a computer with the right CHECK. By calculation it needs 46 to 56 % there. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "TIC-80 Engine Benchmark.tic"` on Ubuntu 24.04 with python3 and numpy (2.5.3). This gives exactly the file above.
+
+</details>
 
 ## License
 

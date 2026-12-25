@@ -1,5 +1,7 @@
 # Atari 2600 Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Atari 2600 Benchmark.a26](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/atari2600/Atari%202600%20Benchmark.a26)** (16 KB, for the Atari 2600)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -11,7 +13,8 @@ time, so it can't know how long a run really took. At full speed it is 42 second
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is much heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
@@ -25,6 +28,8 @@ The number after "at" is how many new pictures the game makes a second.
 | BATTLE | unchanged | unchanged |
 
 BATTLE is full: the lines of the picture leave no time for a second robot, and a faster view (tried: 14, 16 and 18 instead of 20 slices of work) did not get done in time in every step. In RACE the road needs three of the chip's five movable things.
+
+</details>
 
 ## The scenes
 
@@ -57,9 +62,12 @@ Full runs in RetroArch's official x86 cores on a computer gave the right check n
 
 On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.4 seconds from the first scene to the result page instead of 42, with at most 22 % of one processor core, in the core Stella 2014. It has not been run on a real console. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Atari 2600 Benchmark.a26"` on Ubuntu 24.04 with cc65 (2.19) and python3. This gives exactly the file above.
+
+</details>
 
 ## License
 

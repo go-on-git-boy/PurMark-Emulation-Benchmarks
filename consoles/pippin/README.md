@@ -1,5 +1,7 @@
 # Pippin Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download pippin.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/pippin/pippin.zip)** (152 KB, a start file for the Apple Bandai Pippin (1996) with a PowerPC processor)
 
 **This benchmark measures emulators only. It can't run on a real Pippin.** MAME has no working disc drive for this console yet, and a real one takes only discs signed by Apple. So our game sits in a start file, in the place of the console's own program. There is no disc.
@@ -49,9 +51,12 @@ MAME 0.264 can't run it. MAME counts the processor's time only roughly, so a rea
 
 It has not been run on a handheld. MAME is too heavy for most of them. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh pip pippin.zip` on Ubuntu 24.04 with gcc-powerpc-linux-gnu, python3 and Pillow. This gives exactly the file above.
+
+</details>
 
 ## License
 

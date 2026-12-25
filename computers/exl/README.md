@@ -1,5 +1,7 @@
 # EXL 100 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download EXL100 Benchmark.rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/exl/EXL100%20Benchmark.rom)** (32 KB, a cartridge of 32 KB for the Exelvision EXL 100)
 
 **The emulator needs the computer's own system file (exl100in.bin and exl100_7041.bin), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -51,9 +53,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "EXL100 Benchmark.rom"` with python3. This gives exactly the file above. Our own small program in `source/tiny` turns the game into the processor's code.
+
+</details>
 
 ## License
 

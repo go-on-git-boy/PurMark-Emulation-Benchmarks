@@ -1,5 +1,7 @@
 # X68000 Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download X68000 Benchmark.xdf](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/x68000/X68000%20Benchmark.xdf)** (1.3 MB, for a Sharp X68000 with 1 MB)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -13,12 +15,15 @@ own time, so it can't know how long a run really took. At full speed it is 42 se
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run draws about twice as much as in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 The load on the emulator stays about the same: the emulated processor was already busy all the time, so the new things are paid for with faster
 drawing.
+
+</details>
 
 ## The scenes
 
@@ -55,10 +60,13 @@ We estimate that the emulator needs about 14 % of one processor core of an Anber
 
 It has not been run on a handheld or on a real computer yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "X68000 Benchmark.xdf"` on Ubuntu 24.04 with the packages gcc-m68k-linux-gnu 13.2, python3, python3-pil 10.2.0. This gives exactly the file above. Another version of the tools can give a slightly different file.
 Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
+
+</details>
 
 ## License
 

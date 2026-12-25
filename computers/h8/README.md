@@ -1,5 +1,7 @@
 # Heathkit H8 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Heathkit H8 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/h8/Heathkit%20H8%20Benchmark.bin)** (9 KB, a program for a Heathkit H8 with 16 KB, the serial card H8-5 and a terminal H19)
 
 **The emulator needs the computer's own system file (2708_444-13_pam8.rom, and four files of the terminal), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -56,9 +58,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `Z88DK=FOLDER bash source/build.sh "Heathkit H8 Benchmark.bin"` with python3 and z88dk 2.4. This gives exactly the file above.
+
+</details>
 
 ## License
 

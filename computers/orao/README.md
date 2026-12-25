@@ -1,5 +1,7 @@
 # Orao Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Orao Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/orao/Orao%20Benchmark.bin)** (10 KB, a program for a PEL Orao 102 or 103)
 
 **The emulator needs the computer's own system file (bas13.ic5 and crt13.ic6), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -53,9 +55,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Orao Benchmark.bin"` on Ubuntu 24.04 with the packages cc65, python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

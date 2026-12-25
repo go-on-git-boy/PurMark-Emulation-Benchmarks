@@ -1,5 +1,7 @@
 # P2000T Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Philips P2000T Benchmark.cas](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/p2000t/Philips%20P2000T%20Benchmark.cas)** (24 KB, for a Philips P2000T with 32 KB)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -12,12 +14,15 @@ own time, so it can't know how long a run really took. At full speed it is 42 se
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run draws about twice as much as in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 The load on the emulator stays about the same: the emulated processor was already busy all the time, so the new things are paid for with faster
 drawing.
+
+</details>
 
 ## The scenes
 
@@ -73,10 +78,13 @@ This makes `src/libretro/m2000_libretro.so` for the computer that builds it. We 
 M2000 is by Marcel de Kogel and the M2000 team, under the [GNU GPL version 3](https://github.com/p2000t/M2000/blob/main/LICENSE), and our fix is under the same license, not under the
 license of the game. It isn't part of M2000 and isn't approved by its makers.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Philips P2000T Benchmark.cas"` on Ubuntu 24.04 with the packages sdcc 4.2.0, python3, python3-pil 10.2.0. This gives exactly the file above. Another version of the tools can give a slightly different file.
 Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
+
+</details>
 
 ## License
 

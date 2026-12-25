@@ -1,5 +1,7 @@
 # X1 Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Sharp X1 Benchmark.2d](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/x1/Sharp%20X1%20Benchmark.2d)** (320 KB, for a Sharp X1 with a disk drive)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -12,12 +14,15 @@ own time, so it can't know how long a run really took. At full speed it is 42 se
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run draws about twice as much as in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 The load on the emulator stays about the same: the emulated processor was already busy all the time, so the new things are paid for with faster
 drawing.
+
+</details>
 
 ## The scenes
 
@@ -52,10 +57,13 @@ We estimate that the emulator needs about 2 % of one processor core of an Anbern
 
 It has not been run on a handheld or on a real computer yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Sharp X1 Benchmark.2d"` on Ubuntu 24.04 with the packages sdcc 4.2.0, python3, python3-pil 10.2.0. This gives exactly the file above. Another version of the tools can give a slightly different file.
 Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
+
+</details>
 
 ## License
 

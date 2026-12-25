@@ -1,5 +1,7 @@
 # HyperScan Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download HyperScan Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/hyperscan/HyperScan%20Benchmark.bin)** (3.8 MB, a disc image for the Mattel HyperScan)
 
 Open it in RetroArch with the core HyperScanEmu. No BIOS file is needed.
@@ -41,10 +43,13 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It is far too heavy for an Anbernic RG35XX SP. It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh hs "HyperScan Benchmark.bin"` with python3, Pillow and a compiler for the console's processor: binutils 2.42 and gcc 4.9.4, both set up with `--target=score-elf`. gcc needs `--enable-languages=c --enable-obsolete --without-headers`, and only `make all-gcc`.
 In `bfd/elf32-score7.c` of binutils the line `abs_value = value - rel_addr;` has to become `abs_value = value ^ rel_addr;`, or every jump backwards is refused on a 64-bit computer. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

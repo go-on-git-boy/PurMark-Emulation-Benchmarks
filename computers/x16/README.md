@@ -1,5 +1,7 @@
 # X16 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download X16 Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/x16/X16%20Benchmark.prg)** (37.8 KB, for the Commander X16)
 
 It is an ordinary BASIC program file: LOAD and RUN it, or give it to an emulator that starts programs by itself. The emulator needs
@@ -48,10 +50,13 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 - Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of the emulator, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack): 97 to 100 % speed with an older build, 98 % for the whole run with the newest one, and the right check number.
 - It needs a VERA with the FX functions (firmware 0.3.1 or later), and an emulator that has them.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with the packages `cc65` (2.19), `python3` and `python3-pil`. This gives exactly the file
 above. `bash source/build.sh test.prg -DPART=2` repeats one scene (0 to 3) without an end, for measuring.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Interton VC 4000 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Interton VC 4000 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/vc4000/Interton%20VC%204000%20Benchmark.bin)** (6 KB, a cartridge for the Interton VC 4000 and its relatives)
 
 No system file is needed.
@@ -47,9 +49,12 @@ mame vc4000 -cart "Interton VC 4000 Benchmark.bin"
 
 It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Interton VC 4000 Benchmark.bin"` with python3 alone. The compiler and the assembler are our own. This gives exactly the file above.
+
+</details>
 
 ## License
 

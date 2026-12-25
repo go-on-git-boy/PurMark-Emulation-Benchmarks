@@ -1,5 +1,7 @@
 # Pocket PC Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download pocket-pc-benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/pocket-pc/pocket-pc-benchmark.bin)** (52 KB, for the pocket computer in Microsoft's emulator for Windows Mobile (Samsung S3C2410 with an ARM920T), in the emulator CERF)
 
 It runs in the emulator [CERF](https://github.com/gweslab/cerf), which is free for noncommercial use only. Put the file into a folder `devices/bench` beside the program and start:
@@ -51,9 +53,12 @@ We ran CERF on Linux with a small front of our own. **Its finished program for W
 
 It has not been run on a handheld or on a real Pocket PC. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/pocket-pc/build.sh pocket-pc-benchmark.bin` on Ubuntu 24.04 with gcc-arm-none-eabi, libnewlib-arm-none-eabi and python3. This gives exactly the file above.
+
+</details>
 
 ## License
 

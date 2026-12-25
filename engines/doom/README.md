@@ -1,5 +1,7 @@
 # Doom Engine Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Doom Engine Benchmark.wad](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/doom/Doom%20Engine%20Benchmark.wad)** (13.5 MB, for engines that play Doom)
 
 It is a complete game file (IWAD). **It needs no file of Doom, and nothing of Doom is in it.**
@@ -11,11 +13,14 @@ long a run really took. At full speed it is 45.3 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 Land and squares cut into much smaller pieces with their own height and light, longer road, more ships, trees and figures; the result page has new numbers.
+
+</details>
 
 ## The scenes
 
@@ -51,9 +56,12 @@ The numbers on the result page were right with the test build. FLIGHT is the hea
 
 Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Doom Engine Benchmark.wad"` on Ubuntu 24.04 with python3, numpy and zdbsp (1.19). This gives exactly the file above.
+
+</details>
 
 ## License
 

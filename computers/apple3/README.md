@@ -1,5 +1,7 @@
 # Apple III Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Apple III Benchmark.po](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/apple3/Apple%20III%20Benchmark.po)** (140 KB, a disk of 140 KB for an Apple III or III Plus with 128 KB or more)
 
 **MAME needs the system files of the computer and its drive (`apple3.rom` and `341-0028-a.rom`), which are copyrighted and not in this download.** We ran the game only with small start files of our own (`source/testrom/mkstart.py`), which read it from the disk. **It is untested with the real files.**
@@ -46,9 +48,12 @@ mame apple3 -flop1 "Apple III Benchmark.po"
 
 It has not been run in another emulator, or on a real computer. An Anbernic RG35XX SP has no emulator for this computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Apple III Benchmark.po"` on Ubuntu 24.04 with the packages cc65, python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

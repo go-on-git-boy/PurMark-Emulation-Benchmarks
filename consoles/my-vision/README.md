@@ -1,5 +1,7 @@
 # My Vision Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download My Vision Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/my-vision/My%20Vision%20Benchmark.bin)** (24 KB, a cartridge for the Nichibutsu My Vision)
 
 No BIOS is needed.
@@ -49,9 +51,12 @@ MAME is too heavy for most handhelds.
 
 It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh mv "My Vision Benchmark.bin"` on Ubuntu 24.04 with sdcc (4.2), python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

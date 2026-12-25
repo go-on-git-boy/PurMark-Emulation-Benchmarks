@@ -1,5 +1,7 @@
 # Quake Engine Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Quake Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/quake/Quake%20Engine%20Benchmark.zip)** (1.5 MB, for engines that play Quake)
 
 Unpack it and open `pak0.pak` in the emulator. **The file has to keep its name and stay in its folder `id1`.** The folder above can have any name.
@@ -49,10 +51,13 @@ On one handheld, an Anbernic RG35XX SP, it ran at about 98 % speed with our [fas
 
 Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `GMQCC=/path/to/gmqcc ERICW=/path/to/ericw-tools/bin bash source/build.sh OUT` on Ubuntu 24.04 with python3, numpy, gmqcc 0.3.6 and ericw-tools 0.18.1.
 It makes `OUT/id1/pak0.pak`. The level for "Restart" is a copy of the title level that we put into the finished file. We haven't built that file again from the start.
+
+</details>
 
 ## License
 

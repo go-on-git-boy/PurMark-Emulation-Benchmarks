@@ -1,5 +1,7 @@
 # Glulx Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download glulx-benchmark.gblorb](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/glulx/glulx-benchmark.gblorb)** (555 KB, for Glulx, the 32-bit successor of the Z-machine for text games with pictures and sound)
 
 Open it in a Glulx player that shows pictures, for example Gargoyle. The picture fits itself to the window. Without pictures or a timer the game only says so.
@@ -39,9 +41,12 @@ Full runs on two computers gave the right number and 30.0 pictures a second in G
 
 It has not been run on a handheld. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh glulx OUT.gblorb` on Ubuntu 24.04 with inform6-compiler, python3, Pillow, numpy and ffmpeg. This gives exactly the file above. Inform's library isn't used.
+
+</details>
 
 ## License
 

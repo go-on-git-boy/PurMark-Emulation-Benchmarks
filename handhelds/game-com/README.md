@@ -1,5 +1,7 @@
 # Game.com Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Game.com Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/game-com/Game.com%20Benchmark.zip)** (88 KB, for Tiger's Game.com)
 
 1. Unpack it and copy `Game.com Benchmark.tgc` to your Game.com games.
@@ -15,13 +17,16 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 - Trees, cars and saucers are seen twice as far away.
 - FLIGHT: 32 trees (before: 16), 8 saucers (4). RACE: 8 cars (4), 32 trees (16). CROWD: 32 figures (24), 36 were too many for 30 pictures a second. BATTLE: 4 robots (2), rays reach half as far again.
 - BATTLE makes 21 pictures a second, before 25.
+
+</details>
 
 ## The scenes
 
@@ -57,10 +62,13 @@ We estimate that it needs a little more than half of one processor core of an An
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Game.com Benchmark.tgc"` on Ubuntu 24.04 with python3, numpy and Pillow 13.0.0. This gives exactly the two files in the download. Another version of Pillow can
 draw the pictures a little differently.
+
+</details>
 
 ## License
 

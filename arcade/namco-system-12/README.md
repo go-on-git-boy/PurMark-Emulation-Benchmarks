@@ -1,5 +1,7 @@
 # Namco System 12 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Namco System 12 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/namco-system-12/Namco%20System%2012%20Benchmark.zip)** (351 KB, for the Namco System 12, an arcade board made of PlayStation parts)
 
 Unpack this zip, but not what is in it. **MAME:** put `tekken3.zip` into the rom folder, then `mame tekken3`. In RetroArch open `tekken3.zip`. It takes a MAME from 2016 or later.
@@ -42,9 +44,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 cores 
 
 It has not been run on a handheld or on a real board. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash ../namco-system-11/source/build.sh 12 OUTFOLDER` on Ubuntu 24.04 with gcc-mipsel-linux-gnu, gcc-h8300-hms, python3 and numpy. The source is in the folder of the [System 11 Benchmark](../namco-system-11/). Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

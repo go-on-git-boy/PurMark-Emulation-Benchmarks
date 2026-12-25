@@ -1,5 +1,7 @@
 # ST-V Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download ST-V Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/st-v/ST-V%20Benchmark.zip)** (186 KB, for the ST-V, an arcade board made of Saturn parts)
 
 Unpack this zip, but not the two zips in it.
@@ -45,9 +47,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 cores 
 
 It has not been run on a handheld or on a real board. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `SATURN=../../../consoles/saturn/source bash source/build.sh` on Ubuntu 24.04 with gcc-sh-elf, gcc-m68k-linux-gnu and python3-numpy. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

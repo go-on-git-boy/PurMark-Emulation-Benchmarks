@@ -1,5 +1,7 @@
 # V.Smile Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download V.Smile Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/v-smile/V.Smile%20Benchmark.zip)** (250 KB, a cartridge for the VTech V.Smile, with empty stand-ins for the console's own files)
 
 Unpack it. MAME wants the console's own start program, which is copyrighted and not in this download. It isn't needed: `vsmile.zip` takes its place and holds only empty files.
@@ -47,9 +49,12 @@ mame vsmile -cart "V.Smile Benchmark.bin"
 
 MAME counts the processor's time only roughly, so a real console may be slower. It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `BOOT=vsmile.zip bash source/build.sh vsm "V.Smile Benchmark.bin"` on Ubuntu 24.04 with gcc, python3, Pillow, numpy and pycparser. The translator for the console's processor is our own. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

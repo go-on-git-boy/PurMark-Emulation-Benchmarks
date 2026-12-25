@@ -1,5 +1,7 @@
 # Casio CFX-9850 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download cfx9850.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/casio-cfx9850/cfx9850.zip)** (38 KB, for the calculator Casio CFX-9850G of 1996, in MAME)
 
 **Don't unpack or rename the download.** Put it alone in a folder:
@@ -50,9 +52,12 @@ Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number, at fu
 
 It has not been run on a handheld or on a real calculator.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh cfx9850.zip` with python3. This gives exactly the file above. The assembler for the calculator's processor is our own.
+
+</details>
 
 ## License
 

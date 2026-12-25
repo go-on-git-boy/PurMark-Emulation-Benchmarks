@@ -1,5 +1,7 @@
 # Arcade Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Arcade Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/arcade/Arcade%20Benchmark.zip)** (1.1 MB, for the CPS-1 arcade board with a 12 MHz processor)
 
 Unpack it once. Inside is the game, `pnickj.zip`. **Keep that name and don't unpack that file.**
@@ -68,10 +70,13 @@ All these full runs were made on computers in RetroArch's official x86 cores, an
 - In FLIGHT, small jumps of colour show where parts of the land change their colours. That is a flaw of the game, not of the emulator.
 - On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.8 seconds from the first scene to the result page instead of 42, with at most 51 % of one processor core, in the core FBNeo. It has not been run on a real board.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh OUTDIR` on Ubuntu 24.04 with the packages `gcc-m68k-linux-gnu` (13), `sdcc` (4.2), `python3`, `python3-numpy` and `python3-pil`.
 This gives exactly the file `pnickj.zip` of the download. Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
+
+</details>
 
 ## License
 

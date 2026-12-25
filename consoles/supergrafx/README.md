@@ -1,5 +1,7 @@
 # SuperGrafx Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download SuperGrafx Benchmark.sgx](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/supergrafx/SuperGrafx%20Benchmark.sgx)** (256 KB, for the PC Engine SuperGrafx)
 
 **Some emulators need a setting for it, or the picture turns black after the title page.** See [Where it runs](#where-it-runs).
@@ -11,7 +13,8 @@ the real time, so the game can't know how long a run really took. At full speed 
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
 
@@ -21,6 +24,8 @@ The one run is about twice as heavy as in version 1, or as much as the console c
 - BATTLE: robots 18 (before: 14), sparks 25 (before: 20); robots are seen twice as far away.
 - To move all that the console needs more time: RACE 20 pictures a second (before: 30), CROWD 20 pictures a second (before: 30).
 - The pictures have more detail (land, road, plants, clouds, stones), as much as the console's picture memory holds.
+
+</details>
 
 ## The scenes
 
@@ -60,11 +65,14 @@ Full runs were made on computers in RetroArch's official x86 cores. Geargrafx an
 
 It has not been run on a handheld or on a real console yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `LLVM_MOS=/path/to/llvm-mos bash source/build.sh sgx "SuperGrafx Benchmark.sgx"` on Ubuntu 24.04 with `python3` and Pillow 13.0.0. `LLVM_MOS` has to be the folder of the
 llvm-mos compiler. With another version of the compiler the file can come out a little different.
 Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring. Another version of Pillow can draw the pictures a little differently.
+
+</details>
 
 ## License
 

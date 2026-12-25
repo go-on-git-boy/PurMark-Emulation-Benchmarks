@@ -1,5 +1,7 @@
 # GameKing Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download GameKing Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/gameking/GameKing%20Benchmark.zip)** (19 KB, for the TimeTop GameKing, with our own start file)
 
 Unpack it. The console starts through a file of its own, which is copyrighted and not in this download. In its place we made `gameking.zip`. It does nothing but start our game.
@@ -51,9 +53,12 @@ MAME is too heavy for most handhelds.
 
 It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `LLVM_MOS=/path/to/llvm-mos BOOT=gameking.zip bash source/build.sh gk "GameKing Benchmark.bin"` on Ubuntu 24.04 with llvm-mos (clang 24), python3 and python3-pil. Two builds on the computer where it was made gave the same file.
+
+</details>
 
 ## License
 

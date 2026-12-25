@@ -1,5 +1,7 @@
 # ClickStart Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download ClickStart Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/clickstart/ClickStart%20Benchmark.zip)** (163 KB, for the LeapFrog ClickStart, a cartridge and our own start file)
 
 Unpack the download, but not the zip in it. MAME wants a file with the console's own system program. In its place we made `clikstrt.zip`, which is empty: the console starts the cartridge itself.
@@ -47,9 +49,12 @@ mame clikstrt -cart "ClickStart Benchmark.bin"
 
 It has not been run on a handheld or on a real console, which may be slower: MAME counts the processor's time only roughly. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `BOOT=clikstrt.zip bash source/build.sh cs "ClickStart Benchmark.bin"` on Ubuntu 24.04 with gcc, python3, Pillow, numpy and pycparser. This gives exactly the two files in the download. The translator from C to the console's processor (`unspcc.py`) is our own.
+
+</details>
 
 ## License
 

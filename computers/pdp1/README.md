@@ -1,5 +1,7 @@
 # PDP-1 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download PDP-1 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pdp1/PDP-1%20Benchmark.zip)** (7 KB, for the DEC PDP-1, a computer of 1959, with its round screen and a reader for paper tape)
 
 Unpack the zip and start MAME 0.289 or newer in that folder:
@@ -50,9 +52,12 @@ Full runs in MAME 0.289 on two computers gave the right number. SIMH calculates 
 
 It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer. It has not been run on a real computer.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh pdp1-benchmark.rim` with gcc, python3 and pycparser from PyPI. This gives exactly the file in the download. The small compiler and the assembler in `source` are our own.
+
+</details>
 
 ## License
 

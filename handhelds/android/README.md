@@ -1,5 +1,7 @@
 # Android Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download android-benchmark.apk](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/android/android-benchmark.apk)** (173 KB, an app for Android phones, tablets, TV boxes and emulators, for 32 and 64 bit ARM and x86 processors)
 
 Install the file. Android asks whether you allow apps from outside its store. The app needs no permissions.
@@ -42,9 +44,12 @@ Six full runs on a computer gave the right number in [Android Translation Layer]
 
 **It has not been run on a phone, a handheld or in an Android emulator.** Only the part for 64 bit x86 has ever run. The parts for ARM and 32 bit x86 come from the same source, but were only built. The app asks for Android 2.2 or later, and nothing older than Android 6 has been tried. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `JDK8=FOLDER bash source/android/build.sh android-benchmark.apk` on Ubuntu 24.04 with clang, lld, a JDK 8, python3 and the packages libandroid-23-java, dalvik-exchange, aapt, apksigner and zipalign. Two builds on the computer where it was made had the same contents. Only the signature differs, because every build makes a new key. We haven't built it on a second one.
+
+</details>
 
 ## License
 

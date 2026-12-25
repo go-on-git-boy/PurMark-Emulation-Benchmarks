@@ -1,5 +1,7 @@
 # WASM-4 Engine Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download WASM-4 Engine Benchmark.wasm](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/wasm4/WASM-4%20Engine%20Benchmark.wasm)** (51 KB, a cartridge for WASM-4)
 
 No other file is needed.
@@ -11,11 +13,14 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 Land, road and halls worked out with more points and a longer view, clouds, two rows of hills, more ships, cars, trees, figures and robots.
+
+</details>
 
 ## The scenes
 
@@ -50,9 +55,12 @@ We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 60 %, RACE 78 
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh w4 "WASM-4 Engine Benchmark.wasm"` on Ubuntu 24.04 with clang and lld (18.1), python3 and numpy (2.5.3). This gives exactly the file above.
+
+</details>
 
 ## License
 

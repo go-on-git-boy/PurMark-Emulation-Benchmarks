@@ -1,5 +1,7 @@
 # 32X Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download 32X Benchmark.32x](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/32x/32X%20Benchmark.32x)** (4 MB, for the Sega 32X, the add-on for the Genesis / Mega Drive)
 
 It plays by itself, needs no button and no BIOS, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -45,10 +47,13 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 - Land and road jump a little where a surface passes the edge of the screen close to the eye, and the land in FLIGHT ends before the mountains.
   That is how the game is, not a fault of the emulator.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "32X Benchmark.32x"` on Ubuntu 24.04 with the packages `gcc-sh-elf`, `gcc-m68k-linux-gnu` (13), `sdcc` (4.2), `python3`, `python3-numpy`
 and `python3-pil`. This gives exactly the file above. Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # MZ-2000 and MZ-80B Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download MZ-2000 Benchmark.d88](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/mz2000/MZ-2000%20Benchmark.d88)** (341 KB, a disk for a Sharp MZ-2000, MZ-2200 or MZ-80B with picture memory)
 
 **The emulator needs the computer's own system file (mz20ipl.bin and others), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -55,9 +57,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "MZ-2000 Benchmark.d88"` on Ubuntu 24.04 with the packages sdcc 4.2.0 and python3. This gives exactly the file above. Another version of the tools can give a slightly different file.
+
+</details>
 
 ## License
 

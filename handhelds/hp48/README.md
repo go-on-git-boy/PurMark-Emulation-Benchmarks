@@ -1,5 +1,7 @@
 # HP 48 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download hp48gx.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/hp48/hp48gx.zip)** (23 KB, for the calculator HP 48GX of 1993, in MAME)
 
 **Don't unpack or rename the download.** Put it alone in a folder:
@@ -48,9 +50,12 @@ Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number, at fu
 
 It has not been run on a handheld or on a real calculator. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh hp48gx.zip` with python3. This gives exactly the file above. The assembler for the calculator's processor is our own.
+
+</details>
 
 ## License
 

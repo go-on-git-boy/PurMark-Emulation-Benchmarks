@@ -1,5 +1,7 @@
 # Amiga CD32 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Amiga CD32 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/amiga-cd32/Amiga%20CD32%20Benchmark.zip)** (2.1 MB, a disc with our own start file, for a Commodore Amiga CD32)
 
 Unpack it. In RetroArch with the core PUAE, use a system folder of its own and put `cd32/kick40060.CD32` into it. Set the core option for the model to CD32 and open the `.cue`.
@@ -46,9 +48,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with gcc-m68k-linux-gnu 13, genisoimage, python3, numpy and Pillow. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

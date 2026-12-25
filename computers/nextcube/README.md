@@ -1,5 +1,7 @@
 # NeXT Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download NeXT Benchmark.img](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/nextcube/NeXT%20Benchmark.img)** (1.5 MB, a hard disk image for a NeXT Computer, NeXTcube or NeXTstation with 8 MB or more)
 
 **An emulator needs the computer's own system file (in MAME `rev_2.5_v66.bin`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own (`source/testrom/mkstart.py`). **It is untested with the real file.**
@@ -47,9 +49,12 @@ Full runs in MAME 0.289 on a computer, in the way described above, gave the righ
 
 It has not been run in another emulator, such as Previous, or on a real computer. An Anbernic RG35XX SP has no emulator for this computer.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "NeXT Benchmark.img"` on Ubuntu 24.04 with gcc-m68k-linux-gnu, gcc, python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Quake II Engine Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Quake II Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/quake2/Quake%20II%20Engine%20Benchmark.zip)** (2.0 MB, for engines that play Quake II)
 
 Unpack it and open `pak0.pak` in the emulator. **The file has to keep its name and stay in its folder `baseq2`.** The folder above can have any name.
@@ -49,9 +51,12 @@ On one handheld, an Anbernic RG35XX SP, it ran at about 95 % speed at 320 x 240 
 
 Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `ERICW=/path/to/ericw-tools/bin bash source/build.sh OUT` on Ubuntu 24.04 with python3, numpy and ericw-tools 2.0.0-alpha9. It makes `OUT/baseq2/pak0.pak`.
+
+</details>
 
 ## License
 

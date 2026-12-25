@@ -1,5 +1,7 @@
 # Neo Geo CD Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Neo Geo CD Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/neo-geo-cd/Neo%20Geo%20CD%20Benchmark.zip)** (67 KB, for the Neo Geo CD)
 
 Unpack it, copy `Neo Geo CD Benchmark.cue` and `Neo Geo CD Benchmark.iso` to your Neo Geo CD games, and open the `.cue`. Don't rename them.
@@ -11,7 +13,8 @@ time, so it can't know how long a run really took. At full speed it takes 42.3 s
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
 
@@ -21,6 +24,8 @@ The one run is about twice as heavy as in version 1, or as much as the console c
 - BATTLE: robots 18 (before: 14), sparks 40 (before: 30); robots are seen twice as far away.
 - To move all that the console needs more time: FLIGHT 30 pictures a second (before: 60), RACE 30 pictures a second (before: 60), CROWD 30 pictures a second (before: 60).
 - The pictures have more detail (land, road, plants, clouds, stones), as much as the console's picture memory holds.
+
+</details>
 
 ## The scenes
 
@@ -59,10 +64,13 @@ On one handheld, an Anbernic RG35XX SP with our own system, that core ran it at 
 
 It has not been run on a real console yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh neocd "Neo Geo CD Benchmark.cue"` on Ubuntu 24.04 with `gcc-m68k-linux-gnu` (13.3), `sdcc` (4.2), `python3` and Pillow 13.0.0. This gives exactly the files in the download.
 Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring. Another version of Pillow can draw the pictures a little differently.
+
+</details>
 
 ## License
 

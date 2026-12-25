@@ -1,5 +1,7 @@
 # Meritum I Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Meritum I Benchmark.cmd](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/meritum/Meritum%20I%20Benchmark.cmd)** (18 KB, a program for a Mera-Elzab Meritum I, Model 2, with 48 KB)
 
 **The emulator needs the computer's own system file (01.ic7 to 07.ic13 and chargen.ic72), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -51,9 +53,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Meritum I Benchmark.cmd"` on Ubuntu 24.04 with the packages sdcc 4.2.0 and python3. This gives exactly the file above. Another version of the tools can give a slightly different file.
+
+</details>
 
 ## License
 

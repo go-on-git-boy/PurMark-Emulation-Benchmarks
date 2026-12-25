@@ -1,5 +1,7 @@
 # Midway Seattle Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Midway Seattle Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/midway-seattle/Midway%20Seattle%20Benchmark.zip)** (39 KB, for the Midway Seattle, an arcade board with a MIPS processor and 3dfx Voodoo Graphics chips)
 
 Unpack this zip, but not the zip in it. Put `blitz99.zip` and the folder `blitz99` side by side into MAME's rom folder, then `mame blitz99`. In RetroArch open `blitz99.zip`, with the folder `blitz99` beside it.
@@ -43,9 +45,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 cores 
 
 It has not been run on a handheld or on a real board. This board is very heavy to emulate, and we don't expect an Anbernic RG35XX SP to reach full speed. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh seattle OUTFOLDER` on Ubuntu 24.04 with gcc-mipsel-linux-gnu and python3. A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Mattel Aquarius Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Mattel Aquarius Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/aquarius/Mattel%20Aquarius%20Benchmark.bin)** (16 KB, a cartridge for a Mattel Aquarius with 32 KB more memory)
 
 **The emulator needs the computer's own system file (`aq_s2.u2` and `aq2.u5`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -53,9 +55,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Mattel Aquarius Benchmark.bin"` on Ubuntu 24.04 with the packages sdcc, gcc, python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

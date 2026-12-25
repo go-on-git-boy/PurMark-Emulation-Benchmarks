@@ -1,5 +1,7 @@
 # MSX turbo R Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download MSX turbo R Benchmark.rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/turbor/MSX%20turbo%20R%20Benchmark.rom)** (64 KB, for an MSX turbo R, a cartridge of 64 KB of the kind ASCII8)
 
 **The emulator needs the computer's own system files, which are copyrighted and not in this download.** We ran the game only with a small start file and a machine description of our own (`source/testrom/mkstart.py`), which do nothing but start the game. **It is untested with the real files.** On any other MSX it goes back to the system at once. For those there is the [MSX Benchmark](../msx/).
@@ -47,9 +49,12 @@ openmsx -machine own-turboR -carta "MSX turbo R Benchmark.rom" -romtype ASCII8
 
 It has not been run in another emulator, or on a real computer. An Anbernic RG35XX SP has no emulator for this computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "MSX turbo R Benchmark.rom"` on Ubuntu 24.04 with sdcc 4.2.0, python3 and Pillow. A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

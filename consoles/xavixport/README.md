@@ -1,5 +1,7 @@
 # XaviXPORT Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download xavtenni.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/xavixport/xavtenni.zip)** (214 KB, for a XaviXPORT, in MAME)
 
 **Don't unpack the download.** Put it into MAME's `roms` folder under its own name and start it with:
@@ -49,9 +51,12 @@ Full runs in MAME 0.264 on two computers gave the right number, and the same gam
 
 It has not been run in another emulator, on a handheld or on a real console. MAME marks this console as not working yet, and what it knows of the picture chip was found out by watching the maker's games. A real one may show something else. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `LLVM_MOS=FOLDER bash source/build.sh xavtenni.zip` with [llvm-mos](https://github.com/llvm-mos/llvm-mos) (commit `5421e27`), python3, Pillow and numpy. Two builds on the computer where it was made gave the same file. On a second computer, with the other compiler version `a40207a`, the program part came out different. That build showed the same check number and FPS in a full run.
+
+</details>
 
 ## License
 

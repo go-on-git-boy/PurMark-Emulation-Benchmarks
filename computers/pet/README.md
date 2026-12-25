@@ -1,5 +1,7 @@
 # PET Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Commodore PET Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pet/Commodore%20PET%20Benchmark.prg)** (21 KB, for a Commodore PET 8032 (80 letters a line, 32 KB))
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -12,12 +14,15 @@ own time, so it can't know how long a run really took. At full speed it is 42 se
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run draws about twice as much as in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 The load on the emulator stays about the same: the emulated processor was already busy all the time, so the new things are paid for with faster
 drawing.
+
+</details>
 
 ## The scenes
 
@@ -50,10 +55,13 @@ A full run in RetroArch's official x86 core on a computer gave the right CHECK: 
 
 On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.3 seconds from the first scene to the result page instead of 42, with at most 34 % of one processor core, in the core VICE xpet. The picture is wider than the screen there, so the letters lose some columns. It has not been run on a real computer. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Commodore PET Benchmark.prg"` on Ubuntu 24.04 with the packages cc65 2.19, python3, python3-pil 10.2.0. This gives exactly the file above. Another version of the tools can give a slightly different file.
 Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
+
+</details>
 
 ## License
 

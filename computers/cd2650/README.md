@@ -1,5 +1,7 @@
 # Signetics 2650 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Signetics 2650 Benchmark.pgm](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/cd2650/Signetics%202650%20Benchmark.pgm)** (24 KB, a program for the Central Data 2650, a computer around the processor Signetics 2650, with 32 KB)
 
 **The emulator needs the computer's own system file (cd2650.rom and char.rom), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -53,9 +55,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Signetics 2650 Benchmark.pgm"` on Ubuntu 24.04 with gcc, python3 and pycparser from PyPI. This gives exactly the file above. We found no free C compiler for this processor, so the small compiler and the assembler in `source` are our own.
+
+</details>
 
 ## License
 

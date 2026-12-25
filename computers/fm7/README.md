@@ -1,5 +1,7 @@
 # Fujitsu FM-7 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Fujitsu FM-7 Benchmark.d77](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/fm7/Fujitsu%20FM-7%20Benchmark.d77)** (341 KB, a disk for a Fujitsu FM-7 or NEW7)
 
 **The emulator needs the computer's own system file (`boot_dos_a.rom`, `subsys_c.rom` and `fbasic300.rom`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -54,9 +56,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Fujitsu FM-7 Benchmark.d77"` on Ubuntu 24.04 with gcc, python3, python3-pil, pycparser from pip and 6809tools (CMOC 0.1.67 and lwtools, https://github.com/8bitworkshop/6809tools, commit 1ff9f4c). This gives exactly the file above.
+
+</details>
 
 ## License
 

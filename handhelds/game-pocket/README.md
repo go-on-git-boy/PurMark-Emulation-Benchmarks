@@ -1,5 +1,7 @@
 # Game Pocket Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Game Pocket Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/game-pocket/Game%20Pocket%20Benchmark.zip)** (14 KB, a cartridge for the Epoch Game Pocket Computer (1984), with our own start file)
 
 Unpack it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `gamepock.zip`. Six bytes in it start our game and pass on the timer.
@@ -47,9 +49,12 @@ mame gamepock -cart "Game Pocket Benchmark.bin"
 
 It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `BOOT=gamepock.zip bash source/build.sh "Game Pocket Benchmark.bin"` with python3 alone. The translator for the console's processor (uPD78C06) is our own. A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

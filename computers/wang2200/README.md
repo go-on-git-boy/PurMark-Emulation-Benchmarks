@@ -1,5 +1,7 @@
 # Wang 2200 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Wang 2200 Benchmark.wvd](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/wang2200/Wang%202200%20Benchmark.wvd)** (320 KB, a disk for a Wang 2200MVP-C with 64 KB and a terminal 2236)
 
 It runs in the emulator [WangEmu](https://github.com/jtbattle/wangemu). No other file is needed: the disk takes the place of the maker's BASIC, and nothing of Wang's is on it.
@@ -51,9 +53,12 @@ Full runs in WangEmu on two computers gave the right number. We built it on Linu
 
 MAME has no Wang 2200, and an Anbernic RG35XX SP has no emulator for it. It has not been run on a real computer. **Nobody has heard its bell yet.**
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Wang 2200 Benchmark.wvd"` with python3. This gives exactly the file above. Our own small program in `source/tiny` turns the game into the processor's code.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Korean Phone Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Korean Phone Benchmark.jar](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/skvm/Korean%20Phone%20Benchmark.jar)** (27 KB, for SK Telecom's phones in Korea with the Java system SK-VM, and the emulator wie)
 
 **Don't unpack the download.** Open it in [wie](https://github.com/dlunch/wie) as it is.
@@ -43,9 +45,12 @@ Three full runs in wie (its development version of December 2026) on a computer 
 
 It has not been run on a handheld, on a real phone or in another emulator. **Nobody has heard its tunes yet.** The emulator took all four, but that computer had no device that plays them.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `JDK8=FOLDER bash source/skvm/build.sh "Korean Phone Benchmark.jar"` with a JDK 8, ProGuard and python3. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Switch Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Switch Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/switch/Switch%20Benchmark.zip)** (2.4 MB, for a Nintendo Switch)
 
 Unpack it and open the `.nro` in the emulator like a game. The emulators Ryubing and Eden started it without keys and without the console's system software. A real Switch would start it from the homebrew menu, untested.
@@ -42,9 +44,12 @@ A full run on a computer gave the right number in Ryubing 1.3.3. A test version 
 
 It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` with devkitPro (devkitA64 r29.2, libnx 4.12.0), or with Docker alone. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

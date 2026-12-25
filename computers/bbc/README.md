@@ -1,5 +1,7 @@
 # BBC Micro Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download BBC Micro Benchmark.ssd](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/bbc/BBC%20Micro%20Benchmark.ssd)** (a disc image of 200 KB)
 
 For a BBC Micro Model B with 32 KB and a disc drive. SHIFT + BREAK starts it. Most emulators do that by themselves, otherwise type
@@ -13,13 +15,16 @@ the real time, so the game can't know how long a run really took. At full speed 
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run draws about twice as much as in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 The load on the emulator stays about the same: the emulated processor was already busy all the time, so the new things are paid for with faster
 drawing and,
 where that wasn't enough, with fewer pictures a second.
+
+</details>
 
 ## The scenes
 
@@ -54,10 +59,13 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 - On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 100 % speed, with at most 56 % of one processor core, in a sped-up build of the emulator from our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack). It has not been run on a real BBC Micro.
 - It is made for the 6502 of the Model B at 2 MHz and a 50 Hz television. A second processor is not used.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with the packages `cc65` (2.19), `python3` and `python3-pil`. This gives exactly the file
 above. `bash source/build.sh test.ssd -DPART=2` repeats one scene (0 to 3) without an end, for measuring.
+
+</details>
 
 ## License
 

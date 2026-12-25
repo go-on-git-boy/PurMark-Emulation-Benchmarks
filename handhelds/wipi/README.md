@@ -1,5 +1,7 @@
 # WIPI Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download wipi-benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/wipi/wipi-benchmark.zip)** (31 KB, for LG Telecom's phones in Korea with the system WIPI, and the emulator wie)
 
 **Don't unpack the download.** Open the zip in [wie](https://github.com/dlunch/wie) as it is.
@@ -42,9 +44,12 @@ Three full runs in wie (its development version of December 2026) on a computer 
 
 It has not been run on a handheld, on a real phone or in another emulator. **Nobody has heard its tunes yet.** The emulator took all four and started and stopped them at the right times, but that computer had no device that plays them.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/wipi/build.sh wipi-benchmark.zip` on Ubuntu 24.04 with gcc-arm-none-eabi, libnewlib-arm-none-eabi and python3. This gives exactly the file above. No development kit of the phone's maker is needed, and nothing of one is in it.
+
+</details>
 
 ## License
 

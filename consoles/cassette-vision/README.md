@@ -1,5 +1,7 @@
 # Cassette Vision Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Cassette Vision Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/cassette-vision/Cassette%20Vision%20Benchmark.zip)** (6 KB, a cartridge for the Epoch Cassette Vision (1981))
 
 Open the .zip as it is. If your player can't do that, unpack it and open the `.bin777` file. No BIOS is needed. It holds the program (`.bin777`) and its pictures (`.ptn777`). If you unpack them, keep both in one folder with the same name.
@@ -47,9 +49,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It ran on one handheld, an Anbernic RG35XX SP with our own system, in our [faster core](https://github.com/go-on-git-boy/h700-core-pack): 42.5 seconds instead of 42.0, with at most 21 % of one processor core, and the right check number. It has not been run on a real Cassette Vision. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Cassette Vision Benchmark.bin777"` with python3. This gives exactly the two files in the download.
+
+</details>
 
 ## License
 

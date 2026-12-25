@@ -1,5 +1,7 @@
 # Konami Hornet Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Konami Hornet Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/konami-hornet/Konami%20Hornet%20Benchmark.zip)** (1.8 MB, for the Konami Hornet, an arcade board of 1997 with a PowerPC, a SHARC signal processor and a 3dfx Voodoo)
 
 Unpack this zip, but not the zip in it. Put `gradius4.zip` alone in a folder, then `mame gradius4 -rompath FOLDER`. In RetroArch open `gradius4.zip` with the current MAME core.
@@ -47,9 +49,12 @@ Full runs in MAME 0.289 on two computers gave the right number.
 
 It has not been run on a handheld or on a real board. MAME gives the 3D chip little time of its own, so a real board might not draw everything in time. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh OUTFOLDER` on Ubuntu 24.04 with gcc, g++-powerpc-linux-gnu, gcc-m68k-linux-gnu and python3. This gives exactly the `gradius4.zip` in the download. The program for the signal processor needs no compiler, only our own assembler `sasm.py`.
+
+</details>
 
 ## License
 

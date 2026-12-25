@@ -1,5 +1,7 @@
 # Odyssey 2 Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Odyssey 2 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/odyssey2/Odyssey%202%20Benchmark.bin)** (12 KB, for the Magnavox Odyssey 2 / Philips Videopac)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -12,7 +14,8 @@ time, so it can't know how long a run really took. At full speed it is 42 second
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is much heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
@@ -26,6 +29,8 @@ The number after "at" is how many new pictures the game makes a second.
 | BATTLE | 4 figures and 6 looks ahead at 20 | the same and up to 16 marks on the floor at 30 |
 
 Now every figure and every sign that the picture chip has is in use (4 + 12 + 16). BATTLE's looks ahead are marked in white.
+
+</details>
 
 ## The scenes
 
@@ -63,9 +68,12 @@ On one handheld, an Anbernic RG35XX SP with our own system, it ran at full speed
 
 It has not been run on a real console yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Odyssey 2 Benchmark.bin"` on Ubuntu 24.04 with python3 and Python's own library. This gives exactly the file above.
+
+</details>
 
 ## License
 

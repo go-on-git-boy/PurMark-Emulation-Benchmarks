@@ -1,5 +1,7 @@
 # Game Boy Color Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Game Boy Color Benchmark.gbc](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/gbc/Game%20Boy%20Color%20Benchmark.gbc)** (128 KB, only for the Game Boy Color)
 
 **It runs only in emulators that start without the console's own start program (boot ROM).** That program looks for the maker's logo in the
@@ -49,10 +51,13 @@ A build of Gambatte for arm64 gave the same number, also on a computer.
 
 On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.6 seconds from the first scene to the result page instead of 42.2, with at most 29 % of one processor core, in the core Gambatte. It has not been run on a real console.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Game Boy Color Benchmark.gbc"` on Ubuntu 24.04 with the packages `sdcc` (4.2), `python3` and `python3-pil`. This gives exactly
 the file above. Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring, or `-DTIME` to show how full the console was.
+
+</details>
 
 ## License
 

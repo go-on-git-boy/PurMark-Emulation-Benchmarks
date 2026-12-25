@@ -1,5 +1,7 @@
 # DS Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download DS Benchmark.nds](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/nds/DS%20Benchmark.nds)** (77 KB, for a Nintendo DS)
 
 No BIOS or firmware file is needed in melonDS DS, DeSmuME and NooDS. The older core called `melonds` stays white without such files, so use melonDS DS.
@@ -11,7 +13,8 @@ how long a run really took. At full speed it is 42.1 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is heavier than in version 1. **Results of version 1 can't be compared.**
 
@@ -21,6 +24,8 @@ The one run is heavier than in version 1. **Results of version 1 can't be compar
 - The console's second processor works too: it calculates 12 more voices of strings and plays them as a stream.
 
 By calculation this needs 14 to 59 % more of the processor than version 1, depending on the scene and the emulator.
+
+</details>
 
 ## The scenes
 
@@ -54,9 +59,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 It has not been run on a handheld or on a real DS. Nobody has listened to its sound yet, only its loudness was measured. The place for the maker's logo in the file is empty, so a real console's start program
 would refuse it. Flash cards usually don't look.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/nds/build.sh "DS Benchmark.nds"` on Ubuntu 24.04 with gcc-arm-none-eabi (13.2.1) and python3. This gives exactly the file above.
+
+</details>
 
 ## License
 

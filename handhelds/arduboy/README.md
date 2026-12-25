@@ -1,5 +1,7 @@
 # Arduboy Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Arduboy Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/arduboy/Arduboy%20Benchmark.zip)** (the game is 18.7 KB and fits the 28 KB that an Arduboy leaves for games)
 
 Unpack it and copy `Arduboy Benchmark.hex` to your Arduboy games. The text files are the licenses.
@@ -46,11 +48,14 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 - Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of the emulator, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack). The check number was right.
 - It has not been run on a real Arduboy yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with the packages `gcc-avr` (7.3.0), `binutils-avr` (2.26), `avr-libc` (2.0.0) and
 `python3`. This gives exactly the game in the download. `bash source/build.sh test.hex -DPART=2` repeats one scene (0 to 3)
 without an end, for measuring.
+
+</details>
 
 ## License
 

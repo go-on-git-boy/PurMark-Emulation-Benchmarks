@@ -1,5 +1,7 @@
 # ZX80 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download ZX80 Benchmark.o](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/zx80/ZX80%20Benchmark.o)** (15 KB, a program file for a Sinclair ZX80 with its own 4 KB system file and the 16 KB memory pack)
 
 **The emulator needs the computer's own system file (zx80.rom), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -55,9 +57,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "ZX80 Benchmark.o"` on Ubuntu 24.04 with the packages sdcc 4.2.0 and python3. This gives exactly the file above. Another version of the tools can give a slightly different file.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Amiga CDTV Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Amiga CDTV Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/amiga-cdtv/Amiga%20CDTV%20Benchmark.zip)** (22 KB, a disc with our own start file, for a Commodore CDTV)
 
 Unpack it. In RetroArch with the core PUAE, use a system folder of its own and put `cdtv/kick34005.A500` into it. Set the core option for the model to CDTV and open the `.cue`.
@@ -44,9 +46,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with gcc-m68k-linux-gnu 13, genisoimage and python3. It takes the program from the [Amiga Benchmark](../../computers/amiga/), whose source is there. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # MK14 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download MK14 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/mk14/MK14%20Benchmark.zip)** (5 KB, for the kit computer Science of Cambridge MK14 of 1978 with its picture card and 2 KB of memory, in MAME)
 
 Unpack the zip into an empty folder, but leave `mk14vdu.zip` inside it packed. Start MAME in that folder:
@@ -53,9 +55,12 @@ Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number.
 
 It has not been run on a handheld or on a real MK14.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh mk14-benchmark.bin` with python3. This gives exactly the program and the `mk14vdu.zip` in the download. The assembler and the control program are our own.
+
+</details>
 
 ## License
 

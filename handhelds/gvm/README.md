@@ -1,5 +1,7 @@
 # GVM Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download gvm-benchmark.sgs](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/gvm/gvm-benchmark.sgs)** (38 KB, for Korean phones of SK Telecom with the game system GVM, which came before GNEX, in the emulator wie)
 
 It runs in the emulator [wie](https://github.com/dlunch/wie):
@@ -50,9 +52,12 @@ Full runs in wie (development version of December 2026, built from its source on
 
 It has not been run on a handheld or on a real phone.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/gvm/build.sh gvm-benchmark.sgs` with python3. This gives exactly the file above. No tool of the makers was used: our own `sgs.py` translates the game into the commands of GVM.
+
+</details>
 
 ## License
 

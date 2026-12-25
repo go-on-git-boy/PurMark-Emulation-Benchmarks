@@ -1,5 +1,7 @@
 # TV Boy Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download tvboyn.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/tv-boy/tvboyn.zip)** (512 KB, for the TV Boy of NICS, a small Atari 2600 with built-in games, in MAME)
 
 Don't unpack it. It takes the place of the console's one chip, so it has to keep the name `tvboyn.zip`. **If you have a real `tvboyn.zip`, keep it, and don't put ours in its place.** Put ours into MAME's rom folder and start `mame tvboyn`. MAME warns about wrong check sums and starts it all the same. No other game is in the file.
@@ -43,9 +45,12 @@ A full run in MAME 0.289 (RetroArch's official x86 core) on a computer gave the 
 
 It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh tvboyn.zip` on Ubuntu 24.04 with cc65 and python3. This gives exactly the file above.
+
+</details>
 
 ## License
 

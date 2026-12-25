@@ -1,5 +1,7 @@
 # Apple II Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Apple II Benchmark.do](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/apple2/Apple%20II%20Benchmark.do)** (a disc image of 140 KB)
 
 For an Apple II Plus, //e or later with 48 KB and one disc drive. It starts by itself when the computer is switched on with the disc in drive 1.
@@ -12,13 +14,16 @@ can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run draws about twice as much as in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 The load on the emulator stays about the same: the emulated processor was already busy all the time, so the new things are paid for with faster
 drawing and,
 where that wasn't enough, with fewer pictures a second.
+
+</details>
 
 ## The scenes
 
@@ -58,10 +63,13 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 - Now and then the upper part of the screen still shows the previous picture for a moment. The game changes pictures without waiting for
   the screen, because the models have no common signal for that. It has no effect on the result.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with the packages `cc65` (2.19), `python3` and `python3-pil`. This gives exactly the file
 above. `bash source/build.sh test.do -DPART=2` repeats one scene (0 to 3) without an end, for measuring.
+
+</details>
 
 ## License
 

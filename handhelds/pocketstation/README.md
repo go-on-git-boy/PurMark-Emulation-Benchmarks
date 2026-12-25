@@ -1,5 +1,7 @@
 # PocketStation Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download PocketStation Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/pocketstation/PocketStation%20Benchmark.zip)** (13 KB, for the PocketStation, the PlayStation's memory card with a display)
 
 1. Unpack it and copy `PocketStation Benchmark.mcr` to your PocketStation games. It is a memory card with only this game on it.
@@ -15,13 +17,16 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 - All scenes make 32 pictures a second, before 16.
 - Trees, cars and saucers are seen twice as far away, in more sizes.
 - FLIGHT: 16 trees (before: 8), 4 saucers (2). RACE: 5 cars (2), 16 trees (8). CROWD: 10 figures (5). BATTLE: 4 robots (2), rays reach half as far again.
+
+</details>
 
 ## The scenes
 
@@ -52,9 +57,12 @@ console.
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "PocketStation Benchmark.mcr"` on Ubuntu 24.04 with python3 and gcc-arm-none-eabi (13.2). This gives exactly the two files in the download.
+
+</details>
 
 ## License
 

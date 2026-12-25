@@ -1,5 +1,7 @@
 # SNES Benchmark, version 3
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download SNES Benchmark.sfc](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/snes/SNES%20Benchmark.sfc)** (1 MB, for the Super Nintendo or Super Famicom)
 
 It is a cartridge with the **Super FX chip** (GSU-2, 64 KB of work RAM, no battery). An emulator without that chip can't run it.
@@ -11,7 +13,8 @@ console's time, not the real one. At full speed it is 42 to 47 seconds, and the 
 
 ![The title page, the four scenes and the result screen](pictures.png)
 
-## New in version 3
+<details>
+<summary><b>New in version 3</b></summary>
 
 The Super FX chip still stood idle for part of the time in version 2. Now that time is filled. **Results of versions 1 and 2 can't be compared.**
 
@@ -21,6 +24,8 @@ The Super FX chip still stood idle for part of the time in version 2. Now that t
 - CROWD: 12 figures with a hat or stars on top instead of 8.
 - The result screen shows how long the run takes at full speed, because that depends on the emulator now.
 - Repaired: version 2 mixed up the pictures of cars and trees when the console was late.
+
+</details>
 
 ## The scenes
 
@@ -59,11 +64,14 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 - It is made for consoles with 60 pictures a second. One with 50 would take about 50 seconds from the first scene to the results.
 - Where many sprites meet on one line, the console itself leaves some of them out (32 sprites or 34 tiles on a line).
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `LLVM_MOS=/path/to/llvm-mos bash source/build.sh "SNES Benchmark.sfc"` on Ubuntu 24.04 with the packages `python3` and `python3-pil`.
 The new file is put into the folder `source`. `LLVM_MOS` has to be the folder of the llvm-mos compiler, from a release of the llvm-mos SDK (used: clang 24.0.0git, commit 5421e27).
 This gives exactly the file above. With another version of the compiler it comes out a little different. Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Super Vision 8000 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Super Vision 8000 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/super-vision-8000/Super%20Vision%208000%20Benchmark.bin)** (4 KB, a cartridge for the Bandai Super Vision 8000 (1979))
 
 The console has no program of its own, so no other file is needed.
@@ -45,9 +47,12 @@ mame sv8000 -cart "Super Vision 8000 Benchmark.bin"
 
 The colours of this console are partly guesses in MAME, so a real one may look different. It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` with python3 and the assembler of sdcc 4.2.0 (Ubuntu 24.04: package sdcc). This gives exactly the file above.
+
+</details>
 
 ## License
 

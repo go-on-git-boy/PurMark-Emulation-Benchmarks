@@ -1,5 +1,7 @@
 # PlayStation 3 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download PS3 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/ps3/PS3%20Benchmark.zip)** (70 KB, for a PlayStation 3)
 
 Unpack it.
@@ -45,9 +47,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It has not been run on a real console, in RPCS3 as a program of its own, or with Vulkan. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` with gcc-powerpc64-linux-gnu 13.3 (Ubuntu 24.04), python3, and a compiler for the small processors that `source/spu-compiler.sh` makes. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

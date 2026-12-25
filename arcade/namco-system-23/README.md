@@ -1,5 +1,7 @@
 # Namco System 23 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Namco System 23 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/namco-system-23/Namco%20System%2023%20Benchmark.zip)** (804 KB, for the Namco System 23, an arcade board of 1997 with a MIPS processor and Namco's own 3D chips)
 
 Unpack this zip, but not the zip in it. Put `timecrs2.zip` into MAME's rom folder, then `mame timecrs2`. In RetroArch open `timecrs2.zip`.
@@ -45,9 +47,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It has not been run on a handheld or on a real board. This board is very heavy to emulate, and we don't expect an Anbernic RG35XX SP to reach full speed. A real board would not start it, because our program doesn't set up its memory chips. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh OUTFOLDER` on Ubuntu 24.04 with gcc, gcc-mipsel-linux-gnu, gcc-h8300-hms and python3. This gives exactly the `timecrs2.zip` in the download.
+
+</details>
 
 ## License
 

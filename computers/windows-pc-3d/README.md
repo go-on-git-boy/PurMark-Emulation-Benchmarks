@@ -1,5 +1,7 @@
 # PC 3D Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download PC3D.EXE](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/windows-pc-3d/PC3D.EXE)** (100 KB, for a PC with a 3D card, in Windows or DOS)
 
 No other file is needed, and nothing is installed. The one file works in two ways, with the same game inside:
@@ -47,9 +49,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 It has not been run in a real Windows, on a real PC or on a real Voodoo card. It has not been run on a handheld, and we expect it to be too heavy for an Anbernic RG35XX SP. Nobody has listened to its
 sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with gcc 13, nasm, python3 and gcc-mingw-w64-i686. The result is `source/o/PC3D.EXE`, exactly the file above.
+
+</details>
 
 ## License
 

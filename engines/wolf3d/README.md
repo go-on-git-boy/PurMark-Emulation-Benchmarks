@@ -1,5 +1,7 @@
 # Wolf Engine Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Wolf Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/wolf3d/Wolf%20Engine%20Benchmark.zip)** (514 KB, for the engine ECWolf)
 
 1. Unpack it into a folder of its own. `Wolf Engine Benchmark.pk3` and `wolf3d.bin` have to lie side by side.
@@ -16,11 +18,14 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 Twice as many trees and things, cars, ships, figures and robots.
+
+</details>
 
 ## The scenes
 
@@ -54,9 +59,12 @@ We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 39 %, RACE 37 
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh OUT` on Ubuntu 24.04 with python3 and numpy (2.5.3). This gives exactly the two files in the download.
+
+</details>
 
 ## License
 

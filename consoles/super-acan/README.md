@@ -1,5 +1,7 @@
 # Super A'can Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Super Acan Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/super-acan/Super%20Acan%20Benchmark.zip)** (33 KB, for the Funtech Super A'can, with our own start file)
 
 Unpack it. The console starts through a small file of its own, which is copyrighted and not in this download. In its place we made `supracan.zip`: 58 bytes that do nothing but start the cartridge. **Put it into MAME's rom folder only if you have
@@ -48,9 +50,12 @@ MAME calls its own Super A'can unfinished, and little is known for certain about
 
 It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh acan "Super Acan Benchmark.bin"` on Ubuntu 24.04 with gcc-m68k-linux-gnu (13), python3 and python3-pil. This gives exactly the file in the download.
+
+</details>
 
 ## License
 

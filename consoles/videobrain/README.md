@@ -1,5 +1,7 @@
 # VideoBrain Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download VideoBrain Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/videobrain/VideoBrain%20Benchmark.zip)** (6 KB, a cartridge for the VideoBrain Family Computer (1977), with our own start file)
 
 Unpack it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `vidbrain.zip`. Three bytes in it start our game.
@@ -47,9 +49,12 @@ mame vidbrain -cart "VideoBrain Benchmark.bin"
 
 It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `BOOT=vidbrain.zip bash source/build.sh "VideoBrain Benchmark.bin"` with python3 alone. The translator for the console's processor (F8) is our own. A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

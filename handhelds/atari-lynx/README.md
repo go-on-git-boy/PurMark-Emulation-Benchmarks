@@ -1,5 +1,7 @@
 # Atari Lynx Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Atari Lynx Benchmark.lnx](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/atari-lynx/Atari%20Lynx%20Benchmark.lnx)** (256 KB, for the Atari Lynx)
 
 It plays by itself, needs no button and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -9,7 +11,8 @@ the real time, so the game can't know how long a run really took. At full speed 
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
 
@@ -18,6 +21,8 @@ The one run is about twice as heavy as in version 1, or as much as the console c
 - CROWD: figures 48 (before: 24), crystals 12 (before: 6).
 - BATTLE: robots 31 (before: 14), sparks 22 (before: 10); robots are seen twice as far away.
 - The pictures have more detail (land, road, plants, clouds, stones), as much as the console's picture memory holds.
+
+</details>
 
 ## The scenes
 
@@ -53,11 +58,14 @@ Full runs were made on computers in RetroArch's official x86 cores, and gave the
 
 On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.4 seconds from the first scene to the result page instead of 42.2, with at most 26 % of one processor core, in the core Handy. It has not been run on a real console.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `LLVM_MOS=/path/to/llvm-mos bash source/build.sh lynx "Atari Lynx Benchmark.lnx"` on Ubuntu 24.04 with the packages `cc65` (2.19) and `python3`, and Pillow 13.0.0. `LLVM_MOS` has to be
 the folder of the llvm-mos compiler. With another version of it the file can come out a little different.
 Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring. Another version of Pillow can draw the pictures a little differently.
+
+</details>
 
 ## License
 

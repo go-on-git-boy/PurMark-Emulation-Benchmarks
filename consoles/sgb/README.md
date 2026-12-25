@@ -1,5 +1,7 @@
 # Super Game Boy Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Super Game Boy Benchmark.gb](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/sgb/Super%20Game%20Boy%20Benchmark.gb)** (128 KB, for the Super Game Boy)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -46,9 +48,12 @@ Full runs in RetroArch's official x86 cores on a computer gave the right check n
 
 On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 44.0 seconds from the first scene to the result page instead of 42.8, with at most 30 % of one processor core, in the core mGBA. It has not been run on a real console. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Super Game Boy Benchmark.gb"` on Ubuntu 24.04 with sdcc (4.2), python3 and Pillow. This gives exactly the file above.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # FM Towns Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download FM Towns Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/fm-towns/FM%20Towns%20Benchmark.zip)** (2.1 MB, a disc with our own start files, for an FM Towns with 2 MB)
 
 Unpack it. It starts by itself.
@@ -48,9 +50,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It has not been run on a handheld or on a real FM Towns. An Anbernic RG35XX SP has no emulator for it so far. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh OUTFOLDER` on Ubuntu 24.04 with gcc 13, nasm, python3, numpy and Pillow. This gives exactly the files in the download.
+
+</details>
 
 ## License
 

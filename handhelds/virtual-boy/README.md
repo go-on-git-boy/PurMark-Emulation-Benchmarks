@@ -1,5 +1,7 @@
 # Virtual Boy Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Virtual Boy Benchmark.vb](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/virtual-boy/Virtual%20Boy%20Benchmark.vb)** (256 KB, for the Nintendo Virtual Boy)
 
 It plays by itself, needs no button and no BIOS, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -9,7 +11,8 @@ the real time, so the game can't know how long a run really took. At full speed 
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
 
@@ -19,6 +22,8 @@ The one run is about twice as heavy as in version 1, or as much as the console c
 - BATTLE: robots 35 (before: 14), sparks 75 (before: 30); robots are seen twice as far away.
 - The pictures have more detail (land, road, plants, clouds, stones), as much as the console's picture memory holds.
 - BATTLE no longer shows parts of the picture before in the upper rows.
+
+</details>
 
 ## The scenes
 
@@ -51,11 +56,14 @@ Full runs were made on computers in RetroArch's official x86 core Beetle VB, and
 
 On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 41.8 seconds from the first scene to the result page, exactly as planned, with at most 49 % of one processor core, in the core Beetle VB. It has not been run on a real console.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `V810=/path/to/v810- bash source/build.sh vb "Virtual Boy Benchmark.vb"` on Ubuntu 24.04 with `python3` and Pillow 13.0.0. `V810` has to be the path of
 [v810-gcc](https://github.com/jbrandwood/v810-gcc) 4.9.4 up to `v810-`.
 Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring. Another version of Pillow can draw the pictures a little differently.
+
+</details>
 
 ## License
 

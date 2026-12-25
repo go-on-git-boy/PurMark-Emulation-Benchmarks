@@ -1,5 +1,7 @@
 # TurboGrafx-16 Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download TurboGrafx-16 Benchmark.pce](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/turbografx-16/TurboGrafx-16%20Benchmark.pce)** (256 KB, for the TurboGrafx-16 / PC Engine)
 
 It plays by itself, needs no button and no BIOS, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -9,7 +11,8 @@ the real time, so the game can't know how long a run really took. At full speed 
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
 
@@ -19,6 +22,8 @@ The one run is about twice as heavy as in version 1, or as much as the console c
 - BATTLE: robots 19 (before: 14), sparks 24 (before: 20); robots are seen twice as far away.
 - To move all that the console needs more time: CROWD 30 pictures a second (before: 60).
 - The pictures have more detail (land, road, plants, clouds, stones), as much as the console's picture memory holds.
+
+</details>
 
 ## The scenes
 
@@ -51,11 +56,14 @@ Full runs were made on computers in RetroArch's official x86 cores, and gave the
 
 On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.2 seconds from the first scene to the result page, exactly as planned, with at most 26 % of one processor core, in the core Beetle PCE Fast. It has not been run on a real console.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `LLVM_MOS=/path/to/llvm-mos bash source/build.sh pce "TurboGrafx-16 Benchmark.pce"` on Ubuntu 24.04 with `python3` and Pillow 13.0.0. `LLVM_MOS` has to be the folder of the
 llvm-mos compiler. With another version of the compiler the file can come out a little different.
 Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring. Another version of Pillow can draw the pictures a little differently.
+
+</details>
 
 ## License
 

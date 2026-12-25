@@ -1,5 +1,7 @@
 # Heathkit H89 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Heathkit H89 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/h89/Heathkit%20H89%20Benchmark.bin)** (9 KB, a program for a Heathkit H89 or Zenith Z-89 with 16 KB)
 
 **The emulator needs the computer's own system file (2732_444-142_mtr90.u518, 2716_444-19_h17.u520, and four files of the terminal in it), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -54,9 +56,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `Z88DK=FOLDER bash source/build.sh "Heathkit H89 Benchmark.bin"` with python3 and z88dk 2.4. This gives exactly the file above.
+
+</details>
 
 ## License
 

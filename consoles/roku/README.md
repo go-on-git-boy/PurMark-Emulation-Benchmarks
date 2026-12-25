@@ -1,5 +1,7 @@
 # Roku Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Roku Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/roku/Roku%20Benchmark.zip)** (798 KB, for Roku's players and TV sets, and the emulator brs-engine)
 
 **Don't unpack the download.** The zip is the whole app, and the emulator takes it as it is.
@@ -43,9 +45,12 @@ Full runs in brs-engine 2.7.3 in Chromium gave the right number, at 17 to 51 pic
 
 It has not been run on a real Roku. An Anbernic RG35XX SP has no emulator for it. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` with python3 and Pillow 13.0. This gives exactly the file above. Another version of Pillow can draw the edges a little differently.
+
+</details>
 
 ## License
 

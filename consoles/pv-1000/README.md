@@ -1,5 +1,7 @@
 # Casio PV-1000 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Casio PV-1000 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/pv-1000/Casio%20PV-1000%20Benchmark.bin)** (32 KB, a cartridge for the Casio PV-1000)
 
 No BIOS is needed. **It needs a new MAME:** 0.289 works, and 0.264 crashes with every cartridge of this size.
@@ -49,9 +51,12 @@ MAME is too heavy for most handhelds.
 
 It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh pv "Casio PV-1000 Benchmark.bin"` on Ubuntu 24.04 with sdcc 4.2, python3 and python3-pil. A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

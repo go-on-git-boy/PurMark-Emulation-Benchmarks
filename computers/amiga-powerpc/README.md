@@ -1,5 +1,7 @@
 # Amiga PowerPC Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Amiga PowerPC Benchmark.elf](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/amiga-powerpc/Amiga%20PowerPC%20Benchmark.elf)** (1.9 MB, a program for the AmigaOne with a PowerPC G4, only in the emulator QEMU)
 
 **It works only in QEMU (version 10 or later). A real AmigaOne would show no picture,** because the game drives only the graphics card that QEMU has. No AmigaOS and no other file is needed:
@@ -46,9 +48,12 @@ Full runs in QEMU 11.1.2 on a computer gave the right number at full speed.
 
 It has not been run in another emulator. An Anbernic RG35XX SP has no emulator for this computer.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with gcc-powerpc-linux-gnu 13, python3, numpy and Pillow. Builds on two computers gave the same file.
+
+</details>
 
 ## License
 

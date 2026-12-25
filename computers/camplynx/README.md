@@ -1,5 +1,7 @@
 # Camputers Lynx Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Camputers Lynx 96K Benchmark.tap](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/camplynx/Camputers%20Lynx%2096K%20Benchmark.tap)** (22 KB, a tape file for a Camputers Lynx 96K, the British computer of 1983, not the Atari Lynx)
 
 **The emulator needs the computer's own system file (`lynx9646.ic46`, `lynx9645.ic45` and `lynx9644.ic44`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -49,9 +51,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Camputers Lynx 96K Benchmark.tap"` on Ubuntu 24.04 with the packages sdcc, python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

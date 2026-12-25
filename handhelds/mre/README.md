@@ -1,5 +1,7 @@
 # MRE Phone Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download mre-phone-benchmark.vxp](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/mre/mre-phone-benchmark.vxp)** (89 KB, for simple phones with MediaTek's system MRE, such as Nokia's Series 30+, in the emulator VxpEmu)
 
 **For emulators only.** The program has no signature, and most phones want one.
@@ -44,9 +46,12 @@ Full runs on two computers gave the right number in the RetroArch core of VxpEmu
 
 It has not been run on a handheld or on a real phone.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/mre/build.sh mre-phone-benchmark.vxp` on Ubuntu 24.04 with gcc-arm-none-eabi and python3. This gives exactly the file above. Nothing of MediaTek's kit is used.
+
+</details>
 
 ## License
 

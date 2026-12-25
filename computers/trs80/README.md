@@ -1,5 +1,7 @@
 # TRS-80 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download TRS-80 Benchmark.cmd](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/trs80/TRS-80%20Benchmark.cmd)** (18 KB, a program for a TRS-80 Model I or III with 48 KB)
 
 **The emulator needs the computer's own system file (`rom-a.z1` and others for the Model I, `8041364.u104` and others for the Model III), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -54,9 +56,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "TRS-80 Benchmark.cmd"` on Ubuntu 24.04 with the packages sdcc 4.2.0 and python3. This gives exactly the file above.
+
+</details>
 
 ## License
 

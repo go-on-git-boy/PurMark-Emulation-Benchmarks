@@ -1,5 +1,7 @@
 # TurboGrafx-CD Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download TurboGrafx-CD Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/turbografx-cd/TurboGrafx-CD%20Benchmark.zip)** (8.5 MB, a disc for the TurboGrafx-CD / PC Engine CD (Super CD-ROM²), with our own start file)
 
 Unpack it. Emulators want a "system card" for discs. That is a program by the maker and isn't in this download. Our own small `gexpress.pce` is enough for this game.
@@ -48,9 +50,12 @@ Full runs on a computer gave the right number in the cores Beetle PCE Fast, Beet
 
 On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.7 seconds from the first scene to the result page instead of 42.2, with at most 41 % of one processor core, in the core Beetle PCE Fast. It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `LLVM_MOS=FOLDER bash source/build.sh OUTFOLDER` on Ubuntu 24.04 with llvm-mos (commit 5421e272), gcc, python3, numpy and Pillow. With another version of llvm-mos the program on the disc came out slightly different, and gave the same number. `film.bin` comes with the source, because making it needs our PlayStation 4 Benchmark's program and OpenGL.
+
+</details>
 
 ## License
 

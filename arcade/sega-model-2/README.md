@@ -1,5 +1,7 @@
 # Sega Model 2 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Sega Model 2 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/sega-model-2/Sega%20Model%202%20Benchmark.zip)** (1.3 MB, for the Sega Model 2A, an arcade board of 1994 with an Intel i960 processor and Sega's own 3D chips)
 
 Unpack this zip, but not the zip in it. Put `vf2.zip` into MAME's rom folder, then `mame vf2`. In RetroArch open `vf2.zip`.
@@ -45,9 +47,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It has not been run on a handheld or on a real board. This board is very heavy to emulate, and we don't expect an Anbernic RG35XX SP to reach full speed. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `I960=FOLDER bash source/build.sh OUTFOLDER` on Ubuntu 24.04 with gcc, gcc-m68k-linux-gnu and python3. `bash source/compiler.sh FOLDER` makes the compiler for the board's processor first, from GCC 3.4.6 and binutils 2.25 (also needs bison, flex and texinfo). This gives exactly the `vf2.zip` in the download.
+
+</details>
 
 ## License
 

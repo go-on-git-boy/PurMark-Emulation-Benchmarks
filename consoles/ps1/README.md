@@ -1,5 +1,7 @@
 # PlayStation Benchmark, version 4
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download PlayStation Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/ps1/PlayStation%20Benchmark.zip)** (unpacked 1.3 MB, NTSC, 640x240)
 
 For the first PlayStation. Unpack it, copy the folder `PlayStation Benchmark` to your PlayStation games and open `PlayStation Benchmark.cue`.
@@ -14,7 +16,8 @@ the real time, so the game can't know how long a run really took. At full speed,
 
 ![The four scenes and the result page](pictures.png)
 
-## New in version 4
+<details>
+<summary><b>New in version 4</b></summary>
 
 **Results of the versions before can't be compared with these.**
 
@@ -29,6 +32,8 @@ the real time, so the game can't know how long a run really took. At full speed,
 **In PCSX-ReARMed only BATTLE gets clearly heavier.** By our estimate for an Anbernic RG35XX SP it needs 33 % of a processor core instead of 26 %. The other
 scenes stay about the same (FLIGHT 25 %, RACE 36 %, CROWD 21 %), because the emulated console was nearly full before. With even more in the picture it
 only shows fewer pictures a second, and the emulator has no more to do. That is a calculation, not a measurement.
+
+</details>
 
 ## The scenes
 
@@ -82,11 +87,14 @@ All these full runs were made on computers and gave the right SAME RUN CHECK:
   such a disc, and so may emulators that use an original BIOS. Beetle PSX with OpenBIOS didn't start the disc, but it ran the `.exe`.
 - OpenBIOS is the free BIOS of the PCSX-Redux project. It was used only for these tests and isn't part of the game.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with the packages `gcc-mipsel-linux-gnu` (12), `python3` and `python3-numpy`. This gives exactly
 the three files in the zip. `bash source/build.sh OUTDIR -DPART=2` repeats one scene (0 to 3) without an end, for measuring, and
 `-DHEAVY=0` makes it as heavy as version 1.
+
+</details>
 
 ## License
 

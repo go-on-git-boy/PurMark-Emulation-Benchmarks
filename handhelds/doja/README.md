@@ -1,5 +1,7 @@
 # DoJa Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download DoJa Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/doja/DoJa%20Benchmark.zip)** (28 KB, for Japanese i-mode phones with DoJa 4.0 or later, and their emulators)
 
 Unpack it. It holds the game (`.jar`) and its small description (`.jam`). Keep both in one folder. In the emulator openDoJa open the `.jam` file, or:
@@ -43,9 +45,12 @@ Full runs on a computer gave the right number in openDoJa 0.2.6 with Java 25: 59
 
 It has not been run on a real phone, where most would be far too slow for it. An Anbernic RG35XX SP has no emulator for these phones. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `JDK8=/path/to/jdk8 bash source/build.sh "DoJa Benchmark.jar"` with a JDK 8, ProGuard and python3. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

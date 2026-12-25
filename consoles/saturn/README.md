@@ -1,5 +1,7 @@
 # Saturn Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Saturn Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/saturn/Saturn%20Benchmark.zip)** (285 KB, a disc with our own start file, for a Sega Saturn)
 
 Unpack it and open the `.cue`.
@@ -48,9 +50,12 @@ Full runs on a computer gave the right number in the x86 cores of Beetle Saturn,
 
 It has not been run on a handheld or on a real console. We estimate that Beetle Saturn needs about twice what one processor core of an Anbernic RG35XX SP can do. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with gcc-sh-elf, gcc-m68k-linux-gnu and python3-numpy. `source/start-file/build.sh` makes the start file. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # PICO-8 Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download PICO-8 Benchmark.p8](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/pico8/PICO-8%20Benchmark.p8)** (41 KB, a cartridge for PICO-8, as text)
 
 No other file is needed.
@@ -11,10 +13,13 @@ how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is much heavier, and there are no levels to choose: twice the view distance in FLIGHT and RACE, land and walls drawn for every point instead of every
 second one, a floor and a ceiling of tiles in BATTLE, twice as many ships, cars and robots, and four times as many figures. **Results of version 1 can't be compared.**
+
+</details>
 
 ## The scenes
 
@@ -49,9 +54,12 @@ It has not been run in the real PICO-8, for which we have no license. That one l
 
 Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "PICO-8 Benchmark.p8"` on Ubuntu 24.04 with python3 and numpy (2.5.3). This gives exactly the file above.
+
+</details>
 
 ## License
 

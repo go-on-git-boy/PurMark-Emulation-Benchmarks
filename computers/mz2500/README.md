@@ -1,5 +1,7 @@
 # Sharp MZ-2500 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download MZ-2500 Benchmark.d88](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/mz2500/MZ-2500%20Benchmark.d88)** (681 KB, a disk for a Sharp MZ-2500 (SuperMZ))
 
 **MAME needs the computer's own system files (`ipl.rom` and others), which are copyrighted and not in this download.** We ran the game only with small start files of our own (`source/testrom/mkstart.py`), which read it from the disk. **It is untested with the real files.**
@@ -46,9 +48,12 @@ mame mz2500 -flop1 "MZ-2500 Benchmark.d88"
 
 It has not been run in another emulator, or on a real computer. An Anbernic RG35XX SP has no emulator for this computer. MAME shows 60 pictures a second. A monitor for 400 lines has about 55, and then each scene takes a little longer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "MZ-2500 Benchmark.d88"` on Ubuntu 24.04 with the packages sdcc 4.2.0 and python3. This gives exactly the file above.
+
+</details>
 
 ## License
 

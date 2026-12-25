@@ -1,5 +1,7 @@
 # Playdate Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download playdate-benchmark.pdx.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/playdate/playdate-benchmark.pdx.zip)** (28 KB, for the Playdate, in the emulator Cranked)
 
 Open the zip in [Cranked](https://github.com/TheLogicMaster/Cranked) or its RetroArch core as it is. **Don't unpack it.** No system file is needed.
@@ -46,9 +48,12 @@ Three full runs on a computer gave the right number in the RetroArch core of Cra
 
 It has not been run on a handheld.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/playdate/build.sh playdate-benchmark.pdx.zip` on Ubuntu 24.04 with gcc-arm-none-eabi, libnewlib-arm-none-eabi and python3. This gives exactly the file above. The maker's development kit isn't needed, and nothing of it is in here.
+
+</details>
 
 ## License
 

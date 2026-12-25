@@ -1,5 +1,7 @@
 # Acorn Atom Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Acorn Atom Benchmark.atm](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/atom/Acorn%20Atom%20Benchmark.atm)** (22 KB, a program for an Acorn Atom with 40 KB and the timer chip 6522)
 
 **The emulator needs the computer's own system file (`abasic.ic20`, `afloat.ic21` and `dosrom.u15`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -53,9 +55,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Acorn Atom Benchmark.atm"` on Ubuntu 24.04 with the packages cc65, python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

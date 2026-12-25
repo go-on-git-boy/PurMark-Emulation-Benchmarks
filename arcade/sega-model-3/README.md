@@ -1,5 +1,7 @@
 # Sega Model 3 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Sega Model 3 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/sega-model-3/Sega%20Model%203%20Benchmark.zip)** (61 KB, for the Sega Model 3, an arcade board with a PowerPC processor and two Real3D chips)
 
 Unpack this zip, but not the zip in it. In that folder start Supermodel:
@@ -51,9 +53,12 @@ With `-legacy3d` all models of one kind have the same colour, and a scene's name
 
 It has not been run on a real board, and wouldn't start there: the start program sets up only what the emulator asks for. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh OUTFOLDER` on Ubuntu 24.04 with gcc-powerpc-linux-gnu, gcc-m68k-linux-gnu and python3. A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

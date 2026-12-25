@@ -1,5 +1,7 @@
 # Apple I Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Apple I Benchmark.snp](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/apple1/Apple%20I%20Benchmark.snp)** (9 KB, a snapshot for emulators of an Apple I with 16 KB or more)
 
 **The emulator needs the computer's own system file (apple-a1.a1, apple-a2.a2 and s2513.d2), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -56,9 +58,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Apple I Benchmark.snp"` on Ubuntu 24.04 with the packages cc65, python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

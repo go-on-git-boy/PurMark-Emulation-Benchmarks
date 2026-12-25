@@ -1,5 +1,7 @@
 # LaserActive Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download LaserActive Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/laseractive/LaserActive%20Benchmark.zip)** (9.1 MB, for the Pioneer LaserActive (1993) with the NEC pack: a LaserDisc of our own and our own start file)
 
 **It is for emulators only and can't run on a real LaserActive.** The console always starts with the program of its NEC pack. Our game takes the place of that program, and the disc plays behind it.
@@ -42,9 +44,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 **It will be too slow on an Anbernic RG35XX SP.** By calculation it needs about 220 % of one processor core in FLIGHT and RACE. It has not been run there. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `BOOT=pac-n10.bin LLVM_MOS=FOLDER bash source/build.sh "LaserActive Benchmark.mmi"` with [llvm-mos](https://github.com/llvm-mos/llvm-mos-sdk), python3 and Pillow. This gives exactly the two files in the download.
+
+</details>
 
 ## License
 

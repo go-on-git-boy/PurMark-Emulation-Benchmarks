@@ -1,5 +1,7 @@
 # PSP Benchmark, version 3
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download PSP Benchmark.iso](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/psp/PSP%20Benchmark.iso)** (176 KB)
 
 It starts by itself, needs no button and stays on its result screen. A run takes **46 seconds** at full speed, from the title page
@@ -9,7 +11,8 @@ to the results.
 
 *The numbers in this picture are from a busy computer, not from a handheld.*
 
-## New in version 3
+<details>
+<summary><b>New in version 3</b></summary>
 
 The one run is heavier again, because version 2 ran at 98 to 99 % speed on an Anbernic RG35XX SP. There are no levels to choose. **Results of
 versions 1 and 2 can't be compared.**
@@ -18,6 +21,8 @@ versions 1 and 2 can't be compared.**
 - Shadows: everything is drawn once more as the sun sees it, and that picture is laid over the ground.
 - CROWD: flags that wave in the wind, every point held by springs.
 - EFFECTS: a sheet of lava made of curved surfaces.
+
+</details>
 
 ## The scenes
 
@@ -66,11 +71,14 @@ It can't show pictures that the emulator leaves out, or how much speed is to spa
   which makes everything slower than in a normal game.
 - The program isn't signed, so a real PSP would only start it with custom firmware. That has not been tried.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with the packages `gcc-mipsel-linux-gnu` (12.4.0), `binutils-mipsel-linux-gnu` and
 `python3`. This gives exactly the file above. `bash source/build.sh test.iso -DPART=2` repeats one scene (0 to 3) without an end,
 for measuring.
+
+</details>
 
 ## License
 

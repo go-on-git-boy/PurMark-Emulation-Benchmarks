@@ -1,5 +1,7 @@
 # Channel F Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Channel F Benchmark.chf](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/channelf/Channel%20F%20Benchmark.chf)** (15 KB, for the Fairchild Channel F)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -44,9 +46,12 @@ On one handheld, an Anbernic RG35XX SP with our own system, it ran at full speed
 
 It has not been run on a real console yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Channel F Benchmark.chf"` on Ubuntu 24.04 with python3 and Python's own library. This gives exactly the file above.
+
+</details>
 
 ## License
 

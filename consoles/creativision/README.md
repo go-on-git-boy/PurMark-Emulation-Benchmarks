@@ -1,5 +1,7 @@
 # CreatiVision Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download CreatiVision Benchmark.rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/creativision/CreatiVision%20Benchmark.rom)** (18 KB, for the VTech CreatiVision)
 
 **The official JollyCV emulator can't start this game.** It knows CreatiVision games only by a list of the old ones and takes every other file for a ColecoVision game. **You need JollyCV
@@ -15,7 +17,8 @@ time, so it can't know how long a run really took. At full speed it is 42 second
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is much heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
@@ -29,6 +32,8 @@ The number after "at" is how many new pictures the game makes a second.
 | BATTLE | 6 robots, view 16 rows high at 16.6 | 12 robots, view 20 rows high at 16.6 |
 
 FLIGHT is 1.6 times as heavy, not twice: the chip has no more figures.
+
+</details>
 
 ## The scenes
 
@@ -79,10 +84,13 @@ version was built, but never run.
 
 JollyCV is by Rupert Carmichael, under the [BSD license](jollycv-LICENSE.txt), and our fix is under the same license. It isn't part of JollyCV and isn't approved by its maker.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `LLVM_MOS=/path/to/llvm-mos bash source/build-crv.sh "CreatiVision Benchmark.rom"` on Ubuntu 24.04 with python3. `LLVM_MOS` has to be the folder of the llvm-mos compiler, from a release
 of the llvm-mos SDK (used: clang 24.0.0git, commit a40207a). With another version of the compiler the file can come out a little different.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Microvision Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Microvision Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/microvision/Microvision%20Benchmark.bin)** (1 KB, a cartridge for the Milton Bradley Microvision (1979), the kind with an Intel 8021 processor)
 
 No start file is needed.
@@ -45,9 +47,12 @@ mame microvsn -cart "Microvision Benchmark.bin"
 
 It has not been run on a handheld or on a real console, and we haven't estimated its load there. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Microvision Benchmark.bin"` with python3 alone. This gives exactly the file above.
+
+</details>
 
 ## License
 

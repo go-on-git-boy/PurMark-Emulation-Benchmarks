@@ -1,5 +1,7 @@
 # APF MP1000 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download APF MP1000 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/apf-mp1000/APF%20MP1000%20Benchmark.zip)** (7 KB, a cartridge for the APF MP1000 and M1000, with our own start file)
 
 Unpack it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `apfm1000.zip`. Three bytes in it start our game.
@@ -47,9 +49,12 @@ mame apfm1000 -cart "APF MP1000 Benchmark.bin"
 
 It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `BOOT=apfm1000.zip bash source/build.sh "APF MP1000 Benchmark.bin"` with python3 alone. The translator for the console's processor (6800) is our own. A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

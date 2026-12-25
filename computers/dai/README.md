@@ -1,5 +1,7 @@
 # DAI Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download DAI Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/dai/DAI%20Benchmark.bin)** (9 KB, a program for a DAI Personal Computer with 48 KB)
 
 **The emulator needs the computer's own system file (dai.bin, dai00.bin to dai03.bin and nch.bin), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -54,9 +56,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `Z88DK=FOLDER bash source/build.sh "DAI Benchmark.bin"` with python3 and z88dk 2.4. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

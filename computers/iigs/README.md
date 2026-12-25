@@ -1,5 +1,7 @@
 # Apple IIGS Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Apple IIGS Benchmark.po](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/iigs/Apple%20IIGS%20Benchmark.po)** (800 KB, a start disc (800 KB) for an Apple IIGS)
 
 **The emulator needs the computer's own system file (`341-0728`, `341-0748`, `341s0632-2.bin` and `apple2gs.chr`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -55,9 +57,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Apple IIGS Benchmark.po"` on Ubuntu 24.04 with the packages cc65, python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

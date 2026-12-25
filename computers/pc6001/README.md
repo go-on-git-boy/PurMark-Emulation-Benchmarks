@@ -1,5 +1,7 @@
 # PC-6001 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download NEC PC-6001 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pc6001/NEC%20PC-6001%20Benchmark.bin)** (16 KB, a cartridge for a NEC PC-6001 with 32 KB)
 
 **The emulator needs the computer's own system file (`basicrom.60`, `cgrom60.60` and `upd8049.ic17`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -52,9 +54,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "NEC PC-6001 Benchmark.bin"` on Ubuntu 24.04 with the packages sdcc, gcc, python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

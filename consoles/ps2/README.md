@@ -1,5 +1,7 @@
 # PlayStation 2 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download PlayStation 2 Benchmark.elf](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/ps2/PlayStation%202%20Benchmark.elf)** (312 KB, for emulators and loaders that open a program directly)
 
 No disc and no memory card are needed. In the emulator Play! no BIOS is needed either.
@@ -46,9 +48,12 @@ A full run on a computer gave the right number in RetroArch's official x86 core 
 - Far ground can flicker. Play! has no smaller copies of textures, so the game uses none.
 - Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with python3 and Docker. It uses the image ps2dev/ps2dev at a fixed version. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

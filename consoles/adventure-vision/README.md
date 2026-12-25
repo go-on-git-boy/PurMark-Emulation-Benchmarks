@@ -1,5 +1,7 @@
 # Adventure Vision Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Adventure Vision Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/adventure-vision/Adventure%20Vision%20Benchmark.zip)** (6 KB, a cartridge for the Entex Adventure Vision (1982), with our own start file)
 
 Unpack it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `advision.zip`. It holds two small programs: one starts our game, the other plays its notes.
@@ -47,9 +49,12 @@ mame advision -cart "Adventure Vision Benchmark.bin"
 
 It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `BOOT=advision.zip bash source/build.sh "Adventure Vision Benchmark.bin"` with python3 alone. The translator for the console's processor (8048) is our own. A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

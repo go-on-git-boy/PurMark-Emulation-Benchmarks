@@ -1,5 +1,7 @@
 # Studio II Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Studio II Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/studio2/Studio%20II%20Benchmark.zip)** (4 KB, a cartridge for the RCA Studio II (1977), with our own start file)
 
 Unpack it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `studio2.zip`. Thirteen bytes in it start our game.
@@ -47,9 +49,12 @@ mame studio2 -cart "Studio II Benchmark.st2"
 
 It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `BOOT=studio2.zip bash source/build.sh "Studio II Benchmark.st2"` with python3 alone. The translator for the console's processor (1802) is our own. A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # DSi Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download DSi Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/nintendo-dsi/DSi%20Benchmark.zip)** (428 KB, for a Nintendo DSi, with our own start files)
 
 Unpack it. In RetroArch with the core melonDS DS, copy the six files from `dsi-start-files` (241 MB, nearly all of it empty) into the system folder and open `DSi Benchmark.nds`. The core then starts as a DSi by itself.
@@ -45,9 +47,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It has not been run on a handheld or on a real DSi, which wouldn't start it from its menu. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/dsi/build.sh "DSi Benchmark.nds"` on Ubuntu 24.04 with gcc-arm-none-eabi (13.2.1) and python3. `source/dsi/start/` makes the start files. It needs the Python package cryptography and the source of melonDS, from which it reads how the storage is scrambled. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

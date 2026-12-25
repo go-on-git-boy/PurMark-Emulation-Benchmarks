@@ -1,5 +1,7 @@
 # Bally Astrocade Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Bally Astrocade Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/astrocade/Bally%20Astrocade%20Benchmark.zip)** (11 KB, a cartridge for the Bally Astrocade, with our own start file)
 
 Unpack it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `astrocde.zip`, four bytes that jump into the cartridge.
@@ -47,9 +49,12 @@ mame astrocde -cart "Bally Astrocade Benchmark.bin"
 
 It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `BOOT=astrocde.zip bash source/build.sh "Bally Astrocade Benchmark.bin"` on Ubuntu 24.04 with sdcc and python3. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Dragon 64 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Dragon Benchmark.rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/dragon/Dragon%20Benchmark.rom)** (16 KB, a cartridge for a Dragon 64, or a Dragon 32 extended to 64 KB)
 
 **The emulator needs the computer's own system file (`d64_1.rom` and `d64_2.rom`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -51,9 +53,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Dragon Benchmark.rom" -DDRAGON` on Ubuntu 24.04 with gcc, python3, python3-pil, pycparser from pip and 6809tools (CMOC 0.1.67 and lwtools, https://github.com/8bitworkshop/6809tools, commit 1ff9f4c). This gives exactly the file above.
+
+</details>
 
 ## License
 

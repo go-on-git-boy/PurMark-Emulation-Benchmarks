@@ -1,5 +1,7 @@
 # PC-FX Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download PC-FX Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/pcfx/PC-FX%20Benchmark.zip)**
 
 Unpack it and copy `PC-FX Benchmark.cue` and `PC-FX Benchmark.bin` to your PC-FX games. Open the `.cue`.
@@ -58,11 +60,14 @@ pictures either, so compare them with the ones above.
   850 instead of 1000. **Don't compare scores of versions 1 and 2.**
 - **1:** first version, published on 23 December 2026 and replaced on the same day.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with `python3`, numpy and Pillow, and with
 [v810-gcc](https://github.com/jbrandwood/v810-gcc) (commit 7d37f0e, GCC 4.9.4 and binutils 2.27) in the PATH. It writes the disc and
 the start ROM into this folder. `bash source/build.sh OUTDIR -DPART=2` repeats one scene (0 to 3) without an end, for measuring.
+
+</details>
 
 ## License
 

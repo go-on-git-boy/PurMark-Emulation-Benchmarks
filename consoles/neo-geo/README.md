@@ -1,5 +1,7 @@
 # Neo Geo Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Neo Geo Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/neo-geo/Neo%20Geo%20Benchmark.zip)** (88 KB, a cartridge for the Neo Geo AES, with our own start files)
 
 Unpack it. The console starts through programs of its own, which are copyrighted and not in this download. In their place we made `aes.zip`, which starts this cartridge.
@@ -49,9 +51,12 @@ On one handheld, an Anbernic RG35XX SP with our own system, it ran at full speed
 
 It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh OUTFOLDER` on Ubuntu 24.04 with gcc-m68k-linux-gnu, sdcc 4.2, python3 and Pillow. A second build from the source here gave exactly the same files.
+
+</details>
 
 ## License
 

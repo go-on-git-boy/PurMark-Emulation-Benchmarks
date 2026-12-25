@@ -1,5 +1,7 @@
 # TI-85 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download TI-85 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/ti-85/TI-85%20Benchmark.zip)** (10 KB, for the TI-85 calculator in MAME, a snapshot of its memory and our own start file)
 
 Unpack the download, but not the zip in it. MAME wants the calculator's own programs, which are copyrighted and not in this download. In their place we made `ti85.zip`, which only waits until the snapshot is loaded.
@@ -51,9 +53,12 @@ mame ti85 -snapshot "TI-85 Benchmark.sav"
 
 It has not been run on a handheld or on a real calculator. MAME is too heavy for most handhelds.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `BOOT=ti85.zip bash source/build.sh "TI-85 Benchmark.sav"` on Ubuntu 24.04 with sdcc 4.2.0 and python3. This gives exactly the two files in the download.
+
+</details>
 
 ## License
 

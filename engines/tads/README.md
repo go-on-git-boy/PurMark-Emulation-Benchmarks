@@ -1,5 +1,7 @@
 # TADS Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download tads-benchmark.t3](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/tads/tads-benchmark.t3)** (414 KB, for TADS 3, a machine for text games)
 
 Open it in QTads. Make the window wide enough for 60 letters, or the right edge of the picture is missing. "Please press a key" at the lower edge comes from QTads itself, and a key changes nothing.
@@ -41,9 +43,12 @@ Full runs on two computers gave the right number and 10.0 pictures a second in Q
 
 It has not been run on a handheld. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh tads OUT.t3` on Ubuntu 24.04 with python3, numpy and ffmpeg. This gives exactly the file above. No TADS compiler is used, our own `t3.py` writes the program file.
+
+</details>
 
 ## License
 

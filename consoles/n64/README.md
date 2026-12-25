@@ -1,5 +1,7 @@
 # N64 Benchmark, version 4
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download N64 Benchmark.z64](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/n64/N64%20Benchmark.z64)** (1 MB, NTSC)
 
 It starts by itself, needs no button and stays on its result screen. A run takes **46 seconds** at full speed, from the title page
@@ -9,12 +11,15 @@ to the results.
 
 *The numbers in this picture are from a busy computer, not from a handheld.*
 
-## New in version 4
+<details>
+<summary><b>New in version 4</b></summary>
 
 The one run is heavier again, because version 3 ran at 99 to 100 % speed on an Anbernic RG35XX SP. **Scores of the older versions can't be compared with these.**
 
 - Figures with round parts, trees made of three crossed pictures, 480 stones, and shadows of clouds that move over the land.
 - WORLD is seen a third farther, and CROWD has 900 trees instead of 420.
+
+</details>
 
 ## The scenes
 
@@ -67,10 +72,13 @@ It can't show pictures that the emulator leaves out, or how much speed is to spa
 - **2:** the picture is announced as not interlaced, which it always was. Version 1 announced it wrongly. The scenes are the same.
 - **1:** first version.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with the packages `gcc-mips-linux-gnu` (12.4.0), `binutils-mips-linux-gnu` and `python3`.
 This gives exactly the file above. `bash source/build.sh test.z64 -DPART=2` repeats one scene (0 to 3) without an end, for measuring.
+
+</details>
 
 ## License
 

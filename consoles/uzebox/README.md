@@ -1,5 +1,7 @@
 # Uzebox Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Uzebox Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/uzebox/Uzebox%20Benchmark.zip)** (14 KB, for the Uzebox)
 
 Unpack it and copy `Uzebox Benchmark.uze` to your Uzebox games.
@@ -46,9 +48,12 @@ Full runs in RetroArch's official x86 cores on a computer gave the right check n
 
 It ran on one handheld, an Anbernic RG35XX SP with our own system, in our [faster core](https://github.com/go-on-git-boy/h700-core-pack): 42.7 seconds instead of 42.0, with at most 47 % of one processor core, and the right check number. It has not been run on a real console yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Uzebox Benchmark.uze"` on Ubuntu 24.04 with gcc-avr (7.3.0), avr-libc (2.0.0) and python3. This gives exactly the file in the download.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # NEC TK-80 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download NEC TK-80 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/tk80/NEC%20TK-80%20Benchmark.bin)** (8 KB, a program for an NEC TK-80 with its picture unit TK-80BS and memory from 8000 to CFFF (hex))
 
 **The emulator needs the computer's own system file (tk80.dummy, bsmon.l1, font.rom and two more), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -55,9 +57,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `Z88DK=FOLDER bash source/build.sh "NEC TK-80 Benchmark.bin"` with python3 and z88dk 2.4. This gives exactly the file above.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # P/ECE Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download P-ECE Benchmark.pfi](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/p-ece/P-ECE%20Benchmark.pfi)** (512 KB, for emulators of Aquaplus' P/ECE)
 
 **Only for emulators: don't write this file into a real P/ECE.** It is a picture of the console's whole memory, so it would replace the console's system, and the game doesn't
@@ -14,12 +16,15 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 - Trees, cars and saucers are seen twice as far away.
 - FLIGHT: 32 trees (before: 16), 8 saucers (4). RACE: 8 cars (4), 32 trees (16). CROWD: 64 figures (32). BATTLE: 4 robots (2), rays reach half as far again.
+
+</details>
 
 ## The scenes
 
@@ -54,10 +59,13 @@ By our calculation the emulator needs 118 % of one processor core of an Anbernic
 
 It ran on one handheld, an Anbernic RG35XX SP with our own system, in our [faster core](https://github.com/go-on-git-boy/h700-core-pack): 42.3 seconds instead of 42.0, with at most 24 % of one processor core, and the right check number. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "P-ECE Benchmark.pfi"` on Ubuntu 24.04 with python3, numpy and Pillow 13.0.0. This gives exactly the file above. Another version of Pillow can
 draw the pictures a little differently.
+
+</details>
 
 ## License
 

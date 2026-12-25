@@ -1,5 +1,7 @@
 # Zeebo Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Zeebo Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/zeebo/Zeebo%20Benchmark.zip)** (57 KB, for the Zeebo, in the emulator Zeebx)
 
 **Don't unpack the download.** Open the zip in Zeebx as it is, in the program or in its RetroArch core. No system file is needed. At the start a bar grows for a second or two.
@@ -42,9 +44,12 @@ Two full runs on a computer gave the right number in the RetroArch core of Zeebx
 
 It has not been run on a handheld or with a graphics chip: that computer had none. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Zeebo Benchmark.zip"` with Docker (image devkitpro/devkitarm) and python3. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

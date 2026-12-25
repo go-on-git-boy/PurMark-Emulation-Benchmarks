@@ -1,5 +1,7 @@
 # ScummVM Engine Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download ScummVM Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/scummvm/ScummVM%20Engine%20Benchmark.zip)** (170 KB, for ScummVM)
 
 Unpack it into a folder of its own and open `samnmax.000`. Don't rename the two files.
@@ -14,11 +16,14 @@ It plays by itself, needs no button, and stays on its result page. At full speed
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 60 pictures a second instead of 30, the most this engine can give; every figure moves, and the screen is worked out, twice as often. The number of figures was already the most the engine allows.
+
+</details>
 
 ## The scenes
 
@@ -52,10 +57,13 @@ A full run in RetroArch's official x86 core of ScummVM (December 2026) on a comp
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh OUT` on Ubuntu 24.04 with python3, numpy (2.5.3), git, make, gcc, bison and libfreetype-dev. It fetches and builds the tool ScummC. We haven't
 checked that a build on another computer gives exactly the same files.
+
+</details>
 
 ## License
 

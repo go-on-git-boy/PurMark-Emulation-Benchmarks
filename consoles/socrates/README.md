@@ -1,5 +1,7 @@
 # Socrates Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Socrates Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/socrates/Socrates%20Benchmark.zip)** (21 KB, for the VTech Socrates (1988), a cartridge and our own start file)
 
 Unpack the download, but not the zip in it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `socrates.zip`, which does nothing but start our game.
@@ -49,9 +51,12 @@ mame socrates -cart "Socrates Benchmark.bin"
 
 It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with sdcc 4.2.0, python3 and Pillow. This gives exactly the two files in the download.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Game Boy Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Game Boy Benchmark.gb](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/gb/Game%20Boy%20Benchmark.gb)** (128 KB, for the first Game Boy, in grey shades)
 
 **It runs only in emulators that start without the console's own start program (boot ROM).** That program looks for the maker's logo in the
@@ -12,10 +14,13 @@ the real time, so the game can't know how long a run really took. At full speed 
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 It is twice as heavy as version 1: the land and the road are seen about twice as far, more things move, and the maze is drawn twice as fine.
 There are no levels to choose any more. **Results of version 1 can't be compared with these.**
+
+</details>
 
 ## The scenes
 
@@ -53,10 +58,13 @@ Full runs were made on computers in RetroArch's official x86 cores, and gave the
 
 On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.5 seconds from the first scene to the result page instead of 42.2, with at most 19 % of one processor core, in the core Gambatte. It has not been run on a real console.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Game Boy Benchmark.gb"` on Ubuntu 24.04 with the packages `sdcc` (4.2), `python3` and `python3-pil`. This gives exactly
 the file above. Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring, or `-DHEAVY=0` to make it as heavy as version 1.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Konami Viper Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Konami Viper Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/konami-viper/Konami%20Viper%20Benchmark.zip)** (79 KB, for the Konami Viper, an arcade board with a PowerPC processor and a 3dfx Voodoo 3 chip)
 
 Unpack this zip, but not the zip in it. Put `kviper.zip` into MAME's rom folder, then `mame kviper`. In RetroArch open `kviper.zip`.
@@ -43,9 +45,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It has not been run on a handheld or on a real board. This board is very heavy to emulate, and we don't expect an Anbernic RG35XX SP to reach full speed. Nobody has listened to its sound yet, only its loudness was measured. A real board would not start it, because our program doesn't set up its memory chips.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash ../midway-seattle/source/build.sh viper OUTFOLDER` on Ubuntu 24.04 with gcc-powerpc-linux-gnu and python3. The source is in the folder of the [Midway Seattle Benchmark](../midway-seattle/). A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

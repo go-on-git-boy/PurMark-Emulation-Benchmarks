@@ -1,5 +1,7 @@
 # CD-i Engine Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download CD-i Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/cdi/CD-i%20Engine%20Benchmark.zip)** (402 KB, for the Philips CD-i)
 
 Unpack it into a folder of its own and open `CD-i Engine Benchmark.chd`. `cdimono1.zip` has to stay beside it, without unpacking it.
@@ -54,9 +56,12 @@ It has not been run on a real console.
 
 It ran on one handheld, an Anbernic RG35XX SP with our own system, in our [faster core](https://github.com/go-on-git-boy/h700-core-pack): 46.7 seconds instead of 45.7, with at most 61 % of one processor core, and the right check number. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh OUT` on Ubuntu 24.04 with `gcc-m68k-linux-gnu` (13.3), python3, numpy and Pillow. This gives exactly the two files in the download.
+
+</details>
 
 ## License
 

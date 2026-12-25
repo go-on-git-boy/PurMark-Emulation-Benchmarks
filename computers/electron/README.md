@@ -1,5 +1,7 @@
 # Acorn Electron Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Acorn Electron Benchmark.rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/electron/Acorn%20Electron%20Benchmark.rom)** (32 KB, a cartridge for an Acorn Electron with the Plus 1)
 
 **The emulator needs the computer's own system file (`os_basic.ic2` and `plus1.rom`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -51,9 +53,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Acorn Electron Benchmark.rom"` on Ubuntu 24.04 with the packages cc65, python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

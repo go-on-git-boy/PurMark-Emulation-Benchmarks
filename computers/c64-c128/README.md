@@ -1,5 +1,7 @@
 # C64 Benchmark and C128 Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 - **[Download C64 Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/c64-c128/C64%20Benchmark.prg)** (34 KB), version 2, for the Commodore 64
 - **[Download C128 Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/c64-c128/C128%20Benchmark.prg)** (29 KB), version 2, for the Commodore 128 in its own mode, with the 40 column picture
 
@@ -20,12 +22,15 @@ C128 Benchmark, version 2:
 
 ![The title page, the four scenes and the result page of the C128 game](pictures-c128.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run draws about twice as much as in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 The load on the emulator stays about the same: the emulated processor was already busy all the time, so the new things are paid for with faster
 drawing and, where that wasn't enough, with fewer pictures a second.
+
+</details>
 
 ## The scenes
 
@@ -65,7 +70,8 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 - It is made for PAL, 50 pictures a second. It wasn't tried on an NTSC machine, where it would run about 20 % faster.
 - The 80 column picture of the C128 is not used.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 On Ubuntu 24.04 with the packages `cc65` (2.19), `python3` and `python3-pil`. This gives exactly the two files above.
 
@@ -73,6 +79,8 @@ On Ubuntu 24.04 with the packages `cc65` (2.19), `python3` and `python3-pil`. Th
 - C128: `bash source/build.sh "C128 Benchmark.prg" 128`
 
 `-DPART=2` behind it repeats one scene (0 to 3) without an end, for measuring.
+
+</details>
 
 ## License
 

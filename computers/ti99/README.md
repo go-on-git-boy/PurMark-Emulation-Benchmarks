@@ -1,5 +1,7 @@
 # TI-99/4A Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download TI-99 4A Benchmark.rpk](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/ti99/TI-99%204A%20Benchmark.rpk)** (32 KB, a cartridge for MAME, for a TI-99/4A with the 32 KB memory expansion)
 
 **The emulator needs the computer's own system file (`994a_rom_hb.u610` and others), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -54,10 +56,13 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "TI-99 4A Benchmark.rpk"` with Docker and python3. The compiler is gcc 4.4.0 with the TMS9900 patch 1.19 from the Docker image cmcureau/tms9900-gcc. Two builds on the computer
 where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

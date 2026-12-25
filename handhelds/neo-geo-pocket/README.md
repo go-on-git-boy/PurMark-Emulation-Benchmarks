@@ -1,5 +1,7 @@
 # Neo Geo Pocket Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Neo Geo Pocket Benchmark.ngp](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/neo-geo-pocket/Neo%20Geo%20Pocket%20Benchmark.ngp)** (512 KB, for the Neo Geo Pocket)
 
 It plays by itself, needs no button and no BIOS, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -9,7 +11,8 @@ time, so it can't know how long a run really took. At full speed it takes 42.2 s
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
 
@@ -18,6 +21,8 @@ The one run is about twice as heavy as in version 1, or as much as the console c
 - CROWD: figures 24 (before: 12), crystals 10 (before: 5).
 - BATTLE: robots 20 (before: 14), sparks 16 (before: 14); robots are seen twice as far away.
 - The pictures have more detail, except in RACE, where eight greys aren't enough for it.
+
+</details>
 
 ## The scenes
 
@@ -55,10 +60,13 @@ will most likely refuse the game.
 
 On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.5 seconds from the first scene to the result page instead of 42.2, with at most 27 % of one processor core, in the core RACE. The picture was quite dark. It has not been run on a real console. Nobody has listened to its sound yet, only the loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh ngp "Neo Geo Pocket Benchmark.ngp"` on Ubuntu 24.04 with the packages `sdcc` (4.2) and `python3`, and Pillow 13.0.0. This gives exactly the file above.
 Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring. Another version of Pillow can draw the pictures a little differently.
+
+</details>
 
 ## License
 

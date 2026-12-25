@@ -1,5 +1,7 @@
 # Vircon32 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Vircon32 Benchmark.v32](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/vircon32/Vircon32%20Benchmark.v32)** (22.3 MB, a cartridge for the free fantasy console Vircon32)
 
 No other file is needed. The emulator shows its own start picture first.
@@ -44,9 +46,12 @@ A full run on a computer gave the right number in RetroArch's official x86 core 
 
 It has not been run on a handheld. Nobody has listened to its sound yet, only its loudness was measured. The check number counts places, not colours.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Vircon32 Benchmark.v32"` on Ubuntu 24.04 with python3, numpy, Pillow and the [Vircon32 tools](https://github.com/vircon32/ComputerSoftware) (folder DevelopmentTools). We haven't built it on a second computer.
+
+</details>
 
 ## License
 

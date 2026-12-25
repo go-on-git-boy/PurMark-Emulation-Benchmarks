@@ -1,5 +1,7 @@
 # C64 SuperCPU Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download SuperCPU Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/c64-supercpu/SuperCPU%20Benchmark.prg)** (48 KB, for a Commodore 64 with the SuperCPU, a processor at 20 MHz)
 
 LOAD and RUN it, or start it with VICE:
@@ -46,9 +48,12 @@ Full runs in VICE 3.10 (xscpu64) on a computer gave the right number.
 
 It has not been run in another emulator, or on a real computer. An Anbernic RG35XX SP has no emulator for this computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "SuperCPU Benchmark.prg"` on Ubuntu 24.04 with cc65, python3 and Pillow. A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

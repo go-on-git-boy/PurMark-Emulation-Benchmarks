@@ -1,5 +1,7 @@
 # Power Macintosh Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Power Macintosh Benchmark.iso](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/power-macintosh/Power%20Macintosh%20Benchmark.iso)** (2.5 MB, a start disc for a Power Macintosh with a G3 or G4 processor)
 
 No Mac OS and no file of Apple is needed. It starts in QEMU, which has its own free start program:
@@ -47,9 +49,12 @@ Full runs in QEMU 11.1.2 on a computer gave the right number at full speed, as a
 
 It has not been run in another emulator, or on a real Power Macintosh, which may not start the disc. An Anbernic RG35XX SP has no emulator for this computer.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with gcc-powerpc-linux-gnu, gcc, genisoimage, python3, numpy and Pillow. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

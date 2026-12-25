@@ -1,5 +1,7 @@
 # Nuon Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Nuon Benchmark.cof](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/nuon/Nuon%20Benchmark.cof)** (3.0 MB, a program for Nuon DVD players)
 
 Open it in RetroArch with the core Nuance. The core needs its own files `bios.cof`, `minibios.cof` and `minibiosX.cof` in the folder `nuance` of the system folder. They come with the emulator, not with this download.
@@ -43,9 +45,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `NUONSDK=<folder of the Nuon SDK> bash source/build.sh nu "Nuon Benchmark.cof"` on Ubuntu 24.04 with the compiler of the [Nuon SDK](https://github.com/cubanismo/nuon-sdk), libc6-i386, python3 and Pillow. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

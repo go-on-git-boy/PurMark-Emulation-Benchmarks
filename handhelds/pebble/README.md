@@ -1,5 +1,7 @@
 # Pebble Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download pebble-benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/pebble/pebble-benchmark.bin)** (43 KB, for the first Pebble watch, in Pebble's own emulator)
 
 **For emulators only. Don't write it onto a real watch.** It has the form of a firmware file, so it would take the place of the watch's own software.
@@ -48,9 +50,12 @@ Three full runs on a computer gave the right number in Pebble's QEMU, built from
 
 It has not been run on a handheld or on a real watch.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/pebble/build.sh pebble-benchmark.bin` on Ubuntu 24.04 with gcc-arm-none-eabi, libnewlib-arm-none-eabi and python3. This gives exactly the file above.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Dingoo A320 Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Dingoo A320 Benchmark.app](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/dingoo-a320/Dingoo%20A320%20Benchmark.app)** (1.8 MB, for the Dingoo A320 with its original system)
 
 No system file is needed.
@@ -11,10 +13,13 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is about twice as hard, and there are no levels to choose: twice the view distance, textures of 128 x 128 points instead of 64 x 64, about twice as many
 things in every scene, and 30 pictures a second instead of 20. **Results of version 1 can't be compared.**
+
+</details>
 
 ## The scenes
 
@@ -49,9 +54,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It ran on one handheld, an Anbernic RG35XX SP with our own system, in our [faster core](https://github.com/go-on-git-boy/h700-core-pack): 42.3 seconds instead of 42.0, with at most 30 % of one processor core, and the right check number. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Dingoo A320 Benchmark.app"` on Ubuntu 24.04 with `gcc-mipsel-linux-gnu` (12.4), python3, numpy and Pillow 13.0.0. This gives exactly the file above.
+
+</details>
 
 ## License
 

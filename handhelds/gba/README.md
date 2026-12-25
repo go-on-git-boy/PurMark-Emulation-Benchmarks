@@ -1,5 +1,7 @@
 # GBA Benchmark, version 3
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download GBA Benchmark.gba](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/gba/GBA%20Benchmark.gba)** (256 KB, for the Game Boy Advance)
 
 It plays by itself, needs no button and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -9,7 +11,8 @@ the real time, so it can't know how long a run really took. At full speed, it ta
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 3
+<details>
+<summary><b>New in version 3</b></summary>
 
 The program of every scene now runs from the console's fast memory instead of from the cartridge, so the console gets much more done in the same time.
 That time is filled with pictures that the processor works out anew. **Results of versions 1 and 2 can't be compared.**
@@ -18,6 +21,8 @@ That time is filled with pictures that the processor works out anew. **Results o
 - RACE: 30 cars and 90 trees instead of 22 and 66, and a layer of moving clouds that is worked out anew.
 - CROWD: every figure looks at a third more others, and see-through flames burn at the bottom.
 - BATTLE: some walls of moving light, and 40 lights that float about.
+
+</details>
 
 ## The scenes
 
@@ -62,10 +67,13 @@ We estimate the load on one core of an Anbernic RG35XX SP with the usual mGBA: F
 - The place for the maker's logo in the head of the cartridge is empty, because that logo is copyrighted. A real console refuses to start such a
   cartridge, and so may an emulator that starts with the original BIOS. Emulators without a BIOS file start it.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "GBA Benchmark.gba"` on Ubuntu 24.04 with the packages `gcc-arm-none-eabi` (13.2.1), `python3` and `python3-pil`.
 This gives exactly the file above, in the folder `source`. Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
+
+</details>
 
 ## License
 

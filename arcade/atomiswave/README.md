@@ -1,5 +1,7 @@
 # Atomiswave Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Atomiswave Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/atomiswave/Atomiswave%20Benchmark.zip)** (28 KB, for the Atomiswave, an arcade board made of Dreamcast parts)
 
 Unpack this zip, but not the zips in it.
@@ -45,9 +47,12 @@ Full runs on a computer gave the right number in the x86 cores of Flycast and MA
 
 It has not been run on a handheld or on a real board. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash ../naomi/source/build.sh atomiswave OUTFOLDER` on Ubuntu 24.04 with gcc-sh4-linux-gnu and python3. The source is in the folder of the [Naomi Benchmark](../naomi/). Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

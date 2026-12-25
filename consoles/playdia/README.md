@@ -1,5 +1,7 @@
 # Playdia Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Playdia Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/playdia/Playdia%20Benchmark.zip)** (6.8 MB, for Bandai's Playdia)
 
 Unpack it and open `Playdia Benchmark.cue`. Keep both files together and don't rename them.
@@ -42,11 +44,14 @@ Whether a real console plays this disc isn't known. The film format was found ou
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh PCSX-REARMED-CORE "PlayStation Benchmark.cue" "Playdia Benchmark.cue"` on Ubuntu 24.04 with gcc 13, python3, numpy, Pillow 13.0.0, the PCSX ReARMed
 core of RetroArch for computers (December 2026) and version 3 of our PlayStation Benchmark. This gives exactly the files in the download. Another version of the core
 can give a slightly different film.
+
+</details>
 
 ## License
 

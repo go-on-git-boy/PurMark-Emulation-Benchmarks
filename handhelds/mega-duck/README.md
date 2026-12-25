@@ -1,5 +1,7 @@
 # Mega Duck Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Mega Duck Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/mega-duck/Mega%20Duck%20Benchmark.bin)** (128 KB, for the Mega Duck / Cougar Boy)
 
 It plays by itself, needs no button and no BIOS, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -42,10 +44,13 @@ A full run in RetroArch's official x86 core on a computer gave the right CHECK: 
 
 It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Mega Duck Benchmark.bin"` on Ubuntu 24.04 with the packages `sdcc` (4.2) and `python3`, and Pillow. This gives exactly the file above.
 Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring. Another version of Pillow can draw the pictures a little differently.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # MC-10 and Alice Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download MC-10 Benchmark.c10](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/mc10/MC-10%20Benchmark.c10)** (9 KB, a tape file for a TRS-80 MC-10 or the first, red Matra Alice, with the 16 KB extension)
 
 **The emulator needs the computer's own system file (mc10.rom, or alice.rom for the Alice), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -54,9 +56,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "MC-10 Benchmark.c10"` with python3, the C compiler [CC6303](https://github.com/zu2/CC6303) in `/opt/cc68`, and the assembler and linker of the [Fuzix-Bintools](https://github.com/EtchedPixels/Fuzix-Bintools) in `/opt/fcc`. This gives exactly the file above.
+
+</details>
 
 ## License
 

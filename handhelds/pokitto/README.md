@@ -1,5 +1,7 @@
 # Pokitto Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download pokitto-benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/pokitto/pokitto-benchmark.bin)** (28 KB, for the Pokitto, a small open handheld, in the emulator PokittoEmu)
 
 **For emulators only.** The game sets up the screen only as far as the emulator needs it, so a real Pokitto would probably show nothing.
@@ -48,9 +50,12 @@ Full runs on two computers gave the right number in PokittoEmu, built from its s
 
 It has not been run on a handheld or on a real Pokitto. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/pokitto/build.sh pokitto-benchmark.bin` on Ubuntu 24.04 with gcc-arm-none-eabi, libnewlib-arm-none-eabi and python3. This gives exactly the file above. Nothing of the Pokitto library is used.
+
+</details>
 
 ## License
 

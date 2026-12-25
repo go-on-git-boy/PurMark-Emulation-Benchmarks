@@ -1,5 +1,7 @@
 # Pokemon mini Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Pokemon mini Benchmark.min](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/pokemon-mini/Pokemon%20mini%20Benchmark.min)** (64 KB, for the Pokémon mini)
 
 It plays by itself, needs no button and no BIOS file, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -9,13 +11,16 @@ time, so it can't know how long a run really took. At full speed it takes 42.2 s
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 - Trees, cars and saucers are seen twice as far away, in more sizes.
 - FLIGHT: 16 trees (before: 8), 6 saucers (4). RACE: 8 cars (4), 16 trees (8). CROWD: 18 figures (12). BATTLE: 4 robots (2), rays reach half as far again.
 - The hills have a second row and trees. The console can show 24 small things, more isn't possible.
+
+</details>
 
 ## The scenes
 
@@ -51,10 +56,13 @@ A full run in RetroArch's official x86 core on a computer gave the right CHECK: 
 
 On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.3 seconds from the first scene to the result page instead of 42, with at most 22 % of one processor core, in the core PokeMini. It has not been run on a real console. Nobody has listened to its sound yet, only the loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Pokemon mini Benchmark.min"` on any computer with `python3`, nothing else is needed. This gives exactly the file above.
 A second value after the file's name sets the expected check number, a third (0 to 3) repeats one scene without an end, for measuring.
+
+</details>
 
 ## License
 

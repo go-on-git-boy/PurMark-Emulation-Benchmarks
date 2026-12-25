@@ -1,5 +1,7 @@
 # Laserdisc Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Laserdisc Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/laserdisc/Laserdisc%20Benchmark.zip)** (51.4 MB, for players of laserdisc arcade games such as Dragon's Lair)
 
 Unpack it. In RetroArch with the core DirkSimple, copy the folder `DirkSimple` from `system` into the system folder. It only adds one game and replaces nothing. Then open `benchmark.ogv`. The film has to keep this name, because DirkSimple finds the game by it.
@@ -42,9 +44,12 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of DirkSimple (0.3). It has not been run on a handheld. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh OUTFOLDER` makes the game program. For the film, build the Viper game with `-DFILM`, run it in MAME for 3300 pictures, and save each picture as `vi-N.ppm` and the sound as `vi.raw` (16 bit, stereo) in one folder. Then `bash source/build.sh OUTFOLDER THATFOLDER`. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

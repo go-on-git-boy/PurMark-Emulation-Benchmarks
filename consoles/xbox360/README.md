@@ -1,5 +1,7 @@
 # Xbox 360 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Xbox 360 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/xbox360/Xbox%20360%20Benchmark.zip)** (71 KB, for an Xbox 360)
 
 Unpack it. In RetroArch with the core Xenia Edge, open `Xbox 360 Benchmark.xex`. No system software and no other file is needed. Xenia as a program of its own should open it too, which is untested. Leave the core option for async shader compilation on, as it is from the start.
@@ -42,9 +44,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It has not been run on a real console, which refuses a file that isn't signed by its maker. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with gcc-powerpc64-linux-gnu and python3. A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

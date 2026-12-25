@@ -1,5 +1,7 @@
 # PlayStation 5 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download PS5 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/ps5/PS5%20Benchmark.zip)** (89 KB, for a PlayStation 5)
 
 Unpack it. In the emulator SharpEmu open `PS5 Benchmark/eboot.bin`. The file has to keep this name and its folder. No system software and no other file is needed.
@@ -49,9 +51,12 @@ Three full runs on a computer gave the right number in SharpEmu (source of 24 De
 
 It has not been run in Windows, in another emulator, or on a real console, which refuses a file that isn't signed by its maker. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with clang, lld and llvm 18.1.3, and python3. This gives exactly the `eboot.bin` in the download.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Flashback Engine Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Flashback Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/flashback/Flashback%20Engine%20Benchmark.zip)** (479 KB, for the engine REminiscence)
 
 Unpack it and open `LEVEL1.MAP` in the folder `Flashback Engine Benchmark`. Keep all files of the folder together and don't rename them.
@@ -13,11 +15,14 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 More trees, houses, clouds, rings, saucers, cars, figures, robots and blasts.
+
+</details>
 
 ## The scenes
 
@@ -51,9 +56,12 @@ We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 3 %, RACE 2 %,
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh OUT` on Ubuntu 24.04 with python3 and numpy (2.5.3). This gives exactly the files in the download.
+
+</details>
 
 ## License
 

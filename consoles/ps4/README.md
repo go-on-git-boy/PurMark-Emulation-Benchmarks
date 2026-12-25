@@ -1,5 +1,7 @@
 # PlayStation 4 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download PS4 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/ps4/PS4%20Benchmark.zip)** (88 KB, for a PlayStation 4)
 
 Unpack it. In RetroArch with the core shadPS4, open `PS4 Benchmark/eboot.bin`. The file has to keep this name and its folder. No system software and no other file is needed. shadPS4 as a program of its own should open it too, which is untested.
@@ -42,9 +44,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It has not been run on a real console, which refuses a file that isn't signed by its maker. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with clang, lld and llvm 18, and python3. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

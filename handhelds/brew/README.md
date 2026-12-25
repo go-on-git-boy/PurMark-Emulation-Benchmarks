@@ -1,5 +1,7 @@
 # BREW Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download brew-benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/brew/brew-benchmark.zip)** (34 KB, for mobile phones with Qualcomm's BREW system, and the emulator wie)
 
 **Don't unpack the download.** Open the zip in [wie](https://github.com/dlunch/wie) as it is.
@@ -42,9 +44,12 @@ Five full runs in wie (its development version of December 2026) on a computer g
 
 It has not been run on a handheld or on a real phone, or in another emulator. Nobody has listened to its music yet, and its loudness wasn't measured either. We only checked that the emulator took all four tunes and started and stopped them at the right times.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/brew/build.sh brew-benchmark.zip` on Ubuntu 24.04 with gcc-arm-none-eabi (13.2.1), libnewlib-arm-none-eabi and python3. This gives exactly the file above. Qualcomm's development kit isn't needed.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Vector-06C Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Vector-06C Benchmark.rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/vector06/Vector-06C%20Benchmark.rom)** (10 KB, for a Vector-06C with 64 KB, for the memory from 0100)
 
 **MAME needs the computer's own system file (`unboot32k.rt`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -46,9 +48,12 @@ mame vector06 -cart "Vector-06C Benchmark.rom"
 
 It has not been run in another emulator, or on a real computer. An Anbernic RG35XX SP has no emulator for this computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `Z88DK=FOLDER bash source/build.sh "Vector-06C Benchmark.rom"` with python3 and z88dk 2.4. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

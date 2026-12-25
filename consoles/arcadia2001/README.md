@@ -1,5 +1,7 @@
 # Arcadia 2001 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Arcadia 2001 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/arcadia2001/Arcadia%202001%20Benchmark.bin)** (8 KB, for the Emerson Arcadia 2001)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -44,9 +46,12 @@ Full runs in RetroArch's official x86 cores on a computer gave the right check n
 
 It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Arcadia 2001 Benchmark.bin"` on Ubuntu 24.04 with python3 and Python's own library. This gives exactly the file above.
+
+</details>
 
 ## License
 

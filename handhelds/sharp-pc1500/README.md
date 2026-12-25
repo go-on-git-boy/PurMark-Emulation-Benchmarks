@@ -1,5 +1,7 @@
 # Sharp PC-1500 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download pc1500.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/sharp-pc1500/pc1500.zip)** (5 KB, for the pocket computer Sharp PC-1500 of 1981, also sold as TRS-80 PC-2, in MAME)
 
 **Don't unpack or rename the download.** Put it alone in a folder:
@@ -50,9 +52,12 @@ Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number, at fu
 
 It has not been run on a handheld or on a real PC-1500.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh pc1500.zip` with python3. This gives exactly the file above. The assembler for the computer's processor is our own.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Supervision Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Supervision Benchmark.sv](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/supervision/Supervision%20Benchmark.sv)** (128 KB, for the Watara Supervision)
 
 It plays by itself, needs no button and no BIOS, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -9,7 +11,8 @@ time, so it can't know how long a run really took. At full speed it takes 42.2 s
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
 
@@ -19,6 +22,8 @@ The one run is about twice as heavy as in version 1, or as much as the console c
 - BATTLE: robots 25 (before: 14), sparks 18 (before: 10); robots are seen twice as far away.
 - To move all that the console needs more time: FLIGHT 15 pictures a second (before: 20), RACE 15 pictures a second (before: 20), CROWD 15 pictures a second (before: 20).
 - The pictures have more detail (land, road, plants, clouds, stones), as much as the console's picture memory holds.
+
+</details>
 
 ## The scenes
 
@@ -53,11 +58,14 @@ A full run in RetroArch's official x86 core on a computer gave the right CHECK: 
 
 It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `LLVM_MOS=/path/to/llvm-mos bash source/build.sh sv "Supervision Benchmark.sv"` on Ubuntu 24.04 with `python3` and Pillow 13.0.0. `LLVM_MOS` has to be the folder of the
 llvm-mos compiler (commit a40207a3 was used). With another version of the compiler the file can come out a little different.
 Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring. Another version of Pillow can draw the pictures a little differently.
+
+</details>
 
 ## License
 

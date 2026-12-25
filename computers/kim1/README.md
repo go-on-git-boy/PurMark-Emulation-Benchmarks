@@ -1,5 +1,7 @@
 # KIM-1 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download KIM-1 Benchmark.kim](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/kim1/KIM-1%20Benchmark.kim)** (10 KB, a tape file for a KIM-1 with two cards by Micro Technology Unlimited, the picture card K-1008 and the memory card K-1016)
 
 **The emulator needs the computer's own system file (6530-002.u2 and 6530-003.u3), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
@@ -54,9 +56,12 @@ It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic 
 
 It has not been run in another emulator, or on a real computer.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "KIM-1 Benchmark.kim"` on Ubuntu 24.04 with the packages cc65, python3 and python3-pil. This gives exactly the file above.
+
+</details>
 
 ## License
 

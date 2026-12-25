@@ -1,5 +1,7 @@
 # TI-89 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download ti89.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/ti-89/ti89.zip)** (14 KB, for the TI-89 calculator in MAME)
 
 **Don't unpack the download and don't rename it.** The zip is the game, and it takes the place of the calculator's own programs. Put it into MAME's rom folder and start the system `ti89` without any other file.
@@ -49,9 +51,12 @@ mame ti89
 
 It has not been run on a handheld or on a real calculator. MAME is too heavy for most handhelds. **Don't put this file on a real one: it would replace the calculator's own programs.**
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh ti89.zip` on Ubuntu 24.04 with gcc-m68k-linux-gnu and python3. This gives exactly the file above.
+
+</details>
 
 ## License
 

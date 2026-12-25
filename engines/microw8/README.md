@@ -1,5 +1,7 @@
 # MicroW8 Engine Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download MicroW8 Engine Benchmark.uw8](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/microw8/MicroW8%20Engine%20Benchmark.uw8)** (167 KB, a cartridge for MicroW8)
 
 No other file is needed.
@@ -11,10 +13,13 @@ long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is about twice as hard, and there are no levels to choose: twice the view distance in FLIGHT and RACE, textures of 64 x 64 points instead of 32 x 32 with a second
 fine layer, all smoothed, clouds and their shadows, shots that light up floor and walls, and more ships, cars, trees, figures and robots. **Results of version 1 can't be compared.**
+
+</details>
 
 ## The scenes
 
@@ -46,9 +51,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 Version 1 ran on one handheld, an Anbernic RG35XX SP with our own system, in our [faster core](https://github.com/go-on-git-boy/h700-core-pack): 42.2 seconds instead of 42.0, with at most 33 % of one processor core, and the right check number. Version 2 took 42.2 seconds too, with at most 74 %, and showed the right check number. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh uw8 "MicroW8 Engine Benchmark.uw8"` on Ubuntu 24.04 with clang and lld (18.1), python3 and numpy (2.5.3). This gives exactly the file above.
+
+</details>
 
 ## License
 

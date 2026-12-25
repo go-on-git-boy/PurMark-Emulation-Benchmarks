@@ -1,5 +1,7 @@
 # Champion 2711 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Champion 2711 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/champion-2711/Champion%202711%20Benchmark.zip)** (5 KB, for the Unisonic Champion 2711 (1978), a cartridge and our own start file)
 
 Unpack the download, but not the zip in it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `unichamp.zip`, with a start program and letters of our own. The game needs these letters, so it probably doesn't work with the real file.
@@ -46,9 +48,12 @@ mame unichamp -cart "Champion 2711 Benchmark.bin"
 
 It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` with python3 alone. The compiler for the console's processor is our own. This gives exactly the two files in the download.
+
+</details>
 
 ## License
 

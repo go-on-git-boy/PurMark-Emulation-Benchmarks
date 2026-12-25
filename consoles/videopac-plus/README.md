@@ -1,5 +1,7 @@
 # Videopac+ G7400 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Videopac+ G7400 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/videopac-plus/Videopac%2B%20G7400%20Benchmark.zip)** (9 KB, a cartridge for the Philips Videopac+ G7400, with our own start file)
 
 Unpack it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `own-g7400.bin`.
@@ -47,9 +49,12 @@ Full runs on a computer gave the right number in the core O2EM 1.18 (official x8
 
 It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Videopac+ G7400 Benchmark.bin"` with python3 alone. The compiler and assembler are our own. A second build from the source here gave exactly the same file.
+
+</details>
 
 ## License
 

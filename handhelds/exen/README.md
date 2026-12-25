@@ -1,5 +1,7 @@
 # ExEn Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download exen-benchmark.exn](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/exen/exen-benchmark.exn)** (47 KB, for European phones with the game system ExEn, in the emulator exen-reloaded)
 
 It runs in the emulator [exen-reloaded](https://github.com/zdiemer/exen-reloaded), as a program of its own:
@@ -52,9 +54,12 @@ Full runs in exen-reloaded 0.2.0 (built from its source on Linux) gave the right
 
 It has not been run on a handheld or on a real phone.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/exen/build.sh exen-benchmark.exn` with python3. This gives exactly the file above. No tool of the maker was used: our own `nexe.py` translates the game into the commands of ExEn.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # Z-machine Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download z-machine-benchmark.zblorb](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/z-machine/z-machine-benchmark.zblorb)** (1.9 MB, for the Z-machine, the text machine of 1979 that Infocom's adventures run on)
 
 Open it in any Z-machine player that knows version 5, for example Frotz or Gargoyle. For players that can't open Blorb files there is [z-machine-benchmark.z5](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/z-machine/z-machine-benchmark.z5), the same program without sound.
@@ -41,9 +43,12 @@ Full runs on two computers gave the right number in SDL Frotz 2.54, and one in B
 
 It has not been run on a handheld. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh z OUT.z5` on Ubuntu 24.04 with inform6-compiler, python3, numpy and ffmpeg. This gives exactly the files above. Inform's library isn't used.
+
+</details>
 
 ## License
 

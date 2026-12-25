@@ -1,5 +1,7 @@
 # Game and Watch Core Benchmark, version 2
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Game and Watch Benchmark.mgw](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/game-and-watch/Game%20and%20Watch%20Benchmark.mgw)** (492 KB, for the emulator gw-libretro, called Game & Watch in RetroArch)
 
 No other file is needed. It is only for this one emulator.
@@ -12,12 +14,15 @@ It plays by itself, needs no button, and stays on its result page. At full speed
 
 *The time and speed in this picture are from a run without a speed limit. At full speed it shows 42 seconds and 100 %.*
 
-## New in version 2
+<details>
+<summary><b>New in version 2</b></summary>
 
 The one run is about twice as heavy as in version 1, or as much as the console can do, and there are no levels to choose. **Results of version 1 can't be compared.**
 
 - Trees, cars and saucers are seen twice as far away, in one more size.
 - FLIGHT: 44 trees (before: 22), 12 saucers (6), 120 flakes (60). RACE: 12 cars (6), 44 trees (22). CROWD: 68 figures (34), 16 crystals (8). BATTLE: 120 rays and strips of wall (60), 32 robots (16), up to 10 shown at once (6).
+
+</details>
 
 ## The scenes
 
@@ -51,10 +56,13 @@ A full run in RetroArch's official x86 core of gw-libretro 1.6.3 on a computer g
 
 It has not been run on a handheld yet. Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Game and Watch Benchmark.mgw"` on Ubuntu 24.04 with python3, numpy and Pillow 13.0.0. This gives exactly the file above. Another version of Pillow can
 draw the pictures a little differently.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # PC-88 VA Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download PC-88 VA Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pc88va/PC-88%20VA%20Benchmark.zip)** (124 KB, a start disk for a NEC PC-88 VA (1987) with 512 KB, with our own start files)
 
 Unpack it and start MAME in that folder:
@@ -52,9 +54,12 @@ Full runs in MAME 0.289 on a computer gave the right number.
 
 It has not been run in another emulator, or on a real computer. MAME is too heavy for most handhelds, and an Anbernic RG35XX SP has no other emulator for this computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `WATCOM=<folder of Open Watcom 2> bash source/build.sh` on Ubuntu 24.04 with Open Watcom 2, nasm, python3, numpy and Pillow. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

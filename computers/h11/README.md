@@ -1,5 +1,7 @@
 # Heathkit H11 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Heathkit H11 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/h11/Heathkit%20H11%20Benchmark.zip)** (8 KB, for a Heathkit H11, a PDP-11/03 as a kit, with 16 KB and a terminal)
 
 Unpack the zip and start it in that folder in the emulator [SIMH](https://github.com/simh/simh):
@@ -49,9 +51,12 @@ Full runs in SIMH 3.8-1 on two computers gave the right number, and one in SIMH 
 
 MAME can't run it. An Anbernic RG35XX SP has no emulator for this computer. It has not been run on a real computer.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh heathkit-h11-benchmark.lda` with gcc, python3 and pycparser from PyPI. This gives exactly the file in the download. The small compiler and the assembler in `source` are our own.
+
+</details>
 
 ## License
 

@@ -1,5 +1,7 @@
 # 3DO Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download 3DO Benchmark.iso](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/3do/3DO%20Benchmark.iso)** (800 KB, for the 3DO)
 
 **It needs a current version of the emulator Opera, from December 2026 or newer** (commit ad9d717 was tested). Opera then starts the disc with
@@ -53,12 +55,15 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 - It has not been run on a real console yet. The disc isn't signed, so a normal console won't start it.
 - It is made for 60 pictures a second (America, Japan). Nobody has listened to its sound yet.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "3DO Benchmark.iso"` on Ubuntu 24.04 with python3, numpy, Pillow and curl. This gives exactly the file above. The console's
 processor is too old for today's compilers, so `source/tools.sh` fetches GCC 6.3.1 and binutils 2.27 (GPL) and the library isl 0.17.1 (MIT)
 into a folder of its own. Nothing of them is in the game.
 Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
+
+</details>
 
 ## License
 

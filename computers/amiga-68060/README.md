@@ -1,5 +1,7 @@
 # Amiga 68060 Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Amiga 68060 Benchmark.adf](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/amiga-68060/Amiga%2068060%20Benchmark.adf)** (880 KB, a start disk for a fast Amiga: A1200 or A4000 with a 68060 or 68040 and 4 MB of fast memory)
 
 No system file is needed.
@@ -45,9 +47,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 This is a heavy one: even a computer had little time to spare. It has not been run on a handheld or on a real Amiga. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` on Ubuntu 24.04 with gcc-m68k-linux-gnu 13, python3, numpy and Pillow. This gives exactly the file above.
+
+</details>
 
 ## License
 

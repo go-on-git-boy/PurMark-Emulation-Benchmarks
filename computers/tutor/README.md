@@ -1,5 +1,7 @@
 # Tomy Tutor Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Tomy Tutor Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/tutor/Tomy%20Tutor%20Benchmark.bin)** (16 KB, a cartridge for a Tomy Tutor (Pyuta) with 60 pictures a second)
 
 **MAME needs the computer's own system files (`tutor1.bin` and `tutor2.bin`), which are copyrighted and not in this download.** We ran the game only with a small start file of our own (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real files.** There you should have to choose the cartridge in the menu.
@@ -46,9 +48,12 @@ mame tutor -cart "Tomy Tutor Benchmark.bin"
 
 It has not been run in another emulator, or on a real computer. An Anbernic RG35XX SP has no emulator for this computer. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh "Tomy Tutor Benchmark.bin"` with Docker and python3. The compiler is gcc 4.4.0 with the TMS9900 patch 1.19 from the Docker image cmcureau/tms9900-gcc. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 

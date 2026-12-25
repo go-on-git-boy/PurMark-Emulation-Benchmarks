@@ -1,5 +1,7 @@
 # Wii Benchmark, version 1
 
+[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+
 **[Download Wii Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/wii/Wii%20Benchmark.zip)** (189 KB, for a Nintendo Wii)
 
 Unpack it. Open the `.dol` in Dolphin like a game. No system file is needed. For a real Wii with the Homebrew Channel, put it on the card as `apps/wii-benchmark/boot.dol`. That is untested.
@@ -42,9 +44,12 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 
 It has not been run in Dolphin's own program, or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
-## Build
+<details>
+<summary><b>Build</b></summary>
 
 `bash source/build.sh` with devkitPro (devkitPPC r51, libogc 3.2.1), or with Docker alone. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+
+</details>
 
 ## License
 
