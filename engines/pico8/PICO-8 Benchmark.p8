@@ -6,7 +6,7 @@ sine="808386898c909396999c9fa2a5a8abaeb1b3b6b9bcbfc1c4c7c9ccced1d3d5d8dadcdee0e2
 mazes="1112223334441112101000000000001210102030344411123030000000000034303000111000303430000000000030341110203030401012101000300000101210102030344410123000001010000034303000101000303430000010000030341012223334401012100000000000001211122233344411123334441112223334"
 frees="d86d4516b73325a197db138dd57854da44341b599b95145691d2559c7963153c92a969a718d4bdabd7523d87ba416b83"
 ways="1121314151525354444555565758595a4a4b3b3c3d4d5d6d7d8d9d9c9babaabab9b8b7a79787776757565565758595a5a4b4b3b2b1c1d1c1b1b2b3a39383736353525141312111"
-right="ed8085eb"
+right="e079a451"
 tree={0,16,24,32}
 robot={{24,16,24,32},{48,16,24,32}}
 walker={72,16,24,32}
@@ -20,7 +20,7 @@ glider={32,68,32,20}
 lamp={64,68,8,24}
 shot={72,68,8,8}
 blast={{80,68,16,16},{96,68,16,16},{112,68,16,16},{0,80,16,16}}
--- pico-8 benchmark, version 1
+-- pico-8 benchmark, version 2
 -- four scenes of fixed steps, the same on every run. nothing to press
 -- everything that counts for the check number is a whole number below 32768
 hx="0123456789abcdef"
@@ -39,12 +39,12 @@ for i=0,47 do free[i]=val(frees,i) end
 way={}
 for i=0,#ways/2-1 do way[i]=val(ways,i) end
 land={}
-for y=0,63 do for x=0,63 do
- local h=sn[x*8%256]+sn[y*8%256]+sn[(x*4+y*8+40)%256]+flr(sn[(x*20+y*12)%256]/3)
+for y=0,127 do for x=0,127 do
+ local h=sn[x*6%256]+sn[y*6%256]+sn[(x*2+y*6+40)%256]+flr(sn[(x*22+y*10)%256]/3)
  h=flr(h/4)+34
  if h>100 then h=100 end
  if h<8 then h=8 end
- land[y*64+x]=h
+ land[y*128+x]=h
 end end
 function hue(h,o)
  if h<=8 then return 12-o*11*0 end
@@ -103,7 +103,7 @@ end
 -- flight: land of columns, seen from a glider
 function flight0()
  cx=0 cz=0 us={} sh={}
- for i=1,14 do us[i]={x=rn(100)*4-200,z=60+i*30,h=60+rn(40),a=i*37%256,k=i%2,hot=0} end
+ for i=1,28 do us[i]={x=rn(100)*4-200,z=60+i*30,h=60+rn(40),a=i*37%256,k=i%2,hot=0} end
 end
 function flight()
  cx=flr(sn[st%256]/4)+sn[flr(st/3)%256] cz=cz+3
@@ -112,7 +112,7 @@ function flight()
   u.a=(u.a+3)%256
   if u.k==0 then u.z=u.z-4 else u.z=u.z-2 end
   if u.hot>0 then u.hot=u.hot-1 end
-  if u.z<14 or u.hot==1 then u.z=430+rn(40) u.x=rn(100)*4-200 u.hot=0 end
+  if u.z<14 or u.hot==1 then u.z=880+rn(40) u.x=rn(100)*4-200 u.hot=0 end
   mark(u.x+sn[u.a]) mark(u.z)
  end
  if st%6==0 then
@@ -126,7 +126,7 @@ function flight()
   s.x=s.x+flr((tx-s.x)/5)
   mark(s.x) mark(s.z)
   if s.z>=u.z then
-   if u.hot==0 and u.z<430 then u.hot=16 hits=hits+1 sfx(9,3) end
+   if u.hot==0 and u.z<880 then u.hot=16 hits=hits+1 sfx(9,3) end
    drop(sh,i)
   elseif s.n>40 then drop(sh,i) end
  end
@@ -136,26 +136,26 @@ function flightd()
  rectfill(0,0,127,hor+20,12) rectfill(0,flr(hor/3),127,hor+20,12)
  rectfill(0,flr(hor*2/3),127,hor+24,6) rectfill(0,hor-4,127,hor+30,7)
  circfill(96,14,9,10) circfill(96,14,6,7)
- local yb={} for i=0,63 do yb[i]=128 end
+ local yb={} for i=0,127 do yb[i]=128 end
  local z=14 local d=3
  local bank=sn[(flr(st/3)+64)%256]/900
- while z<460 do
+ while z<920 do
   local k=78/z local wz=flr((cz+z)/8)
-  local row=wz%64*64
-  local sx=z/88/8 local wx=(cx-z*.72)/8 local o=200
-  for i=0,63 do
-   local q=flr(wx)%64
+  local row=wz%128*128
+  local sx=z/88/16 local wx=(cx-z*.72)/8 local o=200
+  for i=0,127 do
+   local q=flr(wx)%128
    local h=land[row+q]
-   local y=flr(hor+(128-h)*k+(i-32)*bank)
+   local y=flr(hor+(128-h)*k+(i-64)*bank*.5)
    if y<yb[i] then
     if y<0 then y=0 end
-    rectfill(i*2,y,i*2+1,yb[i]-1,hues[h+(q%2)*o])
-    if z>100 and h>8 then rectfill(i*2,y,i*2+1,y,shade[hues[h]]) end
+    rectfill(i,y,i,yb[i]-1,hues[h+(q+wz)%2*o])
+    if z>100 and h>8 then rectfill(i,y,i,y,shade[hues[h]]) end
     yb[i]=y
    end
    wx=wx+sx
   end
-  z=z+d d=d*1.115
+  z=z+d d=d*1.06
  end
  local l={}
  for i=1,#us do local u=us[i] local k=88/u.z
@@ -171,7 +171,7 @@ function bend(n) return sn[n*3%256]+flr(sn[n*7%256]/2) end
 function hill(n) return sn[n*4%256]*3+sn[n*11%256] end
 function race0()
  pos=0 us={} px=0
- for i=1,14 do us[i]={z=i*90,x=(i%3-1)*60,v=9+i%5*2,k=i%2} end
+ for i=1,28 do us[i]={z=i*90,x=(i%3-1)*60,v=9+i%5*2,k=i%2} end
 end
 function race()
  pos=pos+22
@@ -179,7 +179,7 @@ function race()
  px=flr(sn[flr(st*1.5)%256]/3)
  for i=1,#us do local u=us[i]
   u.z=u.z+u.v-22
-  if u.z<20 then u.z=u.z+1260 u.x=(rn(3)-1)*60 hits=hits+1 end
+  if u.z<20 then u.z=u.z+2520 u.x=(rn(3)-1)*60 hits=hits+1 end
   mark(u.z) mark(u.x)
  end
  mark(px) mark(bend(flr(pos/32)))
@@ -188,15 +188,15 @@ function raced()
  local s0=flr(pos/32) local o=pos%32
  rectfill(0,0,127,90,12) rectfill(0,30,127,90,6) rectfill(0,46,127,90,7)
  local hxx=flr(pos/90+bend(s0)/20)
- for i=0,63 do local a=(i*4+hxx*2)%256
+ for i=0,127 do local a=(i*2+hxx*2)%256
   local y=50-flr(sn[a]/14+sn[a*3%256]/24)
-  rectfill(i*2,y,i*2+1,90,13)
+  rectfill(i,y,i,90,13)
   y=60-flr(sn[(a*2+90)%256]/20+sn[a*5%256]/34)
-  rectfill(i*2,y,i*2+1,90,3)
+  rectfill(i,y,i,90,3)
  end
  local h0=hill(s0)*(32-o)/32+hill(s0+1)*o/32+150
  local xs,ys,ks,cl={},{},{},{}
- local x,dx=0,0 local n=46
+ local x,dx=0,0 local n=92
  for i=0,n do
   local z=i*32-o+18 if z<14 then z=14 end
   local k=84/z
@@ -218,7 +218,11 @@ function raced()
     local c=xs[i]+(xs[i+1]-xs[i])*t local r=(ks[i]+(ks[i+1]-ks[i])*t)*110
     local e=r*1.12
     rectfill(0,y,127,y,g)
-    local a,b=flr(c-e),flr(c+e) if a<0 then a=0 end if b>127 then b=127 end
+    local a local q=r*.45
+    if q>2 then for l=flr(-c/q/2)*2,flr((128-c)/q),2 do -- strips of darker grass
+     a=flr(c+l*q) if a<128 and a+q>0 then rectfill(a,y,a+q/2,y,14-g) end
+    end end
+    a=flr(c-e) local b=flr(c+e) if a<0 then a=0 end if b>127 then b=127 end
     if b>=a then rectfill(a,y,b,y,w and 8 or 7) end
     a=flr(c-r) b=flr(c+r) if a<0 then a=0 end if b>127 then b=127 end
     if b>=a then rectfill(a,y,b,y,w and 5 or 13) end
@@ -245,14 +249,14 @@ end
 -- crowd: a square from above
 function crowd0()
  us={} sh={}
- for i=1,60 do us[i]={x=20+rn(110)*3,y=30+rn(80)*2,a=rn(8)*32,t=rn(120),k=i%3,hot=0,z=0} end
+ for i=1,240 do us[i]={x=20+rn(110)*3,y=30+rn(80)*2,a=rn(8)*32,t=rn(120),k=i%3,hot=0,z=0} end
 end
 function crowd()
  cx=128+flr(sn[st%256]*3/4) cy=50+flr(sn[(st*2+30)%256]/3)
  for i=1,#us do local u=us[i]
   if u.hot>0 then
    u.hot=u.hot-1
-   if u.hot==0 then u.x=rn(2)*340+10 u.y=30+rn(80)*2 end
+   if u.hot==0 then u.x=10+rn(116)*3 u.y=30+rn(80)*2 end
   else
    u.x=u.x+flr((sn[(u.a+64)%256]+64)/85) u.y=u.y+flr((sn[u.a]+64)/85)
    if u.x<8 or u.x>360 or u.y<22 or u.y>200 then
@@ -260,7 +264,7 @@ function crowd()
    end
    u.t=u.t-1
    if u.t<0 then u.t=30+rn(100) u.a=rn(8)*32
-    if #sh<24 then add(sh,{x=u.x,y=u.y,a=u.a,t=34}) end
+    if #sh<64 then add(sh,{x=u.x,y=u.y,a=u.a,t=34}) end
    end
   end
   mark(u.x) mark(u.y)
@@ -277,6 +281,7 @@ function crowd()
 end
 function crowdd()
  local x,y=flr(cx),flr(cy)
+ rectfill(0,0,127,127,6)
  camera(x%16,y%16)
  map(0,0,0,0,18,18)
  camera(0,0)
@@ -299,10 +304,10 @@ function crowdd()
  end
 end
 
--- battle: a maze, one ray for every two points
+-- battle: a maze, one ray for every point
 function battle0()
  us={} sh={} wi=0 px=(way[0]%16)*64+32 py=flr(way[0]/16)*64+32 pa=way[1]>way[0]+8 and 64 or 0
- for i=1,18 do local f=free[i] us[i]={x=f%16*64+32,y=flr(f/16)*64+32,hot=0,k=i%2,a=i*20} end
+ for i=1,36 do local f=free[i] us[i]={x=f%16*64+32,y=flr(f/16)*64+32,hot=0,k=i%2,a=i*20} end
 end
 function battle()
  local g=way[wi+1] local tx,ty=g%16*64+32,flr(g/16)*64+32
@@ -333,10 +338,10 @@ function battle()
 end
 function battled()
  local ca,sa=sn[(pa+64)%256]/127,sn[pa]/127
- for i=0,3 do rectfill(0,i*16,127,i*16+15,i<2 and 1 or i==2 and 2 or 0) rectfill(0,112-i*16,127,127-i*16,i<2 and 4 or i==2 and 2 or 0) end
- local zb={} local ox,oy=px/64,py/64
- for c=0,63 do
-  local k=(c-31.5)/40 local rx,ry=ca-sa*k,sa+ca*k
+ rectfill(0,0,127,127,1) rectfill(0,60,126,67,0)
+ local zb,hh={},{} local ox,oy=px/64,py/64
+ for c=0,127 do
+  local k=(c-63.5)/80 local rx,ry=ca-sa*k,sa+ca*k
   local mx,my=flr(ox),flr(oy)
   local ax,ay=rx,ry if ax<0 then ax=-ax end if ay<0 then ay=-ay end
   if ax<.01 then ax=.01 end if ay<.01 then ay=.01 end
@@ -353,8 +358,19 @@ function battled()
   local u if s==0 then u=oy+z*ry else u=ox+z*rx end
   u=flr((u-flr(u))*16)
   if z<.12 then z=.12 end
-  local h=flr(80/z) local y=64-flr(h/2)
-  sspr((w-1)*16+u+s*64,0,1,16,c*2,y,2,h)
+  local h=flr(80/z) local y=64-flr(h/2) hh[c]=flr(h/2)
+  sspr((w-1)*16+u+s*64,0,1,16,c,y,1,h)
+ end
+ for y=2,63 do -- floor and ceiling of tiles, every point
+  local z=40/y local f=y<8 and 0 or y<18 and 2 or 4
+  local wx,wy=ox+z*(ca+sa*.7875),oy+z*(sa-ca*.7875) local vx,vy=-sa*z*.0125,ca*z*.0125
+  local e,g=f==4 and 2 or 1,f==4 and 13 or f
+  for c=0,127 do
+   if y>=hh[c] then
+    if (flr(wx*4)+flr(wy*4))%2==0 then pset(c,64+y,f) pset(c,63-y,1) else pset(c,64+y,e) pset(c,63-y,g) end
+   end
+   wx=wx+vx wy=wy+vy
+  end
  end
  local l={}
  local function see(x,y,e) local a,b=(x-px)/64,(y-py)/64 local z=a*ca+b*sa if z>.3 then e.z=z e.x=64+(b*ca-a*sa)*80/z add(l,e) end end
@@ -363,9 +379,9 @@ function battled()
  sorted(l)
  for i=1,#l do local o=l[i]
   local h=flr(o.h/o.z) local w=flr(h*o.f[3]/o.f[4]) local x=flr(o.x-w/2) local y=64+flr(o.b/o.z)-h
-  if h<150 and w>0 then for c=0,w-1,2 do local q=flr((x+c)/2)
-   if q>=0 and q<64 and zb[q]>o.z then
-    sspr(o.f[1]+flr(c*o.f[3]/w),o.f[2],1,o.f[4],q*2,y,2,h) end
+  if h<150 and w>0 then for c=0,w-1 do local q=x+c
+   if q>=0 and q<128 and zb[q]>o.z then
+    sspr(o.f[1]+flr(c*o.f[3]/w),o.f[2],1,o.f[4],q,y,1,h) end
   end end
  end
  fig(gun,64+flr(sn[st*4%256]/40),128+(st%8<2 and 3 or 0),44)
@@ -399,7 +415,7 @@ function _draw()
   txt("take the time with a watch",50,12)
   txt("from flight to the results",60,12)
   fig(robot[1],28,104,28) fig(car,64,104,22) fig(walker,100,104,28)
-  txt("version 1",111,6)
+  txt("version 2",111,6)
  elseif sc<5 then
   if st>0 then drawn=drawn+1 pic[sc]() end
   if st<75 then rectfill(24,3,103,13,1) txt("scene "..num(sc).." of 4: "..nam[sc],6,10) end
