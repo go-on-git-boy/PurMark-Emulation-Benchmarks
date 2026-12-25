@@ -28,7 +28,8 @@ long a run really took. At full speed it is 45.7 seconds in the core CD-i 2015.
 
 The screen is dark for about a second before each scene, while its pictures are unpacked. The game doesn't test the speed of the disc or films.
 
-**This one is very heavy.** We estimate that the unchanged emulator needs about 1.8 times what one processor core of an Anbernic RG35XX SP can do. That is not a measurement.
+**This one is very heavy.** By calculation the unchanged core CDi 2015 needs about 1.5 times what one processor core of an Anbernic RG35XX SP can do. Our
+[faster CDi 2015 core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/cdi-mame2015) needs at most 54 %. That is not a measurement.
 
 ## The result page
 
