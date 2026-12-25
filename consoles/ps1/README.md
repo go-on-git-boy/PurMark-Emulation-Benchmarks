@@ -43,14 +43,11 @@ All these full runs were made on computers and gave the right SAME RUN CHECK:
 | Emulator | PS1 FPS | Full speed |
 |---|---|---|
 | PCSX-ReARMed, x86 | 60, 60, 60, 60 | 42.0 seconds |
-| PCSX-ReARMed, arm64, "PSX CPU Clock Speed" on 100 (measured just before the last small change) | 60, 60, 60, 60 | 42.0 seconds |
-| PCSX-ReARMed, arm64, as it comes | 56, 60, 50, 58 | 43.8 seconds |
+| PCSX-ReARMed, arm64, as on most handhelds | 60, 60, 60, 60 | 42.0 seconds |
 | SwanStation, x86 | 60, 60, 60, 60 | |
 | Beetle PSX, x86, with the `.exe` | 60, 60, 60, 60 | |
 
-- **In PCSX-ReARMed for ARM, so on most handhelds, the emulated processor runs slower than the real one by default.** That is why three scenes stay below 60 there.
-  The core option "PSX CPU Clock Speed" on 100 gives 60 everywhere, but the makers of the core warn that it can cause faults in other games.
-- By calculation an Anbernic RG35XX SP needs 17 to 19 % of one processor core for it. **Version 5 has not been run on a handheld yet.** Version 3 ran there at full speed, with the right check number.
+- By calculation an Anbernic RG35XX SP needs 17 to 20 % of one processor core for it. **Version 5 has not been run on a handheld yet.** Version 3 ran there at full speed, with the right check number.
 - It has not been run on a real PlayStation.
 - The disc doesn't have the license text and boot picture of the console's maker, because those are copyrighted. An unchanged console refuses such a disc,
   and so may emulators that use an original BIOS. Use the `.exe` there.

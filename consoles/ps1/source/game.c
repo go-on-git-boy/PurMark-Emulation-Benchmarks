@@ -84,7 +84,8 @@ static void ft4(int z,u32 a,u32 b,u32 c,u32 d,u32 col,u32 uv,int s,u32 cl,u32 tp
 static void g4(int z,u32 a,u32 b,u32 c,u32 d,u32 ca,u32 cb,u32 cc,u32 cd) { u32* p=pk; p[1]=0x38000000|ca; p[2]=a; p[3]=cb; p[4]=b; p[5]=cc; p[6]=c; p[7]=cd; p[8]=d; LINK(z,8); }
 static inline s32 side(u32 a,u32 b,u32 c) { MT(12,a); MT(13,b); MT(14,c); GO(0x1400006); return MF(24); }
 #define XY(x,y) ((u32)(y)<<16|((x)&0xFFFF))
-static inline int out4(u32 a,u32 b,u32 c,u32 d) { s16 e=a,f=b,g=c,h=d; if (e<0&&f<0&&g<0&&h<0) return 1; if (e>=WD&&f>=WD&&g>=WD&&h>=WD) return 1; s32 i=(s32)a>>16,j=(s32)b>>16,k=(s32)c>>16,l=(s32)d>>16; if (i<0&&j<0&&k<0&&l<0) return 1; return i>239&&j>239&&k>239&&l>239; }
+/* all four on the same side outside of the picture? both halves of a place at once; one line more at the bottom doesn't hurt */
+static inline int out4(u32 a,u32 b,u32 c,u32 d) { const u32 K=240u<<16|(WD-1); return ((a&b&c&d)|((K-a)&(K-b)&(K-c)&(K-d)))&0x80008000; }
 static inline int depth(int z) { z=FAR+(z>>3); return z>OTN-4?OTN-4:z; }
 /* a picture that always faces the eye; k: 0x2E.. see-through */
 static void sprite(s32 x,s32 y,s32 z,int size,int cell,u32 col,int abr) { x-=cx; y-=cy; z-=cz; if (x>16000||x<-16000||z>16000||z<-16000) return; MT(0,(x&0xFFFF)|y<<16); MT(1,z); GO(0x0180001); int sz=MF(19); if (sz<120) return; u32 q=MF(14); int w=size*256/sz,W=w<<wide,px=(s16)q,py=(s32)q>>16; if (px+W<0||px-W>=WD||py+w<0||py-w>239||w<1) return; if (w>250) return; ft4(depth(sz),XY(px-W,py-w),XY(px+W,py-w),XY(px-W,py+w),XY(px+W,py+w),col|(abr<0?0:0x02000000),CELL(cell),CS,CLUT(cell),TQ(cell,abr<0?0:abr)); }
@@ -92,7 +93,7 @@ static void sprite(s32 x,s32 y,s32 z,int size,int cell,u32 col,int abr) { x-=cx;
 /* a thing made of points and faces, with its light already in it. r: how it stands in the world; its columns may be longer or shorter than 1 */
 #define PAD 0x1F800000 /* the fast kilobyte inside the processor */
 #define sxy ((u32*)PAD)
-#define szz ((u16*)(PAD+512))
+#define szz ((u32*)(PAD+512)) /* same step as sxy, so one address serves both */
 static void eye(void) { setrot(&cam); settr(&cam); }
 static int big=4096; static void size(M* m,int x,int y,int z) { for (int i=0;i<9;i+=3) { m->m[i]=m->m[i]*x>>12; m->m[i+1]=m->m[i+1]*y>>12; m->m[i+2]=m->m[i+2]*z>>12; } big=x>y?x:y; if (z>big) big=z; }
 static void place(M* m,s32 x,s32 y,s32 z) { m->t[0]=x; m->t[1]=y; m->t[2]=z; }
@@ -109,8 +110,8 @@ static inline __attribute__((always_inline)) void faces(const Part* m,const int 
 	pk=P; }
 static void thing(const Thing* t,const M* r) { M* const w=(M*)(PAD+768); /* the turning of the eye always lies in the geometry unit here */ s32 x=r->t[0]-cx,y=r->t[1]-cy,z=r->t[2]-cz; int reach=t->reach*big>>12; big=4096; if (x>15000||x<-15000||z>15000||z<-15000) return; MT(0,(x&0xFFFF)|y<<16); MT(1,z); GO(0x0486012); w->t[0]=MF(25); w->t[1]=MF(26); w->t[2]=MF(27); s32 d=w->t[2],qx=(w->t[0]<0?-w->t[0]:w->t[0])>>wide,qy=w->t[1]<0?-w->t[1]:w->t[1]; if (d+reach<130||d-reach>farz||qx>(d+reach)*5/8+reach||qy>(d+reach)/2+reach) return;
 	s32 n=d-reach; int in=n>140&&d+reach<10900&&qx+reach<n*5/8&&qy+reach<n*15/32,near_=n<140; for (int i=0;i<3;i++) { MT(0,(u16)r->m[i]|(u32)r->m[3+i]<<16); MT(1,r->m[6+i]); GO(0x0486012); s32 a=MF(9),b=MF(10),e=MF(11); w->m[i]=a; w->m[3+i]=b; w->m[6+i]=e; } setrot(w); settr(w);
-	for (int k=0;k<t->n;k++) { const Part* m=&t->p[k]; const V3* p=m->v; u32* s=sxy; u16* h=szz; for (int i=m->nv;i>0;i-=3,p+=3,s+=3,h+=3) { LW3(p); GO(0x0280030); SW(12,s); SW(13,s+1); SW(14,s+2); h[0]=MF(17); h[1]=MF(18); h[2]=MF(19); }
-		if (in) faces(m,1,0); else faces(m,0,1); } (void)near_; eye(); }
+	for (int k=0;k<t->n;k++) { const Part* m=&t->p[k]; const V3* p=m->v; u32* s=sxy; for (int i=m->nv;i>0;i-=3,p+=3,s+=3) { LW3(p); GO(0x0280030); SW(12,s); SW(13,s+1); SW(14,s+2); SW(17,s+128); SW(18,s+129); SW(19,s+130); }
+		if (in) faces(m,1,0); else if (near_) faces(m,0,1); else faces(m,0,0); } eye(); }
 
 /* ---- time ---- */
 static u32 hb,last; static u32 lines(void) { u16 n=R16(0x1110); hb+=(u16)(n-(u16)last); last=n; return hb; } /* lines of the television since the start: 263 for a picture */
@@ -123,7 +124,7 @@ static u32 used,us[4],ug[4],pf[4][10],pl;
 #ifndef T
 #define T(i)
 #endif
-static int film_new; static void film_show(void); static void begin(void) { o=ot[buf]; pk=pkt[buf]; dmaclear(o,OTN); }
+static int lit_at,lit_n; static int film_new; static void film_show(void); static void begin(void) { o=ot[buf]; pk=pkt[buf]; lit_at=lit_n=0; dmaclear(o,OTN); }
 static void end(void) { area(OTN-1,0,fby(),320,240,0,fby()); u32 t;
 #ifdef DEBUG
 	{ u32 u=lines()-flip; if (u>used&&step>1&&rate==1&&step<STEPS[sc]) used=u; if (u>us[sc]&&step>1&&rate==1&&step<STEPS[sc]) us[sc]=u; gpuwait(); u=lines()-flip; if (!GPUT_&&u>ug[sc]&&step>1&&rate==1&&step<STEPS[sc]) ug[sc]=u; }
