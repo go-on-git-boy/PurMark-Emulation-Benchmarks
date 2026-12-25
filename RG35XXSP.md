@@ -13,6 +13,7 @@ Measured with these games on an Anbernic RG35XX SP (Allwinner H700 at 1512 MHz, 
 | [Dreamcast](consoles/dreamcast/) | 1 | Flycast, sped-up | score 993 of 1000, 59.5 of 60 pictures a second | 41 % of one, 38 % of another |
 | [Nintendo 64](consoles/n64/) | 1 | Mupen64Plus-Next, original | score 639, 18 to 20 of 30 pictures a second | 41 to 53 % |
 | [Nintendo 64](consoles/n64/) | 2, same scenes as 1 | Mupen64Plus-Next, sped-up | score 993, 29.7 of 30 pictures a second | 52 to 75 % |
+| [Nintendo 64](consoles/n64/) | 3 | Mupen64Plus-Next, sped-up (release 5) | score 994: WORLD 99, CROWD 99, EFFECTS 99, SPLIT 100 % | up to 81 % |
 | [Nintendo 64](consoles/n64/) | 3 | Mupen64Plus-Next, sped-up (release 4) | score 977: WORLD 99, CROWD 99, EFFECTS 94, SPLIT 98 % | up to 82 % |
 | [Nintendo 64](consoles/n64/) | 3 | Mupen64Plus-Next, sped-up (release 3) | score 929: WORLD 97, CROWD 99, EFFECTS 94, SPLIT 82 % | up to 99 % |
 | [Nintendo 64](consoles/n64/) | 3 | Mupen64Plus-Next, sped-up (release 2) | score 830: WORLD 88, CROWD 95, EFFECTS 84, SPLIT 68 % | 90 to 98 % |
@@ -25,11 +26,15 @@ Measured with these games on an Anbernic RG35XX SP (Allwinner H700 at 1512 MHz, 
 | [Atari Jaguar](consoles/jaguar/) | 2 | Virtual Jaguar, sped-up (release 1) | about 91 % speed: FLIGHT 80, RACE and CROWD 99, BATTLE 84 to 86 % | 68 to 99 % |
 | [3DO](consoles/3do/) | 1 | Opera, sped-up | 99 % speed | up to 51 % |
 | [Doom engine](engines/doom/) | 2 | PrBoom, usual core | 65 % speed: 70.2 seconds instead of 45.3 | not measured |
+| [Doom engine](engines/doom/) | 2 | PrBoom, sped-up (release 2) | 94 % speed: 48.1 seconds instead of 45.3 | up to 89 % |
 | [Doom engine](engines/doom/) | 2 | PrBoom, sped-up (release 1) | 94 % speed: 48.1 seconds instead of 45.3 | up to 99 % |
+| [PICO-8](engines/pico8/) | 2 | FAKE-08, sped-up (release 2) | 99 % speed: 42.2 seconds instead of 42 | up to 46 % |
 | [PICO-8](engines/pico8/) | 2 | FAKE-08, sped-up (release 1) | 98 % speed: 42.7 seconds instead of 42 | up to 47 % |
 | [PICO-8](engines/pico8/) | 2 | FAKE-08, usual core | 76 % speed: 55.1 seconds instead of 42 | up to 57 % |
-| [Quake engine](engines/quake/) | 1 | TyrQuake, sped-up | about 98 % speed | up to 99 % |
-| [Quake II engine](engines/quake2/) | 1 | vitaQuakeII, sped-up (releases 1 and 2 alike, release 3 not run yet), 320 x 240 | about 92 % speed, FLIGHT about 80 to 82 % | up to 100 % |
+| [Quake engine](engines/quake/) | 1 | TyrQuake, sped-up (release 2) | about 98 % speed: 42.7 seconds instead of 42 | up to 99 % |
+| [Quake engine](engines/quake/) | 1 | TyrQuake, sped-up (release 1) | about 98 % speed | up to 99 % |
+| [Quake II engine](engines/quake2/) | 1 | vitaQuakeII, sped-up (release 3), 320 x 240 | about 95 % speed: 44.0 seconds instead of 42 | up to 83 % |
+| [Quake II engine](engines/quake2/) | 1 | vitaQuakeII, sped-up (releases 1 and 2 alike), 320 x 240 | about 92 % speed, FLIGHT about 80 to 82 % | up to 100 % |
 | [Arduboy](handhelds/arduboy/) | 1 | Arduous, sped-up | 99 % speed | at most 22 % |
 | [Commander X16](computers/x16/) | 1 | x16emu, sped-up (release 2) | 98 % speed | up to 79 % |
 | [Commander X16](computers/x16/) | 1 | x16emu, sped-up (release 1) | 97 to 100 % speed | 49 to 99 % |
