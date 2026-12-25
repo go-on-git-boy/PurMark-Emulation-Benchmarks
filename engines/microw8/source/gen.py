@@ -28,7 +28,8 @@ for i in range(4): c,k=blast(i,4,S(36)); a=np.where(k,np.maximum(ix(c),1),0); ta
 spr('SHOT',[egg((0,0,0),(5,5,5),(255,230,120),g=1.),egg((0,0,0),(3,7,3),(255,255,220))],S(16),S(16),0,q,S(8)); spr('GUN',[box((0,0,20),(7,5,26),(120,128,146),g=.7),box((0,0,46),(4,3.4,8),(78,84,100),g=.6),box((5,0,30),(3,1.2,14),(230,140,50),g=.4),egg((0,0,55),(4,4.4,4),(120,215,255),g=.6),box((0,12,10),(5,8,8),(200,60,50))],S(64),S(88),.0,q*1.45,S(88),.5)
 arr('PIX',px); o.append('static const u16 SPR[%d][3]={%s};'%(len(tab),','.join('{%d,%d,%d}'%t for t in tab)))
 # walls and floor
-tx=[ix(surface(n,32,32,3)) for n in('brick','metal','stone','wood','tech')]; arr('TEX',np.concatenate([t.ravel() for t in tx])); FN=32 if W4 else 64
+TN=32 if W4 else 64
+tx=[ix(surface(n,TN,TN,3)) for n in('brick','metal','stone','wood','tech')]; arr('TEX',np.concatenate([t.ravel() for t in tx])); FN=32 if W4 else 128
 f=np.zeros((FN,FN,3)); h=FN//2; a=surface('marble',FN,FN,3); b=surface('slab',FN,FN,3); f=np.where(((np.arange(FN)[:,None]//h+np.arange(FN)[None]//h)&1)[...,None]>0,a,b); f[0]*=.5; f[h]*=.5; f[:,0]*=.5; f[:,h]*=.5; arr('FLR',ix(f))
 # land
 N=64 if W4 else 128; n=noise(N,N,N//4,21,5); n2=noise(N,N,N//16,7,3); H_=np.clip((n-.42)*620,0,255); gx=np.roll(H_,1,1)-H_; gy=np.roll(H_,1,0)-H_; lit=np.clip(1+(gx+gy)*.012*(N/64),.45,1.5)[...,None]; wat=H_<=2; c=np.where((H_>170)[...,None],(236,240,250),np.where((H_>105)[...,None],(142,124,104),np.where((H_<16)[...,None],(222,202,136),(88,156,66)))).astype(float); c=c*(.8+.4*n2[...,None])*lit; c[wat]=mix((36,84,170),(80,140,214),n2)[wat]; t=(n2>.62)&(H_>20)&(H_<110); c[t]=(38,96,44); H2=H_+np.where(t,16,0); arr('HGT',np.clip(H2,0,255)); arr('COL',ix(np.clip(c,0,255)))
@@ -58,11 +59,11 @@ def go(a,b):
     return r[::-1]
 way=[(1,1)]
 for t in((4,4),(7,7),(10,4),(13,7),(10,10),(4,10)): way+=go(way[-1],t)[1:]
-way=way[:30]; free=[(x,y) for y in range(M) for x in range(M) if not g[y][x] and (x,y) not in way[:4]]; rnd.shuffle(free); bots=free[:34]
+way=way[:30]; free=[(x,y) for y in range(M) for x in range(M) if not g[y][x] and (x,y) not in way[:4]]; rnd.shuffle(free); bots=free[:68]
 o.append('static const u8 MAZE[%d][%d]={%s};'%(M,M,','.join('{%s}'%','.join(str((1+(x//3+y//3*2)%5) if g[y][x] else 0) for x in range(M)) for y in range(M)))); o.append('static const u8 WAY[%d][2]={%s};'%(len(way),','.join('{%d,%d}'%p for p in way))); o.append('static const u8 BOTS[%d][2]={%s};'%(len(bots),','.join('{%d,%d}'%p for p in bots)))
 c1=lambda r,g_,b:int(ix(np.array([[r,g_,b]],float))[0]); c=lambda *a:c1(*a)
-df(MN=M,WAYN=len(way),BOTN=len(bots),LN=N,FN=FN,FSH=10 if W4 else 9,WALKN=wn,BEASTN=bn,ROBN=rn,CROWDN=48 if W4 else 70,LAYERS=44 if W4 else 64,FOC=160 if W4 else 320,RK=64000//2 if W4 else 96000)
-df(GRAS0=c(76,150,60),GRAS1=c(64,130,52),KERB0=c(230,60,50),KERB1=c(240,240,240),ROAD0=c(104,106,116),ROAD1=c(96,98,108),LINE=c(236,236,224),HILL0=c(70,96,110),HILL1=c(104,132,140),YEL=60 if W4 else c(255,214,90),WHITE=60 if W4 else c(255,255,255),BLACK=1 if W4 else c(12,12,18))
+df(MN=M,WAYN=len(way),BOTN=len(bots),LN=N,FN=FN,TN=TN,NS=24 if W4 else 48,FSH=10 if W4 else 8,WALKN=wn,BEASTN=bn,ROBN=rn,CROWDN=48 if W4 else 140,LAYERS=44 if W4 else 128,FOC=160 if W4 else 320,RK=64000//2 if W4 else 96000)
+df(GRAS0=c(76,150,60),GRAS1=c(64,130,52),KERB0=c(230,60,50),KERB1=c(240,240,240),ROAD0=c(104,106,116),ROAD1=c(96,98,108),LINE=c(236,236,224),CLOUD=c(226,230,240),HILL0=c(70,96,110),HILL1=c(104,132,140),YEL=60 if W4 else c(255,214,90),WHITE=60 if W4 else c(255,255,255),BLACK=1 if W4 else c(12,12,18))
 if W4: df(SKY0=30,SKYN=24,FOGN=30,FOGR=20,DIM=34)
 else: df(SKY0=9*16+5,SKYN=10,FOGN=9,FOGR=6,DIM=6)
 df(SHIPH=150,SAUCH=130,REL=3,LAMPH=110,TREEH=150,CARH=46,WALKH=150,BEASTH=110,FALLH=70,ROBH=170,FALLH2=70,GUNH=110)
