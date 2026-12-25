@@ -51,7 +51,7 @@ It can't show pictures that the emulator leaves out, or how much speed is to spa
   and on a real console there is no picture, because the game has no microcode of its own.
 - Run on computers in Mupen64Plus-Next (RetroArch's N64 core): the official x86 build with its default settings, and
   builds of commit 8623e49 for x86 and arm64. All full runs gave the right SAME RUN CHECK.
-- Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of the emulator, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack): score 977, and the right check number. EFFECTS is the slowest scene there with 94 % speed. Older builds scored 929 and 830.
+- Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of the emulator, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack): score 977, and the right check number. EFFECTS is the slowest scene there with 94 % speed. Older builds scored 929 and 830. The newest version of the core (5) hasn't been run there yet.
 - Other emulators may show different lighting or have no clock.
 - At some moments a black corner shows in the sky. That is a small flaw of the game, not of the emulator.
 
