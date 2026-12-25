@@ -71,7 +71,7 @@ which makes most runs about 0.4 seconds longer.
 | [Commodore VIC-20](computers/vic20/) | 2 | VICE xvic | 42.2 | 42 | 37 % |
 | [CreatiVision](consoles/creativision/) | 2 | JollyCV, with our fix | 35.5, **18 % too fast** | 42 | 36 % |
 | [Game Boy](handhelds/gb/) | 2 | Gambatte | 42.5 | 42.2 | 19 % |
-| [Game Boy Advance](handhelds/gba/) | 2 | gpSP | 42.6 | 42.2 | 64 % |
+| [Game Boy Advance](handhelds/gba/) | 2 | most likely mGBA (not noted) | 42.6 | 42.2 | 64 % |
 | [Game Boy Color](handhelds/gbc/) | 1 | Gambatte | 42.6 | 42.2 | 29 % |
 | [Game Gear](handhelds/gg/) | 2 | PicoDrive | 42.6 | 42.2 | 10 % |
 | [Genesis](consoles/genesis/) | 2 | PicoDrive | 42.4 | 42 | 37 % |
