@@ -45,7 +45,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 A full run in RetroArch's official x86 core of TyrQuake 0.62 (commit cb8e54f) on a computer, with the software renderer, gave the right number.
 
-On one handheld, an Anbernic RG35XX SP, it ran at about 98 % speed with our [faster TyrQuake core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/quake-tyrquake), and the check number was right. The unchanged core hasn't been run there. We estimate that it is a little too slow in FLIGHT and CROWD.
+On one handheld, an Anbernic RG35XX SP, it ran at about 98 % speed with our [faster TyrQuake core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/quake-tyrquake), and the check number was right. That was version 1 of the core. The newer version 2 hasn't been run there yet. The unchanged core hasn't been run there. We estimate that it is a little too slow in FLIGHT and CROWD.
 
 Nobody has listened to its sound yet.
 
