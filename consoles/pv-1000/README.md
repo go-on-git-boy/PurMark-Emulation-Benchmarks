@@ -47,9 +47,9 @@ A full run in MAME 0.289 (RetroArch's official x86 core) on a computer gave the 
 mame pv1000 -cart "Casio PV-1000 Benchmark.bin"
 ```
 
-MAME is too heavy for most handhelds.
+On slower handhelds MAME may be too heavy.
 
-It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 43.1 seconds from the first scene to the result page, full speed is 42.5, with at most 41 % of one processor core, in the core MAME. It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

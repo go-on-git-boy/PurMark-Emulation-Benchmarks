@@ -47,9 +47,9 @@ Full runs in MAME 0.264 and 0.289 on a computer gave the right number. Start it 
 mame myvision -cart "My Vision Benchmark.bin"
 ```
 
-MAME is too heavy for most handhelds.
+On slower handhelds MAME may be too heavy.
 
-It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 43.2 seconds from the first scene to the result page, full speed is 42.2, with at most 22 % of one processor core, in the core JollyCV. It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

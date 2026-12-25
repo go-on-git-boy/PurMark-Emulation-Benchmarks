@@ -46,7 +46,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of EmuSCV (0.15) and in MAME 0.289 and 0.264.
 
-By calculation EmuSCV needs only about 11 % of one processor core of an Anbernic RG35XX SP. It has not been run there yet, or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: full speed, with at most 16 % of one processor core, in the core EmuSCV. It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

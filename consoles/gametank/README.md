@@ -58,7 +58,7 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 Full runs in RetroArch's official x86 cores on a computer gave the right check number: GameTank 1.0.3.
 
-It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 41.8 seconds from the first scene to the result page, full speed is 42, with at most 28 % of one processor core, in the core GameTank. It has not been run on a real console. Nobody has listened to its sound yet.
 
 <details>
 <summary><b>Build</b></summary>

@@ -49,9 +49,9 @@ A full run in MAME 0.264 on a computer gave the right number. Start it with:
 mame casloopy -cart "Casio Loopy Benchmark.bin"
 ```
 
-MAME is too heavy for most handhelds.
+On slower handhelds MAME may be too heavy.
 
-It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.6 seconds from the first scene to the result page, full speed is 42.2, with at most 63 % of one processor core, in the core Gloopy. It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

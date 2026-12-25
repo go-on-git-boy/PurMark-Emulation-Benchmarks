@@ -42,7 +42,7 @@ A full run in RetroArch's official x86 core of PlaydiaEmu on a computer went as 
 
 Whether a real console plays this disc isn't known. The film format was found out by the emulator's author.
 
-It has not been run on a handheld yet. Nobody has listened to its sound yet.
+Version 1 ran on an Anbernic RG35XX SP with our own system: about 42 seconds from the first scene to the result page, as it should be, with at most 12 % of one processor core, in the core PlaydiaEmu. It has not been run on a real console. Nobody has listened to its sound yet.
 
 <details>
 <summary><b>Build</b></summary>

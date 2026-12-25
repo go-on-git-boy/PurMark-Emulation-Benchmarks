@@ -63,7 +63,7 @@ Full runs were made on computers in RetroArch's official x86 cores. Geargrafx an
 
 **Beetle PCE** in RetroArch doesn't run it: it has no such option, and the picture turned black after the title page.
 
-It has not been run on a handheld or on a real console yet.
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.1 seconds from the first scene to the result page, full speed is 42.2, with at most 24 % of one processor core, in the core Beetle SuperGrafx. It has not been run on a real console.
 
 <details>
 <summary><b>Build</b></summary>

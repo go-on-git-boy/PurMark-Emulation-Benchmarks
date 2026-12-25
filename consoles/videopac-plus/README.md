@@ -47,7 +47,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in the core O2EM 1.18 (official x86 version) and in MAME 0.264, both with our own start file.
 
-It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
+Version 1 ran on an Anbernic RG35XX SP with our own system: 42.3 seconds from the first scene to the result page, full speed is 42, with at most 19 % of one processor core, in the core O2EM, with our own start program. It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>
