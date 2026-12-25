@@ -8,9 +8,9 @@ typedef unsigned u32; typedef volatile unsigned vu32; typedef unsigned short u16
 #ifndef HEAVY
 #define HEAVY 1 /* 0: as heavy as version 1 was, only for comparing */
 #endif
-static const unsigned EXPECT=0x13165293u;
+static const unsigned EXPECT=0x554F2A9Du;
 enum { lev=HEAVY };
-#define BY(a,b) (lev?(b):(a)) /* how much of a thing in version 1 and since version 3: as much as a real console can just hold with 60 60 30 30 pictures a second */
+#define BY(a,b) (lev?(b):(a)) /* how much of a thing in version 1 and since version 4: as much as a real console can just hold with 60 60 30 30 pictures a second */
 static const short STEPS[4]={600,600,300,300};
 #define R32(a) (*(vu32*)(0x1F800000|(a)))
 #define R16(a) (*(vu16*)(0x1F800000|(a)))
@@ -58,7 +58,7 @@ static void lamps(int r,int g,int b,int amb) { CT(13,amb); CT(14,amb); CT(15,amb
 static int otn=1304;
 #define OTN otn
 #define OTM 1640
-#define PKW 36000
+#define PKW 60000
 #define FAR 264 /* 0 to 7: letters and bars; 8 to 263: the mirror; from FAR on: the scene */
 static u32 ot[2][OTM], pkt[2][PKW]; static u32 *pk,*o; static int buf;
 #define LINK(z,n) (pk[0]=(n)<<24|(o[z]&0xFFFFFF),o[z]=PHYS(pk),pk+=(n)+1)
@@ -112,12 +112,12 @@ static u32 flip; static int step,sc,rate=2; /* rate: how many pictures of the te
 #ifdef DEBUG
 static u32 used,us[4],ug[4];
 #endif
-static void begin(void) { o=ot[buf]; pk=pkt[buf]; dmaclear(o,OTN); }
+static int film_new; static void film_show(void); static void begin(void) { o=ot[buf]; pk=pkt[buf]; dmaclear(o,OTN); }
 static void end(void) { area(OTN-1,0,fby(),320,240,0,fby()); u32 t;
 #ifdef DEBUG
 	{ u32 u=lines()-flip; if (u>used&&step>1&&step<STEPS[sc]) used=u; if (u>us[sc]&&step>1&&step<STEPS[sc]) us[sc]=u; gpuwait(); u=lines()-flip; if (u>ug[sc]&&step>1&&step<STEPS[sc]) ug[sc]=u; }
 #endif
-	gpuwait(); do { vblank(); t=lines(); } while (t-flip<263*rate-90); flip=t; GP1=0x05000000|(buf?0:240)<<10; GP1=0x04000002; MADR(2)=PHYS(&o[OTN-1]); BCR(2)=0; CHCR(2)=0x01000401; buf^=1; if (rate==2||step&1) music(); }
+	gpuwait(); do { vblank(); t=lines(); } while (t-flip<263*rate-90); flip=t; if (film_new) film_show(); GP1=0x05000000|(buf?0:240)<<10; GP1=0x04000002; MADR(2)=PHYS(&o[OTN-1]); BCR(2)=0; CHCR(2)=0x01000401; buf^=1; if (rate==2||step&1) music(); }
 
 /* ---- sound: 24 voices ---- */
 #define SPU(v,r) R16(0x1C00+(v)*16+(r))
@@ -137,13 +137,15 @@ static void boom(int v) { static int n; n=n+1&3; key(18+n,5,0x0900+(rnd()&0x3FF)
 
 /* ---- what all scenes share ---- */
 typedef struct { s32 x,y,z; s16 a,v,ph,t,k,hit,vx,vy,vz,b; } Act; static Act act[32]; static int nact; static u32 ch,ck;
-typedef struct { s32 x,y,z; s16 vx,vy,vz,life; u32 c; } Spark; static Spark spk[280]; static int nspk;
+typedef struct { s32 x,y,z; s16 vx,vy,vz,life; u32 c; } Spark; static Spark spk[400]; static int nspk;
 static void burst(s32 x,s32 y,s32 z,int n,u32 c,int v) { static int at; for (;n--;) { Spark* p=&spk[at]; at=at+1<nspk?at+1:0; p->x=x; p->y=y; p->z=z; p->vx=(rnd()&127)-64; p->vy=-(s32)(rnd()&127)+20; p->vz=(rnd()&127)-64; p->life=20+(rnd()&31); p->c=c; } boom(v); }
 static void sparks(int floor,int size) { for (int i=0;i<nspk;i++) { Spark* p=&spk[i]; if (p->life<=0) continue; if (rate==2) { p->x+=p->vx; p->y+=p->vy; p->z+=p->vz; p->vy+=5; p->life--; } else { p->x+=p->vx>>1; p->y+=p->vy>>1; p->z+=p->vz>>1; if (step&1) { p->vy+=5; p->life--; } } if (p->y>floor) { p->y=floor; p->vy=-p->vy*5/8; } int l=p->life>31?31:p->life; u32 c=p->c; sprite(p->x,p->y,p->z,size+(32-l)*2,7,((c&255)*l>>5)|((c>>8&255)*l>>5)<<8|((c>>16&255)*l>>5)<<16,1); } }
 static void backdrop(int page,int yaw,int low) { int x=-(yaw*5/4%320)<<wide,n=255>>wide; /* corners have to stay below 1024 */ for (int i=0;i<2<<wide;i++,x+=320) { if (wide&&(x>=640||x<=-320)) continue; u32 uv=page<<15|(wide&&i&1?128:0); u32* p=pk; int y0=low-150; p[1]=0x2C808080; p[2]=XY(x,y0); p[3]=uv|SKYCLUT; p[4]=XY(x+320,y0); p[5]=(uv+n)|(11|1<<7)<<16; p[6]=XY(x,low+20); p[7]=uv+(127<<8); p[8]=XY(x+320,low+20); p[9]=uv+n+(127<<8); LINK(OTN-3,9); } }
 static void hud(const char* n) { text(16,216,0x808080,n); box(3,200,218,104,8,0x60000000); box(3,201,219,102,6,0x60505050); box(2,201,219,1+step*101/STEPS[sc],6,0x6040C0FF); mode(3,10); }
 #include "scenes.h"
 
+/* the next film picture goes to the picture unit between two pictures of the scene, when that is idle, 30 times a second */
+static void film_show(void) { film_new=0; while (CHCR(1)&0x01000000); for (int x=0;x<10;x++) load(832+x*16,256+wallv,16,112,picture+x*896); film_go(++shown>>1&15); }
 /* ---- the run ---- */
 static const char* const NAME[4]={"FLIGHT","RACE","CROWD","BATTLE"}; static int fps[4],low[4];
 static void page(u32 c) { begin(); u32* p=pk; p[1]=0x02000000|c; p[2]=fby()<<16; p[3]=240<<16|WD; LINK(OTN-2,3); }
@@ -157,7 +159,7 @@ static u32 v; static char* secs(char* e,u32 l,int per) { return num(e,(l/16*160+
 static void result(void) { char b[16]; page(0x401808); text(24,14,0x40FFFF,"PLAYSTATION BENCHMARK"); text(24,36,0xE0A060,"SCENE        PS1 FPS    LOWEST"); for (int i=0;i<4;i++) { int y=52+i*12; text(24,y,0x808080,NAME[i]); char* p=num(b+16,fps[i],1); text(184-(int)(b+15-p)*8,y,0x808080,p); p=num(b+16,low[i],0); text(264-(int)(b+15-p)*8,y,0x808080,p); }
 	text(24,106,0x808080,"AT FULL SPEED THIS RUN LASTS"); text(256,106,0x40FFFF,secs(b+16,total,15734)); text(24,118,0x808080,"SECONDS. YOUR SPEED IN PER CENT ="); { char* p=num(b+16,(total/16*1600+7867)/15734,0); text(24,130,0x40FFFF,p); text(24+(int)(b+15-p)*8,130,0x40FFFF," / SECONDS BY WATCH"); }
 	text(24,150,0x40C0FF,"LESS FPS THAN 60 60 30 30 IS THE"); text(24,162,0x40C0FF,"CONSOLE'S OWN LIMIT, NOT A SLOW"); text(24,174,0x40C0FF,"EMULATOR.");
-	text(24,194,0xE0A060,"SAME RUN CHECK"); for (int i=0;i<8;i++) { int q=v>>(28-i*4)&15; b[i]=q<10?'0'+q:'A'+q-10; } b[8]=0; text(152,194,0x808080,b); text(24,206,v==EXPECT?0x40C040:0x4040FF,v==EXPECT?"AS IT SHOULD BE":"NOT AS IT SHOULD BE"); text(24,222,0x906040,"VERSION 3"); mode(2,10);
+	text(24,194,0xE0A060,"SAME RUN CHECK"); for (int i=0;i<8;i++) { int q=v>>(28-i*4)&15; b[i]=q<10?'0'+q:'A'+q-10; } b[8]=0; text(152,194,0x808080,b); text(24,206,v==EXPECT?0x40C040:0x4040FF,v==EXPECT?"AS IT SHOULD BE":"NOT AS IT SHOULD BE"); text(24,222,0x906040,"VERSION 4"); mode(2,10);
 #ifdef DEBUG
 	for (int i=0;i<4;i++) { text(110+i*50,222,0x808080,num(b+16,us[i],0)); text(110+i*50,208,0x808080,num(b+16,ug[i],0)); }
 #endif
@@ -167,5 +169,5 @@ int main(void) { R32(0x1074)=0; R32(0x1070)=0; R32(0x10F0)=0x0FEDCBA9; GP1=0; GP
 	for (int i=0;i<2;i++) { page(0); end(); } GP1=0x03000000;
 	level();
 	if (PART>=0) for (;;) scene(PART);
-	for (int i=0;i<120;i++) { page(0x401808); text(72,40,0x40FFFF,"PLAYSTATION BENCHMARK"); text(40,76,0x808080,"FOUR SCENES, 10 SECONDS EACH."); text(16,92,0x808080,"IT PLAYS BY ITSELF, NOTHING TO PRESS."); text(16,120,0xE0A060,"TAKE THE TIME WITH A WATCH FROM THE"); text(16,134,0xE0A060,"FIRST SCENE TO THE RESULT PAGE."); text(16,214,0x906040,"VERSION 3"); mode(2,10); end(); }
+	for (int i=0;i<120;i++) { page(0x401808); text(72,40,0x40FFFF,"PLAYSTATION BENCHMARK"); text(40,76,0x808080,"FOUR SCENES, 10 SECONDS EACH."); text(16,92,0x808080,"IT PLAYS BY ITSELF, NOTHING TO PRESS."); text(16,120,0xE0A060,"TAKE THE TIME WITH A WATCH FROM THE"); text(16,134,0xE0A060,"FIRST SCENE TO THE RESULT PAGE."); text(16,214,0x906040,"VERSION 4"); mode(2,10); end(); }
 	level(); total=0; ch=ck=0; for (int k=0;k<4;k++) scene(k); v=ch^(ck<<7|ck>>25); song=0; R16(0x1D8C)=0xFFFF; R16(0x1D8E)=0xFF; for (;;) result(); }
