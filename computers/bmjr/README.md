@@ -37,6 +37,8 @@ Sound: a short note after every picture. Each scene lasts 10.5 seconds at full s
 | GAME FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. Full speed shows 1.6, 1.6, 2.0 and 2.0. |
 | SAME RUN CHECK | A number made from everything that moves. **Version 1 has to show `FC2BD418`** and "as it should be". Another number means that the emulator calculated something differently. |
 
+**Did you download this game before December 25, 2026?** Take the new file. The old one needed about 46 seconds at full speed because of slow pauses between the scenes, so it scored only about 920. The scenes and the check number are the same.
+
 The scenes stay the same within a version. **Compare only results of the same version.**
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.

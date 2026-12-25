@@ -64,14 +64,14 @@ static void crowd(void) { u8 i,j; ++way; hills(way,H*5/8); for (i=0;i<3;++i) { j
 static u8 wall(s16 x,s16 y) { return MAZE[(u8)(y>>8)&7]>>((u8)(x>>8)&7)&1; }
 static void battle(void) { static u8 deep[W/2]; u8 i,n,h; s16 c,e,x,y,z,l; s8 t; 
 	if (turn) { --turn; yaw+=2; } c=sn(yaw+16); e=sn(yaw); if (!turn) { x=MX+c*3; y=MY+e*3; if (wall(x,y)) turn=8; else { MX+=c; MY+=e; } }
-	for (i=0;i<W/2;++i) { t=((s16)i*64/(W/2))-32; l=(c*2-(e*t>>5))>>2; z=(e*2+(c*t>>5))>>2;
+	for (i=0;i<W/2;++i) { t=((s16)i*64/(W/2))-32; ASK; l=(c*2-(e*t>>5))>>2; z=(e*2+(c*t>>5))>>2;
 #ifdef OWNDRAW
 		MARCH_;
 #else
 		x=MX; y=MY; n=0; do { x+=l; y+=z; ++n; } while (n<60&&!wall(x,y));
 #endif
 		 deep[i]=n; h=H*4/(n+4); if (h>H/2) h=H/2; rect(i*2,i*2+1,H/2-h,H/2+h,(u8)(x>>8^y>>8)&1?7:6); }
-	for (i=1;i<6;++i) { if (step&1) { x=ax[i]+(s16)vx[i]*32; if (wall(x,ay[i])) vx[i]=-vx[i]; else ax[i]=x&0x7FF; } x=((ax[i]-MX+0x400)&0x7FF)-0x400; y=((ay[i]-MY+0x400)&0x7FF)-0x400; x>>=3; y>>=3; z=(x*c+y*e)>>6; l=(y*c-x*e)>>6; if (z<10) continue; x=W/2+l*(W/2)/z; if (x<0||x>=W) continue; n=z/4+1; if (deep[(u8)x>>1]<n) continue; h=H*4/(n+4); draw(ROBOT,x,H/2+h,h+(h>>1)); } }
+	for (i=1;i<6;++i) { ASK; if (step&1) { x=ax[i]+(s16)vx[i]*32; if (wall(x,ay[i])) vx[i]=-vx[i]; else ax[i]=x&0x7FF; } x=((ax[i]-MX+0x400)&0x7FF)-0x400; y=((ay[i]-MY+0x400)&0x7FF)-0x400; x>>=3; y>>=3; ASK; z=(x*c+y*e)>>6; ASK; l=(y*c-x*e)>>6; if (z<10) continue; x=W/2+l*(W/2)/z; if (x<0||x>=W) continue; ASK; n=z/4+1; if (deep[(u8)x>>1]<n) continue; h=H*4/(n+4); draw(ROBOT,x,H/2+h,h+(h>>1)); } }
 
 /* ---- pages */
 static void number(u8 x,u8 y,u16 v,u8 point) { char b[8]; u8 i=7,n=0; b[7]=0; do { b[--i]='0'+(u8)(v%10); v/=10; if (++n==point) b[--i]='.'; } while (v||n<=point); x+=i; x-=6; type(x,y,b+i); }

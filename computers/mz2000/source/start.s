@@ -41,9 +41,11 @@ _fill:	ld b,a
 	ld hl,#0xc000
 	ld c,#0
 1$:	ld (hl),a
-	inc hl
-	dec c
-	jr nz,1$
+	inc l
+	ld (hl),a
+	inc l
+	jp nz,1$
+	inc h
 	call _poll
 	djnz 1$
 	ret
