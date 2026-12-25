@@ -44,6 +44,8 @@ The music is a real recording. Each scene always has the same steps, whatever th
 | GAME FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be 60 in every scene. Less means that the emulated console itself couldn't keep up. |
 | SAME RUN CHECK | A number made from everything that moves. **Version 4 has to show `1708454A`**, and "as it should be". Another number means that the emulator calculated something differently. |
 
+The file got quieter sounds in CROWD on December 25, 2026. The number and the version stay the same.
+
 The scenes stay the same within a version, so **compare only results of the same version.**
 
 It can't show the real speed without a watch, or pictures that the emulator leaves out. It doesn't test save memory, the link cable or the
