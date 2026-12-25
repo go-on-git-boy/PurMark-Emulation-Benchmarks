@@ -2,6 +2,8 @@
 
 **Total: 295 ROMs** (75 for home consoles, 59 for handhelds, 124 for home computers, 20 for arcade, 17 for game engines)
 
+**[ZIP builder](https://go-on-git-boy.github.io/h700-core-pack/)**: pick the ROMs you want, and cores for H700 handhelds, and get them in one ZIP.
+
 Self-made games that measure how fast an emulator runs. Each one plays by itself, the same way on every run, counts its own
 frames and shows the results on its own screen. So you can compare emulators, settings, firmwares and devices without any other
 tool. They work with any emulator for the system that can load them.
