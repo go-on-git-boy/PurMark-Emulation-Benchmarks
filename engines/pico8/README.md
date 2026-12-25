@@ -43,7 +43,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of Retro8, and in FAKE-08.
 
-By calculation it needs 19 to 35 % of one processor core of an Anbernic RG35XX SP on average in Retro8, and the slowest single picture 74 % of its time. That is not a measurement. Version 2 has not been run on a handheld yet. Version 1 ran at full speed on that handheld, in the core FAKE-08.
+By calculation it needs 19 to 35 % of one processor core of an Anbernic RG35XX SP on average in Retro8, and the slowest single picture 74 % of its time. That is not a measurement. Version 2 has not been run on a handheld yet. Version 1 ran at full speed there in the core FAKE-08 (measured in its last three scenes).
 
 It has not been run in the real PICO-8, for which we have no license. That one limits how much a program may calculate. By our estimate FLIGHT and BATTLE want more than it allows, so it would leave pictures out there.
 
