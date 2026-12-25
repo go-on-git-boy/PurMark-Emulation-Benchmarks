@@ -40,7 +40,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 ## Where it runs
 
-Full runs on a computer gave the right number in MAME 0.289 and in Funacan 1.0.3, a small emulator for this console alone. Start it in MAME with:
+Full runs on a computer gave the right number in MAME 0.289 and in Funacan 1.0.3, a small emulator for this console alone. The published Funacan refuses our own start file, so we changed it to accept it; that change isn't public yet. Start it in MAME with:
 
 ```sh
 mame supracan -cart "Super Acan Benchmark.bin"
