@@ -51,7 +51,7 @@ A full run in MAME 0.264 on a computer gave the right number. Start it with:
 mame bml3 -autoboot_script "start in MAME.lua" -autoboot_delay 3
 ```
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+It runs in MAME. We haven't tried it on a handheld yet.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

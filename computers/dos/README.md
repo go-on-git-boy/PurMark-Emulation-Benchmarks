@@ -58,9 +58,9 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 A full run in RetroArch's official x86 core on a computer gave the right CHECK: DOSBox-pure 1.0-preview8.
 
-We estimate that the emulator needs about 29 % of one processor core (a second one) of an Anbernic RG35XX SP. That is a calculation, not a measurement.
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but too slow:** 49.9 seconds from the first scene to the result page, full speed is 42. That is 84 % speed, with at most 29 % of one processor core, in the core DOSBox Pure.
 
-It has not been run on a handheld or on a real computer yet. Nobody has listened to its sound yet.
+It has not been run on a real computer yet. Nobody has listened to its sound yet.
 
 <details>
 <summary><b>Build</b></summary>

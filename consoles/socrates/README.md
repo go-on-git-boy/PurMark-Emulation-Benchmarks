@@ -49,7 +49,9 @@ Full runs in MAME 0.264 on a computer gave the right number. Start it with:
 mame socrates -cart "Socrates Benchmark.bin"
 ```
 
-It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but too slow:** 44.6 seconds from the first scene to the result page, full speed is 42. That is 94 % speed, with at most 41 % of one processor core, in MAME.
+
+It has not been run on a real console. MAME is too heavy for slower handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

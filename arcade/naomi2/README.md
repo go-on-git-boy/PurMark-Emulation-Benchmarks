@@ -44,7 +44,9 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 A full run on a computer gave the right number in the x86 core of Flycast.
 
-It has not been run on a handheld or on a real board, where half of the picture might be missing. Nobody has listened to its sound yet, only its loudness was measured.
+It was tried on an Anbernic RG35XX SP in Flycast, but it is **far too slow** there: the first scene alone took 86 seconds instead of about 10.
+
+It has not been run on a real board, where half of the picture might be missing. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

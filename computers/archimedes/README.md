@@ -48,7 +48,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 A full run in MAME 0.264 on a computer gave the right number. **The disc is untested.** Our test put the program straight into the memory and started it there. Nothing has read the disc yet. It is meant to start like this: `mame aa310 -flop "Archimedes Benchmark.adf"`, then hold shift while resetting the computer, or open the file `Benchmark` on it. The program alone is [Benchmark,ff8](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/archimedes/Benchmark%2Cff8).
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+It runs in MAME. We haven't tried it on a handheld yet.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

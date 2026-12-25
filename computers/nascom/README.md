@@ -51,7 +51,7 @@ A full run in MAME 0.264 on a computer gave the right number. It showed the same
 mame nascom2 -dump1 "Nascom 2 Benchmark.nas"
 ```
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.1 seconds from the first scene to the result page, full speed is 42, with 44 % of one processor core on average, in MAME.
 
 It has not been run in another emulator, or on a real computer.
 

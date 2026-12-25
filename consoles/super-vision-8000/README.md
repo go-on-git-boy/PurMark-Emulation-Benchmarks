@@ -45,7 +45,9 @@ Full runs in MAME 0.264 on a computer gave the right number, and so did a second
 mame sv8000 -cart "Super Vision 8000 Benchmark.bin"
 ```
 
-The colours of this console are partly guesses in MAME, so a real one may look different. It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.8 seconds from the first scene to the result page, full speed is 42, with at most 63 % of one processor core, in MAME.
+
+The colours of this console are partly guesses in MAME, so a real one may look different. It has not been run on a real console. MAME is too heavy for slower handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

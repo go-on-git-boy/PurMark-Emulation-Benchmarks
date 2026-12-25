@@ -54,9 +54,13 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of melonDS DS, in its ARM (arm64) core, and in the official cores of DeSmuME and NooDS.
 
-**It is far too heavy for an Anbernic RG35XX SP in melonDS DS and DeSmuME**, and so was version 1. By calculation one processor core there would have to be about 4 to 9 times as fast. DraStic wasn't tried, and its load isn't known.
+In melonDS DS and DeSmuME it is far too heavy for an Anbernic RG35XX SP. By calculation one processor core there would have to be about 4 to 9 times as fast.
 
-It has not been run on a handheld or on a real DS. Nobody has listened to its sound yet, only its loudness was measured. The place for the maker's logo in the file is empty, so a real console's start program
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 43.4 seconds from the first scene to the result page, full speed is 42.1, with at most 96 % of one processor core, in the emulator DraStic, with sound and 60 pictures a second in every scene. DraStic isn't free, so it isn't in our core pack.
+
+**Take the file of December 25, 2026 or later.** The one before stood still in DraStic after a few seconds. Scenes, version and check number are the same, only the program for the sound works in another way.
+
+It has not been run on a real DS. Nobody has listened to its sound yet, only its loudness was measured. The place for the maker's logo in the file is empty, so a real console's start program
 would refuse it. Flash cards usually don't look.
 
 <details>

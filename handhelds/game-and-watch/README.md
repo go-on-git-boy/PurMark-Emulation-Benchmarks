@@ -54,7 +54,9 @@ It can't show pictures that the emulator leaves out.
 
 A full run in RetroArch's official x86 core of gw-libretro 1.6.3 on a computer gave the right number. It showed 42 seconds and 100 %.
 
-It has not been run on a handheld yet. Nobody has listened to its sound yet.
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.2 seconds from the first scene to the result page, full speed is 42, with at most 52 % of one processor core, in the core gw-libretro. Loading a saved state and "Restart" don't work there.
+
+Nobody has listened to its sound yet.
 
 <details>
 <summary><b>Build</b></summary>

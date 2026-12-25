@@ -50,7 +50,7 @@ A full run in MAME 0.264 on a computer gave the right number. Start it with:
 mame mtx512 -quik "Memotech MTX Benchmark.run"
 ```
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.6 seconds from the first scene to the result page, full speed is 42, with at most 79 % of one processor core, in MAME.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

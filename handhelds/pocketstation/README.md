@@ -52,10 +52,12 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 ## Where it runs
 
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.2 seconds from the first scene to the result page, full speed is 42, with at most 34 % of one processor core, in the core Pokket, with our own start file.
+
 A full run in RetroArch's official x86 cores of Pokket and PokketStation on a computer gave the right number, with our start program. It has not been run on a real
 console.
 
-It has not been run on a handheld yet. Nobody has listened to its sound yet.
+Nobody has listened to its sound yet.
 
 <details>
 <summary><b>Build</b></summary>

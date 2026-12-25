@@ -51,7 +51,7 @@ A full run in MAME 0.289 on a computer gave the right number. Start it with:
 mame mt65 -dump "Microtan 65 Benchmark.m65"
 ```
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+It was tried on an Anbernic RG35XX SP in MAME, but the screen stayed black. We don't know why.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

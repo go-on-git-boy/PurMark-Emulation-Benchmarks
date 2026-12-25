@@ -47,7 +47,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 A full run in MAME 0.264 on a computer gave the right number. Load the tape in an emulator that takes `.cmt` files: type `MON`, then `L`, then `G8000`. MAME takes only a sound file (`.wav`) made from it. **Loading it from the tape is untested:** our test put the program from the tape file into the memory and started it there.
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+It runs in MAME. We haven't tried it on a handheld yet.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

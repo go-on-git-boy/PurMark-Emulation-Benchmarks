@@ -60,9 +60,9 @@ A full run in RetroArch's official x86 core on a computer gave the right CHECK: 
 In RetroArch switch on **Settings > Video > Synchronization > Sync to Exact Content Framerate (G-Sync, FreeSync)**. This core has no sound, so without the
 setting the game can run faster than the real computer. In our run without it, and without screen synchronization (VSync), it did.
 
-We estimate that the emulator needs about 10 % of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 41.9 seconds from the first scene to the result page, full speed is 42, with at most 15 % of one processor core, in the core Galaksija. NextUI's pause menu doesn't open in it there.
 
-It has not been run on a handheld or on a real computer yet.
+It has not been run on a real computer yet.
 
 <details>
 <summary><b>Build</b></summary>

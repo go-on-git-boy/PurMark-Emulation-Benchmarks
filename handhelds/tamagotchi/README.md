@@ -43,7 +43,9 @@ The display is small, so five result pages take turns.
 
 Full runs on a computer gave the right number in TamaLIBretro (official x86 version) and in MAME 0.264, where the file has to be `tama.bin` in a `tama.zip`.
 
-It has not been run on a handheld or on a real Tamagotchi. By our estimate it needs about 1 per cent of one processor core of an Anbernic RG35XX SP. Nobody has listened to its sound yet, only its loudness was measured.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, with at most 4 % of one processor core, in the core TamaLIBretro. The time wasn't clear.
+
+It has not been run on a real Tamagotchi. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

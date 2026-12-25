@@ -51,7 +51,7 @@ A full run in MAME 0.264 on a computer gave the right number. **MAME needs the o
 mame ql -cart "Sinclair QL Benchmark (MAME).rom"
 ```
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but too slow:** 45 to 49 seconds from the first scene to the result page, full speed is 42. That is about 89 % speed, with at most 99 % of one processor core, in MAME.
 
 It has not been run in another emulator, or on a real computer.
 

@@ -42,7 +42,9 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 A full run in RetroArch's official x86 core on a computer gave the right CHECK: SameDuck.
 
-It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.5 seconds from the first scene to the result page, full speed is 42.2, with at most 60 % of one processor core, in the core SameDuck.
+
+It has not been run on a real console yet. Nobody has listened to its sound yet.
 
 <details>
 <summary><b>Build</b></summary>

@@ -56,9 +56,9 @@ A full run in RetroArch's official x86 core on a computer gave the right CHECK: 
 
 Without any system file the game also ran there and gave the right CHECK, but with wrong colours: everything was blue and green.
 
-We estimate that the emulator needs about 6 % of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.5 seconds from the first scene to the result page, full speed is 42, with at most 14 % of one processor core, in the core QUASI88, with our own start files.
 
-It has not been run on a handheld or on a real computer yet. Nobody has listened to its sound yet.
+It has not been run on a real computer yet. Nobody has listened to its sound yet.
 
 <details>
 <summary><b>Build</b></summary>

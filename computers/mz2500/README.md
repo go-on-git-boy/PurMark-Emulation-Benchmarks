@@ -46,7 +46,7 @@ Full runs in MAME 0.264 on a computer gave the right number. The disk starts by 
 mame mz2500 -flop1 "MZ-2500 Benchmark.d88"
 ```
 
-It has not been run in another emulator, or on a real computer. An Anbernic RG35XX SP has no emulator for this computer. MAME shows 60 pictures a second. A monitor for 400 lines has about 55, and then each scene takes a little longer. Nobody has listened to its sound yet, only its loudness was measured.
+It has not been run in another emulator, or on a real computer. We haven't tried it on a handheld yet. MAME shows 60 pictures a second. A monitor for 400 lines has about 55, and then each scene takes a little longer. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

@@ -44,7 +44,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs in MAME 0.289 on a computer, in the way described above, gave the right number. MAME 0.264 can't run it.
 
-The disk should start by itself when the computer is switched on. It has not been run in another emulator, such as LisaEm, or on a real computer. An Anbernic RG35XX SP has no emulator for this computer.
+The disk should start by itself when the computer is switched on. It has not been run in another emulator, such as LisaEm, or on a real computer. We haven't tried it on a handheld yet.
 
 MAME doesn't connect the speaker of the Lisa, so the runs were silent. Nobody has listened to its sound yet. Its loudness was measured in a separate small test.
 

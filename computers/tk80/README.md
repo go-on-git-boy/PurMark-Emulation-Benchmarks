@@ -47,13 +47,13 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 ## Where it runs
 
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.5 seconds from the first scene to the result page, full speed is 42, with 15 % of one processor core on average, in MAME.
+
 Full runs in MAME 0.264 on two computers gave the right number. It has not been run in newer versions. Start it with:
 
 ```sh
 mame tk80bs -autoboot_script "start in MAME.lua" -autoboot_delay 3
 ```
-
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
 
 It has not been run in another emulator, or on a real computer.
 

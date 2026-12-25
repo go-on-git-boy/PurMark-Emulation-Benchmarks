@@ -47,7 +47,9 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 mame gamepock -cart "Game Pocket Benchmark.bin"
 ```
 
-It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
+It was tried on an Anbernic RG35XX SP in MAME, but the screen stayed black: MAME ran out of memory.
+
+It has not been run on a real console. MAME is too heavy for slower handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

@@ -57,9 +57,9 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 A full run in RetroArch's official x86 core on a computer gave the right CHECK: Theodore v3.2 (commit 83d1fab).
 
-We estimate that the emulator needs about 6 % of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 43.3 seconds from the first scene to the result page, full speed is 42, with at most 14 % of one processor core, in the core Theodore.
 
-It has not been run on a handheld or on a real computer yet. Nobody has listened to its sound yet.
+It has not been run on a real computer yet. Nobody has listened to its sound yet.
 
 <details>
 <summary><b>Build</b></summary>

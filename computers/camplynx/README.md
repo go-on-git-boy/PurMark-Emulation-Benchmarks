@@ -47,7 +47,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 A full run in MAME 0.264 on a computer gave the right number. Start `mame lynx96k -cass "Camputers Lynx 96K Benchmark.tap"` and type `MLOAD "BENCH"`. **Loading it from the tape is untested:** our test put the program from the tape file into the memory and started it there.
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but too slow:** 71.6 seconds from the first scene to the result page, full speed is 42. That is 59 % speed, with 53 % of one processor core on average, in MAME.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

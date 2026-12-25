@@ -53,7 +53,7 @@ mame apple2gs -flop3 "Apple IIGS Benchmark.po"
 
 **Reading it from a disc drive is untested.** In our test the disc lay in the memory. Its start block ran from there and read the other blocks through a stand-in for the drive's own program.
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+It runs in MAME. We haven't tried it on a handheld yet.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

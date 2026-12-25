@@ -50,7 +50,9 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number, at full speed.
 
-It has not been run on a handheld or on a real PC-1500.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, with at most 10 % of one processor core, in MAME. The time wasn't measured. **It started two times in three,** otherwise the screen stayed black.
+
+It has not been run on a real PC-1500.
 
 <details>
 <summary><b>Build</b></summary>

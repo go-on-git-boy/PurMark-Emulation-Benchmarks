@@ -57,9 +57,9 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 A full run in RetroArch's official x86 core on a computer gave the right CHECK: Mu 1.3.3 (commit afaeb15), with our own start file.
 
-We estimate that the emulator needs about 15 % of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.3 seconds from the first scene to the result page, full speed is 42, with at most 20 % of one processor core, in the core Mu, with our own start file.
 
-It has not been run on a handheld or on a real organizer yet. Nobody has listened to its sound yet.
+It has not been run on a real organizer yet. Nobody has listened to its sound yet.
 
 <details>
 <summary><b>Build</b></summary>

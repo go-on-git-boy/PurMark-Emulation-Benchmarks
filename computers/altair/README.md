@@ -52,7 +52,7 @@ Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number. Start
 mame al8800bt -quik "Altair 8800 Benchmark.bin"
 ```
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but too slow:** 45 to 48 seconds from the first scene to the result page, full speed is 42. That is about 90 % speed, with at most 99 % of one processor core, in MAME.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

@@ -50,7 +50,7 @@ Full runs in MAME 0.289 on two computers gave the right number. Start it with:
 mame hp9845c -rompath FOLDER
 ```
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+It runs in MAME. We haven't tried it on a handheld yet.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

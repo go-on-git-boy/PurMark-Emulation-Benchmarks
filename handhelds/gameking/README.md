@@ -49,9 +49,9 @@ A full run in MAME 0.264 on a computer gave the right number. Start it with:
 mame gameking -cart "GameKing Benchmark.bin"
 ```
 
-MAME is too heavy for most handhelds.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.0 seconds from the first scene to the result page, full speed is 42, with at most 61 % of one processor core, in MAME.
 
-It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
+It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

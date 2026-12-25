@@ -46,9 +46,9 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 ## Where it runs
 
-Full runs on a computer gave the right number in the x86 cores of Beetle Saturn, Yabause, Ymir and Kronos. In YabaSanshiro the screen stays black, we don't know why.
+Full runs on a computer gave the right number in the x86 cores of Beetle Saturn, Yabause, Ymir and Kronos. YabaSanshiro needs a player with OpenGL and some seconds for its start.
 
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but too slow:** 73.3 seconds from the first scene to the result page, full speed is 42. That is 57 % speed, with at most 87 % of one processor core, in the core YabaSanshiro, our own trial build. It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but too slow:** 62.9 seconds from the first scene to the result page, full speed is 42. That is 67 % speed, with at most 82 % of one processor core, in the core YabaSanshiro with our changes. It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

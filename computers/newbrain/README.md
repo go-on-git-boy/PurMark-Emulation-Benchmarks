@@ -53,7 +53,7 @@ A full run in MAME 0.289 on a computer gave the right number. Start it with:
 mame newbrain -exp "" -autoboot_script "start in MAME.lua" -autoboot_delay 7
 ```
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but too slow:** 45 to 48 seconds from the first scene to the result page, full speed is 42. That is about 90 % speed, with 99 % of one processor core on average, in MAME.
 
 It has not been run in another emulator, or on a real computer.
 

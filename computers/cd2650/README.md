@@ -51,7 +51,7 @@ Full runs in MAME 0.264 on two computers gave the right number. It has not been 
 mame cd2650 -quik "Signetics 2650 Benchmark.pgm"
 ```
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+It runs in MAME. We haven't tried it on a handheld yet.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

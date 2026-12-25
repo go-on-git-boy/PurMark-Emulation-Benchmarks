@@ -55,9 +55,9 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 Full runs in RetroArch on a computer: the official x86 core of M2000 0.9.3 showed `88A5B68E`, see CHECK above. The same emulator with our fix showed `7A478053`.
 
-We estimate that the emulator needs about 1 % of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 41.7 seconds from the first scene to the result page, full speed is 42, with at most 12 % of one processor core, in the core M2000, repaired by us.
 
-It has not been run on a handheld or on a real computer yet. Nobody has listened to its sound yet.
+It has not been run on a real computer yet. Nobody has listened to its sound yet.
 
 ## The fix for M2000
 
@@ -75,7 +75,7 @@ make -C src/libretro
 This makes `src/libretro/m2000_libretro.so` for the computer that builds it. We ran it only on a computer (x86), and only with this game: it showed `7A478053` and
 "as it should be", at the same FPS. No other P2000T program was tried.
 
-For handhelds with the Allwinner H700 chip, the [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack/blob/main/cores/p2000t-m2000/README.md) has a script that builds M2000 with this fix. That build showed `7A478053` too, on a computer. It hasn't run on a handheld yet.
+For handhelds with the Allwinner H700 chip, the [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack/blob/main/cores/p2000t-m2000/README.md) has a script that builds M2000 with this fix. That build showed `7A478053` too, on a computer. Another build with the same fix ran on the handheld.
 
 M2000 is by Marcel de Kogel and the M2000 team, under the [GNU GPL version 3](https://github.com/p2000t/M2000/blob/main/LICENSE), and our fix is under the same license, not under the
 license of the game. It isn't part of M2000 and isn't approved by its makers.

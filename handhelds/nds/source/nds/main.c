@@ -155,10 +155,12 @@ HOT static void weather(void) { static const s8 fall[4]={1,9,3,-2}, side[4]={-5,
 
 /* ---- sound: all through the console's own channels ---- */
 static u16 freqs[16*12]; static u32 tonef(int t) { t+=69*16; int o=t/192,k=t%192; return ((u32)freqs[k]<<o)>>5; } /* 440 is tone 0: note 69; in 1/16 Hz */
-static void s_play(int v,int w,int tone,int loud,int side) { Shared* q=SHARED; while (q->write-q->read>=64) nextpicture(); u32 n=q->write&63,f=tonef(tone); u32 rate=w<3?f*(LOOPLEN/16):(u32)((s64)16384*f/tonef(0)); q->ev[n].voice=(u32)v; q->ev[n].wave=(u32)w; q->ev[n].timer=16756991/rate; q->ev[n].loud=(u32)loud; q->ev[n].side=(u32)side; q->write=q->write+1; }
+/* is there no room for a note? Waits up to ten pictures for the small processor; if that never answers, the run goes on without sound */
+static int deaf; static int full(Shared* q) { for (int i=0;!deaf&&q->write-q->read>=64;i++) { if (i==10) deaf=1; else nextpicture(); } return deaf; }
+static void s_play(int v,int w,int tone,int loud,int side) { Shared* q=SHARED; if (full(q)) return; u32 n=q->write&63,f=tonef(tone); u32 rate=w<3?f*(LOOPLEN/16):(u32)((s64)16384*f/tonef(0)); q->ev[n].voice=(u32)v; q->ev[n].wave=(u32)w; q->ev[n].timer=16756991/rate; q->ev[n].loud=(u32)loud; q->ev[n].side=(u32)side; q->write=q->write+1; }
 /* the string section: the small processor calculates it, 12 voices of three tones each, with filter and room */
-static void strings(int n) { if (n%144) return; const s8* c=chords[(n/144)&3]; for (int i=0;i<12;i++) { Shared* q=SHARED; while (q->write-q->read>=64) nextpicture(); u32 e=q->write&63; q->ev[e].voice=(u32)(16+i); q->ev[e].timer=tonef((c[i&3]-24+(i>>2)*12+scene*2)*16)*16404u; q->ev[e].loud=(u32)(i<4?40:i<8?34:22); q->write=q->write+1; } }
-static void stringsoff(void) { for (int i=0;i<12;i++) { Shared* q=SHARED; while (q->write-q->read>=64) nextpicture(); u32 e=q->write&63; q->ev[e].voice=(u32)(16+i); q->ev[e].timer=0; q->ev[e].loud=0; q->write=q->write+1; } }
+static void strings(int n) { if (n%144) return; const s8* c=chords[(n/144)&3]; for (int i=0;i<12;i++) { Shared* q=SHARED; if (full(q)) return; u32 e=q->write&63; q->ev[e].voice=(u32)(16+i); q->ev[e].timer=tonef((c[i&3]-24+(i>>2)*12+scene*2)*16)*16404u; q->ev[e].loud=(u32)(i<4?40:i<8?34:22); q->write=q->write+1; } }
+static void stringsoff(void) { for (int i=0;i<12;i++) { Shared* q=SHARED; if (full(q)) return; u32 e=q->write&63; q->ev[e].voice=(u32)(16+i); q->ev[e].timer=0; q->ev[e].loud=0; q->write=q->write+1; } }
 static void soundready(void) { waves(); u32 f=274710; for (int i=0;i<192;i++) { freqs[i]=(u16)(f>>6); f=(u32)(((s64)f*1077625+(1<<19))>>20); /* note 0 is 8.1758 Hz */ } Shared* q=SHARED; dcflush(); q->read=q->write=0; for (int i=0;i<W_COUNT;i++) { q->wave[i]=(u32)wave[i]; q->len[i]=(u32)wlen[i]; } q->awake=0x38; }
 
 /* ---- the run ---- */

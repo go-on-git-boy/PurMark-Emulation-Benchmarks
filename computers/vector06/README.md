@@ -46,7 +46,7 @@ Full runs in MAME 0.264 on a computer gave the right number. Start it with the c
 mame vector06 -cart "Vector-06C Benchmark.rom"
 ```
 
-It has not been run in another emulator, or on a real computer. An Anbernic RG35XX SP has no emulator for this computer. Nobody has listened to its sound yet, only its loudness was measured.
+It has not been run in another emulator, or on a real computer. We haven't tried it on a handheld yet. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

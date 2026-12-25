@@ -49,7 +49,9 @@ Full runs in MAME 0.264 and 0.289 on a computer gave the right number. Start it 
 mame ti89
 ```
 
-It has not been run on a handheld or on a real calculator. MAME is too heavy for most handhelds. **Don't put this file on a real one: it would replace the calculator's own programs.**
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.2 seconds from the first scene to the result page, full speed is 42, with at most 44 % of one processor core, in MAME.
+
+It has not been run on a real calculator. MAME is too heavy for slower handhelds. **Don't put this file on a real one: it would replace the calculator's own programs.**
 
 <details>
 <summary><b>Build</b></summary>

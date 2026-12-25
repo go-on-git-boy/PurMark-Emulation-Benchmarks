@@ -53,7 +53,9 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number.
 
-It has not been run on a handheld or on a real MK14.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: about 42 seconds from the first scene to the result page, full speed is 42, with 36 % of one processor core on average, in MAME.
+
+It has not been run on a real MK14.
 
 <details>
 <summary><b>Build</b></summary>

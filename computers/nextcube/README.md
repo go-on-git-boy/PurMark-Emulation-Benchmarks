@@ -47,7 +47,7 @@ Full runs in MAME 0.289 on a computer, in the way described above, gave the righ
 - MAME has no sound for these computers, so the runs were silent. The sound data was measured, but nobody has heard it.
 - **NeXTstation Turbo and the Turbo colour computers are untested.** In MAME the first stays white, and the NeXTcube Turbo Color shows stripes.
 
-It has not been run in another emulator, such as Previous, or on a real computer. An Anbernic RG35XX SP has no emulator for this computer.
+It has not been run in another emulator, such as Previous, or on a real computer. We haven't tried it on a handheld yet.
 
 <details>
 <summary><b>Build</b></summary>

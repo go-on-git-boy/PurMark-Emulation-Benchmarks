@@ -46,7 +46,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs in QEMU 11.1.2 on a computer gave the right number at full speed.
 
-It has not been run in another emulator. An Anbernic RG35XX SP has no emulator for this computer.
+It has not been run in another emulator. We haven't tried it on a handheld yet.
 
 <details>
 <summary><b>Build</b></summary>

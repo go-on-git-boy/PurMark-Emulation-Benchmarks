@@ -48,7 +48,9 @@ If GAME FPS is below 60, look at Flycast's option "auto SH4 clock". It slows the
 
 Full runs on a computer gave the right number and 60 pictures a second in the x86 cores of Flycast and MAME (0.289).
 
-Version 3 has not been run on a handheld or on a real board. Nobody has listened to its sound yet, only its loudness was measured.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 43.4 seconds from the first scene to the result page, full speed is 42.8, with at most 86 % of one processor core, in the core Flycast (update 7), with our own start file. Version 3 hasn't run there yet.
+
+It has not been run on a real board. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

@@ -51,7 +51,7 @@ Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number. Start
 mame poly88 -dump "Poly-88 Benchmark.img"
 ```
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+It was tried on an Anbernic RG35XX SP in MAME, but the screen stayed black. We don't know why.
 
 It has not been run in another emulator, or on a real computer.
 

@@ -45,7 +45,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 A full run in MAME 0.264 on a computer gave the right number. Start `mame orica -cass "Oric Benchmark.tap"` and type `CLOAD""`. **Loading it from the tape is untested:** our test put the program from the tape file into the memory and started it there.
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.1 seconds from the first scene to the result page, full speed is 42, with at most 34 % of one processor core, in MAME.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

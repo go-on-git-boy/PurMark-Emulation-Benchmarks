@@ -51,7 +51,7 @@ A full run in MAME 0.289 on a computer gave the right number. Start it with:
 mame orao103 -autoboot_script "start in MAME.lua" -autoboot_delay 3
 ```
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but too slow:** 44.8 seconds from the first scene to the result page, full speed is 42. That is 94 % speed, with 35 % of one processor core on average, in MAME.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

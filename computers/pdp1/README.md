@@ -50,7 +50,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs in MAME 0.289 on two computers gave the right number. SIMH calculates the same number, but it has no screen.
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer. It has not been run on a real computer.
+It runs in MAME. We haven't tried it on a handheld yet. It has not been run on a real computer.
 
 <details>
 <summary><b>Build</b></summary>

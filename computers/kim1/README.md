@@ -52,7 +52,7 @@ Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number. Start
 mame kim1 -sl1 mtuk1008 -sl2 mtuk1016 -autoboot_script "start in MAME.lua" -autoboot_delay 3
 ```
 
-It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+It was tried on an Anbernic RG35XX SP in MAME, but the screen stayed black: MAME ran out of memory.
 
 It has not been run in another emulator, or on a real computer.
 

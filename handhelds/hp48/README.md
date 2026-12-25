@@ -48,7 +48,9 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number, at full speed.
 
-It has not been run on a handheld or on a real calculator. Nobody has listened to its sound yet, only its loudness was measured.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but too slow:** 45.3 seconds from the first scene to the result page, full speed is 42. That is 93 % speed, with at most 23 % of one processor core, in MAME.
+
+It has not been run on a real calculator. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

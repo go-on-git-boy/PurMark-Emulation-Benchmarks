@@ -49,7 +49,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs in SIMH 3.8-1 on two computers gave the right number, and one in SIMH 3.12-2. The game should also run on other PDP-11 computers that know the order MTPS, such as the 11/23 and 11/34, untested.
 
-MAME can't run it. An Anbernic RG35XX SP has no emulator for this computer. It has not been run on a real computer.
+MAME can't run it. We haven't tried it on a handheld yet. It has not been run on a real computer.
 
 <details>
 <summary><b>Build</b></summary>

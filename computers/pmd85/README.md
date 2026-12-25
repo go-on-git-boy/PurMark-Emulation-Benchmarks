@@ -48,7 +48,9 @@ mame pmd851 -cassette "PMD 85 Benchmark.ptp"
 
 Type `MGLD 00`, let the tape run, and then type `JUMP 0100`.
 
-It has not been run in another emulator, or on a real computer. An Anbernic RG35XX SP has no emulator for this computer. With the colour extension ColorACE, the darker parts get another colour. Nobody has listened to its sound yet, only its loudness was measured.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.1 seconds from the first scene to the result page, full speed is 42, with 38 % of one processor core on average, in MAME.
+
+It has not been run in another emulator, or on a real computer. With the colour extension ColorACE, the darker parts get another colour. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>

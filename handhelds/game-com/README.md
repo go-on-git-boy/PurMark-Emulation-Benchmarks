@@ -56,11 +56,11 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 ## Where it runs
 
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.8 seconds from the first scene to the result page, full speed is 42, with at most 59 % of one processor core, in the core Cub Spiele.Com, with our own start file.
+
 A full run in RetroArch's official x86 core of Cub Spiele.Com 0.1.1 on a computer gave the right number, with our start program. It has not been run on a real console.
 
-We estimate that it needs a little more than half of one processor core of an Anbernic RG35XX SP. That is not a measurement.
-
-It has not been run on a handheld yet. Nobody has listened to its sound yet.
+Nobody has listened to its sound yet.
 
 <details>
 <summary><b>Build</b></summary>

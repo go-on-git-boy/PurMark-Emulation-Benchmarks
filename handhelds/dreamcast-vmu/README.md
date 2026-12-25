@@ -57,7 +57,9 @@ A full run in RetroArch's official x86 core on a computer gave the right check n
 - **It is loud:** the emulator plays the VMU's beeper at full loudness, so turn the volume down first.
 - **A real VMU would be slower.** The game is made for the speed of the emulator, which does one command in every step of the clock.
 
-It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet, only the loudness was measured.
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but too slow:** 45.9 seconds from the first scene to the result page, full speed is 42. That is 92 % speed, with at most 7 % of one processor core, in the core VeMUlator. Loading a saved state and "Restart" don't work there.
+
+It has not been run on a real console yet. Nobody has listened to its sound yet, only the loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>
