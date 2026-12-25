@@ -75,16 +75,21 @@ _start:	sei
 	.global oam
 oam:	.zero 256
 	.section .lines,"aw",@nobits
-	.global line_x,line_p,line_b,pics
+	.global line_x,line_p,line_b,pics,q_hi,q_lo,q_w,q_h,q_t
 ; for each line of the picture: x, page, bank. Two sets: one is shown while the other is written
 line_x:	.zero 512
-pics:	.zero 512		; banks for all lines: three times, at 0, 112 and 256
-line_p:	.zero 256		; the page: this one, and at 112 the one beside
-line_b:	.zero 256
+pics:	.zero 2048		; banks for all lines, sixteen times: two in a page, at 0 and at 88
+line_p:	.zero 88
+line_b:	.zero 168
+; pieces of the picture that change: where, how wide and high, first number
+q_hi:	.zero 16
+q_lo:	.zero 16
+q_w:	.zero 16
+q_h:	.zero 16
+q_t:	.zero 16
 
-	.set TWO_WAIT,11
 	.section .zp.bss,"aw",@nobits
-	.global tick,ready,set_,hk_x,hk_p,hk_b,hk_next,ctrl,ctrl_top,x_top,bank_top,latch,evt,line0,line1,off_,shown,idle,song,bang,up_n,up_b,up_s,up_d,sp_n,prg_a,sp_latch,sp_x,sp_b,l_x,l_p,l_b,l_add
+	.global tick,ready,set_,hk_x,hk_p,hk_b,hk_next,ctrl,ctrl_top,x_top,bank_top,latch,evt,line0,line1,off_,shown,idle,song,bang,q_n,pal_at,pal_v,prg_a,sp_latch,sp_x,sp_b,l_x,l_p,l_b,l_add
 tick:	.zero 2
 ready:	.zero 1		; the game has a new picture
 set_:	.zero 1		; which set of lines is written, 0 or 1
@@ -106,11 +111,9 @@ shown:	.zero 2		; when the last picture came
 idle:	.zero 3
 song:	.zero 1
 bang:	.zero 1
-up_n:	.zero 1		; pieces of 48 cells still to be written into the page that isn't shown
-up_b:	.zero 1		; their bank, place, and where they go
-up_s:	.zero 2
-up_d:	.zero 2
-sp_n:	.zero 4		; the banks of the second part of the next picture
+q_n:	.zero 1
+pal_at:	.zero 1
+pal_v:	.zero 1
 prg_a:	.zero 1		; what is at 0xA000
 sel:	.zero 1		; what the main program last wrote to 0x8000
 sp_latch: .zero 2	; two places where the page changes its pictures
@@ -189,7 +192,7 @@ irq:	pha
 	sta 0xE000
 	jmp (ev_now)
 ; ---- the picture is made of lines from here on
-	.global ev_mouth,ev_lines,ev_split,ev_none,ev_two
+	.global ev_lines,ev_split,ev_none
 ev_lines: lda #0xC7		; the tables may be in the window
 	sta 0x8000
 	lda mos8(hk_bank)
@@ -205,35 +208,6 @@ ev_lines: lda #0xC7		; the tables may be in the window
 	nop
 	ldy mos8(line0)
 	jmp lines
-; ---- the second part of the picture has 256 other pieces: two banks between two lines, the other two in the line after it
-ev_two:	lda mos8(sp_latch+1)
-	sta 0xC000
-	sta 0xC001
-	sta 0xE001
-	lda #<ev_lines
-	sta mos8(ev_now)
-	lda #>ev_lines
-	sta mos8(ev_now+1)
-	lda #0xC2
-	sta 0x8000
-	ldx #TWO_WAIT
-1:	dex
-	bne 1b
-	lda mos8(sp_b)
-	sta 0x8001
-	ldx #0xC3
-	stx 0x8000
-	lda mos8(sp_b+1)
-	sta 0x8001
-	inx
-	stx 0x8000
-	lda mos8(sp_b+2)
-	sta 0x8001
-	inx
-	stx 0x8000
-	lda mos8(sp_b+3)
-	sta 0x8001
-	jmp ev_none
 ; ---- pages: other pictures from here on, and moved
 ev_split: ldy mos8(sp_i)
 	inc mos8(sp_i)
@@ -259,23 +233,6 @@ ev_split: ldy mos8(sp_i)
 	lda mos8(sp_i)
 	cmp #2
 	bcs ev_none
-	lda mos8(sp_latch+1)
-	sta 0xC000
-	sta 0xC001
-	sta 0xE001
-	jmp ev_none
-; ---- the result page: another bank for the fourth quarter of the pieces, written between two lines
-ev_mouth: lda #0xC5
-	sta 0x8000
-	ldy mos8(sp_i)
-	inc mos8(sp_i)
-	ldx #14
-1:	dex
-	bne 1b
-	lda sp_b,y
-	sta 0x8001
-	tya
-	bne ev_none
 	lda mos8(sp_latch+1)
 	sta 0xC000
 	sta 0xC001
@@ -309,47 +266,40 @@ nmi:	pha
 	sta mos8(shown)
 	lda mos8(tick+1)
 	sta mos8(shown+1)
-	lda mos8(up_n)
-	bne 6f
-	jmp 1f
-6:	dec mos8(up_n)
-	lda #0xC7
-	sta 0x8000
-	lda mos8(up_b)
-	sta 0x8001
-	lda mos8(up_d+1)
+	ldx mos8(q_n)
+	beq 8f
+	lda #0xA4		; from top to bottom
+	sta 0x2000
+6:	dex
+	lda q_lo,x
+	sta mos8(q_l)
+	lda q_w,x
+	sta mos8(q_c)
+7:	lda q_hi,x
 	sta 0x2006
-	lda mos8(up_d)
+	lda mos8(q_l)
 	sta 0x2006
-	ldy #0
-	.rept 48
-	lda (up_s),y
+	inc mos8(q_l)
+	lda q_t,x
+	inc q_t,x
+	ldy q_h,x
+9:	sta 0x2007
+	dey
+	bne 9b
+	dec mos8(q_c)
+	bne 7b
+	cpx #0
+	bne 6b
+	stx mos8(q_n)
+8:	lda mos8(pal_at)
+	beq 1f
+	ldx #0x3F
+	stx 0x2006
+	sta 0x2006
+	lda mos8(pal_v)
 	sta 0x2007
-	iny
-	.endr
-	lda mos8(prg_a)
-	sta 0x8001
-	tya
-	clc
-	adc mos8(up_s)
-	sta mos8(up_s)
-	bcc 6f
-	inc mos8(up_s+1)
-6:	tya
-	clc
-	adc mos8(up_d)
-	sta mos8(up_d)
-	bcc 6f
-	inc mos8(up_d+1)
-6:	lda mos8(up_n)
-	cmp #1
-	bne 1f
-	lda mos8(up_d+1)	; the last piece: the colours of the squares
-	and #0xFC
-	ora #3
-	sta mos8(up_d+1)
-	lda #0xC0
-	sta mos8(up_d)
+	lda #0
+	sta mos8(pal_at)
 1:	lda #0
 	sta 0x2003
 	lda #>oam
@@ -358,10 +308,6 @@ nmi:	pha
 	sta mos8(ctrl)
 	lda mos8(x_top+1)
 	sta mos8(x_top)
-	.irp k,0,1,2,3
-	lda mos8(sp_n+\k)
-	sta mos8(sp_b+\k)
-	.endr
 	.irp k,0,1
 	lda mos8(hk_x+\k)
 	sta hook_x+\k
@@ -567,7 +513,7 @@ r_g:	.zero 2
 r_b:	.zero 1
 	.section .text.lines,"ax",@progbits
 ; the land: x grows by the same step from line to line. 25 cycles a line
-	.global land_lines,row_lines
+	.global land_lines,neck_lines,row_lines
 	.macro land s
 	ldx mos8(r_h+1)
 	ldy #0
@@ -580,7 +526,7 @@ r_b:	.zero 1
 	adc mos8(r_g+1)
 	tax
 	iny
-	cpy #40
+	cpy #88
 	bne 1b
 	rts
 	.endm
@@ -588,6 +534,21 @@ land_lines: lda mos8(set_)
 	beq 3f
 	land 1
 3:	land 0
+; the strings: two waves, 22 cycles a line
+	.macro neck s
+1:	lda (l_x),y
+	clc
+	adc (l_p),y
+	sta line_x+\s*256,y
+	dey
+	bpl 1b
+	rts
+	.endm
+neck_lines: ldy #87
+	lda mos8(set_)
+	beq 3f
+	neck 1
+3:	neck 0
 ; void row_lines(unsigned char last, unsigned char n) : one row of the audience
 	.macro rowm s
 1:	lda (l_x),y
@@ -607,7 +568,7 @@ row_lines: tay
 
 ; ---- things in front. void thing(unsigned char shape) : 4 by 2, 3 by 2, 2 by 1, 1 by 1 or 3 by 1 sprites at tx, ty; first number tt, attributes ta. About 27 cycles a sprite when all of it can be seen
 	.section .zp.bss,"aw",@nobits
-	.global tx,ty,tt,ta,oat,oleft,shape_
+	.global tx,ty,tt,ta,oat,oleft,rp8,l_mx,l_mp,foot_,mid_,shape_
 tx:	.zero 2
 ty:	.zero 1
 tt:	.zero 1
@@ -615,9 +576,27 @@ ta:	.zero 1
 oat:	.zero 1
 oleft:	.zero 1
 shape_:	.zero 1
+rp8:	.zero 1		; how far along the road we are
+foot_:	.zero 1
+mid_:	.zero 2		; the middle of the road near us
+l_mx:	.zero 2		; x and page of the lines, for the middle of the road
+l_mp:	.zero 2
+bucket:	.zero 1
 ci:	.zero 1
+rr:	.zero 1
+rs:	.zero 1
+rw:	.zero 1
+rl:	.zero 1
+rhi:	.zero 1
+ml:	.zero 1
+mh:	.zero 1
+p1_:	.zero 2
+p2_:	.zero 2
+p3_:	.zero 2
+p4_:	.zero 2
+
 	.section .text.things,"ax",@progbits
-	.global thing,many_slow,sparks
+	.global thing,road_things,many_slow,sparks,xx,yy,tattr,tbase,lift,nact
 	.macro shape c,r,flip
 	ldx mos8(oat)
 	lda mos8(ty)
@@ -727,6 +706,182 @@ s7:	shape 2,1,1
 s9:	shape 3,1,1
 go_:	.short s0-1,s1-1,s2-1,s3-1,s4-1,s5-1,s6-1,s7-1,s3-1,s9-1
 
+; void road_things(void) : everything on the road or on the strings, the nearest first: where it is, how large, and into the list
+	.section .fast,"aw",@nobits
+head_:	.zero 8
+next_:	.zero 48
+zz_:	.zero 48
+	.section .text.things,"ax",@progbits
+; the middle of the road in line y, to ml and mh
+middle:	lda #0
+	sec
+	sbc (l_mx),y
+	sta mos8(ml)
+	lda (l_mp),y
+	and #4
+	bne 1f
+	rol			; 256 - x
+	sta mos8(mh)
+	rts
+1:	lda #0
+	ldx mos8(ml)
+	beq 2f			; x is 0
+
+	lda #1			; 512 - x
+	cpx #129
+	bcc 2f
+	lda #0xFF		; -x
+2:	sta mos8(mh)
+	rts
+road_things: ldx #7
+	lda #255
+1:	sta head_,x
+	dex
+	bpl 1b
+	ldx mos8(nact)
+	dex
+2:	lda yy,x
+	sec
+	sbc mos8(rp8)
+	and #127
+	cmp #5
+	bcc 3f
+	sta zz_,x
+	lsr
+	lsr
+	lsr
+	lsr
+	tay
+	lda head_,y
+	sta next_,x
+	txa
+	sta head_,y
+3:	dex
+	bpl 2b
+	lda #>square_l
+	sta mos8(p1_+1)
+	lda #>square_h
+	sta mos8(p2_+1)
+	lda #>squad_l
+	sta mos8(p3_+1)
+	lda #>squad_h
+	sta mos8(p4_+1)
+	lda #0
+4:	sta mos8(bucket)
+	tay
+	ldx head_,y
+	bpl 5f
+	jmp 8f
+5:	stx mos8(ci)
+	ldy zz_,x
+	lda row_,y
+	bne 6f
+	jmp 7f
+6:	sta mos8(rr)
+	lda size_,y
+	sta mos8(rs)
+	lda wide_,y
+	sta mos8(rw)
+	lda xx,x
+	bpl 1f
+	eor #0xFF
+	clc
+	adc #1
+1:	sta mos8(p1_)		; the distance from the middle times the width: 64 is once the width
+	sta mos8(p2_)
+	eor #0xFF
+	sta mos8(p3_)
+	sta mos8(p4_)
+	ldy mos8(rw)
+	sec
+	lda (p1_),y
+	sbc (p3_),y
+	sta mos8(rl)
+	lda (p2_),y
+	sbc (p4_),y
+	ldy #0
+	sty mos8(rhi)
+	asl mos8(rl)
+	rol
+	rol mos8(rhi)
+	asl mos8(rl)
+	rol
+	rol mos8(rhi)
+	sta mos8(rl)
+	ldy mos8(rr)
+	jsr middle
+	ldx mos8(ci)
+	lda xx,x
+	bmi 2f
+	lda mos8(ml)
+	clc
+	adc mos8(rl)
+	tay
+	lda mos8(mh)
+	adc mos8(rhi)
+	jmp 3f
+2:	lda mos8(ml)
+	sec
+	sbc mos8(rl)
+	tay
+	lda mos8(mh)
+	sbc mos8(rhi)
+3:	sta mos8(tx+1)
+	tya
+	ldy mos8(rs)
+	sec
+	sbc half,y
+	sta mos8(tx)
+	bcs 1f
+	dec mos8(tx+1)
+1:	lda mos8(rr)
+	clc
+	adc high_,y
+	clc
+	adc mos8(foot_)
+	sta mos8(ty)
+	lda lift,x
+	beq 1f
+	ldx mos8(rw)
+	jsr mulh
+	stx mos8(rl)
+	lda mos8(ty)
+	sec
+	sbc mos8(rl)
+	sta mos8(ty)
+	ldx mos8(ci)
+	ldy mos8(rs)
+1:	lda tattr,x
+	sta mos8(ta)
+	lda tbase,x
+	clc
+	adc from_,y
+	sta mos8(tt)
+	lda sh_,y
+	jsr thing
+	ldx mos8(ci)
+7:	lda next_,x
+	bmi 8f
+	tax
+	jmp 5b
+8:	lda mos8(bucket)
+	clc
+	adc #1
+	cmp #8
+	beq 9f
+	jmp 4b
+9:	ldy #80
+	jsr middle
+	lda mos8(ml)
+	sta mos8(mid_)
+	lda mos8(mh)
+	sta mos8(mid_+1)
+	rts
+; six sizes: 32 24 16 12 8 5 points
+sh_:	.byte 0,1,2,2,3,3
+half:	.byte 16,12,8,8,4,4
+high_:	.byte 111,111,127,127,127,127	; 144 - 16 for each row of sprites - 1
+from_:	.byte 1,17,29,33,37,39
 ; void sparks(unsigned char sheet, unsigned char attributes)
 sparks:	sta mos8(tt)
 	stx mos8(ta)
