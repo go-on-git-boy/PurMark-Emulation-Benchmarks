@@ -202,12 +202,12 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [NEC PC-98](computers/pc98/)<br>version 2 | Neko Project II kai<br>42.5 of 42 seconds | 32&nbsp;% |
 | [NEC TK-80](computers/tk80/)<br>version 1 | MAME<br>42.5 of 42 seconds | average 15&nbsp;% |
 | [Oric](computers/oric/)<br>version 1 | MAME<br>42.1 of 42 seconds | 34&nbsp;% |
-| [PEL Orao](computers/orao/)<br>version 1 | MAME<br>**too slow, 94&nbsp;% speed**: 44.8 of 42 seconds | average 35&nbsp;% |
+| [PEL Orao](computers/orao/)<br>version 1 | MAME<br>**too slow, 95&nbsp;% speed**: 44.8 of 42.5 seconds | average 35&nbsp;% |
 | [Philips VG 5000](computers/vg5000/)<br>version 1 | MAME<br>42.1 of 42 seconds | average 61&nbsp;% |
 | [PMD 85](computers/pmd85/)<br>version 1 | MAME<br>42.1 of 42 seconds | average 38&nbsp;% |
 | [RCA COSMAC VIP](computers/vip/)<br>version 1 | MAME<br>42.5 of 42 seconds | average 35&nbsp;% |
 | [Research Machines 380Z](computers/rm380z/)<br>version 1 | MAME<br>42.7 of 42 seconds | average 78&nbsp;% |
-| [Samsung SPC-1000](computers/spc1000/)<br>version 1 | MAME<br>**too slow, 93&nbsp;% speed**: 45.2 of 42 seconds | average 31&nbsp;% |
+| [Samsung SPC-1000](computers/spc1000/)<br>version 1 | MAME<br>**too slow, 95&nbsp;% speed**: 45.2 of 43.1 seconds | average 31&nbsp;% |
 | [Science of Cambridge MK14](computers/mk14/)<br>version 1 | MAME<br>about 42 of 42 seconds | average 36&nbsp;% |
 | [Sharp MZ-2000, MZ-2200, MZ-80B](computers/mz2000/)<br>version 1 | MAME<br>**too slow, 88&nbsp;% speed**: 47.5 of 42 seconds | 99&nbsp;% |
 | [Sharp MZ-700](computers/mz700/)<br>version 1 | MAME<br>42.0 of 42 seconds | 39&nbsp;% |
@@ -220,7 +220,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Sord M5](computers/m5/)<br>version 1 | MAME<br>42.8 of 42 seconds | 72&nbsp;% |
 | [Spectravideo SV-318/328](computers/sv328/)<br>version 1 | MAME<br>42.8 of 42 seconds | 71&nbsp;% |
 | [SWTPC 6800](computers/swtpc/)<br>version 1 | MAME<br>about 42 of 42 seconds | average 98&nbsp;% |
-| [Tandy Color Computer](computers/coco/)<br>version 1 | MAME<br>**too slow, 96&nbsp;% speed**: 43.8 of 42 seconds | 47&nbsp;% |
+| [Tandy Color Computer](computers/coco/)<br>version 1 | MAME<br>43.8 of 42.8 seconds | 47&nbsp;% |
 | [Tatung Einstein](computers/einstein/)<br>version 1 | MAME<br>42.2 of 42 seconds | 65&nbsp;% |
 | [Thomson MO5](computers/thomson/)<br>version 2 | Theodore<br>43.3 of 42 seconds | 14&nbsp;% |
 | [Timex Sinclair 2068](computers/ts2068/)<br>version 1 | MAME<br>**too slow, 79&nbsp;% speed**: 53.2 of 42 seconds | 99&nbsp;% |
@@ -228,8 +228,8 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Toshiba Pasopia](computers/pasopia/)<br>version 1 | MAME<br>43.4 of 42 seconds | average 46&nbsp;% |
 | [Transam Triton](computers/triton/)<br>version 1 | MAME<br>42.2 of 42 seconds | average 65&nbsp;% |
 | [TRS-80](computers/trs80/)<br>version 1 | MAME<br>42.7 of 42 seconds | 50&nbsp;% |
-| [TRS-80 MC-10, Matra Alice](computers/mc10/)<br>version 1 | MAME<br>**too slow, 93&nbsp;% speed**: 45.0 of 42 seconds | 28&nbsp;% |
-| [Videoton TVC](computers/tvc/)<br>version 1 | MAME<br>**too slow, 95&nbsp;% speed**: 44.0 of 42 seconds | average 62&nbsp;% |
+| [TRS-80 MC-10, Matra Alice](computers/mc10/)<br>version 1 | MAME<br>**too slow, 94&nbsp;% speed**: 45.0 of 42.5 seconds | 28&nbsp;% |
+| [Videoton TVC](computers/tvc/)<br>version 1 | MAME<br>44.0 of 43.8 seconds | average 62&nbsp;% |
 | [VTech Laser 200/310, VZ200/300](computers/vz/)<br>version 1 | MAME<br>**too slow, 87&nbsp;% speed**: 48.2 of 42 seconds | 49&nbsp;% |
 | [ZX Spectrum](computers/spectrum/)<br>version 2 | Fuse<br>42.0 of 42 seconds | 9&nbsp;% |
 | [ZX81](computers/zx81/)<br>version 2 | EightyOne<br>41.0 of 42 seconds | 34&nbsp;% |

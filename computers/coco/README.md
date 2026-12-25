@@ -10,7 +10,7 @@
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
 **Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+how long a run really took. At full speed it is **42.8 seconds**, counted in the emulated pictures of MAME 0.289.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
@@ -23,7 +23,7 @@ how long a run really took. At full speed it is 42 seconds.
 | CROWD | 48 figures that run, jump and push on floors |
 | BATTLE | a maze, a ray for each strip of the picture, robots and their shots |
 
-Sound: one voice. Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
+Sound: one voice. Each scene always has the same steps of the game, whatever the speed.
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
@@ -34,7 +34,7 @@ Sound: one voice. Each scene lasts about 10.5 seconds at full speed and always h
 
 | Name | Meaning |
 |---|---|
-| SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
+| SCORE = 42000 / seconds | The game was planned for 42 seconds, but the emulated computer needs 42.8. **So divide 42800 by your measured seconds instead**: 1000 is full speed. |
 | GAME FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. Full speed shows about 2.5, 2.1, 2.7 and 1.8. |
 | SAME RUN CHECK | A number made from everything that moves. **Version 1 has to show `0B26C56C`** and "as it should be". Another number means that the emulator calculated something differently. |
 
@@ -50,7 +50,7 @@ A full run in MAME 0.264 on a computer gave the right number. Start it with:
 mame coco2b -cart "Tandy CoCo Benchmark.ccc"
 ```
 
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but a little too slow:** 43.8 seconds from the first scene to the result page, full speed is 42. That is 96 % speed, with at most 47 % of one processor core, in MAME.
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, at full speed: 43.8 seconds from the first scene to the result page, full speed is 42.8. It ran with at most 47 % of one processor core, in MAME.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 
