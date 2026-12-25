@@ -1,0 +1,64 @@
+# COSMAC VIP Benchmark, version 1
+
+**[Download VIP Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/vip/VIP%20Benchmark.bin)** (3 KB, a program for an RCA COSMAC VIP with 4 KB)
+
+**The emulator needs the computer's own system file (cdpr566.u10), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
+(`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
+
+It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
+
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
+how long a run really took. At full speed it is 42 seconds.
+
+![The title page, the four scenes and the result page](pictures.png)
+
+## The scenes
+
+| Scene | What it does |
+|---|---|
+| FLIGHT | lines on the ground that run together at the horizon, hills, stars, an aeroplane |
+| RACE | a bending road drawn line by line, hills, three cars and your own |
+| CROWD | 12 figures that run and shoot on two floors |
+| BATTLE | a corridor of 16 columns, two robots |
+
+Sound: a short beep with every picture. The computer has only this one tone. Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
+
+**The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
+
+- **With the real system file, wait three seconds and then press R twice.** R stops the computer and starts it again. That is untested: our own start file starts the game by itself.
+- It is a smaller game than the ones for other computers, because everything has to fit into 4 KB, the picture included. The picture has 64 by 32 points.
+
+## The result page
+
+| Name | Meaning |
+|---|---|
+| SPEED | 4200 / your measured seconds, in per cent. |
+| 2.4 and so on | Pictures a second in the computer's own time, **not the speed of the emulator**. Full speed shows 2.4, 2.4, 3.1 and 2.4. |
+| OK, with a number | A number made from everything that moves. **Version 1 has to show `00B65944`** and "OK". Another number means that the emulator calculated something differently. |
+
+The scenes stay the same within a version. **Compare only results of the same version.**
+
+It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
+
+## Where it runs
+
+A full run in MAME 0.289 on a computer gave the right number. Start it with:
+
+```sh
+mame vip -ramsize 4K -quik "VIP Benchmark.bin"
+```
+
+It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
+
+It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
+
+## Build
+
+`bash source/build.sh "VIP Benchmark.bin"` with python3. This gives exactly the file above. Our own small program in `source/tiny` turns the game into the processor's code.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
+The program, pictures, letters, maze, sounds and tune were all made for our benchmark games. No logo or program of the maker is in it, and the game isn't made or approved by RCA.
+
+No library is linked in.
