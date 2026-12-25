@@ -57,7 +57,9 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 Full runs in RetroArch's official x86 cores on a computer gave the right check number: Gearcoleco 1.8.3-7 and JollyCV 2.1.0, each with our own start program.
 
-It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran at full speed with the right check number: 42.7 seconds instead of 42, with at most 29 % of one processor core. That was with our own start program too, and which core ran it wasn't noted.
+
+It has not been run on a real console yet. Nobody has listened to its sound yet.
 
 ## Build
 

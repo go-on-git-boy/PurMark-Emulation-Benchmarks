@@ -43,6 +43,7 @@ Measured with these games on an Anbernic RG35XX SP (Allwinner H700 at 1512 MHz, 
 | [BBC Micro](computers/bbc/) | 2 | b2, sped-up | 100 % speed | at most 56 % |
 | [BBC Micro](computers/bbc/) | 1 | b2, sped-up | 100 % speed | 51 to 56 % |
 | [CD-i](consoles/cdi/) | 1 | CDi 2015, sped-up | 98 % speed | up to 61 % |
+| [Neo Geo CD](consoles/neo-geo-cd/) | 2 | NeoCD, sped-up | full speed: 42.4 seconds instead of 42.3 | up to 27 % |
 | [Uzebox](consoles/uzebox/) | 1 | Uzem, sped-up | 98 % speed | up to 47 % |
 | [MicroW8](engines/microw8/) | 2 | uw8, sped-up | 99 % speed | up to 74 % |
 | [MicroW8](engines/microw8/) | 1 | uw8, sped-up | 99 % speed | up to 33 % |
@@ -53,9 +54,9 @@ Measured with these games on an Anbernic RG35XX SP (Allwinner H700 at 1512 MHz, 
 | [Commodore 128](computers/c64-c128/) | 1 | VICE x128, sped-up | full speed, "Restart" works | up to 53 % |
 | [Commodore 128](computers/c64-c128/) | 1 | VICE, original | full speed, but "Restart" breaks the game | at most 92 % |
 
-## 35 more games with the usual cores
+## 37 more games with the usual cores
 
-34 of them ran at 97 to 100 % speed, one too fast.
+All of them ran at 97 to 100 % speed.
 
 The time from the first scene to the result page, taken from pictures to about half a second. The screen shows 59.5 pictures a second instead of 60,
 which makes most runs about 0.4 seconds longer.
@@ -70,17 +71,19 @@ which makes most runs about 0.4 seconds longer.
 | [Atari 5200](consoles/atari5200/) | 2 | a5200 | 42.3 | 42 | 14 % |
 | [Atari 7800](consoles/atari7800/) | 2 | ProSystem | 42.6 | 42 | 32 % |
 | [Atari Lynx](handhelds/atari-lynx/) | 2 | Handy | 42.4 | 42.2 | 26 % |
+| [ColecoVision](consoles/colecovision/) | 2 | not noted, with our own start program | 42.7 | 42 | 29 % |
 | [Commodore 64](computers/c64-c128/) | 2 | VICE x64 | 42.2 | 42 | 37 % |
 | [Commodore PET](computers/pet/) | 2 | VICE xpet | 42.3 | 42 | 34 % |
 | [Commodore Plus/4](computers/plus4/) | 2 | VICE xplus4 | 43.2 | 42 | 34 % |
 | [Commodore VIC-20](computers/vic20/) | 2 | VICE xvic | 42.2 | 42 | 37 % |
-| [CreatiVision](consoles/creativision/) | 2 | JollyCV, with our fix | 35.5, **18 % too fast** | 42 | 36 % |
+| [CreatiVision](consoles/creativision/) | 2 | JollyCV, with our fix and a speed repair ([its page](consoles/creativision/) says more) | 41.8 | 42 | 36 % |
 | [Game Boy](handhelds/gb/) | 2 | Gambatte | 42.5 | 42.2 | 19 % |
 | [Game Boy Advance](handhelds/gba/) | 2 | most likely mGBA (not noted) | 42.6 | 42.2 | 64 % |
 | [Game Boy Color](handhelds/gbc/) | 1 | Gambatte | 42.6 | 42.2 | 29 % |
 | [Game Gear](handhelds/gg/) | 2 | PicoDrive | 42.6 | 42.2 | 10 % |
 | [Genesis](consoles/genesis/) | 2 | PicoDrive | 42.4 | 42 | 37 % |
 | [Master System](consoles/sms/) | 2 | PicoDrive | 42.4 | 42.2 | 14 % |
+| [MSX](computers/msx/) | 2 | blueMSX, with C-BIOS | 42.9 | 42 | 24 % |
 | [Neo Geo Pocket](handhelds/neo-geo-pocket/) | 2 | RACE | 42.5 | 42.2 | 27 % |
 | [Neo Geo Pocket Color](handhelds/neo-geo-pocket-color/) | 2 | RACE | 42.4 | 42.2 | 27 % |
 | [NES](consoles/nes/) | 2 | FCEUmm | 42.6 | 41.9 | 22 % |

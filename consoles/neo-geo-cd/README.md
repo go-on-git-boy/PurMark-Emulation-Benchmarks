@@ -55,7 +55,9 @@ FBNeo wants those BIOS files, so the game is untested there too.
 
 Our [NeoCD core with faster sprites](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/neo-geo-cd-neocd) gave the right CHECK too, on a computer.
 
-It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
+On one handheld, an Anbernic RG35XX SP with our own system, that core ran it at full speed with the right CHECK: 42.4 seconds instead of 42.3, 30 pictures a second in every scene, and at most 27 % of one processor core. The usual core hasn't been run there.
+
+It has not been run on a real console yet. Nobody has listened to its sound yet.
 
 ## Build
 

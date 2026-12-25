@@ -48,9 +48,9 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 A full run in RetroArch's official x86 core on a computer gave the right CHECK: blueMSX (commit 75de53a).
 
-We estimate that the emulator needs about 14 % of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran in blueMSX at 98 % speed with the right CHECK: 42.9 seconds instead of 42, with at most 24 % of one processor core. The system files there were the free C-BIOS and blueMSX's own lists.
 
-It has not been run on a handheld or on a real computer yet. Nobody has listened to its sound yet.
+It has not been run on a real computer yet. Nobody has listened to its sound yet.
 
 ## Build
 
