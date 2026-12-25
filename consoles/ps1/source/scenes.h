@@ -16,7 +16,7 @@ static void title(void) { look(0,0,-2150,0,0,0); sky(1,300,0x301030,150); M m; i
 /* ---- FLIGHT: a cat falls upward out of its own mouth, over a land of loudspeakers that breathe ---- */
 static s32 hillh(int i,int j) { return -hills[(j&63)<<6|(i&63)]*7; }
 static s32 floorat(s32 x,s32 z) { int i=x>>9,j=z>>9; s32 a=x&511,b=z&511,p=hillh(i,j),q=hillh(i+1,j),r=hillh(i,j+1),s=hillh(i+1,j+1); p+=(q-p)*a>>9; r+=(s-r)*a>>9; return p+((r-p)*b>>9); }
-static s32 fx,fz,towy; static int fyaw; static struct { s32 x,y,z; } trail[8][16];
+static s32 fx,fz,towy; static int fyaw; static struct { s32 x,y,z; } trail[FLYERS>8?FLYERS:8][16];
 static void flight(void) { fyaw+=(step&1)?isin(step*2)>>10:0; fx+=isin(fyaw)*30>>12; fz+=icos(fyaw)*30>>12; s32 s=isin(fyaw),c=icos(fyaw); s32 y=floorat(fx+(s*900>>12),fz+(c*900>>12))-640,y2=floorat(fx,fz)-480; if (y>y2) y=y2; cy+=(y-cy)>>5; if (cy>y2) cy=y2; y=floorat(fx+(s*2300>>12),fz+(c*2300>>12)); towy+=(y-towy)>>3;
 	for (int i=0;i<nact;i++) { Act* a=&act[i]; a->ph+=4+(i%5>>1); s32 r=(i%5-2)*620+(isin(a->ph)*400>>12),d=2100+i%3*600+i/5*700+(icos(a->ph*3>>2)*500>>12),x=fx+((c*r+s*d)>>12),z=fz+((c*d-s*r)>>12),h=towy-900-(isin(a->ph+i*200)*620>>12); a->b=(x-a->x-(s*30>>12))*2; a->x=x; a->z=z; a->y+=(h-a->y)>>4; if (a->hit) a->hit--; if (--a->t<0) { a->t=140+(rnd()&127); a->hit=48; burst(x,a->y,z,24,0x3080FF,0x1400); hit(10,11,P16*(3+(i&3))/5,0x1400); }
 		int k=step>>1&15; trail[i][k].x=x; trail[i][k].y=a->y; trail[i][k].z=z; } }

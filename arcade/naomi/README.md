@@ -1,8 +1,8 @@
-# Naomi Benchmark, version 1
+# Naomi Benchmark, version 3
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Naomi Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/naomi/Naomi%20Benchmark.zip)** (53 KB, for the Naomi, an arcade board made of Dreamcast parts)
+**[Download Naomi Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/naomi/Naomi%20Benchmark.zip)** (3.4 MB, for the Naomi, an arcade board made of Dreamcast parts)
 
 Unpack this zip, but not the zips in it.
 
@@ -13,52 +13,58 @@ Unpack this zip, but not the zips in it.
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (STAGE) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42.8 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
+how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
 ## The scenes
 
-| Scene | What it shows |
+| Scene | What it loads |
 |---|---|
-| STAGE | the park from a high box, then a ride |
-| FIGHT | 2 large fighters, sparks |
-| TEAM | 4 fighters |
-| SUPER | 4 fighters with shadows, large beams and glows |
+| FLIGHT | a wide land, about 150 loudspeakers that bend, a sky that is painted while it plays, two see-through layers of mist |
+| RACE | a road that is painted while it plays, cars from many small parts, shadows |
+| CROWD | about 130 cats one by one, a breathing wall, see-through smoke, light rays |
+| BATTLE | a stage with 4 musicians, 7 cats, 28 loudspeakers, calculated fire, many see-through lights over each other, shadows |
 
-This is our [Dreamcast Benchmark](../../consoles/dreamcast/), version 2, on a cartridge: a big park of small pieces, the same four scenes and the same sounds. Each scene lasts 10.5 seconds, with 30 pictures a second.
+This is our [Dreamcast Benchmark](../../consoles/dreamcast/), version 3, on a cartridge: the same program, scenes, music and check number. Each scene lasts 10.5 seconds, with **60 pictures a second**.
+There are no words in the scenes, only a bar that shows how far each one is.
+
+**Results of version 1 can't be compared with these.** Version 1 made 30 pictures a second. There was no version 2 of this one, the number is that of the Dreamcast game.
 
 ## The result page
 
 | Name | Meaning |
 |---|---|
-| 4275 / SECONDS = PER CENT | Divide 4275 by your measured seconds to get the speed. 42.8 seconds are 100 %. In MAME the page shows 4283, because its board runs a little differently. |
-| GAME FPS, LOWEST | Pictures a second in the board's own time, and the fewest in one second, **not the speed of the emulator**. Full speed shows 30 everywhere (29.9 is right too). |
-| SAME RUN CHECK | A number made from everything that moves. **Version 1 has to show `AD7C3860`** and "as it should be". Another number means that the emulator calculated something differently. |
+| YOUR SPEED 4200 / SECONDS | Divide 4200 by your measured seconds to get the speed in per cent. 42 seconds are 100 %. |
+| GAME FPS, LOWEST | Pictures a second in the board's own time, and the fewest in one second, **not the speed of the emulator**. Full speed shows 60 everywhere. |
+| SAME RUN CHECK | A number made from everything that moves. **Version 3 has to show `D4CAB48B`.** Another number means that the emulator calculated something differently. |
 
-The scenes stay the same within a version. **Compare only results of the same version.**
+**Compare only results of the same version.**
 
-It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
+If GAME FPS is below 60, look at Flycast's option "auto SH4 clock". It slows the board's processor down when the device is too slow.
 
 ## Where it runs
 
-Full runs on a computer gave the right number in the x86 cores of Flycast and MAME (0.289).
+Full runs on a computer gave the right number and 60 pictures a second in the x86 cores of Flycast and MAME (0.289).
 
-It has not been run on a handheld or on a real board. Nobody has listened to its sound yet, only its loudness was measured.
+Version 3 has not been run on a handheld or on a real board. Nobody has listened to its sound yet, only its loudness was measured.
 
 <details>
 <summary><b>Build</b></summary>
 
-`bash source/build.sh naomi OUTFOLDER` on Ubuntu 24.04 with gcc-sh4-linux-gnu and python3. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+`bash ../../consoles/dreamcast/source/build.sh OUTFOLDER naomi` on Ubuntu 24.04 with gcc-sh4-linux-gnu, binutils-sh4-linux-gnu, gcc-arm-none-eabi and python3. The source is in the folder of the
+[Dreamcast Benchmark](../../consoles/dreamcast/). This gives exactly the files of the download.
 
 </details>
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
-The program, pictures, models, music, sounds and letters were all made for our benchmark games. It isn't made or approved by Sega.
+The program, cats, stage, pictures and letters were made for our benchmark games. It isn't made or approved by Sega.
 
-Parts by others that are linked into it:
+- **Music:** "RIFFAGE" by go-on-git-boy (guitar recorded, drums programmed), under the same license.
+- **The microphone's voice:** [Gastric Distress](https://opengameart.org/content/gastric-distress) by LFA, public domain (CC0).
+- **Trucks:** [Starter Kit Racing](https://github.com/KenneyNL/Starter-Kit-Racing) by Kenney, public domain (CC0).
 
-- helper routines of the gcc compiler (libgcc, GPL with the runtime exception, which allows using them in programs with any license)
+The compiler adds a few arithmetic helpers from libgcc (GPL with the runtime library exception, which sets no conditions for the result).

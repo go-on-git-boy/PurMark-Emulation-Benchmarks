@@ -26,7 +26,7 @@ how long a run really took. At full speed it is 42.8 seconds.
 | TEAM | 4 fighters |
 | SUPER | 4 fighters with shadows, large beams and glows |
 
-It is our [Naomi Benchmark](../naomi/), rebuilt for the geometry chip: the park lies in that chip's memory, is shown nine times over up to the horizon, and is lit by a sun and seven coloured lamps that wander through it. Each picture has 55,000 to 90,000 pieces. The second picture chip gets no work of its own.
+It is version 1 of our [Naomi Benchmark](../naomi/), rebuilt for the geometry chip: the park lies in that chip's memory, is shown nine times over up to the horizon, and is lit by a sun and seven coloured lamps that wander through it. Each picture has 55,000 to 90,000 pieces. The second picture chip gets no work of its own.
 
 ## The result page
 
@@ -49,7 +49,7 @@ It has not been run on a handheld or on a real board, where half of the picture 
 <details>
 <summary><b>Build</b></summary>
 
-`bash ../naomi/source/build.sh naomi2 OUTFOLDER` on Ubuntu 24.04 with gcc-sh4-linux-gnu and python3. The source is in the folder of the [Naomi Benchmark](../naomi/). Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+`bash source/build.sh naomi2 OUTFOLDER` on Ubuntu 24.04 with gcc-sh4-linux-gnu and python3. This gives exactly the two files of the download.
 
 </details>
 
