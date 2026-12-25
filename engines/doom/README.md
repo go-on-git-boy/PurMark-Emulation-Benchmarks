@@ -46,9 +46,10 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 A full run in RetroArch's official x86 core of PrBoom (commit 7a34800) on a computer gave the right numbers. The official arm64 core did so too, on a computer.
 
-We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 59 %, RACE 53 %, CROWD 44 %, BATTLE 30 %. Single pictures of FLIGHT may need a whole core. That is a calculation, not a measurement.
+It ran on one handheld, an Anbernic RG35XX SP with our own system. The usual PrBoom core needed 70.2 seconds instead of 45.3, which is 65 % speed. A test build of our [faster PrBoom core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/doom-prboom) needed 48.5 seconds, 93 % speed.
+The numbers on the result page were right with the test build. FLIGHT is the heaviest scene.
 
-It has not been run on a handheld yet. Nobody has listened to its sound yet.
+Nobody has listened to its sound yet.
 
 ## Build
 

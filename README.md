@@ -44,6 +44,8 @@ Measured with these games on an Anbernic RG35XX SP (Allwinner H700 at 1512 MHz, 
 | [Atari Jaguar](consoles/jaguar/) | 2 | Virtual Jaguar, sped-up (release 2) | 99 % speed | up to 89 % |
 | [Atari Jaguar](consoles/jaguar/) | 2 | Virtual Jaguar, sped-up (release 1) | about 91 % speed: FLIGHT 80, RACE and CROWD 99, BATTLE 84 to 86 % | 68 to 99 % |
 | [3DO](consoles/3do/) | 1 | Opera, sped-up | 99 % speed | up to 51 % |
+| [Doom engine](engines/doom/) | 2 | PrBoom, usual core | 65 % speed: 70.2 seconds instead of 45.3 | not measured |
+| [Doom engine](engines/doom/) | 2 | PrBoom, sped-up (test build) | 93 % speed: 48.5 seconds instead of 45.3 | up to 97 % |
 | [Quake engine](engines/quake/) | 1 | TyrQuake, sped-up | about 98 % speed | up to 99 % |
 | [Quake II engine](engines/quake2/) | 1 | vitaQuakeII, sped-up (releases 1 and 2 alike), 320 x 240 | about 92 % speed, FLIGHT about 80 to 82 % | up to 100 % |
 | [Arduboy](handhelds/arduboy/) | 1 | Arduous, sped-up | 99 % speed | at most 22 % |
@@ -108,7 +110,7 @@ which makes most runs about 0.4 seconds longer.
 
 </details>
 
-Every check number was right. The Quake II game shows none. **Nobody listened to the sound in these runs.** The other games haven't been run on the handheld yet.
+Every check number was right. The Quake II and Doom games show none, but the counts that the Doom game shows were right. **Nobody listened to the sound in these runs.** The other games haven't been run on the handheld yet.
 
 ## Home consoles
 
@@ -447,7 +449,7 @@ Every check number was right. The Quake II game shows none. **Nobody listened to
 |---|---|---|
 | [<img src="engines/cavestory/preview.png" width="110" alt="A scene of the Cave Story Engine Benchmark">](engines/cavestory/) | **Cave Story engine**<br>[Cave Story Engine Benchmark](engines/cavestory/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/cavestory/Cave%20Story%20Engine%20Benchmark.zip)<br>five layers of land, town at night with 60 cars, about 2,000 walking figures, a great machine with waves of ships | PC |
 | [<img src="engines/chip8/preview.png" width="110" alt="A scene of the CHIP-8 Engine Benchmark">](engines/chip8/) | **CHIP-8 (XO-CHIP)**<br>[CHIP-8 Engine Benchmark](engines/chip8/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/chip8/CHIP-8%20Engine%20Benchmark.xo8)<br>scrolling land, road, 20 figures, walk through halls, on 128 by 64 points | PC |
-| [<img src="engines/doom/preview.png" width="110" alt="A scene of the Doom Engine Benchmark">](engines/doom/) | **Doom engine**<br>[Doom Engine Benchmark](engines/doom/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/doom/Doom%20Engine%20Benchmark.wad)<br>wide land with ships, road with cars, 230 fighting figures, a maze with robots | PC |
+| [<img src="engines/doom/preview.png" width="110" alt="A scene of the Doom Engine Benchmark">](engines/doom/) | **Doom engine**<br>[Doom Engine Benchmark](engines/doom/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/doom/Doom%20Engine%20Benchmark.wad)<br>wide land with ships, road with cars, 230 fighting figures, a maze with robots | PC, RG35XX SP |
 | [<img src="engines/flashback/preview.png" width="110" alt="A scene of the Flashback Engine Benchmark">](engines/flashback/) | **Flashback engine**<br>[Flashback Engine Benchmark](engines/flashback/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/flashback/Flashback%20Engine%20Benchmark.zip)<br>landscape, road, 156 figures and a hall, drawn from thousands of filled shapes a picture | PC |
 | [<img src="engines/glulx/preview.png" width="110" alt="A scene of the Glulx Benchmark">](engines/glulx/) | **Glulx**<br>[Glulx Benchmark](engines/glulx/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/glulx/glulx-benchmark.gblorb)<br>land in perspective with 80 ships, a road with 24 cars and 80 trees, 90 figures, a maze with 28 robots | PC |
 | [<img src="engines/lowresnx/preview.png" width="110" alt="A scene of the LowRes NX Engine Benchmark">](engines/lowresnx/) | **LowRes NX**<br>[LowRes NX Engine Benchmark](engines/lowresnx/) · [download](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/lowresnx/LowRes%20NX%20Engine%20Benchmark.nx)<br>islands and road moved line by line, 56 figures, a maze worked out ray by ray, written in BASIC | PC |
