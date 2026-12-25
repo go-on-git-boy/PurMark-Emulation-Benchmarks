@@ -44,7 +44,7 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 Full runs in RetroArch's official x86 cores on a computer gave the right check number: mGBA 0.11, with its default options.
 
-It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 44.0 seconds from the first scene to the result page instead of 42.8, with at most 30 % of one processor core, in the core mGBA. It has not been run on a real console. Nobody has listened to its sound yet.
 
 ## Build
 

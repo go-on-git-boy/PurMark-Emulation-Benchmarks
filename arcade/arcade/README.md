@@ -66,7 +66,7 @@ All these full runs were made on computers in RetroArch's official x86 cores, an
 - It doesn't start in FB Alpha 2012 CPS-1, which accepts only the check sums of the old games, or in MAME 2010.
 - MAME 2000 leaves a few lines of the last scene at the lower edge of the result page.
 - In FLIGHT, small jumps of colour show where parts of the land change their colours. That is a flaw of the game, not of the emulator.
-- It has not been run on a handheld or on a real board yet.
+- On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.8 seconds from the first scene to the result page instead of 42, with at most 51 % of one processor core, in the core FBNeo. It has not been run on a real board.
 
 ## Build
 

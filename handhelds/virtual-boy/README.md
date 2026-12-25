@@ -49,7 +49,7 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 Full runs were made on computers in RetroArch's official x86 core Beetle VB, and gave the right CHECK. No other emulator was tested.
 
-It has not been run on a handheld or on a real console yet.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 41.8 seconds from the first scene to the result page, exactly as planned, with at most 49 % of one processor core, in the core Beetle VB. It has not been run on a real console.
 
 ## Build
 

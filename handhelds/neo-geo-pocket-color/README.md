@@ -53,7 +53,7 @@ Full runs in RetroArch's official x86 cores on a computer gave the right CHECK: 
 **The start of the file says "NOT MADE BY SNK CORPORATION".** RACE starts only games whose first words end in "BY SNK CORPORATION", so ours say how it is. A real console
 will most likely refuse the game.
 
-It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet, only the loudness was measured.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.4 seconds from the first scene to the result page instead of 42.2, with at most 27 % of one processor core, in the core RACE. It has not been run on a real console. Nobody has listened to its sound yet, only the loudness was measured.
 
 ## Build
 

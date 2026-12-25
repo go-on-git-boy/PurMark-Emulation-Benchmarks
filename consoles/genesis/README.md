@@ -52,7 +52,7 @@ All these full runs were made on computers and gave the right SAME RUN CHECK:
 - Genesis Plus GX: RetroArch's official x86 core
 - BlastEm: RetroArch's official x86 core
 
-It has not been run on a handheld or on a real console yet. It is made for consoles with 60 pictures a second (America, Japan). At 50
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.4 seconds from the first scene to the result page instead of 42, with at most 37 % of one processor core, in the core PicoDrive. It has not been run on a real console. It is made for consoles with 60 pictures a second (America, Japan). At 50
 (Europe) it runs slower, and the seconds on the result page are wrong.
 
 ## Build

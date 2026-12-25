@@ -51,10 +51,9 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 ## Where it runs
 
-- Run so far only on a computer, in RetroArch's official x86 core of AppleWin (December 2026) with its default settings. The full run gave the right SAME RUN CHECK. The other
+- Run on a computer, in RetroArch's official x86 core of AppleWin (December 2026) with its default settings. The full run gave the right SAME RUN CHECK. The other
   computers that AppleWin offers were tried with version 1 only.
-- We estimate that the emulator needs about half of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
-- Version 2 has not been run on a handheld yet. Version 1 ran at full speed on an Anbernic RG35XX SP, with a sped-up build of the emulator, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack). No version has been run on a real Apple II.
+- On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.9 seconds from the first scene to the result page instead of 42, with at most 48 % of one processor core, in a sped-up build of the emulator from our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack). It has not been run on a real Apple II.
 - The first Apple II of 1977 doesn't start discs by itself, so the game doesn't start there on its own.
 - Now and then the upper part of the screen still shows the previous picture for a moment. The game changes pictures without waiting for
   the screen, because the models have no common signal for that. It has no effect on the result.

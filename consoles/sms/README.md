@@ -50,7 +50,7 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 Full runs were made on computers in RetroArch's official x86 cores, and gave the right CHECK: Genesis Plus GX, PicoDrive, Gearsystem and SMS Plus GX.
 
-It has not been run on a handheld or on a real console yet.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.4 seconds from the first scene to the result page instead of 42.2, with at most 14 % of one processor core, in the core PicoDrive. It has not been run on a real console.
 
 ## Build
 

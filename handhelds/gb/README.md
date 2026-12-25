@@ -51,7 +51,7 @@ functions of the Game Boy Color, save memory or other cartridge chips.
 
 Full runs were made on computers in RetroArch's official x86 cores, and gave the right CHECK: Gambatte, SameBoy, mGBA, Gearboy and VBA-M.
 
-It has not been run on a handheld or on a real console yet.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.5 seconds from the first scene to the result page instead of 42.2, with at most 19 % of one processor core, in the core Gambatte. It has not been run on a real console.
 
 ## Build
 

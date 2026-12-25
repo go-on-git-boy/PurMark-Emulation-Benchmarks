@@ -49,7 +49,7 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 A full run in RetroArch's official x86 core on a computer gave the right CHECK: PokeMini, with the free BIOS built into the emulator.
 **With the console's own BIOS file it is untested**, and that may refuse the game, because the word it looks for in a cartridge is left out.
 
-It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet, only the loudness was measured.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.3 seconds from the first scene to the result page instead of 42, with at most 22 % of one processor core, in the core PokeMini. It has not been run on a real console. Nobody has listened to its sound yet, only the loudness was measured.
 
 ## Build
 

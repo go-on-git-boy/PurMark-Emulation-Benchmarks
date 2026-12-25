@@ -55,7 +55,7 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 Full runs in RetroArch's official x86 cores on a computer gave the right check number: ProSystem 1.3e.
 
-It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.6 seconds from the first scene to the result page instead of 42, with at most 32 % of one processor core, in the core ProSystem. It has not been run on a real console. Nobody has listened to its sound yet.
 
 ## Build
 

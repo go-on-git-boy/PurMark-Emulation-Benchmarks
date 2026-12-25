@@ -51,7 +51,7 @@ Full runs were made on computers in RetroArch's official x86 cores, and gave the
 - **Handy:** starts it without a BIOS file.
 - **Beetle Lynx** and **Gearlynx:** want the console's BIOS file (`lynxboot.img`). Only version 1 was tested with them, with a stand-in for that file, not with a real one.
 
-It has not been run on a handheld or on a real console yet.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.4 seconds from the first scene to the result page instead of 42.2, with at most 26 % of one processor core, in the core Handy. It has not been run on a real console.
 
 ## Build
 

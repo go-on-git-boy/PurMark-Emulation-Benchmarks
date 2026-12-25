@@ -49,10 +49,9 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 ## Where it runs
 
-- Run so far only on a computer, in RetroArch's official x86 core of b2 (December 2026) with its default settings. The full run gave the right SAME RUN CHECK. The other kinds of
+- Run on a computer, in RetroArch's official x86 core of b2 (December 2026) with its default settings. The full run gave the right SAME RUN CHECK. The other kinds of
   BBC Micro that the emulator offers were tried with version 1 only.
-- We estimate that the emulator needs about 87 % of one processor core of an Anbernic RG35XX SP. That is a calculation, not a measurement.
-- Version 2 has not been run on a handheld yet. Version 1 ran at full speed on an Anbernic RG35XX SP, with a sped-up build of the emulator, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack). No version has been run on a real BBC Micro.
+- On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 100 % speed, with at most 56 % of one processor core, in a sped-up build of the emulator from our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack). It has not been run on a real BBC Micro.
 - It is made for the 6502 of the Model B at 2 MHz and a 50 Hz television. A second processor is not used.
 
 ## Build

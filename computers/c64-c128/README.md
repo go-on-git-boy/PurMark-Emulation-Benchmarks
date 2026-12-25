@@ -3,8 +3,8 @@
 - **[Download C64 Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/c64-c128/C64%20Benchmark.prg)** (34 KB), version 2, for the Commodore 64
 - **[Download C128 Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/c64-c128/C128%20Benchmark.prg)** (30 KB), version 1, for the Commodore 128 in its own mode, with the 40 column picture
 
-They are two versions of one game and **no longer the same run**: the C64 game draws about twice as much. The C128 game stays version 1, because by our estimate its
-emulator already needs 80 to 90 % of one processor core of an Anbernic RG35XX SP in the heavy scenes. Don't compare their results. Both need a **PAL** machine. LOAD the file and type `RUN`. Most emulators do that by themselves
+They are two versions of one game and **no longer the same run**: the C64 game draws about twice as much. The C128 game stays version 1, because its
+emulator already needs up to 92 % of one processor core of an Anbernic RG35XX SP in the heavy scenes. Don't compare their results. Both need a **PAL** machine. LOAD the file and type `RUN`. Most emulators do that by themselves
 when they open it.
 
 It needs no button and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
@@ -58,10 +58,9 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 ## Where it runs
 
-- Run so far only on a computer, in RetroArch's official x86 cores of VICE 3.10 (commit cd72607) with their default settings: the C64
+- Run on a computer, in RetroArch's official x86 cores of VICE 3.10 (commit cd72607) with their default settings: the C64
   game in x64, the C128 game in x128. All full runs gave the right SAME RUN CHECK. In x64sc only version 1 of the C64 game was tried.
-- We estimate that the emulator needs about 16 % of one processor core of an Anbernic RG35XX SP for the C64 game. That is a calculation, not a measurement.
-- The C128 game ran on one handheld, an Anbernic RG35XX SP, with the right check number. Of the C64 game only version 1 ran there. Neither has been run on a real C64 or C128.
+- Both games ran on one handheld, an Anbernic RG35XX SP with our own system, with the right check numbers: 42.2 seconds for the C64 game, with at most 37 % of one processor core, and 42.0 seconds for the C128 game, with at most 92 %. There, "Restart" broke the C128 game in the usual core. A [repaired and faster one](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/c128-vice-x128) hasn't run on the handheld yet. Neither game has been run on a real C64 or C128.
 - It is made for PAL, 50 pictures a second. It wasn't tried on an NTSC machine, where it would run about 20 % faster.
 - The 80 column picture of the C128 is not used.
 

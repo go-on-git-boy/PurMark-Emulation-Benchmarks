@@ -56,7 +56,7 @@ All these full runs were made on computers and gave the right SAME RUN CHECK:
 - FCEUmm: RetroArch's official x86 core, and an arm64 build (fb919fb)
 - Nestopia, Mesen and QuickNES: RetroArch's official x86 cores
 
-It has not been run on a handheld or on a real console yet. It is made for consoles with 60 pictures a second (America, Japan). At 50
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.6 seconds from the first scene to the result page instead of 41.9, with at most 22 % of one processor core, in the core FCEUmm. It has not been run on a real console. It is made for consoles with 60 pictures a second (America, Japan). At 50
 (Europe) the seconds on the result page are wrong and lines are torn.
 
 ## Build

@@ -53,7 +53,7 @@ A full run in RetroArch's official x86 core on a computer gave the right CHECK: 
 In RetroArch switch on **Settings > Video > Synchronization > Sync to Exact Content Framerate (G-Sync, FreeSync)**. This core passes on less sound than it should, so without the
 setting the game can run faster than the real computer. In our run without it, and without screen synchronization (VSync), the four scenes took about 24 seconds. With it they took 42.
 
-It has not been run on a handheld or on a real computer yet. Nobody has listened to its sound yet.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.9 seconds from the first scene to the result page instead of 42, with at most 49 % of one processor core, in the core PUAE 2021. It has not been run on a real computer. Nobody has listened to its sound yet.
 
 ## Build
 

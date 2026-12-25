@@ -40,9 +40,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of PicoDrive, and in the official cores of Genesis Plus GX and BlastEm. Genesis Plus GX leaves out the drums and chords.
 
-We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 9 %, RACE 10 %, CROWD 13 %, BATTLE 8 %. That is a calculation, not a measurement.
-
-It has not been run on a handheld or on a real Sega Pico. Nobody has listened to its sound yet, only its loudness was measured.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.2 seconds from the first scene to the result page instead of 42, with at most 31 % of one processor core, in the core PicoDrive. In CROWD the name of the scene showed only its last letter. It has not been run on a real Sega Pico. Nobody has listened to its sound yet, only its loudness was measured.
 
 ## Build
 

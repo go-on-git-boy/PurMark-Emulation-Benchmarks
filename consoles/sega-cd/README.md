@@ -57,7 +57,7 @@ Full runs were made on computers and gave the right SAME RUN CHECK:
 - PicoDrive: RetroArch's official x86 core, and the arm64 build 2.01 (b0be121)
 - Genesis Plus GX: RetroArch's official x86 core, only with an empty stand-in for the BIOS file and not with a real one. The game uses nothing of that file.
 
-It has not been run on a handheld or on a real console yet. It is made for consoles with 60 pictures a second (America, Japan).
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.9 seconds from the first scene to the result page instead of 42.1, with at most 38 % of one processor core, in the core PicoDrive. It has not been run on a real console. It is made for consoles with 60 pictures a second (America, Japan).
 
 PicoDrive draws small notches at the edges of strongly enlarged things in CROWD. That is a fault of this emulator, so the check number leaves out
 the lower part of the picture. Things that reach the upper edge of the picture are cut off there by the game itself.

@@ -39,7 +39,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 ## Where it runs
 
 - Full runs were made on computers in PicoDrive: RetroArch's official x86 core, and the arm64 build 2.01 (b0be121). All gave the right SAME RUN CHECK.
-- It has not been run on a handheld or on a real console yet. A real console probably won't start it: cartridges for it contain a start program
+- On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.5 seconds from the first scene to the result page instead of 42.0, with at most 47 % of one processor core, in the core PicoDrive. It has not been run on a real console. A real console probably won't start it: cartridges for it contain a start program
   by Sega, and this one has its own instead. It could also be slower there, because PicoDrive doesn't count waiting for slow memory.
 - It is made for consoles with 60 pictures a second (America, Japan).
 - Land and road jump a little where a surface passes the edge of the screen close to the eye, and the land in FLIGHT ends before the mountains.

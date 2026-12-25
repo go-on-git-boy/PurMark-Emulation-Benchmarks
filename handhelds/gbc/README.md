@@ -47,7 +47,7 @@ save memory or other cartridge chips.
 Full runs were made on computers in RetroArch's official x86 cores, and gave the right CHECK: Gambatte, SameBoy, mGBA, Gearboy and VBA-M.
 A build of Gambatte for arm64 gave the same number, also on a computer.
 
-It has not been run on a handheld or on a real console yet.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.6 seconds from the first scene to the result page instead of 42.2, with at most 29 % of one processor core, in the core Gambatte. It has not been run on a real console.
 
 ## Build
 

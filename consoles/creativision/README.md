@@ -60,7 +60,7 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 A full run in RetroArch on a computer gave the right check number, in the x86 core of JollyCV 2.1.0 with our fix and with our own start program. The official core refused the game. The
 ColecoVision Benchmark ran the same with and without the fix.
 
-The game has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 35.5 seconds from the first scene to the result page instead of 42, so **about 18 % too fast**, with at most 36 % of one processor core, in the core JollyCV with our fix. The core names no 60 Hz or 50 Hz region for this console, and that player followed its 60 Hz screen. It has not been run on a real console. Nobody has listened to its sound yet.
 
 ## The fix for JollyCV
 

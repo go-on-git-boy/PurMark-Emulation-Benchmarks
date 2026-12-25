@@ -38,9 +38,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of Retro8, and in FAKE-08.
 
-We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 10 %, RACE 8 %, CROWD 7 %, BATTLE 4 %. That is a calculation, not a measurement.
-
-It has not been run on a handheld, or in the real PICO-8, for which we have no license. Nobody has listened to its sound yet, only its loudness was measured.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 31.2 seconds from the second scene to the result page instead of 31.5, with at most 36 % of one processor core, in the core FAKE-08. It has not been run in the real PICO-8, for which we have no license. Nobody has listened to its sound yet, only its loudness was measured.
 
 ## Build
 

@@ -46,7 +46,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in the cores Beetle PCE Fast, Beetle PCE, Beetle SuperGrafx and Geargrafx (official x86 versions).
 
-It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.7 seconds from the first scene to the result page instead of 42.2, with at most 41 % of one processor core, in the core Beetle PCE Fast. It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
 ## Build
 
