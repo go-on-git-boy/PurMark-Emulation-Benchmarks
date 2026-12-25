@@ -59,7 +59,9 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 Full runs in RetroArch's official x86 cores on a computer gave the right check number: VecX 1.2.
 
-It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran to its result page in VecX, with the right check number and at most 19 % of one processor core. The time wasn't noted.
+
+It has not been run on a real console yet. Nobody has listened to its sound yet.
 
 ## Build
 

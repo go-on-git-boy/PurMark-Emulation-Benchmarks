@@ -59,7 +59,9 @@ Full runs on a computer gave the right check number in the core O2EM 1.18 (offic
 **The file was repaired on 24 December 2026.** The first file of version 2 showed a wrong check number and doubled letters in MAME, because it wrote four values into the wrong memory. O2EM
 hides that fault. The scenes and the right number are the same, so results stay comparable. If your file shows another number, get the new one.
 
-It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran at full speed with the right check number: 42.1 seconds instead of 42 in O2EM, with at most 14 % of one processor core. That was with our own start program too.
+
+It has not been run on a real console yet. Nobody has listened to its sound yet.
 
 ## Build
 

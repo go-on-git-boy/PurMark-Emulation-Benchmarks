@@ -45,7 +45,9 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in the core Geolith (official x86 version) and in MAME 0.264.
 
-It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran at full speed with the right number in Geolith: 42.6 seconds instead of 42.3, 30 pictures a second in every scene, and at most 77 % of one processor core. That was with our own `aes.zip`.
+
+It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
 
 ## Build
 

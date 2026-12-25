@@ -40,7 +40,9 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 Full runs in RetroArch's official x86 cores on a computer gave the right check number: FreeChaF 1.0.
 
-It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran at full speed with the right check number: 42.2 seconds instead of 42 in FreeChaF, with at most 7 % of one processor core.
+
+It has not been run on a real console yet. Nobody has listened to its sound yet.
 
 ## Build
 
