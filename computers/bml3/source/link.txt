@@ -1,0 +1,12 @@
+define basesympat s_%s
+define lensympat l_%s
+section begin load 4440
+section code
+section initgl
+section initgl_end
+section rodata
+section rwdata
+section bss,bss load A000
+section low load 8000
+section high load 8C00
+entry start
