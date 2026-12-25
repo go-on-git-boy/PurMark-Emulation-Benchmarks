@@ -6,10 +6,10 @@ typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; ty
 #ifndef PART
 #define PART -1
 #endif
-#define VERSION "1"
-#define RIGHT 0xF87BE3DDu
-#define PACE 3   /* 60ths of a second for a picture: 20 a second */
-#define STEPS 200
+#define VERSION "2"
+#define RIGHT 0x13BCAE70u
+#define PACE 2   /* 60ths of a second for a picture: 30 a second */
+#define STEPS 300
 #define SLOT 630
 #define WIDE 320
 #define HIGH 240
@@ -50,7 +50,7 @@ static void until(u32 t) { listen(); while ((s32)(t-now())>0) { u32 us=t*50000/3
 /* ---- what is to be seen */
 typedef struct { u8 v[4]; s32 tex; s32 n[3]; } Face; typedef struct { s32 nv,nf,rad; s32 v[][3]; } Model;
 typedef struct { const Model* m; s32 x,y,z; s32 tint; s32 size; s32 roll; s32 r[9]; } Obj; /* without a model: a picture that always looks at you, tint says which */
-#define NOBJ 260
+#define NOBJ 1000
 static Obj objs[NOBJ]; static s32 nobj; static s32 view[9],eye[3];
 typedef struct { const s32* h; const u8* t; s32 far,on; s32 lift; } Land; static Land land;
 typedef struct { s32 on; s32 at; s32 many; } Track; static Track track;
@@ -61,20 +61,20 @@ static s32 fogfrom,fogsh; static s32 lightdir[3];
 /* ---- the list of surfaces, back to front: each depth has a chain */
 enum { SOLID,HOLES,GLOWING,MISTY,DARKER };
 typedef struct Quad { struct Quad* next; const u8* src; const u16* pal; s16 x[4],y[4]; u8 size,row,mode; } Quad;
-#define NQUAD 1400
-#define NDEEP 512
+#define NQUAD 6000
+#define NDEEP 1024
 static Quad quads[NQUAD]; static Quad* deep[NDEEP]; static s32 nquad;
 static u16* paint; static u16 lit[(NCUT+8)*12][32]; /* the colours of every texture in 12 lights: 0..5 from dark to bright, 6..11 farther and farther into the haze */
 static void lights(void) { static const u8 L[12][2]={{3,0},{4,0},{5,0},{7,0},{8,0},{8,3},{7,4},{6,8},{4,12},{3,15},{2,19},{1,22}}; for (int t=0;t<NCUT+5;t++) for (int l=0;l<12;l++) { const u16* p=(const u16*)(TEX+t*TEXBYTES); for (int i=0;i<32;i++) { s32 c=p[i],r=((c>>11)*L[l][0]>>3)+L[l][1],g=((c>>5&63)*L[l][0]>>3)+L[l][1]*2,b=((c&31)*L[l][0]>>3)+L[l][1]; if (r>31) r=31; if (g>63) g=63; if (b>31) b=31; lit[t*12+l][i]=r<<11|g<<5|b; } } }
 typedef struct { s32 x,y,z,ok; } Pt;
-static inline s32 inverse(s32 z) { return z<2048?D32(INVERSE)[z]:D32(INVERSE)[z<32768?2048-256+(z>>3):6000]; }
-static inline void corner(Pt* p,s32 x,s32 y,s32 z) { p->z=z; if (z<NEAR) { p->ok=0; return; } s32 q=inverse(z); p->ok=1; x=x*q>>15; y=y*q>>15; if (x>6000) x=6000; if (x<-6000) x=-6000; if (y>6000) y=6000; if (y<-6000) y=-6000; p->x=MX+x; p->y=MY+y; }
+static inline s32 inverse(s32 z) { return z<2048?D32(INVERSE)[z]:D32(INVERSE)[z<32768?2048-256+(z>>3):5887]; }
+static inline void corner(Pt* p,s32 x,s32 y,s32 z) { p->z=z; if (z<NEAR) { p->ok=0; return; } s32 q=inverse(z); p->ok=1; if (x>22000) x=22000; if (x<-22000) x=-22000; /* far beside the picture; more would not fit into the product */ x=x*q>>15; y=y*q>>15; if (x>6000) x=6000; if (x<-6000) x=-6000; if (y>6000) y=6000; if (y<-6000) y=-6000; p->x=MX+x; p->y=MY+y; }
 static inline int farther(s32 z,int l) { s32 f=(z-fogfrom)>>fogsh; if (f<=0) return l; f+=5; return f>11?11:f<6?6:f; }
 static inline s32 away(s32 a) { return a<0?-a:a; }
-/* the picture's own size follows the size on the screen: 64, 32, 16 or 8 points. part: one of 16 pieces of it */
+/* the picture's own size follows the size on the screen: 128, 64, 32, 16 or 8 points. part: one of 16 pieces of it */
 static void surface(s32 ax,s32 ay,s32 bx,s32 by,s32 cx,s32 cy,s32 dx,s32 dy,int tex,int mode,int light,s32 z,int part) {
-	s32 hx=bx-ax,hy=by-ay,vx=dx-ax,vy=dy-ay,gx=cx-dx-hx,gy=cy-dy-hy; s32 w=away(hx)+away(hy)+(away(gx)+away(gy)>>1),h=away(vx)+away(vy)+(away(gx)+away(gy)>>1); if (h>w) w=h; int s=w>52?6:w>26?5:w>13?4:3;
-	const u8* q=D8(TEX)+tex*TEXBYTES+64; if (s<6) { q+=4096; if (s<5) { q+=1024; if (s<4) q+=256; } } int row=s;
+	s32 hx=bx-ax,hy=by-ay,vx=dx-ax,vy=dy-ay,gx=cx-dx-hx,gy=cy-dy-hy; s32 w=away(hx)+away(hy)+(away(gx)+away(gy)>>1),h=away(vx)+away(vy)+(away(gx)+away(gy)>>1); if (h>w) w=h; int s=w>104?7:w>52?6:w>26?5:w>13?4:3;
+	const u8* q=D8(TEX)+tex*TEXBYTES+64; if (s<7) { q+=16384; if (s<6) { q+=4096; if (s<5) { q+=1024; if (s<4) q+=256; } } } int row=s;
 	if (part>=0) { if (s<4) { s=row=4; q-=256; } s-=2; q+=(part&3)<<s; q+=(part>>2&3)<<s+row; }
 	if (nquad>=NQUAD) return; Quad* c=&quads[nquad++]; c->src=q; c->pal=lit[tex*12+light]; c->x[0]=ax; c->x[1]=bx; c->x[2]=cx; c->x[3]=dx; c->y[0]=ay; c->y[1]=by; c->y[2]=cy; c->y[3]=dy; c->size=s; c->row=row; c->mode=mode;
 	if (z>=NDEEP) z=NDEEP-1; if (z<0) z=0; c->next=deep[z]; deep[z]=c; }
@@ -108,14 +108,14 @@ static void thing(const Obj* o,const s32* t) {
 	P=pts; s32 l[3]; for (int k=0;k<3;k++) l[k]=(lightdir[0]*o->r[k]+lightdir[1]*o->r[k+3]+lightdir[2]*o->r[k+6])>>14;
 	const Face* f=(const Face*)m->v[m->nv]; for (int i=m->nf;i--;f++) { const Pt *a=P+f->v[0],*b_=P+f->v[1],*c=P+f->v[2],*d=P+f->v[3]; if (!front(a,b_,c,d)) continue; int b=(l[0]*f->n[0]+l[1]*f->n[1]+l[2]*f->n[2])>>18; b+=3; if (b<1) b=1; if (b>5) b=5; int x=f->tex; if (x&0x8000) x=(x&0x7FFF)+o->tint; seen(a,b_,c,d,x,b,0,-1); } }
 /* the land: cells of 1024 around a place before the eye */
-#define CELLS 18
+#define CELLS 36
 static Pt rows[2][CELLS+1];
 /* a cell so close that part of it is behind the eye: in 16 pieces */
 static s32 ways[2][5][3]; static void near4_(void) { static const s32 O[5]={-14,256,512,768,1038}; /* a little over the edge, so that no gap shows */ for (int i=0;i<5;i++) for (int k=0;k<3;k++) { ways[0][i][k]=O[i]*view[k*3]>>14; ways[1][i][k]=O[i]*view[k*3+2]>>14; } }
 static void near4(int ci,int cj,int tex,int light) { Pt q[25],*p=q; const s32* H=land.h; s32 a=H[(cj&63)*64+(ci&63)],b=H[(cj&63)*64+((ci+1)&63)],c=H[((cj+1)&63)*64+(ci&63)],d=H[((cj+1)&63)*64+((ci+1)&63)],o[3]; place(ci<<10,land.lift,cj<<10,o);
 	for (int j=0;j<5;j++) { const s32* m=ways[1][j]; s32 x=o[0]+m[0],y=o[1]+m[1],z=o[2]+m[2],u=a*(4-j)+c*j,v=(b*(4-j)+d*j-u)>>2; for (int i=0;i<5;i++,p++,u+=v) { s32 h=-(u>>2); const s32* n=ways[0][i]; corner(p,x+n[0]+(h*view[1]>>14),y+n[1]+(h*view[4]>>14),z+n[2]+(h*view[7]>>14)); } }
 	for (int j=0;j<4;j++) for (int i=0;i<4;i++) { p=q+j*5+i; face(p+5,p+6,p+1,p,tex,light,420,i|(3-j)<<2); } }
-static void lands(void) { const Land* L=&land; s32 r=L->far; s32 cx=eye[0]+(view[6]*r*720>>14),cz=eye[2]+(view[8]*r*720>>14); /* far: half the cells in a row */
+static void lands(void) { const Land* L=&land; s32 r=L->far; s32 cx=eye[0]+(view[6]*r*672>>14),cz=eye[2]+(view[8]*r*672>>14); /* far: half the cells in a row */
 	int i0=(cx>>10)-r,j0=(cz>>10)-r,n=r*2; s32 dx0=view[0]>>4,dx1=view[3]>>4,dx2=view[6]>>4; /* one cell across: view*1024>>14 */
 	for (int k=0;k<=n;k++) { Pt* P=rows[k&1]; s32 z=(s16)(((j0+k)<<10)-eye[2]),x=(s16)((i0<<10)-eye[0]); const s32* h=L->h+(((j0+k)&63)<<6); s32 a=(x*view[0]+z*view[2])>>14,b=(x*view[3]+z*view[5])>>14,c=(x*view[6]+z*view[8])>>14;
 		for (int i=0;i<=n;i++,P++) { s32 y=-h[(i0+i)&63]-eye[1]+L->lift; corner(P,a+(y*view[1]>>14),b+(y*view[4]>>14),c+(y*view[7]>>14)); a+=dx0; b+=dx1; c+=dx2; }
@@ -143,8 +143,10 @@ static char* tenth(char* e,s32 v) { *e=0; *--e='0'+v%10; *--e='.'; v/=10; do { *
 /* ---- the run */
 static const char* const NAME[4]={"FLIGHT","RACE","CROWD","BATTLE"}; static u32 hash; static s32 fps[4],low[4];
 static u32 last;
-static void flip(int pace) { until(last+pace); last=now(); lcd_set_frame(); }
-static void settle(void) { paint=lcd_get_frame(); } /* where to draw */
+/* drawn in our own memory: the console may show its picture while it is still being drawn */
+static u32 own[WIDE*HIGH/2];
+static void flip(int pace) { until(last+pace); last=now(); u32* d=(u32*)lcd_get_frame(); const u32* q=own; for (int i=WIDE*HIGH/16;i--;d+=8,q+=8) { d[0]=q[0]; d[1]=q[1]; d[2]=q[2]; d[3]=q[3]; d[4]=q[4]; d[5]=q[5]; d[6]=q[6]; d[7]=q[7]; } lcd_set_frame(); }
+static void settle(void) { paint=(u16*)own; } /* where to draw */
 static void page(void) { settle(); bar(0,0,WIDE,HIGH,C_NIGHT); }
 static void back(int k,int m) { static const u32 B[4][3]={{BACK0,BACK0_TOP,BACK0_LOW},{BACK1,BACK1_TOP,BACK1_LOW},{BACK2,BACK2_TOP,BACK2_LOW},{BACK3,BACK3_TOP,BACK3_LOW}}; backs=B[k][0]; u32 a=B[k][1],b=B[k][2]; topc=a; lowc=b; music=m; }
 static void scene(int part) { u32 t0=now(); seed=77+part; step=0; page(); flip(1); back(part,1+(part&1)); fogfrom=5200; fogsh=10; land.on=track.on=0; begin[part](); until(t0+20); last=now(); settle(); u32 t1=0,sec=0,secp=0; low[part]=999;
@@ -158,4 +160,4 @@ int main(void) { static const Sound S={RATE,16,1,100}; for (u8* p=bss_;p<bss_end
 	flip(1); if (PART<0) until(now()+240); u32 first=now(); if (PART>=0) for (;;) scene(PART); for (int p=0;p<4;p++) scene(p); u32 took=now()-first; page(); music=0;
 	char b[16]; char* e=b+14; put(90,16,"RESULTS",C_GOLD,1); put(24,54,"SCENE          GAME FPS     LOWEST",C_GREY,0); for (int p=0;p<4;p++) { int y=68+p*14; put(24,y,NAME[p],C_WHITE,0); char* s=tenth(e,fps[p]); put(185-(e-s)*7,y,s,C_GOLD,0); s=num(e,low[p]); put(262-(e-s)*7,y,s,C_WHITE,0);
 	}
-	put(24,132,"FULL SPEED SHOWS 20 20 20 20",C_CYAN,0); put(24,146,"FIRST SCENE TO HERE       SECONDS IF FAST",C_CYAN,0); put(164,146,tenth(e,took/6),C_WHITE,0); put(24,170,"SAME RUN CHECK",C_GREY,0); for (int i=0;i<8;i++) b[i]="0123456789ABCDEF"[check>>(28-i*4)&15]; b[8]=0; put(136,170,b,C_WHITE,0); if (check==RIGHT) put(206,170,"AS IT SHOULD BE",C_GREEN,0); put(24,194,"VERSION " VERSION,C_GREY,0); put(24,208,"FINISHED. THIS PAGE STAYS.",C_GREY,0); flip(1); for (;;) until(now()+60); }
+	put(24,132,"FULL SPEED SHOWS 30 30 30 30",C_CYAN,0); put(24,146,"FIRST SCENE TO HERE       SECONDS IF FAST",C_CYAN,0); put(164,146,tenth(e,took/6),C_WHITE,0); put(24,170,"SAME RUN CHECK",C_GREY,0); for (int i=0;i<8;i++) b[i]="0123456789ABCDEF"[check>>(28-i*4)&15]; b[8]=0; put(136,170,b,C_WHITE,0); if (check==RIGHT) put(206,170,"AS IT SHOULD BE",C_GREEN,0); put(24,194,"VERSION " VERSION,C_GREY,0); put(24,208,"FINISHED. THIS PAGE STAYS.",C_GREY,0); flip(1); for (;;) until(now()+60); }

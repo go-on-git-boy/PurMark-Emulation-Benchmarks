@@ -1,4 +1,4 @@
-# gen.py OUTDIR : draws everything for the game: textures (64 x 64 and three smaller sizes, 32 colours each), models, land, track, the pictures behind, tables, notes
+# gen.py OUTDIR : draws everything for the game: textures (128 x 128 and four smaller sizes, 32 colours each), models, land, track, the pictures behind, tables, notes
 import sys,re,math,random,subprocess
 import numpy as np
 from PIL import Image
@@ -9,15 +9,16 @@ def noise(w,h,cx,cy,seed):
     return (q[yi,xi]*(1-u)+q[yi,X]*u)*(1-v)+(q[Y,xi]*(1-u)+q[Y,X]*u)*v
 def fbm(w,h,cx,cy,seed,n=5): return sum(noise(w,h,min(w,cx<<i),min(h,cy<<i),seed+i)*.5**(i+1) for i in range(n))/(1-.5**n)
 # ---- textures: name, picture, kind (0 whole, 1 with holes, 2 see-through)
-S=64; yy,xx=np.mgrid[0:S,0:S].astype(float); T=[]
+S=128; Q=S//64; yy,xx=np.mgrid[0:S,0:S].astype(float)/Q; T=[] # places are counted in 64ths, a picture has S points
+def at(y0,y1,x0=0,x1=64): return slice(y0*Q,y1*Q),slice(x0*Q,x1*Q)
 def tex(name,rgbf,kind=0,mask=None):
     a=np.clip(np.asarray(rgbf,float),0,255); T.append((name,a,kind,np.ones((S,S),bool) if mask is None else mask))
 def C(h): return np.array(rgb(h),float)
 def mix(a,b,t): t=np.asarray(t)[...,None]; return C(a)*(1-t)+C(b)*t
 def lit(c,l): return np.broadcast_to(c,(S,S,3))*np.asarray(l)[...,None] if np.ndim(l) else np.broadcast_to(c,(S,S,3))*l
 def edge(n): return np.minimum(np.minimum(xx,yy),np.minimum(63-xx,63-yy))<n
-def bevel(c,n=3): m=np.ones((S,S)); m[:n]=1.35; m[:,:n]=np.maximum(m[:,:n],1.2); m[-n:]=.6; m[:,-n:]=np.minimum(m[:,-n:],.7); return np.asarray(c)*m[...,None]
-N1=fbm(64,64,8,8,1); N2=fbm(64,64,4,4,2); N3=fbm(64,64,16,16,3); g=np.random.default_rng(5); W=g.random((S,S))
+def bevel(c,n=3): m=np.ones((S,S)); m[yy<n]=1.35; m[xx<n]=np.maximum(m[xx<n],1.2); m[yy>=64-n]=.6; m[xx>=64-n]=np.minimum(m[xx>=64-n],.7); return np.asarray(c)*m[...,None]
+N1=fbm(S,S,8,8,1,6); N2=fbm(S,S,4,4,2,6); N3=fbm(S,S,16,16,3,6); g=np.random.default_rng(5); W=g.random((S,S))
 grass=mix("2c6824","6cae44",np.clip(N1*.7+W*.4-.05,0,1)); tex("GRASS",grass); tex("GRASS2",mix("3c7a2c","90bc50",np.clip(N2*.8+W*.35-.1,0,1)))
 rows=(np.sin(yy*2*np.pi/8)*.5+.5); tex("FIELD",mix("8c7430","d8c058",np.clip(rows*.7+W*.35,0,1))); tex("SOIL",mix("5c3c20","94683c",np.clip(rows*.6+N3*.5,0,1)))
 tex("ROCK",lit(C("8c8478"),.45+N1*.9)); tex("SNOW",mix("a8b4c8","ffffff",np.clip(N1*1.6-.2,0,1)))
@@ -35,22 +36,22 @@ def windows(base,litc,seed):
     a=lit(C(base),.85+N1*.25).copy(); r=np.random.default_rng(seed)
     for j in range(4):
         for i in range(4):
-            c=C(litc) if r.random()<.45 else C("202c48"); a[j*16+3:j*16+13,i*16+3:i*16+13]=c*(np.linspace(1.1,.75,10)[:,None,None]); a[j*16+3:j*16+13,i*16+8]=C(base)*.6
+            c=C(litc) if r.random()<.45 else C("202c48"); a[at(j*16+3,j*16+13,i*16+3,i*16+13)]=c*(np.linspace(1.1,.75,10*Q)[:,None,None]); a[at(j*16+3,j*16+13,i*16+8,i*16+9)]=C(base)*.6
     return a
 tex("BLDG",windows("5c5878","ffd878",4)); tex("BLDG2",windows("84604c","a8e0ff",9)); tex("ROOF",bevel(lit(C("50505c"),.8+N1*.4),4))
 def plate(c,seed):
-    a=bevel(lit(C(c),.9+N2*.2),3); a[30:32]*=.55; a[32]*=1.25; 
-    for (y,x) in ((7,7),(7,56),(56,7),(56,56)): a[y-2:y+2,x-2:x+2]*=.5; a[y-2,x-2:x+2]*=2.2
+    a=bevel(lit(C(c),.9+N2*.2),3); a[at(30,32)]*=.55; a[at(32,33)]*=1.25; 
+    for (y,x) in ((7,7),(7,56),(56,7),(56,56)): a[at(y-2,y+2,x-2,x+2)]*=.5; a[at(y-2,y-1,x-2,x+2)]*=2.2
     return a
 tex("STEEL",plate("8898b4",1)); tex("DARK",plate("48506c",2)); a=plate("788498",3); 
-for k in range(8): a[14+k*5:16+k*5,14:50]*=.35
-tex("VENT",a); rr=np.hypot(xx-31.5,yy-31.5); tex("CORE",np.where((rr<26)[...,None],mix("fff0a0","ff3010",np.clip(rr/24,0,1)),plate("586074",4))); a=np.array(plate("98a8c0",5)); a[20:42,6:58]=C("181820"); a[24:38,10:28]=C("ffd840"); a[24:38,36:54]=C("ffd840"); a[27:31,12:18]=255; a[27:31,38:44]=255; tex("EYES",a)
-tex("HULL",plate("b0c0dc",6)); a=np.array(plate("b0c0dc",7)); a[:,24:40]=C("c83040")*np.clip(.8+N1[:,24:40,None]*.4,0,2); tex("HULLR",a); tex("GLASS",mix("183878","a8e8ff",np.clip((63-yy)/64*.8+(np.abs(xx+yy-50)<7)*.4,0,1))); tex("JET",np.where((rr<22)[...,None],mix("ffffff","ff8020",np.clip(rr/22,0,1)),C("303848")))
+for k in range(8): a[at(14+k*5,16+k*5,14,50)]*=.35
+tex("VENT",a); rr=np.hypot(xx-31.5,yy-31.5); tex("CORE",np.where((rr<26)[...,None],mix("fff0a0","ff3010",np.clip(rr/24,0,1)),plate("586074",4))); a=np.array(plate("98a8c0",5)); a[at(20,42,6,58)]=C("181820"); a[at(24,38,10,28)]=C("ffd840"); a[at(24,38,36,54)]=C("ffd840"); a[at(27,31,12,18)]=255; a[at(27,31,38,44)]=255; tex("EYES",a)
+tex("HULL",plate("b0c0dc",6)); a=np.array(plate("b0c0dc",7)); a[at(0,64,24,40)]=C("c83040")*np.clip(.8+N1[at(0,64,24,40)][...,None]*.4,0,2); tex("HULLR",a); tex("GLASS",mix("183878","a8e8ff",np.clip((63-yy)/64*.8+(np.abs(xx+yy-50)<7)*.4,0,1))); tex("JET",np.where((rr<22)[...,None],mix("ffffff","ff8020",np.clip(rr/22,0,1)),C("303848")))
 PAINT=["d83030","3058d8","f0c030","30a850"]
 for i,c in enumerate(PAINT): # side and top of the cars
-    a=bevel(lit(C(c),.95+N2*.1),4); a[40:46]*=.6; a[10:12]*=1.4; tex("SIDE%d"%i,a)
-a=np.array(lit(C("303038"),1.)); a[4:44,3:61]=mix("203050","b8e8ff",np.clip((xx+63-yy)/126,0,1))[4:44,3:61]; tex("WIND",a)
-a=np.array(lit(C("404048"),1.)); a[16:44,3:16]=C("fff0a0"); a[16:44,48:61]=C("fff0a0"); a[20:48:4,18:46]=C("101014"); tex("NOSE",a); a=np.array(lit(C("404048"),1.)); a[14:40,3:18]=C("ff3020"); a[14:40,46:61]=C("ff3020"); a[24:50,22:42]=C("f0f0f0"); a[34:38,25:39]=C("202020"); tex("TAIL",a)
+    a=bevel(lit(C(c),.95+N2*.1),4); a[at(40,46)]*=.6; a[at(10,12)]*=1.4; tex("SIDE%d"%i,a)
+a=np.array(lit(C("303038"),1.)); a[at(4,44,3,61)]=mix("203050","b8e8ff",np.clip((xx+63-yy)/126,0,1))[at(4,44,3,61)]; tex("WIND",a)
+a=np.array(lit(C("404048"),1.)); a[at(16,44,3,16)]=C("fff0a0"); a[at(16,44,48,61)]=C("fff0a0"); a[(xx>=18)&(xx<46)&(yy>=20)&(yy<48)&(yy%4<1)]=C("101014"); tex("NOSE",a); a=np.array(lit(C("404048"),1.)); a[at(14,40,3,18)]=C("ff3020"); a[at(14,40,46,61)]=C("ff3020"); a[at(24,50,22,42)]=C("f0f0f0"); a[at(34,38,25,39)]=C("202020"); tex("TAIL",a)
 tex("TYRE",np.where((rr<13)[...,None],C("c8c8d0"),np.where((rr<30)[...,None],C("202024"),C("38383e"))))
 FUR=["f08028","e83078","38b0f0","a0e030","9048e8","30d8a0"]
 for i,c in enumerate(FUR): tex("FUR%d"%i,lit(C(c),.72+N3*.5+W*.08))
@@ -61,7 +62,7 @@ for i,c in enumerate(FUR):
     r=np.hypot((xx-31.5)*.6,yy-44); a=np.where((r<13)[...,None],C("ffe8b8"),a); a=np.where(((r<9)&(yy>45))[...,None],C("a02030"),a); a=np.where((np.hypot(xx-31.5,(yy-37)*1.3)<5)[...,None],C("302028"),a); tex("FACE%d"%i,a)
 tex("BELLY",mix("f0c888","fff4d8",np.clip(1.2-rr/32,0,1))); tex("SHOE",bevel(lit(C("6c4028"),.8+W*.3),5)); tex("MARBLE",lit(C("d8d4e0"),.72+N2*.45)); tex("BANNER",np.where(((xx//16+yy//16)%2>0)[...,None],C("f4f4f4"),C("181818")))
 NWHOLE=len(T)
-def cut(name,im): a=np.asarray(im.resize((64,64),Image.LANCZOS)).astype(float); tex(name,a[...,:3],1,a[...,3]>127)
+def cut(name,im): a=np.asarray(im.resize((S,S),Image.LANCZOS)).astype(float); tex(name,a[...,:3],1,a[...,3]>127)
 t=tree(); cut("TREE",t); b=np.asarray(t).copy(); b=Image.fromarray(np.dstack([np.where(b[...,1]>b[...,0],np.minimum(255,b[...,1]*1.05),b[...,0]).astype(np.uint8),np.where(b[...,1]>b[...,0],b[...,1]*.5,b[...,1]).astype(np.uint8),b[...,2],b[...,3]])); cut("TREE2",b)
 im,d=canvas()
 for k in range(6): w=25-k*3.4; y0=2+(5-k)*8.6; d.polygon(sc([(32,y0),(32+w,y0+17),(32-w,y0+17)]),fill=rgb(("0c4030","105038","146040","187048","208050","30a068")[k])); d.polygon(sc([(32,y0),(32-w*.3,y0+17),(32-w,y0+17)]),fill=rgb(("186048","207050","288058","309060","38a068","50c080")[k]))
@@ -70,7 +71,7 @@ NCUT=len(T)
 def soft(name,c0,c1,r0,pw,ragged=0):
     an=np.arctan2(yy-31.5,xx-31.5); r=rr/(r0*(1+ragged*(np.sin(an*7)*.5+np.sin(an*4+1)*.5))); tex(name,mix(c0,c1,np.clip(r,0,1)),2,r<1)
 soft("GLOW","ffffff","ffa020",28,1); soft("BOLT","ffffff","30a0ff",24,1); soft("FIRE","fff8b0","e03808",28,1,.14); soft("SMOKE","705848","302c34",29,1,.1); soft("SHADE","101018","101018",30,1)
-# ---- each texture: a row of 32 colours, the picture in 64, 32, 16 and 8 points across. Point 0 is a hole
+# ---- each texture: a row of 32 colours, the picture in 128, 64, 32, 16 and 8 points across. Point 0 is a hole
 DATA=0x80A20000
 SH=bytearray(); H=["/* made by gen.py */",f"#define DATA 0x{DATA:x}"]
 def put(n,b,al=4):
@@ -85,14 +86,14 @@ def nearest(a,p): return (((a[...,None,:]-p)*wt)**2).sum(-1).argmin(-1)
 tx=[]
 for n,a,k,m in T:
     lv=[]; w=m[...,None].astype(float)
-    for s in (64,32,16,8):
-        f=64//s; r=lambda z:z.reshape(s,f,s,f,-1).mean((1,3)); ww=r(w); lv.append((r(a*w)/np.maximum(ww,1e-6),ww[...,0]>=.45))
+    for s in (128,64,32,16,8):
+        f=S//s; r=lambda z:z.reshape(s,f,s,f,-1).mean((1,3)); ww=r(w); lv.append((r(a*w)/np.maximum(ww,1e-6),ww[...,0]>=.45))
     first=0 if k==0 else 1; p=colours(np.concatenate([c[o] for c,o in lv]),32-first); v=c15(p); v[v==0]=0x40
     if first: v=np.r_[0,v]
     b=w16(v)
     for c,o in lv: b+=np.where(o,nearest(c,p)+first,0).astype(np.uint8).tobytes()
-    assert len(b)==64+5440; tx.append(b)
-put("TEX",b"".join(tx)); H.append("#define TEXBYTES 5504")
+    assert len(b)==64+21824; tx.append(b)
+put("TEX",b"".join(tx)); H.append("#define TEXBYTES 21888")
 for i,(n,_,_,_) in enumerate(T): H.append(f"#define T_{n} {i}")
 H.append(f"#define NWHOLE {NWHOLE}\n#define NCUT {NCUT}"); K={n:i for i,(n,*_) in enumerate(T)}
 for n,c in [("WHITE","f8f8f8"),("GREY","98a0b0"),("GOLD","f8d040"),("CYAN","58c8f8"),("NIGHT","101828"),("GREEN","60e080"),("RED","f85050")]: H.append(f"#define C_{n} 0x{int(c15(C(c))):x}")
