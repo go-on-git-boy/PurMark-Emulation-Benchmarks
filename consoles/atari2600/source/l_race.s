@@ -6,9 +6,10 @@
 	jmp init
 	jmp f1
 	jmp f2
-	rts		; nothing to prepare
-init:	jsr clr
-	T
+	jsr clr		; before the first picture: the teeth
+	ldx #0
+	jmp tee
+init:	T
 	lda #EYEX+8+OFS
 	ldx #M1
 	jsr posd
@@ -24,7 +25,13 @@ f1:	ldx ph
 	bcc @1
 	ldx #0
 @1:	stx ph
-	.repeat 53,R
+	jsr tee
+	T
+	W
+	lda ph
+	jsr sum
+	rts
+tee:	.repeat 53,R
 	.if R .mod 9=0
 	T
 	W
@@ -32,10 +39,6 @@ f1:	ldx ph
 	lda teeth+R*7,x
 	sta rt+R
 	.endrepeat
-	T
-	W
-	lda ph
-	jsr sum
 	rts
 f2:	jsr barset
 	T

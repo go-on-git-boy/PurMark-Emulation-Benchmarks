@@ -44,6 +44,8 @@ Small black marks at the left edge come from the console's way to move figures. 
 - **The 60s** are fixed numbers. The console draws while the picture is sent, so it can't be late.
 - **SAME RUN:** a number made from everything that moves. **Version 3 has to show `E0BCDC5F`** and RIGHT. WRONG means that the emulator calculated something differently.
 
+The file was corrected on December 25, 2026: quieter sounds in CROWD, and faults in the first pictures of three scenes are gone. The number and the version stay the same.
+
 **Compare only results of the same version.** Version 3 has new scenes, so its numbers can't be compared with those of older versions.
 
 It can't show the real speed without a watch, pictures that the emulator leaves out, or faults in the picture itself.

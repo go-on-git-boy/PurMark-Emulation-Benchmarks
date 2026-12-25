@@ -7,10 +7,15 @@
 	jmp f1
 	jmp f2
 	jmp pre
-init:	ldx #bz+3	; the mouth of the microphone, empty
-	jmp clr3
-pre:	ldx #gz+15	; above the microphone
-	jsr clr3
+init=sums		; the first picture needs them too
+pre:	.repeat 56,I	; above the microphone and its mouth: empty
+	.if I .mod 14=0
+	T
+	W
+	lda #0
+	.endif
+	sta gz+15+I
+	.endrepeat
 	ldx #14
 @1:	T
 	W
@@ -26,19 +31,6 @@ pre:	ldx #gz+15	; above the microphone
 	bpl @1
 	T
 	W
-	rts
-; 32 bytes from x on
-clr3:	lda #4
-	sta t0
-@1:	T
-	W
-	lda #0
-	.repeat 8
-	sta 0,x
-	inx
-	.endrepeat
-	dec t0
-	bne @1
 	rts
 ; in t0: the number behind table T of 316 numbers for step/2
 .macro half T1,TO
@@ -59,7 +51,13 @@ ha:	lda T1+256,x
 hb:	sta TO
 .endmacro
 ; the mouth of the microphone
-f1:	T
+f1:	jsr sums
+	lda xs
+	clc
+	adc lv
+	jsr sum
+	rts
+sums:	T
 	lda step+1
 	lsr
 	sta t0
@@ -156,10 +154,6 @@ f1:	T
 	sta ep+1
 	T
 	W
-	lda xs
-	clc
-	adc lv
-	jsr sum
 	rts
 f2:	jsr barset
 	T
