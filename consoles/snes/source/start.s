@@ -347,6 +347,13 @@ nmi:	rep #0x30
 5:	lda mos16(jobs+4),x
 	beq 6f
 	sta 0x4375
+	cmp mos16(k6000)	; more than fits between two pictures: dark for the first lines, which are empty in this scene
+	bcc 7f
+	sep #0x20
+	lda #0x80
+	sta 0x2100
+	rep #0x20
+7:
 	lda mos16(jobs),x
 	sta 0x2116
 	lda mos16(k1801)
@@ -358,6 +365,8 @@ nmi:	rep #0x30
 	sta 0x4374
 	lda #0x80
 	sta 0x420b
+	lda #15
+	sta 0x2100
 	rep #0x20
 6:	txa
 	clc
@@ -399,6 +408,7 @@ floors:	.short 656,976,1296,1616
 folk_n:	.short 100
 k32:	.short 32
 k8:	.short 8
+k6000:	.short 6000
 k0400:	.short 0x0400
 k1801:	.short 0x1801
 	.section .bss.tick,"aw",@nobits

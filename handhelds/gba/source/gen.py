@@ -140,8 +140,31 @@ for y in range(128):
         v=sum(math.sin((x*a+y*b)*2*math.pi/128+f)*g_ for a,b,f,g_ in ((1,2,0,1),(2,-1,1,.8),(-2,3,2,.6),(4,3,3,.5),(5,-4,4,.4),(9,7,5,.25),(-11,8,1,.2))); c[y*128+x]=49+max(0,min(14,int(v*4+5+((x&1)*2+(y&1)*3)%4*.25)))
 blob("cloud_t",bytes(c[(y*8+j)*128+x*8+i] for y in range(16) for x in range(16) for j in range(8) for i in range(8)))
 def sizes(n,im,pal,l=(64,32,16,8)): blob(n,b"".join(alltiles(quant(small(im,k,k),pal),k,k) for k in l))
+# two planets, new in version 3: which place of the map each point of the ball shows (6 bits down, 7 bits around), and how light it is (3 bits)
+T_=[]; on=0
+for k in range(64):
+    t=[]
+    for j in range(8):
+        for i in range(8):
+            x=(k%8*8+i-31.5)/31.6; y=(k//8*8+j-31.5)/31.6; z2=1-x*x-y*y
+            if z2<0: t.append(0xFFFF); continue
+            z=z2**.5; a,b=x*.94+y*.34,y*.94-x*.34; lat=int((math.asin(max(-1,min(1,b)))/math.pi+.5)*63.99); lon=int((math.atan2(a,z)/math.pi+1)*64)%128
+            l=max(0,-x*.55-y*.55+z*.63); s_=max(0,min(7,int(l*7.2+.6+((i&1)*2+(j&1)*3)%4*.2-.3))); v=s_<<13|lon<<6|lat; t.append(0xFFFE if v==0xFFFF else v)
+    if any(v!=0xFFFF for v in t): on|=1<<k; T_+=t
+assert len(T_)==60*64; arr("ball_","u16",T_); arr("ball_on","u32",[on&0xFFFFFFFF,on>>32])
+def around(lon,lat,l): # noise on a ball, so that it closes
+    a=lon*2*math.pi/128; b=(lat/63-.5)*math.pi; x,y,z=math.cos(b)*math.cos(a),math.sin(b),math.cos(b)*math.sin(a); return sum(math.sin(x*p+y*q+z*r+f)*g_ for p,q,r,f,g_ in l),y
+PN=random.Random(8); L1=[(PN.uniform(-1,1)*k,PN.uniform(-1,1)*k,PN.uniform(-1,1)*k,PN.uniform(0,6),1/k**.7) for k in (3,4,5,6,8,9,11,14,17,21)]
+v=[]
+for lon in range(128):
+    for lat in range(64):
+        h,y=around(lon,lat,L1); a=7 if abs(y)>.88+h*.05 else 0 if h<-.35 else 1 if h<.05 else 2 if h<.15 else 3 if h<.5 else 4 if h<.8 else 5 if h<1.1 else 6
+        h,y=around(lon,lat,L1[3:]); b=int((math.sin(y*11+h*.8)+1)*3.4+h*.6); b=max(0,min(6,b)); b=7 if (y-.35)**2*9+((lon-40)/14)**2<.45 else b
+        v.append(a|(b+8)<<4)
+arr("lands_","u8",v)
+PLAN=[rgb(x) for x in "1c3c90 2c60c0 d8c890 40a040 288038 806838 a09080 ffffff e8b070 d89050 f0d0a0 c07040 f8e8c8 a85838 e0a060 d03820".split()]
 sizes("ship_s",ship(0),SHIP,(64,32)); sizes("ufo_s",ufo(),SHIP,(32,))
-blob("pal_flight",pals({0:HUD,1:SKY,2:LAND,3:[(0,0,0)]+[tuple(int(a+(b-a)*i/14) for a,b in zip((64,104,192),(250,252,255))) for i in range(15)]})); blob("obj_flight",pals({0:HUD,1:SHIP,2:hue(SHIP,swap(1,0,2)),3:hue(SHIP,swap(2,1,0)),4:hue(SHIP,swap(2,0,1)),5:[(8,16,8)]*16,6:[(0,0,0)]+[(200,224,255)]*15}))
+blob("pal_flight",pals({0:HUD,1:SKY,2:LAND,3:[(0,0,0)]+[tuple(int(a+(b-a)*i/14) for a,b in zip((64,104,192),(250,252,255))) for i in range(15)]})); blob("obj_flight",pals({0:HUD,1:SHIP,2:hue(SHIP,swap(1,0,2)),3:hue(SHIP,swap(2,1,0)),4:hue(SHIP,swap(2,0,1)),5:[(8,16,8)]*16,6:[(0,0,0)]+[(200,224,255)]*15,**{8+k:[tuple(int(c*(.1+k*.9/7)) for c in p_) for p_ in PLAN] for k in range(8)}}))
 # ---- the road: 512 by 96, twice, the second time in other colours
 ROAD=[rgb(x) for x in "000000 58585f 606068 f0f0f0 f0f0f0 30903a 38a044 287c30 58585f 000000 000000 000000 000000 000000 000000 000000".split()]
 def road():
@@ -159,7 +182,12 @@ def road():
     return p
 T,m=tiles(road(),512,96,2); blob("road_t",T); blob("road_m",screens(m+[v^0x1000 for v in m])) # twice, the second time in the colours of palette 3
 sizes("car_s",car(),CAR); sizes("tree_s",tree(),TREE)
-blob("pal_race",pals({0:HUD,1:SKY,2:ROAD,3:[ROAD[0],ROAD[2],ROAD[2],ROAD[3],rgb('d02828'),ROAD[6],ROAD[6],ROAD[5],ROAD[3]]+ROAD[9:]}))
+nz=random.Random(4); NO=[]
+for k in range(2):
+    l=[(nz.randrange(-m,m+1),nz.randrange(-m,m+1),nz.uniform(0,6),1/m**.8) for m in (1,1,2,2,3,3,4,5,6,8,10,13)]; f=[[sum(math.sin((x*a+y*b)*2*math.pi/64+c)*g_ for a,b,c,g_ in l) for x in range(64)] for y in range(64)]; lo_=min(map(min,f)); hi_=max(map(max,f))
+    for r_ in f: t=[int((c-lo_)/(hi_-lo_)*57.99) for c in r_]; NO+=t
+blob("noise_t",bytes(NO))
+blob("pal_race",pals({4:[(0,0,0)]+[tuple(int(a+(b-a)*(i/14)**.7) for a,b in zip((150,180,235),(255,255,255))) for i in range(15)],0:HUD,1:SKY,2:ROAD,3:[ROAD[0],ROAD[2],ROAD[2],ROAD[3],rgb('d02828'),ROAD[6],ROAD[6],ROAD[5],ROAD[3]]+ROAD[9:]}))
 blob("obj_race",pals({0:HUD,1:CAR,2:hue(CAR,swap(2,1,0)),3:hue(CAR,swap(1,0,2)),4:hue(CAR,swap(0,0,2)),5:TREE,6:hue(TREE,lambda c:(min(255,c[0]+c[1]*3//4),c[1]*3//4,c[2]//2))}))
 # ---- the crowd: ground and three rows of islands in front, light clouds behind
 GROUND=[rgb(x) for x in "000000 207028 30a038 60d050 704828 8c6038 583818 a8784c 105020 189040 ffd040 ff6080 ffffff 40b848 402810 c09060".split()]
@@ -183,7 +211,7 @@ for y in range(128):
 T,m=tiles(c,128,128); assert len(T)<=8192; blob("light_t",T); arr("light_m","u16",[m[(y&15)*16+(x&15)] for y in range(32) for x in range(32)])
 blob("crowd_s",b"".join(alltiles(quant(small(critter(k),32,32),CRIT),32,32) for k in range(4))+b"".join(alltiles(quant(small(critter(k),16,16),CRIT),16,16) for k in range(4))+b"".join(alltiles(quant(small(crystal(k),16,16),CRYS),16,16) for k in range(4)))
 DARK=[tuple((v*2+w_*3)//5 for v,w_ in zip(c,(48,72,96))) for c in GROUND]
-blob("pal_crowd",pals({0:[(0,0,0),(40,30,0),(80,62,10),(130,100,30)],1:SKY,2:GROUND,3:DARK})); blob("obj_crowd",pals({0:HUD,1:CRIT,2:hue(CRIT,swap(2,1,0)),3:hue(CRIT,swap(1,0,2)),4:hue(CRIT,swap(0,2,1)),5:CRYS}))
+blob("pal_crowd",pals({0:[(0,0,0),(40,30,0),(80,62,10),(130,100,30)],1:SKY,2:GROUND,3:DARK})); blob("obj_crowd",pals({0:HUD,1:CRIT,2:hue(CRIT,swap(2,1,0)),3:hue(CRIT,swap(1,0,2)),4:hue(CRIT,swap(0,2,1)),5:CRYS,6:[(0,0,0)]+[(min(255,i*30),max(0,min(255,(i-4)*24)),max(0,(i-9)*30)) for i in range(1,16)]}))
 # ---- the maze: 4 walls of 32 by 32, column after column, 8 bits a point
 def tex(k):
     t=[]; n=random.Random(k)
@@ -196,7 +224,7 @@ def tex(k):
             t.append(c)
     return t
 WP=[[tuple(int(b*(.15+i*.06)) for b in base) for i in range(16)] for base in ((255,110,70),(150,180,220),(200,140,70),(110,190,150))]
-WP[3][15]=(120,255,240); WP[3][13]=(10,60,60); WP[1][14]=(255,230,150)
+WP[3]=[(10+i*4,30+i*14,60+i*12) if i<11 else (50+(i-10)*40,180+(i-10)*14,192+(i-10)*12) for i in range(16)]; WP[1][14]=(255,230,150)
 arr("walls","u8",[v+16+16*k for k in range(4) for v in tex(k)])
 wn=random.Random(3) # and for version 2 at 64 by 64, with more in it
 arr("walls2","u8",[(c if c<4 or c in (13,15) or k==1 and c==14 else max(4,min(14 if k!=1 else 13,c+wn.choice((-1,0,0,1)))))+16+16*k for k in range(4) for t in (tex(k),) for x in range(64) for y in range(64) for c in (t[x//2*32+y//2],)])
@@ -208,7 +236,7 @@ blob("pal_battle",pals(B)); blob("obj_battle",pals({0:HUD,1:ROBO,2:[tuple((v+255
 spark=Image.new("RGBA",(512,512)); d=ImageDraw.Draw(spark)
 for r,c in ((250,"ff8020"),(180,"ffc040"),(110,"fff0a0"),(60,"ffffff")): d.polygon([(256+r*(1 if i&1 else .55)*math.cos(i*math.pi/8),256+r*(1 if i&1 else .55)*math.sin(i*math.pi/8)) for i in range(16)],fill=rgb(c))
 sizes("spark_s",spark,CRYS)
-MZ=["1111111111111111","1000000100000001","1000000100000001","1000200000020001","1000000100000001","1110111110111011","1000000300000001","1000000300000001","1003000000030001","1000000300000001","1000000300000001","1110111110111011","1000000400000001","1000400000040001","1000000400000001","1111111111111111"]
+MZ=["1114411411441141","1000000100000001","1000000100000001","1000200000020001","1000000100000001","1140114410141041","1000000300000001","1000000300000001","1003000000030001","1000000300000001","1000000300000001","1140114410141041","1000000400000001","1000400000040001","1000000400000001","1111111111111111"]
 arr("maze","u8",[int(c) for r in MZ for c in r])
 # ---- numbers
 sn=lambda a,n,k: round(k*math.sin(a*2*math.pi/n))
@@ -217,6 +245,7 @@ arr("inverse","u32",[min(1<<20,round((1<<20)/(i+.5))) for i in range(4096)]) # o
 arr("high","u16",[min(1000,max(4,round(120*64/(i+.5)))) for i in range(2048)]) # of a wall, at a distance in quarters of 1/256 field
 arr("texstep","u32",[0]+[min(0xFFFFFFFF,(1<<32)//h) for h in range(1,1001)])
 arr("ray","s16",[round((x-59.5)/70*4096) for x in range(120)]); arr("ray2","s16",[round((x-119.5)/140*4096) for x in range(240)])
+OUT_.append("extern const u8 ripple[]; const u8 ripple[256]={%s};"%",".join(str(round(3.5+3.5*math.sin(i*2*math.pi/64))) for i in range(256)))
 arr("smaller","u16",[0]+[round(256*(64 if h>32 else 32 if h>16 else 16 if h>8 else 8)/h) for h in range(1,129)])
 # ---- sound: 13379 values a second, 8 bits
 S2=lambda f,n: [int(max(-1,min(1,f(i/n)))*120) for i in range(n)]

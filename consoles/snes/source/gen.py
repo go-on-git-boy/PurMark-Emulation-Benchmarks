@@ -269,11 +269,40 @@ WALL=[(0,0,0)]; q=[0]*32768
 for k in range(4): # four colours for each wall, light and dark side together, three for the last
     pr=Image.new("RGB",(4096,2)); pr.paste(im.crop((0,k,4096,k+1)),(0,0)); pr.paste(im.crop((0,k+4,4096,k+5)),(0,1)); n=4 if k<3 else 3; z=pr.quantize(n,Image.Quantize.MAXCOVERAGE if k==3 else Image.Quantize.MEDIANCUT,kmeans=9,dither=Image.Dither.NONE); p=z.getpalette(); z=list(z.get_flattened_data())
     q[k*4096:k*4096+4096]=[v+len(WALL) for v in z[:4096]]; q[k*4096+16384:k*4096+20480]=[v+len(WALL) for v in z[4096:]]; WALL+=[tuple(p[i*3:i*3+3]) for i in range(n)]
-B={0:WALL,8:HUD,9:ROBO,10:[tuple((v+255*2)//3 for v in c) for c in ROBO],11:CRYS}
+c=[0]*4096 # mist that is added to the picture
+for y in range(64):
+    for x in range(64):
+        v=sum(math.sin((x*a+y*b)*2*math.pi/64+f)*g_ for a,b,f,g_ in ((1,1,0,1),(2,-1,1,.7),(-1,3,2,.6),(4,3,3,.4),(5,-4,4,.3)))+((x&1)*2+(y&1)*3)%4*.15; c[y*64+x]=0 if v<-.7 else 1 if v<.3 else 2 if v<1.2 else 3
+blob("mist",alltiles(c,64,64,2))
+B={1:[(0,0,0)]*8+[(0,0,0),(8,8,16),(16,20,28),(28,34,44)],0:WALL,8:HUD,9:ROBO,10:[tuple((v+255*2)//3 for v in c) for c in ROBO],11:CRYS}
 blob("pal_battle",pals(B))
 spark=Image.new("RGBA",(512,512)); d=ImageDraw.Draw(spark)
 for r,c in ((250,"ff8020"),(180,"ffc040"),(110,"fff0a0"),(60,"ffffff")): d.polygon([(256+r*(1 if i&1 else .55)*math.cos(i*math.pi/8),256+r*(1 if i&1 else .55)*math.sin(i*math.pi/8)) for i in range(16)],fill=rgb(c))
 blob("battle_s",sheet(((robot(0),ROBO),(spark,CRYS))))
+# floor and ceiling of the maze, 4 by 2 fields of 64 by 64. Colour 0 lets the background shine through, which gets darker with the distance
+def ground(f):
+    n=random.Random(77); t=bytearray(32768)
+    for y in range(128):
+        for x in range(256): t[y*256+x]=f(x,y,n)
+    return t
+D=sorted(range(1,16),key=lambda i:sum(WALL[i])); near=lambda c:min(range(1,16),key=lambda i:sum((a-b)**2 for a,b in zip(WALL[i],c)))
+def slabs(x,y,n):
+    a,b=x%32,y%32; k=(x//32*7+y//32*5)%8
+    if x%64<2 or y%64<2: return D[0]
+    if a==0 or b==0: return D[1]
+    if a==1 or b==1: return near((120,100,80))
+    if k==3: return near((90,60,40)) if (a+b)%6<3 else 0
+    if (x%128-64)**2+(y-64)**2<400: return near((70,90,80)) if (x%128-64)**2+(y-64)**2>300 or (x+y)%8<4 else D[2]
+    return D[2] if n.random()<.07 else 0
+def panels(x,y,n):
+    a,b=x%64,y%64
+    if 24<=a<40 and 24<=b<40: return 15 if 26<=a<38 and 26<=b<38 else D[0]
+    if a<2 or b<2: return D[0]
+    if a in(2,3) or b in(2,3): return near((60,70,90))
+    if a%16==8 and b%16==8: return near((130,140,160))
+    if (x//64+y//64)&1 and b%8==0: return D[1]
+    return 0
+bank[16]=ground(slabs); bank[17]=ground(panels)
 MZ=["1111111111111111","1000000100000001","1000000100000001","1000200000020001","1000000100000001","1110111110111011","1000000300000001","1000000300000001","1003000000030001","1000000300000001","1000000300000001","1110111110111011","1000000400000001","1000400000040001","1000000400000001","1111111111111111"]
 # four of these rooms, the second ones mirrored, with doors between them and long views
 MZ=[[int(c) for c in r+r[::-1]] for r in MZ]; MZ=MZ+[r[::-1] for r in MZ[::-1]]
@@ -292,13 +321,15 @@ put("t_sine",words(sn(a,256,32767) for a in range(320)))
 put("t_sin4",words(sn(a,1024,32767) for a in range(1280)))
 dl=lambda v: min(0x7000,round(256/abs(v)) if abs(v)>1e-9 else 0x7000)
 put("t_dx",words(dl(math.cos(a*math.pi/512)) for a in range(1024))); put("t_dz",words(dl(math.sin(a*math.pi/512)) for a in range(1024)))
-ac=[round(math.atan((x-59.5)/90)*512/math.pi) for x in range(120)]; put("t_across",words(ac)); put("t_fish",words(32767*math.cos(a*math.pi/512) for a in ac))
+ac=[round(math.atan((x-119.5)/180)*512/math.pi) for x in range(240)]; put("t_across",words(ac)); put("t_fish",words(32767*math.cos(a*math.pi/512) for a in ac))
 hi=[120*128/max(d*2,20) for d in range(2048)] # d: half of the distance, 256 is one field
 lin=[111 if z<8 else 111 if 1792//(z*2)>114 else 0 if 1792//(z*2)<4 else 1792//(z*2)-3 for z in range(256)]; lin[250:]=[0]*6; put("t_line",bytes(lin)); put("t_big",bytes(64 if y>79 else y*13>>4 for y in range(112))); put("t_scale",words([0]+[16384//k for k in range(1,65)]))
 qt=lambda x,y: ((x+128 if y>127 else x)|(y&127)<<8,y*2+x//8); put("t_place",words(v for x,y in ((0,0),(64,0),(0,64),(64,64),(96,64),(64,96),(96,96),(0,128),(32,128),(64,128),(96,128))+((0,0),(64,0),(96,0),(64,32),(96,32))+tuple((x*32,y*32) for y in (2,3,4) for x in range(4)) for v in qt(x,y)))
 put("t_zl",bytes(min(255,int(1792/(i+2.5))) for i in range(112)))
 put("t_high",bytes(max(2,min(160,int(h/2)*2)) for h in hi)); put("t_step",words(64*256/h for h in hi)); put("t_from",words((64*256/h*(h-min(160,h))/2) for h in hi))
-code=0x8000+len(tb); b,_=assemble(open("gfx.gsu").read(),code,dict(tab,T_BANK=1,t_walls_bank=15)); tb+=b; bank[1]=tb; print("bank of the Super FX chip:",len(tb),file=sys.stderr); assert len(tb)<=32768
+put("t_level",words(5461.3*32/max(n+.5,6) for n in range(80)))
+put("t_over",words(min(32767,131072/max(z,1)) for z in range(256)))
+code=0x8000+len(tb); b,_=assemble(open("gfx.gsu").read(),code,dict(tab,T_BANK=1,t_walls_bank=15,t_floor_bank=16,t_ceiling_bank=17)); tb+=b; bank[1]=tb; print("bank of the Super FX chip:",len(tb),file=sys.stderr); assert len(tb)<=32768
 place["gsu_flight"]=(1,_["flight"],0); place["gsu_battle"]=(1,_["battle"],0); place["gsu_crowd"]=(1,_["beam"],0); place["gsu_race"]=(1,_["road"],0)
 # ---- sound: short waves for the sound chip (BRR: 16 values in 9 bytes) and notes
 def brr(v,loop):
@@ -325,7 +356,8 @@ h=["/* made by gen.py */"]+[f"#define {n.upper()} {a}" if n.endswith("_bank") el
 arr=lambda n,t,v: h.append(f"static const {t} {n}[{len(v)}]={{{','.join(map(str,v))}}};")
 arr("maze","u8",list(MAZE)); arr("sine","s8",[sn(a,256,127) for a in range(256)])
 CEIL=[(int(20+i*2.5),int(24+i*3),int(44+i*5)) for i in range(16)][::-1]; FLOOR=[(30+i*6,26+i*5,24+i*4) for i in range(16)]
+arr("high","u8",[255]+[min(255,960//z) for z in range(1,256)])
 arr("shade","u16",[int.from_bytes(col(c),"little") for c in [CEIL[i//5] for i in range(80)]+[FLOOR[i//5] for i in range(80)]])
 open("assets.h","w").write("\n".join(h)+"\n")
-n=max(bank)+1; print("banks",n,"of 16, bytes",sum(map(len,bank.values())),file=sys.stderr); assert n<=16
-open("assets.bin","wb").write(b"".join(bytes(bank.get(k,b"")).ljust(32768,b"\0") for k in range(1,16)))
+n=max(bank)+1; print("banks",n,"of 32, bytes",sum(map(len,bank.values())),file=sys.stderr); assert n<=32
+open("assets.bin","wb").write(b"".join(bytes(bank.get(k,b"")).ljust(32768,b"\0") for k in range(1,32)))
