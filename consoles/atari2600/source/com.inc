@@ -1,4 +1,4 @@
-; what every bank has: names of the chips, start, the change of banks, the parts of a picture, sound, random numbers, check number
+; com.inc : names of the chips, the memory that all parts share, macros
 	.setcpu "6502"
 VSYNC=$00
 VBLANK=$01
@@ -22,8 +22,6 @@ RESM1=$13
 RESBL=$14
 AUDC0=$15
 AUDC1=$16
-AUDF0=$17
-AUDF1=$18
 AUDV0=$19
 AUDV1=$1A
 GRP0=$1B
@@ -38,261 +36,94 @@ HMM1=$23
 HMBL=$24
 VDELP0=$25
 VDELP1=$26
+RESMP0=$28
+RESMP1=$29
 HMOVE=$2A
 HMCLR=$2B
-INTIM=$284
-TIM64T=$296
+BANK=$3F		; the number written here shows up at F000 to F7FF
+P0=0			; objects for pos
+P1=1
+M0=2
+M1=3
+BL=4
+OFS=40		; what pos adds: a+OFS stands at a
 	.zeropage
 	.org $80
 ch:	.res 2		; the check number
 ck:	.res 2
 rs:	.res 2		; random numbers
-step:	.res 2
-tick:	.res 1
-late:	.res 1		; a picture's sums did not fit into its time
-prog:	.res 1
-phase:	.res 1		; which scene comes next
+step:	.res 2		; which picture of the part
+tk:	.res 1		; which of the 35 dark double lines
+sb:	.res 1		; the bank with this picture's sound and the drawing code
+lb:	.res 1		; the bank with the sums of this part
+nib:	.res 1		; $40: the sound is in the upper half of each byte
+sp:	.res 2		; this picture's sound, lit lines
+tp:	.res 2		; and dark lines
+nsb:	.res 1		; the same for the next picture
+nsp:	.res 2
+ntp:	.res 2
+kv:	.res 2		; where its drawing code starts
+nnib:	.res 1
+phase:	.res 1
+new:	.res 1
+barc:	.res 1
+bar:	.res 2		; the bar at the top right, 8 and 4 bits
 t0:	.res 1
 t1:	.res 1
 t2:	.res 1
 t3:	.res 1
-own:			; from here every scene has its own
+own:			; from here every part has its own; the stack grows down from FF
 	.code
-	.org $F000
-	jmp main
-.macro ali n
-	.res (n-(* .mod n)) .mod n,0
-.endmacro
-; places object o at a (0 to 159), used up the line
-.macro setx o
-	.local w,v
-	.if (* .mod 256)>240		; the loop must not lie over the end of a page: that costs time
-	jmp v
-	ali 256
-	.endif
-v:
+.macro W		; to the next line. Between two ticks there is exactly one
 	sta WSYNC
-	sec
+.endmacro
+.macro T
+	jsr tick
+.endmacro
+; the sound of a double line. Flag V says which half of the byte: "bit nib" sets it, adc and sbc destroy it
+.macro SND		; always 19 cycles
+	.local h,s
+	lda (sp),y
+	bvs h
 	nop
-w:	sbc #15
-	bcs w
-	eor #7
-	asl
-	asl
-	asl
-	asl
-	sta HMP0+o
-	sta RESP0+o
+	nop
+	nop
+	bvc s
+h:	lsr
+	lsr
+	lsr
+	lsr
+s:	sta AUDV0
 .endmacro
-; the start of a picture: the beam goes up, then 37 dark lines with time for sums
-.macro sync
-	lda #2
-	sta WSYNC
-	sta VSYNC
-	inc tick
-	sta WSYNC
-	sta WSYNC
-	lda #0
-	sta WSYNC
-	sta VSYNC
-	lda #43
-	sta TIM64T
+.macro SNDV		; 11 or 18 cycles
+	.local s
+	lda (sp),y
+	bvc s
+	lsr
+	lsr
+	lsr
+	lsr
+s:	sta AUDV0
 .endmacro
-top:	sync
-	lda tick
-	lsr
-	lsr
-	lsr
-	and #31
-	tax
-	lda tunec,x
-	sta AUDC0
-	lda tunef,x
-	sta AUDF0
-	lda #5
-	sta AUDV0
-	txa
-	and #1
-	beq @1
-	lda #8			; a hiss
-	sta AUDC1
-	lda #2
-	sta AUDF1
-	lda tick
-	and #4
-	lsr
-	eor #2
-	sta AUDV1
-	rts
-@1:	txa
-	lsr
-	lsr
-	tax
-	lda #6
-	sta AUDC1
-	lda bassf,x
-	sta AUDF1
-	lda #6
-	sta AUDV1
-	rts
-; waits until the dark lines are over
-light:	lda INTIM
-	bmi @2
-@1:	lda INTIM
-	bne @1
-	sta WSYNC
-	sta VBLANK
-	rts
-@2:	lda #1
-	sta late
-	lda #0
-	sta WSYNC
-	sta VBLANK
-	rts
-; after the last line: 30 dark lines
-dark:	lda #2
-	sta WSYNC
-	sta VBLANK
-	lda #34
-	sta TIM64T
-	rts
-dend:	lda INTIM
-	bmi @2
-@1:	lda INTIM
-	bne @1
-	rts
-@2:	lda #1
-	sta late
-	rts
-rnd:	ldy #8			; a shift register of 16 bits, 8 steps
-	lda rs
-@1:	asl
-	rol rs+1
-	bcc @2
-	eor #$2D
-@2:	dey
-	bne @1
-	sta rs
-	rts
-; a goes into the check number
-sum:	eor ch
-	asl
-	rol ch+1
-	adc #0
-	sta ch
-	clc
-	adc ck
-	sta ck
-	lda ck+1
-	rol
-	eor ch+1
-	sta ck+1
-	rts
-; the 24 lines above a scene: name and bar
-head:	lda #0
-	sta COLUBK
-	sta GRP0
-	sta GRP1
-	sta REFP0
-	sta REFP1
-	sta PF0
-	sta PF1
-	sta PF2
-	lda #$0E
-	sta COLUP0
-	sta COLUP1
-	lda #3
-	sta NUSIZ0
-	sta NUSIZ1
-	sta VDELP0
-	sta VDELP1
-	lda #53
-	setx 0
-	lda #61
-	setx 1
+.macro HM		; next line, everything that has to move moves
 	sta WSYNC
 	sta HMOVE
-	lda #1
-	sta CTRLPF
-.macro six
-	lda name,y
-	sta GRP0
-	sta WSYNC
-	lda name+5,y
-	sta GRP1
-	lda name+10,y
-	sta GRP0
-	lda name+15,y
-	sta t1
-	lda name+20,y
-	tax
-	lda name+25,y
-	tay
-	lda a:t1
-	nop
-	nop
-	sta GRP1
-	stx GRP0
-	sty GRP1
-	sta GRP0
 .endmacro
-	ldy #4
-	sty t0
-@1:	six
-	ldy t0
-	six
-	dec t0
-	ldy t0
-	bpl @1
-	lda #0
-	sta GRP0
-	sta GRP1
-	sta GRP0
-	sta VDELP0
-	sta VDELP1
-	sta CTRLPF
-	sta WSYNC
-	sta HMCLR
-	lda #$46
-	sta COLUPF
-	ldx prog
-	ldy #3
-@2:	sta WSYNC
-	lda bar0,x
-	sta PF0
-	lda bar1,x
-	sta PF1
-	lda bar2,x
-	sta PF2
+.macro SL n		; waits n cycles, not 1
+	.if (n) .mod 2
+	sta $2D		; nothing there; bit would change V
+	.repeat ((n)-3)/2
 	nop
+	.endrepeat
+	.else
+	.repeat (n)/2
 	nop
-	nop
-	lda #0
-	sta PF0
-	nop
-	nop
-	sta PF1
-	nop
-	nop
-	nop
-	sta PF2
-	dey
-	bne @2
-	sta WSYNC
-	sta PF0
-	sta PF1
-	sta PF2
-	rts
-; the bar: one more every 32 pictures
-.macro barstep
-	.local n
-	lda tick
-	and #31
-	bne n
-	lda prog
-	cmp #20
-	bcs n
-	inc prog
-n:
+	.endrepeat
+	.endif
 .endmacro
-comend:
+; the table stays inside one page
+.macro PAGE n
+	.if (* .mod 256)+(n)>256
+	.res 256-(* .mod 256),0
+	.endif
+.endmacro
