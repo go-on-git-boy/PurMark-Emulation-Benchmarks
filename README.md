@@ -9,7 +9,10 @@ frames and shows the results on its own screen. So you can compare emulators, se
 tool. They work with any emulator for the system that can load them.
 
 All of them are freeware: anyone may use, share and change them for free, but **not sell them or make money with them**.
-They may come along with consoles and games, also with ones that are sold ([details](BUNDLING.md)).
+
+**Do you make or sell emulation handhelds? You may put these games on them without asking us.** The permission is already given, if you keep to two rules:
+the games aren't sold on their own and nobody pays extra for them, and the license and the permission, or links to them, come along.
+The same goes for games that you make or sell. The exact words are in [BUNDLING.md](BUNDLING.md). A few games contain small parts by others, whose licenses are named on their pages.
 
 **They contain no parts of commercial games and no BIOS files.**
 
@@ -416,6 +419,6 @@ Each folder has the full source and a `build.sh`. Its page lists the tools it ne
 
 Code, pictures, sounds and letters: [PolyForm Noncommercial 1.0.0](LICENSE). It allows using, sharing and changing for any noncommercial
 purpose. If you pass a game on, pass on the license or its link too. An [extra permission](BUNDLING.md)
-allows bundling the games with consoles and games that are sold, as long as nobody is charged for our games. Each game's page names what else is in it.
+allows bundling the games with consoles and games that are sold, as long as nobody is charged for our games. Nobody has to ask us first. Each game's page names what else is in it.
 
 The names of the consoles belong to their makers. This project isn't connected to them.
