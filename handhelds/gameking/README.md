@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download GameKing Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/gameking/GameKing%20Benchmark.zip)** (19 KB, for the TimeTop GameKing, with our own start file)
+**[Download GameKing Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/gameking/GameKing%20Benchmark.zip)** (19 KB, for the TimeTop GameKing, with our own start file)
 
 Unpack it. The console starts through a file of its own, which is copyrighted and not in this download. In its place we made `gameking.zip`. It does nothing but start our game.
 

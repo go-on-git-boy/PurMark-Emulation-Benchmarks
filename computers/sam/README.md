@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download SAM Coupe Benchmark.mgt](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/sam/SAM%20Coupe%20Benchmark.mgt)** (800 KB, a disk for a SAM Coupé)
+**[Download SAM Coupe Benchmark.mgt](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/sam/SAM%20Coupe%20Benchmark.mgt)** (800 KB, a disk for a SAM Coupé)
 
 **The emulator needs the computer's own system file (`rom31.z5`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

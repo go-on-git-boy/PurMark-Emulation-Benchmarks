@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download SuperCPU Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/c64-supercpu/SuperCPU%20Benchmark.prg)** (48 KB, for a Commodore 64 with the SuperCPU, a processor at 20 MHz)
+**[Download SuperCPU Benchmark.prg](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/c64-supercpu/SuperCPU%20Benchmark.prg)** (48 KB, for a Commodore 64 with the SuperCPU, a processor at 20 MHz)
 
 LOAD and RUN it, or start it with VICE:
 

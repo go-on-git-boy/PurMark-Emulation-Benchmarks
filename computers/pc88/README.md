@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PC-88 Benchmark.d88](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pc88/PC-88%20Benchmark.d88)** (341 KB, for an NEC PC-8801 mkII SR or later (V2 mode))
+**[Download PC-88 Benchmark.d88](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/pc88/PC-88%20Benchmark.d88)** (341 KB, for an NEC PC-8801 mkII SR or later (V2 mode))
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 Starting the computer comes before that.

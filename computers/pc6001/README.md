@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download NEC PC-6001 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pc6001/NEC%20PC-6001%20Benchmark.bin)** (16 KB, a cartridge for a NEC PC-6001 with 32 KB)
+**[Download NEC PC-6001 Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/pc6001/NEC%20PC-6001%20Benchmark.bin)** (16 KB, a cartridge for a NEC PC-6001 with 32 KB)
 
 **The emulator needs the computer's own system file (`basicrom.60`, `cgrom60.60` and `upd8049.ic17`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

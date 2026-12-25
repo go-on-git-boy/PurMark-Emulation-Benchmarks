@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download TIKIBEN.COM](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/tiki100/TIKIBEN.COM)** (24 KB, a program for a Tiki 100 or Kontiki 100 with 64 KB)
+**[Download TIKIBEN.COM](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/tiki100/TIKIBEN.COM)** (24 KB, a program for a Tiki 100 or Kontiki 100 with 64 KB)
 
 **The emulator needs the computer's own system file (tikirom-1.30.u10 and 53ls140.u4), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ Sound: three voices and noise of the sound chip. Each scene lasts 10.5 seconds a
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/tiki100/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/tiki100/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - It is a program for the computer's system KP/M. **From a disk it is untested:** copy it to a KP/M disk and type `TIKIBEN`.
 - The picture has 256 by 172 points in up to sixteen colours.
 - It never goes back to KP/M. Switch the computer off or restart it.

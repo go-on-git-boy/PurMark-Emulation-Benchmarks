@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download KIM-1 Benchmark.kim](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/kim1/KIM-1%20Benchmark.kim)** (10 KB, a tape file for a KIM-1 with two cards by Micro Technology Unlimited, the picture card K-1008 and the memory card K-1016)
+**[Download KIM-1 Benchmark.kim](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/kim1/KIM-1%20Benchmark.kim)** (10 KB, a tape file for a KIM-1 with two cards by Micro Technology Unlimited, the picture card K-1008 and the memory card K-1016)
 
 **The emulator needs the computer's own system file (6530-002.u2 and 6530-003.u3), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ The computer has no loudspeaker, so the game is silent. Each scene lasts 10.5 se
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/kim1/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/kim1/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - **A bare KIM-1 can't run it.** It has 1 KB of memory, and six digits for a screen.
 - **Loading the tape is untested.** On the real computer load tape number 01, choose address 2000 and press GO. Loading would take about 20 minutes.
 - The picture is made of 64 by 45 blocks. It is the smaller game that we also made for the ZX81.

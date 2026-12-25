@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Saturn Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/saturn/Saturn%20Benchmark.zip)** (285 KB, a disc with our own start file, for a Sega Saturn)
+**[Download Saturn Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/saturn/Saturn%20Benchmark.zip)** (285 KB, a disc with our own start file, for a Sega Saturn)
 
 Unpack it and open the `.cue`.
 

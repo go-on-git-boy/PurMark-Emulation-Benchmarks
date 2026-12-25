@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download ScummVM Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/scummvm/ScummVM%20Engine%20Benchmark.zip)** (170 KB, for ScummVM)
+**[Download ScummVM Engine Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/scummvm/ScummVM%20Engine%20Benchmark.zip)** (170 KB, for ScummVM)
 
 Unpack it into a folder of its own and open `samnmax.000`. Don't rename the two files.
 

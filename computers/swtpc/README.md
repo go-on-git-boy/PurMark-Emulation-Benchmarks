@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download SWTPC 6800 Benchmark.s19](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/swtpc/SWTPC%206800%20Benchmark.s19)** (26 KB, a program in Motorola S records for a SWTPC 6800 with 32 KB and a serial card in place 1)
+**[Download SWTPC 6800 Benchmark.s19](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/swtpc/SWTPC%206800%20Benchmark.s19)** (26 KB, a program in Motorola S records for a SWTPC 6800 with 32 KB and a serial card in place 1)
 
 **The emulator needs the computer's own system file (swtbug.bin), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ Sound: only the bell of the terminal. Each scene lasts 10.5 seconds at full spee
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/swtpc/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/swtpc/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - **The picture goes in letters over a serial line to a terminal** of 80 by 24 letters, at 9600 bits a second. The line is also the clock, so the run is faster or slower at another speed.
 - The terminal has to know a few control signs, which are in the source. MAME's own terminal does. On one that doesn't, the picture is a mess, but the check number stays right.
 - **Loading the file over the terminal is untested.** On the real computer type `L`, send the file as text, then start address 0100 (hex).

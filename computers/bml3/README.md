@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Basic Master Level 3 Benchmark.mot](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/bml3/Basic%20Master%20Level%203%20Benchmark.mot)** (51 KB, a program for a Hitachi Basic Master Level 3 (MB-6890 or later) with 60 KB and a colour monitor)
+**[Download Basic Master Level 3 Benchmark.mot](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/bml3/Basic%20Master%20Level%203%20Benchmark.mot)** (51 KB, a program for a Hitachi Basic Master Level 3 (MB-6890 or later) with 60 KB and a colour monitor)
 
 **The emulator needs the computer's own system file (598 p16611.ic3, font.rom and others), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ Sound: one voice from the loudspeaker. Each scene lasts 10.5 seconds at full spe
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **MAME can't load this file by itself**, so there is a small script of ours for it: [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/bml3/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. The script puts the game into the memory and starts it. The game is a list of bytes with their addresses (Motorola S records) and starts at address 4440 (hex), for emulators that can load such a list. There is no tape or disk, because we found no public description of its form.
+- **MAME can't load this file by itself**, so there is a small script of ours for it: [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/bml3/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. The script puts the game into the memory and starts it. The game is a list of bytes with their addresses (Motorola S records) and starts at address 4440 (hex), for emulators that can load such a list. There is no tape or disk, because we found no public description of its form.
 - **It needs an older MAME such as 0.264.** In 0.289 the computer's own programs always cover the memory above A000, so the game can't run.
 - Every line of points has one colour on black. The better colours of the Mark 5 aren't used.
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Archimedes Benchmark.adf](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/archimedes/Archimedes%20Benchmark.adf)** (800 KB, a disc for an Acorn Archimedes with 1 MB or more)
+**[Download Archimedes Benchmark.adf](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/archimedes/Archimedes%20Benchmark.adf)** (800 KB, a disc for an Acorn Archimedes with 1 MB or more)
 
 **The emulator needs the computer's own system file (`0277,022-02.rom` to `0277,025-02.rom`, or those of RISC OS), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -46,7 +46,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 ## Where it runs
 
-A full run in MAME 0.264 on a computer gave the right number. **The disc is untested.** Our test put the program straight into the memory and started it there. Nothing has read the disc yet. It is meant to start like this: `mame aa310 -flop "Archimedes Benchmark.adf"`, then hold shift while resetting the computer, or open the file `Benchmark` on it. The program alone is [Benchmark,ff8](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/archimedes/Benchmark%2Cff8).
+A full run in MAME 0.264 on a computer gave the right number. **The disc is untested.** Our test put the program straight into the memory and started it there. Nothing has read the disc yet. It is meant to start like this: `mame aa310 -flop "Archimedes Benchmark.adf"`, then hold shift while resetting the computer, or open the file `Benchmark` on it. The program alone is [Benchmark,ff8](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/archimedes/Benchmark%2Cff8).
 
 It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
 

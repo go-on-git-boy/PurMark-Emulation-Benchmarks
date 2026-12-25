@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Namco System 11 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/namco-system-11/Namco%20System%2011%20Benchmark.zip)** (517 KB, for the Namco System 11, an arcade board made of PlayStation parts)
+**[Download Namco System 11 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/namco-system-11/Namco%20System%2011%20Benchmark.zip)** (517 KB, for the Namco System 11, an arcade board made of PlayStation parts)
 
 Unpack this zip, but not what is in it. **MAME:** put `tekken2.zip` and `namcoc76.zip` into the rom folder, then `mame tekken2`. In RetroArch open `tekken2.zip` with `namcoc76.zip` beside it. It takes a MAME from 2016 or later.
 

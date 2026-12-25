@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Timex Sinclair 2068 Benchmark.dck](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/ts2068/Timex%20Sinclair%202068%20Benchmark.dck)** (24 KB, a cartridge for a Timex Sinclair 2068)
+**[Download Timex Sinclair 2068 Benchmark.dck](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/ts2068/Timex%20Sinclair%202068%20Benchmark.dck)** (24 KB, a cartridge for a Timex Sinclair 2068)
 
 **The emulator needs the computer's own system file (ts2068_h.rom and ts2068_x.rom), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

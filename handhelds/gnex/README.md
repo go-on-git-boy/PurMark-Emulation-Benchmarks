@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download gnex-benchmark.sgs](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/gnex/gnex-benchmark.sgs)** (113 KB, for Korean phones of SK Telecom with the game system GNEX, in the emulator wie)
+**[Download gnex-benchmark.sgs](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/gnex/gnex-benchmark.sgs)** (113 KB, for Korean phones of SK Telecom with the game system GNEX, in the emulator wie)
 
 It runs in the emulator [wie](https://github.com/dlunch/wie):
 

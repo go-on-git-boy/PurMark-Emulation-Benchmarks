@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Heathkit H11 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/h11/Heathkit%20H11%20Benchmark.zip)** (8 KB, for a Heathkit H11, a PDP-11/03 as a kit, with 16 KB and a terminal)
+**[Download Heathkit H11 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/h11/Heathkit%20H11%20Benchmark.zip)** (8 KB, for a Heathkit H11, a PDP-11/03 as a kit, with 16 KB and a terminal)
 
 Unpack the zip and start it in that folder in the emulator [SIMH](https://github.com/simh/simh):
 

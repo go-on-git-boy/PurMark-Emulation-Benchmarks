@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Neo Geo CD Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/neo-geo-cd/Neo%20Geo%20CD%20Benchmark.zip)** (67 KB, for the Neo Geo CD)
+**[Download Neo Geo CD Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/neo-geo-cd/Neo%20Geo%20CD%20Benchmark.zip)** (67 KB, for the Neo Geo CD)
 
 Unpack it, copy `Neo Geo CD Benchmark.cue` and `Neo Geo CD Benchmark.iso` to your Neo Geo CD games, and open the `.cue`. Don't rename them.
 

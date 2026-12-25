@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PlayStation 2 Benchmark.elf](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/ps2/PlayStation%202%20Benchmark.elf)** (312 KB, for emulators and loaders that open a program directly)
+**[Download PlayStation 2 Benchmark.elf](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/ps2/PlayStation%202%20Benchmark.elf)** (312 KB, for emulators and loaders that open a program directly)
 
 No disc and no memory card are needed. In the emulator Play! no BIOS is needed either.
 

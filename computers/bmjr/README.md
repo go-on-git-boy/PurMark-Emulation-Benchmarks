@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Basic Master Jr Benchmark.mot](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/bmjr/Basic%20Master%20Jr%20Benchmark.mot)** (23 KB, a program for a Hitachi Basic Master Jr. (MB-6885) with 64 KB)
+**[Download Basic Master Jr Benchmark.mot](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/bmjr/Basic%20Master%20Jr%20Benchmark.mot)** (23 KB, a program for a Hitachi Basic Master Jr. (MB-6885) with 64 KB)
 
 **The emulator needs the computer's own system file (bas.rom, mon.rom, prt.rom and font.rom), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ Sound: a short note after every picture. Each scene lasts 10.5 seconds at full s
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **MAME can't load this file by itself**, so there is a small script of ours for it: [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/bmjr/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. The script puts the game into the memory and starts it. The game is a list of bytes with their addresses (Motorola S records) and starts at address 2100 (hex), for emulators that can load such a list. There is no tape, because we found no public description of its form.
+- **MAME can't load this file by itself**, so there is a small script of ours for it: [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/bmjr/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. The script puts the game into the memory and starts it. The game is a list of bytes with their addresses (Motorola S records) and starts at address 2100 (hex), for emulators that can load such a list. There is no tape, because we found no public description of its form.
 - It doesn't run on the first Basic Master models (MB-6880 and MB-6881).
 - The picture is made of 64 by 44 blocks. It is the smaller game that we also made for the ZX81.
 

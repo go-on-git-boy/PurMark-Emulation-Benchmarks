@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download SPMP8000 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/spmp8000/SPMP8000%20Benchmark.bin)** (3.0 MB, a game file for players and handhelds with the Sunplus SPMP8000 chip)
+**[Download SPMP8000 Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/spmp8000/SPMP8000%20Benchmark.bin)** (3.0 MB, a game file for players and handhelds with the Sunplus SPMP8000 chip)
 
 Open it in RetroArch with the core SPMP8000Emu. No BIOS file is needed.
 

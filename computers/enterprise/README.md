@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Enterprise Benchmark.rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/enterprise/Enterprise%20Benchmark.rom)** (32 KB, a cartridge for an Enterprise 64 or 128)
+**[Download Enterprise Benchmark.rom](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/enterprise/Enterprise%20Benchmark.rom)** (32 KB, a cartridge for an Enterprise 64 or 128)
 
 **The emulator needs the computer's own system file (`9256ds-0038_enter05-23-a.u2`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

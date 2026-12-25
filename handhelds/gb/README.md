@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Game Boy Benchmark.gb](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/gb/Game%20Boy%20Benchmark.gb)** (128 KB, for the first Game Boy, in grey shades)
+**[Download Game Boy Benchmark.gb](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/gb/Game%20Boy%20Benchmark.gb)** (128 KB, for the first Game Boy, in grey shades)
 
 **It runs only in emulators that start without the console's own start program (boot ROM).** That program looks for the maker's logo in the
 cartridge, and this file leaves the logo out on purpose, because it isn't ours. A real console refuses it for the same reason.

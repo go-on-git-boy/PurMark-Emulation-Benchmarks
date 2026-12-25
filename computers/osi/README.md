@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Challenger 1P Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/osi/Challenger%201P%20Benchmark.bin)** (9 KB, a program for an Ohio Scientific Challenger 1P Series 2 or Superboard II with 20 KB)
+**[Download Challenger 1P Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/osi/Challenger%201P%20Benchmark.bin)** (9 KB, a program for an Ohio Scientific Challenger 1P Series 2 or Superboard II with 20 KB)
 
 **The emulator needs the computer's own system file (monde01.u13, chgsup2.u41 and others), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ Sound: a bass and a melody in turn. Each scene lasts 10.5 seconds at full speed 
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/osi/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/osi/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - There is no tape. The file belongs at address 0300 (hex) and starts there.
 - The computer has no clock. The game counts the letters that go out on the serial line, 30 a second. The line has to be set to 300 bits a second, as it is from the factory.
 - The picture is made of 64 by 56 blocks. It is the smaller game that we also made for the ZX81.

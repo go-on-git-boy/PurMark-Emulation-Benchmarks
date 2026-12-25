@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download System 246 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/namco-system-246/System%20246%20Benchmark.zip)** (193 KB, for the Namco System 246, an arcade board built from PlayStation 2 parts)
+**[Download System 246 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/namco-system-246/System%20246%20Benchmark.zip)** (193 KB, for the Namco System 246, an arcade board built from PlayStation 2 parts)
 
 Unpack it. It needs the program Play!, not its RetroArch core, which has no arcade part.
 

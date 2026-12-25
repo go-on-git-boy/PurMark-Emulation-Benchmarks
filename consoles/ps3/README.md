@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PS3 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/ps3/PS3%20Benchmark.zip)** (70 KB, for a PlayStation 3)
+**[Download PS3 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/ps3/PS3%20Benchmark.zip)** (70 KB, for a PlayStation 3)
 
 Unpack it.
 

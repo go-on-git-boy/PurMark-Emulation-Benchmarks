@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Sharp MZ-80K Benchmark.mzf](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/mz80k/Sharp%20MZ-80K%20Benchmark.mzf)** (17 KB, a tape file for a Sharp MZ-80K with 48 KB)
+**[Download Sharp MZ-80K Benchmark.mzf](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/mz80k/Sharp%20MZ-80K%20Benchmark.mzf)** (17 KB, a tape file for a Sharp MZ-80K with 48 KB)
 
 **The emulator needs the computer's own system file (sp1002.rom, mz80kfdif.rom, 80kcg.rom and 80kcgf.rom), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

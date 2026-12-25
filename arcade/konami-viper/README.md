@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Konami Viper Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/konami-viper/Konami%20Viper%20Benchmark.zip)** (79 KB, for the Konami Viper, an arcade board with a PowerPC processor and a 3dfx Voodoo 3 chip)
+**[Download Konami Viper Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/konami-viper/Konami%20Viper%20Benchmark.zip)** (79 KB, for the Konami Viper, an arcade board with a PowerPC processor and a 3dfx Voodoo 3 chip)
 
 Unpack this zip, but not the zip in it. Put `kviper.zip` into MAME's rom folder, then `mame kviper`. In RetroArch open `kviper.zip`.
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Nascom 2 Benchmark.nas](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/nascom/Nascom%202%20Benchmark.nas)** (70 KB, a program for a Nascom 2 with the block signs and 32 KB of extra memory)
+**[Download Nascom 2 Benchmark.nas](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/nascom/Nascom%202%20Benchmark.nas)** (70 KB, a program for a Nascom 2 with the block signs and 32 KB of extra memory)
 
 **The emulator needs the computer's own system file (nassys3.ic34, basic.ic43, nascom1.ic66 and nasgra.ic54), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

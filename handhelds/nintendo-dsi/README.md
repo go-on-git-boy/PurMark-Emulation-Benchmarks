@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download DSi Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/nintendo-dsi/DSi%20Benchmark.zip)** (428 KB, for a Nintendo DSi, with our own start files)
+**[Download DSi Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/nintendo-dsi/DSi%20Benchmark.zip)** (428 KB, for a Nintendo DSi, with our own start files)
 
 Unpack it. In RetroArch with the core melonDS DS, copy the six files from `dsi-start-files` (241 MB, nearly all of it empty) into the system folder and open `DSi Benchmark.nds`. The core then starts as a DSi by itself.
 

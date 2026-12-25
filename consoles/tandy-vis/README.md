@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Tandy VIS Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/tandy-vis/Tandy%20VIS%20Benchmark.zip)** (131 KB, a disc image with our own start file, for a Tandy or Memorex VIS)
+**[Download Tandy VIS Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/tandy-vis/Tandy%20VIS%20Benchmark.zip)** (131 KB, a disc image with our own start file, for a Tandy or Memorex VIS)
 
 Unpack it. Put `start-file/vis.zip` into MAME's `roms` folder without unpacking that one, and start MAME with the disc image:
 

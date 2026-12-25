@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Flashback Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/flashback/Flashback%20Engine%20Benchmark.zip)** (479 KB, for the engine REminiscence)
+**[Download Flashback Engine Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/flashback/Flashback%20Engine%20Benchmark.zip)** (479 KB, for the engine REminiscence)
 
 Unpack it and open `LEVEL1.MAP` in the folder `Flashback Engine Benchmark`. Keep all files of the folder together and don't rename them.
 

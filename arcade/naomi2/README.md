@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Naomi 2 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/naomi2/Naomi%202%20Benchmark.zip)** (30 KB, for the Naomi 2, a Naomi with a geometry chip and a second picture chip)
+**[Download Naomi 2 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/naomi2/Naomi%202%20Benchmark.zip)** (30 KB, for the Naomi 2, a Naomi with a geometry chip and a second picture chip)
 
 Unpack this zip, but not the two zips in it. In RetroArch with the core Flycast, put `naomi2.zip` into the folder `dc` of the system folder and open `wldrider.zip`.
 

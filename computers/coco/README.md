@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Tandy CoCo Benchmark.ccc](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/coco/Tandy%20CoCo%20Benchmark.ccc)** (16 KB, a cartridge for a Tandy Color Computer 1, 2 or 3 with 64 KB)
+**[Download Tandy CoCo Benchmark.ccc](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/coco/Tandy%20CoCo%20Benchmark.ccc)** (16 KB, a cartridge for a Tandy Color Computer 1, 2 or 3 with 64 KB)
 
 **The emulator needs the computer's own system file (`bas13.rom` and `extbas11.rom`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

@@ -2,12 +2,12 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download TI-99 4A Benchmark.rpk](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/ti99/TI-99%204A%20Benchmark.rpk)** (32 KB, a cartridge for MAME, for a TI-99/4A with the 32 KB memory expansion)
+**[Download TI-99 4A Benchmark.rpk](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/ti99/TI-99%204A%20Benchmark.rpk)** (32 KB, a cartridge for MAME, for a TI-99/4A with the 32 KB memory expansion)
 
 **The emulator needs the computer's own system file (`994a_rom_hb.u610` and others), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
 
-Other emulators, and cartridges with a memory card, can use the same game as a plain file: **[TI-99 4A Benchmark8.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/ti99/TI-99%204A%20Benchmark8.bin)** (32 KB, type 378). This form was not run.
+Other emulators, and cartridges with a memory card, can use the same game as a plain file: **[TI-99 4A Benchmark8.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/ti99/TI-99%204A%20Benchmark8.bin)** (32 KB, type 378). This form was not run.
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 

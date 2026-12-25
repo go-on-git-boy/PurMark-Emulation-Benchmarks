@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Apple II Benchmark.do](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/apple2/Apple%20II%20Benchmark.do)** (a disc image of 140 KB)
+**[Download Apple II Benchmark.do](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/apple2/Apple%20II%20Benchmark.do)** (a disc image of 140 KB)
 
 For an Apple II Plus, //e or later with 48 KB and one disc drive. It starts by itself when the computer is switched on with the disc in drive 1.
 

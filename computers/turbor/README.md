@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download MSX turbo R Benchmark.rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/turbor/MSX%20turbo%20R%20Benchmark.rom)** (64 KB, for an MSX turbo R, a cartridge of 64 KB of the kind ASCII8)
+**[Download MSX turbo R Benchmark.rom](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/turbor/MSX%20turbo%20R%20Benchmark.rom)** (64 KB, for an MSX turbo R, a cartridge of 64 KB of the kind ASCII8)
 
 **The emulator needs the computer's own system files, which are copyrighted and not in this download.** We ran the game only with a small start file and a machine description of our own (`source/testrom/mkstart.py`), which do nothing but start the game. **It is untested with the real files.** On any other MSX it goes back to the system at once. For those there is the [MSX Benchmark](../msx/).
 

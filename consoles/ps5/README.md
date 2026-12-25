@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PS5 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/ps5/PS5%20Benchmark.zip)** (89 KB, for a PlayStation 5)
+**[Download PS5 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/ps5/PS5%20Benchmark.zip)** (89 KB, for a PlayStation 5)
 
 Unpack it. In the emulator SharpEmu open `PS5 Benchmark/eboot.bin`. The file has to keep this name and its folder. No system software and no other file is needed.
 

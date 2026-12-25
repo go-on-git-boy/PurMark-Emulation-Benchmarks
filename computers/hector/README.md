@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Hector Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/hector/Hector%20Benchmark.bin)** (24 KB, a program for a Hector 2HR, 2HR+ or HRX with 48 KB)
+**[Download Hector Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/hector/Hector%20Benchmark.bin)** (24 KB, a program for a Hector 2HR, 2HR+ or HRX with 48 KB)
 
 **The emulator needs the computer's own system file (hector2hrp.rom, hector2hrx.rom or 2hr.bin), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ Sound: a short note after every picture. Each scene lasts 10.5 seconds at full s
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/hector/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/hector/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - For the other models write `hec2hrx` or `hec2hr` instead of `hec2hrp`. It ran there too, with the same number.
 - There is no tape. The file belongs at address 4000 (hex) and starts there.
 - The picture has 224 by 172 points in three colours on black.

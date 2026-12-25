@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download MZ-2000 Benchmark.d88](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/mz2000/MZ-2000%20Benchmark.d88)** (341 KB, a disk for a Sharp MZ-2000, MZ-2200 or MZ-80B with picture memory)
+**[Download MZ-2000 Benchmark.d88](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/mz2000/MZ-2000%20Benchmark.d88)** (341 KB, a disk for a Sharp MZ-2000, MZ-2200 or MZ-80B with picture memory)
 
 **The emulator needs the computer's own system file (mz20ipl.bin and others), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download CD-i Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/cdi/CD-i%20Engine%20Benchmark.zip)** (402 KB, for the Philips CD-i)
+**[Download CD-i Engine Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/cdi/CD-i%20Engine%20Benchmark.zip)** (402 KB, for the Philips CD-i)
 
 Unpack it into a folder of its own and open `CD-i Engine Benchmark.chd`. `cdimono1.zip` has to stay beside it, without unpacking it.
 

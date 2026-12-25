@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PS4 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/ps4/PS4%20Benchmark.zip)** (88 KB, for a PlayStation 4)
+**[Download PS4 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/ps4/PS4%20Benchmark.zip)** (88 KB, for a PlayStation 4)
 
 Unpack it. In RetroArch with the core shadPS4, open `PS4 Benchmark/eboot.bin`. The file has to keep this name and its folder. No system software and no other file is needed. shadPS4 as a program of its own should open it too, which is untested.
 

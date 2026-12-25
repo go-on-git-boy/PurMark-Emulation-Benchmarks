@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download ti89.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/ti-89/ti89.zip)** (14 KB, for the TI-89 calculator in MAME)
+**[Download ti89.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/ti-89/ti89.zip)** (14 KB, for the TI-89 calculator in MAME)
 
 **Don't unpack the download and don't rename it.** The zip is the game, and it takes the place of the calculator's own programs. Put it into MAME's rom folder and start the system `ti89` without any other file.
 

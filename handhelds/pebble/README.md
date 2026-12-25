@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download pebble-benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/pebble/pebble-benchmark.bin)** (43 KB, for the first Pebble watch, in Pebble's own emulator)
+**[Download pebble-benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/pebble/pebble-benchmark.bin)** (43 KB, for the first Pebble watch, in Pebble's own emulator)
 
 **For emulators only. Don't write it onto a real watch.** It has the form of a firmware file, so it would take the place of the watch's own software.
 

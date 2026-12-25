@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Sinclair QL Benchmark.rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/ql/Sinclair%20QL%20Benchmark.rom)** (16 KB, a cartridge for a Sinclair QL with 128 KB)
+**[Download Sinclair QL Benchmark.rom](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/ql/Sinclair%20QL%20Benchmark.rom)** (16 KB, a cartridge for a Sinclair QL with 128 KB)
 
 **The emulator needs the computer's own system file (`ql.js 0000.ic33`, `ql.js 8000.ic34` and `ipc8049.ic24`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -45,7 +45,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 ## Where it runs
 
-A full run in MAME 0.264 on a computer gave the right number. **MAME needs the other file, [Sinclair QL Benchmark (MAME).rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/ql/Sinclair%20QL%20Benchmark%20%28MAME%29.rom),** because it reads the wrong half of a 16 KB cartridge. That file holds the same 16 KB twice. Start it with:
+A full run in MAME 0.264 on a computer gave the right number. **MAME needs the other file, [Sinclair QL Benchmark (MAME).rom](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/ql/Sinclair%20QL%20Benchmark%20%28MAME%29.rom),** because it reads the wrong half of a 16 KB cartridge. That file holds the same 16 KB twice. Start it with:
 
 ```sh
 mame ql -cart "Sinclair QL Benchmark (MAME).rom"

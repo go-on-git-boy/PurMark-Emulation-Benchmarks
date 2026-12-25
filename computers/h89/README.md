@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Heathkit H89 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/h89/Heathkit%20H89%20Benchmark.bin)** (9 KB, a program for a Heathkit H89 or Zenith Z-89 with 16 KB)
+**[Download Heathkit H89 Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/h89/Heathkit%20H89%20Benchmark.bin)** (9 KB, a program for a Heathkit H89 or Zenith Z-89 with 16 KB)
 
 **The emulator needs the computer's own system file (2732_444-142_mtr90.u518, 2716_444-19_h17.u520, and four files of the terminal in it), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ Sound: only the bell of the terminal at the beginning of each scene. Each scene 
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/h89/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/h89/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - The computer has a terminal built in. The picture goes to it in letters over a serial line, at 9600 bits a second.
 - There is no disk. The file belongs at address 2200 (hex) and starts there.
 - The picture is made of 64 by 48 blocks. It is the smaller game that we also made for the ZX81.

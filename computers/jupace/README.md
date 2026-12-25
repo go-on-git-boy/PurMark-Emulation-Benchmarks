@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Jupiter Ace Benchmark.ace](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/jupace/Jupiter%20Ace%20Benchmark.ace)** (8 KB, a snapshot for a Jupiter Ace with 16 KB more memory)
+**[Download Jupiter Ace Benchmark.ace](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/jupace/Jupiter%20Ace%20Benchmark.ace)** (8 KB, a snapshot for a Jupiter Ace with 16 KB more memory)
 
 **The emulator needs the computer's own system file (`rom-a.z1` and `rom-b.z2`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Vectrex Benchmark.vec](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/vectrex/Vectrex%20Benchmark.vec)** (32 KB, for the Vectrex)
+**[Download Vectrex Benchmark.vec](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/vectrex/Vectrex%20Benchmark.vec)** (32 KB, for the Vectrex)
 
 **It says "© GCE 1983" at the start, but GCE didn't make it.** The console starts only cartridges that contain this line. It is the only text of
 the maker in the file, and it isn't true for this game: that was made in 2026 and has the license below.

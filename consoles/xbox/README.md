@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Xbox Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/xbox/Xbox%20Benchmark.zip)** (122 KB, for the first Xbox (2001), a disc image with our own start files)
+**[Download Xbox Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/xbox/Xbox%20Benchmark.zip)** (122 KB, for the first Xbox (2001), a disc image with our own start files)
 
 **This console is far too heavy for an Anbernic RG35XX SP.** The game is meant for stronger devices.
 

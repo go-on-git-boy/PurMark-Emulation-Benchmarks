@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download BK-0010 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/bk0010/BK-0010%20Benchmark.bin)** (12 KB, for an Elektronika BK-0010 with 32 KB)
+**[Download BK-0010 Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/bk0010/BK-0010%20Benchmark.bin)** (12 KB, for an Elektronika BK-0010 with 32 KB)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 Starting the computer comes before that.

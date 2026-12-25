@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Sega Pico Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/sega-pico/Sega%20Pico%20Benchmark.bin)** (1.0 MB, a cartridge for the Sega Pico)
+**[Download Sega Pico Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/sega-pico/Sega%20Pico%20Benchmark.bin)** (1.0 MB, a cartridge for the Sega Pico)
 
 No BIOS is needed. The pen isn't used.
 

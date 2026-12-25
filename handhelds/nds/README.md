@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download DS Benchmark.nds](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/nds/DS%20Benchmark.nds)** (77 KB, for a Nintendo DS)
+**[Download DS Benchmark.nds](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/nds/DS%20Benchmark.nds)** (77 KB, for a Nintendo DS)
 
 No BIOS or firmware file is needed in melonDS DS, DeSmuME and NooDS. The older core called `melonds` stays white without such files, so use melonDS DS.
 

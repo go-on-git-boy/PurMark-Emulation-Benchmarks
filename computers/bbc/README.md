@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download BBC Micro Benchmark.ssd](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/bbc/BBC%20Micro%20Benchmark.ssd)** (a disc image of 200 KB)
+**[Download BBC Micro Benchmark.ssd](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/bbc/BBC%20Micro%20Benchmark.ssd)** (a disc image of 200 KB)
 
 For a BBC Micro Model B with 32 KB and a disc drive. SHIFT + BREAK starts it. Most emulators do that by themselves, otherwise type
 `*RUN GAME`. Some emulators write to the disc image, so keep a copy.

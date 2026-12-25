@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download xavtenni.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/xavixport/xavtenni.zip)** (214 KB, for a XaviXPORT, in MAME)
+**[Download xavtenni.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/xavixport/xavtenni.zip)** (214 KB, for a XaviXPORT, in MAME)
 
 **Don't unpack the download.** Put it into MAME's `roms` folder under its own name and start it with:
 

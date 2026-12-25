@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download GameTank Benchmark.gtr](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/gametank/GameTank%20Benchmark.gtr)** (32 KB, for the GameTank)
+**[Download GameTank Benchmark.gtr](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/gametank/GameTank%20Benchmark.gtr)** (32 KB, for the GameTank)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Vircon32 Benchmark.v32](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/vircon32/Vircon32%20Benchmark.v32)** (22.3 MB, a cartridge for the free fantasy console Vircon32)
+**[Download Vircon32 Benchmark.v32](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/vircon32/Vircon32%20Benchmark.v32)** (22.3 MB, a cartridge for the free fantasy console Vircon32)
 
 No other file is needed. The emulator shows its own start picture first.
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Commodore VIC-20 Benchmark (35k).prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/vic20/Commodore%20VIC-20%20Benchmark%20%2835k%29.prg)** (27 KB, for a Commodore VIC-20 with 35 KB more memory, 50 pictures a second)
+**[Download Commodore VIC-20 Benchmark (35k).prg](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/vic20/Commodore%20VIC-20%20Benchmark%20%2835k%29.prg)** (27 KB, for a Commodore VIC-20 with 35 KB more memory, 50 pictures a second)
 
 **Keep `(35k)` in the file name.** VICE takes the size of the memory from it. Without it the game can't load.
 

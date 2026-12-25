@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download VideoArt Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/videoart/VideoArt%20Benchmark.zip)** (8 KB, for the LJN VideoArt (1987), a cartridge and our own start file)
+**[Download VideoArt Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/videoart/VideoArt%20Benchmark.zip)** (8 KB, for the LJN VideoArt (1987), a cartridge and our own start file)
 
 **This benchmark measures emulators only. The cartridge does nothing in a real VideoArt.** A cartridge of this console can hold only pictures, the program is always inside the console. So our program sits in the start file `videoart.zip`, in the place of the console's own.
 

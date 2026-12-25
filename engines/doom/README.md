@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Doom Engine Benchmark.wad](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/doom/Doom%20Engine%20Benchmark.wad)** (13.5 MB, for engines that play Doom)
+**[Download Doom Engine Benchmark.wad](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/doom/Doom%20Engine%20Benchmark.wad)** (13.5 MB, for engines that play Doom)
 
 It is a complete game file (IWAD). **It needs no file of Doom, and nothing of Doom is in it.**
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Game and Watch Benchmark.mgw](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/game-and-watch/Game%20and%20Watch%20Benchmark.mgw)** (492 KB, for the emulator gw-libretro, called Game & Watch in RetroArch)
+**[Download Game and Watch Benchmark.mgw](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/game-and-watch/Game%20and%20Watch%20Benchmark.mgw)** (492 KB, for the emulator gw-libretro, called Game & Watch in RetroArch)
 
 No other file is needed. It is only for this one emulator.
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download X68000 Benchmark.xdf](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/x68000/X68000%20Benchmark.xdf)** (1.3 MB, for a Sharp X68000 with 1 MB)
+**[Download X68000 Benchmark.xdf](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/x68000/X68000%20Benchmark.xdf)** (1.3 MB, for a Sharp X68000 with 1 MB)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 Starting the computer comes before that.

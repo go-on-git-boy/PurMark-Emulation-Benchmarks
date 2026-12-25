@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Acorn Atom Benchmark.atm](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/atom/Acorn%20Atom%20Benchmark.atm)** (22 KB, a program for an Acorn Atom with 40 KB and the timer chip 6522)
+**[Download Acorn Atom Benchmark.atm](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/atom/Acorn%20Atom%20Benchmark.atm)** (22 KB, a program for an Acorn Atom with 40 KB and the timer chip 6522)
 
 **The emulator needs the computer's own system file (`abasic.ic20`, `afloat.ic21` and `dosrom.u15`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

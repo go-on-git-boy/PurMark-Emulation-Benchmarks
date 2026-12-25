@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Korean Phone Benchmark.jar](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/skvm/Korean%20Phone%20Benchmark.jar)** (27 KB, for SK Telecom's phones in Korea with the Java system SK-VM, and the emulator wie)
+**[Download Korean Phone Benchmark.jar](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/skvm/Korean%20Phone%20Benchmark.jar)** (27 KB, for SK Telecom's phones in Korea with the Java system SK-VM, and the emulator wie)
 
 **Don't unpack the download.** Open it in [wie](https://github.com/dlunch/wie) as it is.
 

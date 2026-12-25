@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Videoton TVC Benchmark.cas](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/tvc/Videoton%20TVC%20Benchmark.cas)** (24 KB, a tape file for a Videoton TV Computer with 64 KB)
+**[Download Videoton TVC Benchmark.cas](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/tvc/Videoton%20TVC%20Benchmark.cas)** (24 KB, a tape file for a Videoton TV Computer with 64 KB)
 
 **The emulator needs the computer's own system file (`tvc12_d4.64k` and others), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

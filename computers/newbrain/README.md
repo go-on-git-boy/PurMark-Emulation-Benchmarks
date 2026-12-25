@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download NewBrain Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/newbrain/NewBrain%20Benchmark.bin)** (7 KB, a program for a Grundy NewBrain with 32 KB)
+**[Download NewBrain Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/newbrain/NewBrain%20Benchmark.bin)** (7 KB, a program for a Grundy NewBrain with 32 KB)
 
 **The emulator needs the computer's own system file (aben20.rom, cd20tci.rom and others), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ The computer has no sound. Each scene lasts 10.5 seconds at full speed and alway
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/newbrain/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/newbrain/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - **The 7 at the end of the start line has to stay.** The computer has its memory ready only after six seconds.
 - There is no tape. The file belongs at address 0F00 (hex) and starts there.
 - The picture is made of 80 by 46 blocks from ordinary letters and signs, because MAME 0.289 doesn't show the computer's fine graphics yet. It is the smaller game that we also made for the ZX81.

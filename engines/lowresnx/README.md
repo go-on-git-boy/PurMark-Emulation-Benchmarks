@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download LowRes NX Engine Benchmark.nx](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/lowresnx/LowRes%20NX%20Engine%20Benchmark.nx)** (47 KB, a program for LowRes NX)
+**[Download LowRes NX Engine Benchmark.nx](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/lowresnx/LowRes%20NX%20Engine%20Benchmark.nx)** (47 KB, a program for LowRes NX)
 
 No other file is needed. The emulator shows its own start picture for about 3 seconds first.
 

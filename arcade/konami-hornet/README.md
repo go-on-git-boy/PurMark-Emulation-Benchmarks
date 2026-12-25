@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Konami Hornet Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/konami-hornet/Konami%20Hornet%20Benchmark.zip)** (1.8 MB, for the Konami Hornet, an arcade board of 1997 with a PowerPC, a SHARC signal processor and a 3dfx Voodoo)
+**[Download Konami Hornet Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/konami-hornet/Konami%20Hornet%20Benchmark.zip)** (1.8 MB, for the Konami Hornet, an arcade board of 1997 with a PowerPC, a SHARC signal processor and a 3dfx Voodoo)
 
 Unpack this zip, but not the zip in it. Put `gradius4.zip` alone in a folder, then `mame gradius4 -rompath FOLDER`. In RetroArch open `gradius4.zip` with the current MAME core.
 

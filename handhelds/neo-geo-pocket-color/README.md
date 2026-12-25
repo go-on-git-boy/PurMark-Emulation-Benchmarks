@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Neo Geo Pocket Color Benchmark.ngc](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/neo-geo-pocket-color/Neo%20Geo%20Pocket%20Color%20Benchmark.ngc)** (512 KB, for the Neo Geo Pocket Color)
+**[Download Neo Geo Pocket Color Benchmark.ngc](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/neo-geo-pocket-color/Neo%20Geo%20Pocket%20Color%20Benchmark.ngc)** (512 KB, for the Neo Geo Pocket Color)
 
 It plays by itself, needs no button and no BIOS, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 

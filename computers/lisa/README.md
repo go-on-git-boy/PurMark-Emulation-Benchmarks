@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Apple Lisa Benchmark.dc42](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/lisa/Apple%20Lisa%20Benchmark.dc42)** (409 KB, a disk of 400 KB for an Apple Lisa 2 with 512 KB or more)
+**[Download Apple Lisa Benchmark.dc42](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/lisa/Apple%20Lisa%20Benchmark.dc42)** (409 KB, a disk of 400 KB for an Apple Lisa 2 with 512 KB or more)
 
 **An emulator needs the computer's own system files, which are copyrighted and not in this download.** We ran the game only with small start files of our own (`source/testrom/mkstart.py`). **It is untested with the real files.**
 

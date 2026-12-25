@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download SNES Benchmark.sfc](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/snes/SNES%20Benchmark.sfc)** (1 MB, for the Super Nintendo or Super Famicom)
+**[Download SNES Benchmark.sfc](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/snes/SNES%20Benchmark.sfc)** (1 MB, for the Super Nintendo or Super Famicom)
 
 It is a cartridge with the **Super FX chip** (GSU-2, 64 KB of work RAM, no battery). An emulator without that chip can't run it.
 

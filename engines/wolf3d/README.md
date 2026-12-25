@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Wolf Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/wolf3d/Wolf%20Engine%20Benchmark.zip)** (514 KB, for the engine ECWolf)
+**[Download Wolf Engine Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/wolf3d/Wolf%20Engine%20Benchmark.zip)** (514 KB, for the engine ECWolf)
 
 1. Unpack it into a folder of its own. `Wolf Engine Benchmark.pk3` and `wolf3d.bin` have to lie side by side.
 2. Open `Wolf Engine Benchmark.pk3`.

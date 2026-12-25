@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PMD 85 Benchmark.ptp](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pmd85/PMD%2085%20Benchmark.ptp)** (9 KB, for a PMD 85-1 or a later one, a tape for the memory from 0100)
+**[Download PMD 85 Benchmark.ptp](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/pmd85/PMD%2085%20Benchmark.ptp)** (9 KB, for a PMD 85-1 or a later one, a tape for the memory from 0100)
 
 **MAME needs the computer's own system files (`pmd85-1.bin` and `pmd85-1.bas`), which are copyrighted and not in this download.** We ran the game only with small start files of our own (`source/testrom/mkstart.py`). **It is untested with the real files, and so is loading it from the tape:** in our test the program was put straight into the memory.
 

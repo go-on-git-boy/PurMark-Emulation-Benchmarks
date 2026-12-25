@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Roku Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/roku/Roku%20Benchmark.zip)** (798 KB, for Roku's players and TV sets, and the emulator brs-engine)
+**[Download Roku Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/roku/Roku%20Benchmark.zip)** (798 KB, for Roku's players and TV sets, and the emulator brs-engine)
 
 **Don't unpack the download.** The zip is the whole app, and the emulator takes it as it is.
 

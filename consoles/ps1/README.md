@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PlayStation Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/ps1/PlayStation%20Benchmark.zip)** (unpacked 11.4 MB, NTSC, 320x240)
+**[Download PlayStation Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/ps1/PlayStation%20Benchmark.zip)** (unpacked 11.4 MB, NTSC, 320x240)
 
 For the first PlayStation. The first game in the new look of PurMark, with the cat. Unpack it, copy the folder `PlayStation Benchmark` to your PlayStation games
 and open `PlayStation Benchmark.cue`. The `.bin` file has to stay next to it. PCSX-ReARMed needs no BIOS file.

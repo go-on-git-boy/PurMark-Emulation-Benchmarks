@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download ipod-benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/ipod/ipod-benchmark.bin)** (60 KB, for the iPod of 2004 (4th generation, gray screen), in the emulator Clicky)
+**[Download ipod-benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/ipod/ipod-benchmark.bin)** (60 KB, for the iPod of 2004 (4th generation, gray screen), in the emulator Clicky)
 
 **For emulators only. Don't write it onto a real iPod.** Start it in [Clicky](https://github.com/daniel5151/clicky) with:
 

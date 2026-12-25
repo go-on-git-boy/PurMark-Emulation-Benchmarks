@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download EXL100 Benchmark.rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/exl/EXL100%20Benchmark.rom)** (32 KB, a cartridge of 32 KB for the Exelvision EXL 100)
+**[Download EXL100 Benchmark.rom](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/exl/EXL100%20Benchmark.rom)** (32 KB, a cartridge of 32 KB for the Exelvision EXL 100)
 
 **The emulator needs the computer's own system file (exl100in.bin and exl100_7041.bin), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

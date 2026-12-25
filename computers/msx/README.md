@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download MSX Benchmark.rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/msx/MSX%20Benchmark.rom)** (32 KB, for a first generation MSX with 60 pictures a second, 32 KB cartridge)
+**[Download MSX Benchmark.rom](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/msx/MSX%20Benchmark.rom)** (32 KB, for a first generation MSX with 60 pictures a second, 32 KB cartridge)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 Starting the computer comes before that.

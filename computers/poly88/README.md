@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Poly-88 Benchmark.img](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/poly88/Poly-88%20Benchmark.img)** (10 KB, a program for a PolyMorphic Poly-88 with its picture card and 16 KB of memory from address 2000 (hex) on)
+**[Download Poly-88 Benchmark.img](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/poly88/Poly-88%20Benchmark.img)** (10 KB, a program for a PolyMorphic Poly-88 with its picture card and 16 KB of memory from address 2000 (hex) on)
 
 **The emulator needs the computer's own system file (polymon4.bin, 6571.bin and others), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

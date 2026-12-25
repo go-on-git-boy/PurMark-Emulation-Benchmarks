@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download MicroW8 Engine Benchmark.uw8](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/microw8/MicroW8%20Engine%20Benchmark.uw8)** (167 KB, a cartridge for MicroW8)
+**[Download MicroW8 Engine Benchmark.uw8](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/microw8/MicroW8%20Engine%20Benchmark.uw8)** (167 KB, a cartridge for MicroW8)
 
 No other file is needed.
 

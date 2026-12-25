@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Atari ST Benchmark.st](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/atarist/Atari%20ST%20Benchmark.st)** (720 KB, for an Atari ST with a colour screen, 50 pictures a second)
+**[Download Atari ST Benchmark.st](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/atarist/Atari%20ST%20Benchmark.st)** (720 KB, for an Atari ST with a colour screen, 50 pictures a second)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 Starting the computer comes before that.

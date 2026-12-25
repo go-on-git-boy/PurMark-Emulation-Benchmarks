@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Wii U Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/wii-u/Wii%20U%20Benchmark.zip)** (346 KB, for a Nintendo Wii U)
+**[Download Wii U Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/wii-u/Wii%20U%20Benchmark.zip)** (346 KB, for a Nintendo Wii U)
 
 Unpack it. Open the `.rpx` in the emulator Cemu (File, Load). No system file and no keys are needed. The `.wuhb` is the same program for a real Wii U with Aroma, untested there.
 

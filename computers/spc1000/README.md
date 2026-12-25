@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download SPC-1000 Benchmark.tap](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/spc1000/SPC-1000%20Benchmark.tap)** (227 KB, a tape file for a Samsung SPC-1000)
+**[Download SPC-1000 Benchmark.tap](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/spc1000/SPC-1000%20Benchmark.tap)** (227 KB, a tape file for a Samsung SPC-1000)
 
 **The emulator needs the computer's own system file (spcall.rom), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ Sound: three voices and noise of the sound chip. Each scene lasts 10.5 seconds a
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **Loading it with the computer's own tape command is untested.** The form of the tape follows public descriptions. For our runs a small script of ours read the program out of the tape file, put it into the memory and started it: [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/spc1000/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder.
+- **Loading it with the computer's own tape command is untested.** The form of the tape follows public descriptions. For our runs a small script of ours read the program out of the tape file, put it into the memory and started it: [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/spc1000/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder.
 - The picture has 256 by 172 points in one colour. The colours at the edges come from the way a television shows fine points of this computer, as MAME draws it.
 
 ## The result page

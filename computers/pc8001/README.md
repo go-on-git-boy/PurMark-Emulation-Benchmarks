@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download NEC PC-8001 Benchmark.cmt](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pc8001/NEC%20PC-8001%20Benchmark.cmt)** (20 KB, a tape file for a NEC PC-8001 with 32 KB)
+**[Download NEC PC-8001 Benchmark.cmt](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/pc8001/NEC%20PC-8001%20Benchmark.cmt)** (20 KB, a tape file for a NEC PC-8001 with 32 KB)
 
 **The emulator needs the computer's own system file (`n80v110.rom`, `font.rom` and `disk.rom`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

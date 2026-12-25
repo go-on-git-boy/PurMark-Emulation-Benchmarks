@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Super Vision 8000 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/super-vision-8000/Super%20Vision%208000%20Benchmark.bin)** (4 KB, a cartridge for the Bandai Super Vision 8000 (1979))
+**[Download Super Vision 8000 Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/super-vision-8000/Super%20Vision%208000%20Benchmark.bin)** (4 KB, a cartridge for the Bandai Super Vision 8000 (1979))
 
 The console has no program of its own, so no other file is needed.
 

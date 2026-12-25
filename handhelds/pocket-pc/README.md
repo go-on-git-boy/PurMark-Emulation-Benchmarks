@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download pocket-pc-benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/pocket-pc/pocket-pc-benchmark.bin)** (52 KB, for the pocket computer in Microsoft's emulator for Windows Mobile (Samsung S3C2410 with an ARM920T), in the emulator CERF)
+**[Download pocket-pc-benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/pocket-pc/pocket-pc-benchmark.bin)** (52 KB, for the pocket computer in Microsoft's emulator for Windows Mobile (Samsung S3C2410 with an ARM920T), in the emulator CERF)
 
 It runs in the emulator [CERF](https://github.com/gweslab/cerf), which is free for noncommercial use only. Put the file into a folder `devices/bench` beside the program and start:
 

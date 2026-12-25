@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Naomi Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/naomi/Naomi%20Benchmark.zip)** (53 KB, for the Naomi, an arcade board made of Dreamcast parts)
+**[Download Naomi Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/naomi/Naomi%20Benchmark.zip)** (53 KB, for the Naomi, an arcade board made of Dreamcast parts)
 
 Unpack this zip, but not the zips in it.
 

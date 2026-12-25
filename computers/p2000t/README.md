@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Philips P2000T Benchmark.cas](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/p2000t/Philips%20P2000T%20Benchmark.cas)** (24 KB, for a Philips P2000T with 32 KB)
+**[Download Philips P2000T Benchmark.cas](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/p2000t/Philips%20P2000T%20Benchmark.cas)** (24 KB, for a Philips P2000T with 32 KB)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 Starting the computer comes before that.

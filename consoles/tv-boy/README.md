@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download tvboyn.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/tv-boy/tvboyn.zip)** (512 KB, for the TV Boy of NICS, a small Atari 2600 with built-in games, in MAME)
+**[Download tvboyn.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/tv-boy/tvboyn.zip)** (512 KB, for the TV Boy of NICS, a small Atari 2600 with built-in games, in MAME)
 
 Don't unpack it. It takes the place of the console's one chip, so it has to keep the name `tvboyn.zip`. **If you have a real `tvboyn.zip`, keep it, and don't put ours in its place.** Put ours into MAME's rom folder and start `mame tvboyn`. MAME warns about wrong check sums and starts it all the same. No other game is in the file.
 

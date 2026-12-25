@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Apple I Benchmark.snp](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/apple1/Apple%20I%20Benchmark.snp)** (9 KB, a snapshot for emulators of an Apple I with 16 KB or more)
+**[Download Apple I Benchmark.snp](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/apple1/Apple%20I%20Benchmark.snp)** (9 KB, a snapshot for emulators of an Apple I with 16 KB or more)
 
 **The emulator needs the computer's own system file (apple-a1.a1, apple-a2.a2 and s2513.d2), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ The computer has no sound. Each scene lasts 10.5 seconds at full speed and alway
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/apple1/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/apple1/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - **The pictures roll up the screen, and only about every tenth one is shown.** An Apple I can only send letters to its screen, sixty a second, and each one lands at the end of the last line. So the game draws all its pictures in the memory, 64 by 44 blocks each, and sends some of them out as 11 lines of 16 letters: light letters for few blocks, dark ones for many. It is the smaller game that we also made for the ZX81.
 - The numbers on the result page count the pictures in the memory.
 - The result page takes about four seconds to write. **Stop the watch when its first line appears.**

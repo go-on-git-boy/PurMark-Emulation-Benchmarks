@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Atari 7800 Benchmark.a78](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/atari7800/Atari%207800%20Benchmark.a78)** (48 KB, for the Atari 7800)
+**[Download Atari 7800 Benchmark.a78](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/atari7800/Atari%207800%20Benchmark.a78)** (48 KB, for the Atari 7800)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download X16 Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/x16/X16%20Benchmark.prg)** (37.8 KB, for the Commander X16)
+**[Download X16 Benchmark.prg](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/x16/X16%20Benchmark.prg)** (37.8 KB, for the Commander X16)
 
 It is an ordinary BASIC program file: LOAD and RUN it, or give it to an emulator that starts programs by itself. The emulator needs
 the computer's own ROM (`rom.bin`), which is not included here.

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Arduboy Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/arduboy/Arduboy%20Benchmark.zip)** (the game is 18.7 KB and fits the 28 KB that an Arduboy leaves for games)
+**[Download Arduboy Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/arduboy/Arduboy%20Benchmark.zip)** (the game is 18.7 KB and fits the 28 KB that an Arduboy leaves for games)
 
 Unpack it and copy `Arduboy Benchmark.hex` to your Arduboy games. The text files are the licenses.
 

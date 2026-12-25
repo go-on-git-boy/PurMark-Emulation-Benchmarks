@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Cave Story Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/cavestory/Cave%20Story%20Engine%20Benchmark.zip)** (324 KB, for the engine NXEngine)
+**[Download Cave Story Engine Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/cavestory/Cave%20Story%20Engine%20Benchmark.zip)** (324 KB, for the engine NXEngine)
 
 Unpack it and open `Doukutsu.exe` in the folder `Cave Story Engine Benchmark`. Keep all files of the folder together and don't rename them.
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Amstrad PCW Benchmark.dsk](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pcw/Amstrad%20PCW%20Benchmark.dsk)** (190 KB, a disk for an Amstrad PCW 8256, also sold as Joyce)
+**[Download Amstrad PCW Benchmark.dsk](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/pcw/Amstrad%20PCW%20Benchmark.dsk)** (190 KB, a disk for an Amstrad PCW 8256, also sold as Joyce)
 
 **The emulator needs the computer's own system file (40026.ic701 and 40027.ic801), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

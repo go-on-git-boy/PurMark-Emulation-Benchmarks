@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download New 3DS Benchmark.3dsx](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/new-3ds/New%203DS%20Benchmark.3dsx)** (140 KB, for a New Nintendo 3DS)
+**[Download New 3DS Benchmark.3dsx](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/new-3ds/New%203DS%20Benchmark.3dsx)** (140 KB, for a New Nintendo 3DS)
 
 No system file is needed. It is meant for the emulator Azahar.
 

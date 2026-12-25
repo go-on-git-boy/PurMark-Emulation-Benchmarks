@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download APF MP1000 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/apf-mp1000/APF%20MP1000%20Benchmark.zip)** (7 KB, a cartridge for the APF MP1000 and M1000, with our own start file)
+**[Download APF MP1000 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/apf-mp1000/APF%20MP1000%20Benchmark.zip)** (7 KB, a cartridge for the APF MP1000 and M1000, with our own start file)
 
 Unpack it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `apfm1000.zip`. Three bytes in it start our game.
 

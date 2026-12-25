@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download hp48gx.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/hp48/hp48gx.zip)** (23 KB, for the calculator HP 48GX of 1993, in MAME)
+**[Download hp48gx.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/hp48/hp48gx.zip)** (23 KB, for the calculator HP 48GX of 1993, in MAME)
 
 **Don't unpack or rename the download.** Put it alone in a folder:
 

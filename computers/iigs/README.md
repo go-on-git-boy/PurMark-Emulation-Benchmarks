@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Apple IIGS Benchmark.po](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/iigs/Apple%20IIGS%20Benchmark.po)** (800 KB, a start disc (800 KB) for an Apple IIGS)
+**[Download Apple IIGS Benchmark.po](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/iigs/Apple%20IIGS%20Benchmark.po)** (800 KB, a start disc (800 KB) for an Apple IIGS)
 
 **The emulator needs the computer's own system file (`341-0728`, `341-0748`, `341s0632-2.bin` and `apple2gs.chr`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download SMCBENCH.COM](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/smc777/SMCBENCH.COM)** (24 KB, a program for a Sony SMC-777)
+**[Download SMCBENCH.COM](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/smc777/SMCBENCH.COM)** (24 KB, a program for a Sony SMC-777)
 
 **The emulator needs the computer's own system file (smcrom.dat, smcrom.v2 and kanjirom.dat), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

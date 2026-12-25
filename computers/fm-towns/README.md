@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download FM Towns Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/fm-towns/FM%20Towns%20Benchmark.zip)** (2.1 MB, a disc with our own start files, for an FM Towns with 2 MB)
+**[Download FM Towns Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/fm-towns/FM%20Towns%20Benchmark.zip)** (2.1 MB, a disc with our own start files, for an FM Towns with 2 MB)
 
 Unpack it. It starts by itself.
 

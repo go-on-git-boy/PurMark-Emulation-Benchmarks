@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Laserdisc Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/laserdisc/Laserdisc%20Benchmark.zip)** (51.4 MB, for players of laserdisc arcade games such as Dragon's Lair)
+**[Download Laserdisc Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/laserdisc/Laserdisc%20Benchmark.zip)** (51.4 MB, for players of laserdisc arcade games such as Dragon's Lair)
 
 Unpack it. In RetroArch with the core DirkSimple, copy the folder `DirkSimple` from `system` into the system folder. It only adds one game and replaces nothing. Then open `benchmark.ogv`. The film has to keep this name, because DirkSimple finds the game by it.
 

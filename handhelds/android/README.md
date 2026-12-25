@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download android-benchmark.apk](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/android/android-benchmark.apk)** (173 KB, an app for Android phones, tablets, TV boxes and emulators, for 32 and 64 bit ARM and x86 processors)
+**[Download android-benchmark.apk](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/android/android-benchmark.apk)** (173 KB, an app for Android phones, tablets, TV boxes and emulators, for 32 and 64 bit ARM and x86 processors)
 
 Install the file. Android asks whether you allow apps from outside its store. The app needs no permissions.
 

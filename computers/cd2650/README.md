@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Signetics 2650 Benchmark.pgm](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/cd2650/Signetics%202650%20Benchmark.pgm)** (24 KB, a program for the Central Data 2650, a computer around the processor Signetics 2650, with 32 KB)
+**[Download Signetics 2650 Benchmark.pgm](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/cd2650/Signetics%202650%20Benchmark.pgm)** (24 KB, a program for the Central Data 2650, a computer around the processor Signetics 2650, with 32 KB)
 
 **The emulator needs the computer's own system file (cd2650.rom and char.rom), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Apple Newton Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/newton/Apple%20Newton%20Benchmark.zip)** (46 KB, for the pocket computers Apple Newton MessagePad 2000 and 2100 of 1997, in the emulator Einstein)
+**[Download Apple Newton Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/newton/Apple%20Newton%20Benchmark.zip)** (46 KB, for the pocket computers Apple Newton MessagePad 2000 and 2100 of 1997, in the emulator Einstein)
 
 Unpack the zip and choose the file `717006` in the settings of [Einstein](https://github.com/pguyot/Einstein) as the ROM file. The other settings can stay as they are. No system file is needed.
 

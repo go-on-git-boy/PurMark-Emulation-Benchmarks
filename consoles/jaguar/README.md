@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Jaguar Benchmark.j64](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/jaguar/Jaguar%20Benchmark.j64)** (1 MB, NTSC)
+**[Download Jaguar Benchmark.j64](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/jaguar/Jaguar%20Benchmark.j64)** (1 MB, NTSC)
 
 It starts by itself, needs no button and stays on its result screen. A run takes **46 seconds** at full speed, from the title page
 to the results.

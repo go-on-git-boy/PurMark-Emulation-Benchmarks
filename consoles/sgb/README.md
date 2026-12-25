@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Super Game Boy Benchmark.gb](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/sgb/Super%20Game%20Boy%20Benchmark.gb)** (128 KB, for the Super Game Boy)
+**[Download Super Game Boy Benchmark.gb](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/sgb/Super%20Game%20Boy%20Benchmark.gb)** (128 KB, for the Super Game Boy)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 

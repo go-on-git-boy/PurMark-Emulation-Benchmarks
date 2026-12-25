@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download P-ECE Benchmark.pfi](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/p-ece/P-ECE%20Benchmark.pfi)** (512 KB, for emulators of Aquaplus' P/ECE)
+**[Download P-ECE Benchmark.pfi](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/p-ece/P-ECE%20Benchmark.pfi)** (512 KB, for emulators of Aquaplus' P/ECE)
 
 **Only for emulators: don't write this file into a real P/ECE.** It is a picture of the console's whole memory, so it would replace the console's system, and the game doesn't
 switch a real display on.

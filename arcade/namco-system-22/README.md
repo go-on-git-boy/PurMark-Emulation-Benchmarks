@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Namco System 22 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/namco-system-22/Namco%20System%2022%20Benchmark.zip)** (1.7 MB, for the Namco Super System 22, an arcade board of 1994 with an early kind of textured and shaded 3D)
+**[Download Namco System 22 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/namco-system-22/Namco%20System%2022%20Benchmark.zip)** (1.7 MB, for the Namco Super System 22, an arcade board of 1994 with an early kind of textured and shaded 3D)
 
 Unpack this zip, but not the zip in it. Put `tokyowar.zip` into MAME's rom folder, then `mame tokyowar`. In RetroArch open `tokyowar.zip`.
 

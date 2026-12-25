@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download NEC TK-80 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/tk80/NEC%20TK-80%20Benchmark.bin)** (8 KB, a program for an NEC TK-80 with its picture unit TK-80BS and memory from 8000 to CFFF (hex))
+**[Download NEC TK-80 Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/tk80/NEC%20TK-80%20Benchmark.bin)** (8 KB, a program for an NEC TK-80 with its picture unit TK-80BS and memory from 8000 to CFFF (hex))
 
 **The emulator needs the computer's own system file (tk80.dummy, bsmon.l1, font.rom and two more), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ MAME has no sound for this computer, so the game is silent. Each scene lasts 10.
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/tk80/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/tk80/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - **A bare TK-80 can't run it.** It has 1 KB of memory, and eight digits for a screen.
 - There is no tape. The file belongs at address 9000 (hex) and starts there.
 - MAME runs the processor at 1 MHz, which its makers guessed. A real computer is probably faster.

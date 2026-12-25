@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download JR-100 Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/jr100/JR-100%20Benchmark.prg)** (10 KB, a program for a National JR-100 with 16 KB)
+**[Download JR-100 Benchmark.prg](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/jr100/JR-100%20Benchmark.prg)** (10 KB, a program for a National JR-100 with 16 KB)
 
 **The emulator needs the computer's own system file (jr100.ic5), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

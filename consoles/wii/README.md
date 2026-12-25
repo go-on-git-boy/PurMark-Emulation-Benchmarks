@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Wii Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/wii/Wii%20Benchmark.zip)** (189 KB, for a Nintendo Wii)
+**[Download Wii Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/wii/Wii%20Benchmark.zip)** (189 KB, for a Nintendo Wii)
 
 Unpack it. Open the `.dol` in Dolphin like a game. No system file is needed. For a real Wii with the Homebrew Channel, put it on the card as `apps/wii-benchmark/boot.dol`. That is untested.
 

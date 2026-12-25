@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Casio PV-1000 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/pv-1000/Casio%20PV-1000%20Benchmark.bin)** (32 KB, a cartridge for the Casio PV-1000)
+**[Download Casio PV-1000 Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/pv-1000/Casio%20PV-1000%20Benchmark.bin)** (32 KB, a cartridge for the Casio PV-1000)
 
 No BIOS is needed. **It needs a new MAME:** 0.289 works, and 0.264 crashes with every cartridge of this size.
 

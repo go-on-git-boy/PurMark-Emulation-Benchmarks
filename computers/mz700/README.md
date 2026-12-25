@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Sharp MZ-700 Benchmark.mzf](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/mz700/Sharp%20MZ-700%20Benchmark.mzf)** (17 KB, a tape file for a Sharp MZ-700)
+**[Download Sharp MZ-700 Benchmark.mzf](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/mz700/Sharp%20MZ-700%20Benchmark.mzf)** (17 KB, a tape file for a Sharp MZ-700)
 
 **The emulator needs the computer's own system file (`1z-013a.rom` and `mz700fon.int`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

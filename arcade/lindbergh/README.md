@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Lindbergh Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/lindbergh/Lindbergh%20Benchmark.zip)** (55 KB, for the Sega Lindbergh, an arcade board made of PC parts with Linux, in the emulator linuxloader)
+**[Download Lindbergh Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/lindbergh/Lindbergh%20Benchmark.zip)** (55 KB, for the Sega Lindbergh, an arcade board made of PC parts with Linux, in the emulator linuxloader)
 
 **For computers with an x86 processor and Linux only.** There is no linuxloader core for handhelds such as the Anbernic RG35XX SP.
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download MK14 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/mk14/MK14%20Benchmark.zip)** (5 KB, for the kit computer Science of Cambridge MK14 of 1978 with its picture card and 2 KB of memory, in MAME)
+**[Download MK14 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/mk14/MK14%20Benchmark.zip)** (5 KB, for the kit computer Science of Cambridge MK14 of 1978 with its picture card and 2 KB of memory, in MAME)
 
 Unpack the zip into an empty folder, but leave `mk14vdu.zip` inside it packed. Start MAME in that folder:
 

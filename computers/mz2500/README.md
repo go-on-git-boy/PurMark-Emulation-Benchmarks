@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download MZ-2500 Benchmark.d88](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/mz2500/MZ-2500%20Benchmark.d88)** (681 KB, a disk for a Sharp MZ-2500 (SuperMZ))
+**[Download MZ-2500 Benchmark.d88](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/mz2500/MZ-2500%20Benchmark.d88)** (681 KB, a disk for a Sharp MZ-2500 (SuperMZ))
 
 **MAME needs the computer's own system files (`ipl.rom` and others), which are copyrighted and not in this download.** We ran the game only with small start files of our own (`source/testrom/mkstart.py`), which read it from the disk. **It is untested with the real files.**
 

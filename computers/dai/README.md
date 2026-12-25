@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download DAI Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/dai/DAI%20Benchmark.bin)** (9 KB, a program for a DAI Personal Computer with 48 KB)
+**[Download DAI Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/dai/DAI%20Benchmark.bin)** (9 KB, a program for a DAI Personal Computer with 48 KB)
 
 **The emulator needs the computer's own system file (dai.bin, dai00.bin to dai03.bin and nch.bin), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ Sound: one voice. Each scene lasts 10.5 seconds at full speed and always has the
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/dai/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/dai/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - There is no tape. The file belongs at address 1000 (hex) and starts there.
 - The picture is made of 64 by 56 blocks. Every line has a colour of its own on black. It is the smaller game that we also made for the ZX81.
 - It never goes back to BASIC. Switch the computer off or restart it.

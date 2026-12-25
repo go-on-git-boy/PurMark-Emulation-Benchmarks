@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download SG-1000 Benchmark.sg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/sg1000/SG-1000%20Benchmark.sg)** (48 KB, for the Sega SG-1000)
+**[Download SG-1000 Benchmark.sg](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/sg1000/SG-1000%20Benchmark.sg)** (48 KB, for the Sega SG-1000)
 
 It plays by itself, needs no button and no BIOS, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 

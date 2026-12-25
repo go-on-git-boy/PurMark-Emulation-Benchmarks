@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Triforce Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/triforce/Triforce%20Benchmark.zip)** (176 KB, for the Triforce, an arcade board made of GameCube parts)
+**[Download Triforce Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/triforce/Triforce%20Benchmark.zip)** (176 KB, for the Triforce, an arcade board made of GameCube parts)
 
 Unpack it. Open the `.gcm` in a Dolphin from 2026 or later. An older one starts it as a GameCube disc. No system file is needed. Dolphin shows two harmless messages at the start, "Unknown game ID" and that `segaboot.gcm` is missing. Close them.
 

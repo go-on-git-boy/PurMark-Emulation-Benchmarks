@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Colour Genie Benchmark.cas](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/genie/Colour%20Genie%20Benchmark.cas)** (21 KB, a tape file for an EACA Colour Genie with 32 KB)
+**[Download Colour Genie Benchmark.cas](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/genie/Colour%20Genie%20Benchmark.cas)** (21 KB, a tape file for an EACA Colour Genie with 32 KB)
 
 **The emulator needs the computer's own system file (`cg_rom1.z1` and others, and `cgenie1.fnt`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

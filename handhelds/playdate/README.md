@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download playdate-benchmark.pdx.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/playdate/playdate-benchmark.pdx.zip)** (28 KB, for the Playdate, in the emulator Cranked)
+**[Download playdate-benchmark.pdx.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/playdate/playdate-benchmark.pdx.zip)** (28 KB, for the Playdate, in the emulator Cranked)
 
 Open the zip in [Cranked](https://github.com/TheLogicMaster/Cranked) or its RetroArch core as it is. **Don't unpack it.** No system file is needed.
 

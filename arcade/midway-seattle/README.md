@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Midway Seattle Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/midway-seattle/Midway%20Seattle%20Benchmark.zip)** (39 KB, for the Midway Seattle, an arcade board with a MIPS processor and 3dfx Voodoo Graphics chips)
+**[Download Midway Seattle Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/midway-seattle/Midway%20Seattle%20Benchmark.zip)** (39 KB, for the Midway Seattle, an arcade board with a MIPS processor and 3dfx Voodoo Graphics chips)
 
 Unpack this zip, but not the zip in it. Put `blitz99.zip` and the folder `blitz99` side by side into MAME's rom folder, then `mame blitz99`. In RetroArch open `blitz99.zip`, with the folder `blitz99` beside it.
 

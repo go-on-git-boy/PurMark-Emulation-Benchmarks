@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download LaserActive Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/laseractive/LaserActive%20Benchmark.zip)** (9.1 MB, for the Pioneer LaserActive (1993) with the NEC pack: a LaserDisc of our own and our own start file)
+**[Download LaserActive Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/laseractive/LaserActive%20Benchmark.zip)** (9.1 MB, for the Pioneer LaserActive (1993) with the NEC pack: a LaserDisc of our own and our own start file)
 
 **It is for emulators only and can't run on a real LaserActive.** The console always starts with the program of its NEC pack. Our game takes the place of that program, and the disc plays behind it.
 

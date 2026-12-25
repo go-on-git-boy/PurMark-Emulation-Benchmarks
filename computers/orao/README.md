@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Orao Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/orao/Orao%20Benchmark.bin)** (10 KB, a program for a PEL Orao 102 or 103)
+**[Download Orao Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/orao/Orao%20Benchmark.bin)** (10 KB, a program for a PEL Orao 102 or 103)
 
 **The emulator needs the computer's own system file (bas13.ic5 and crt13.ic6), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ Sound: a short note after every picture. Each scene lasts 10.5 seconds at full s
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/orao/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/orao/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - There is no tape. The file belongs at address 0400 (hex) and starts there.
 - The picture is made of 64 by 56 blocks. It is the smaller game that we also made for the ZX81.
 

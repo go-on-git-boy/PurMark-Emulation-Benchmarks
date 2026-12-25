@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download VTech Laser Benchmark.vz](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/vz/VTech%20Laser%20Benchmark.vz)** (19 KB, a program for a VTech Laser 310 or VZ300 with the 16 KB memory box, or a Laser 200, 210 or VZ200 with the 64 KB box)
+**[Download VTech Laser Benchmark.vz](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/vz/VTech%20Laser%20Benchmark.vz)** (19 KB, a program for a VTech Laser 310 or VZ300 with the 16 KB memory box, or a Laser 200, 210 or VZ200 with the 64 KB box)
 
 **The emulator needs the computer's own system file (`vtechv20.u12`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

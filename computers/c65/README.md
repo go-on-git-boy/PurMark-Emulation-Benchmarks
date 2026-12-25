@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download C65 Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/c65/C65%20Benchmark.prg)** (26 KB, for a Commodore 65, in its own mode)
+**[Download C65 Benchmark.prg](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/c65/C65%20Benchmark.prg)** (26 KB, for a Commodore 65, in its own mode)
 
 **The emulator needs the computer's own system file (`910111.bin` to `911001.bin`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own (`source/testrom`), which does nothing but start the game. **It is untested with the real file.**
 

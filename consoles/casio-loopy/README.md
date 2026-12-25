@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Casio Loopy Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/casio-loopy/Casio%20Loopy%20Benchmark.zip)** (212 KB, for the Casio Loopy, with our own start file)
+**[Download Casio Loopy Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/casio-loopy/Casio%20Loopy%20Benchmark.zip)** (212 KB, for the Casio Loopy, with our own start file)
 
 Unpack it. The console starts through a file of its own, which is copyrighted and not in this download. In its place we made `casloopy.zip`. It does nothing but start our game.
 

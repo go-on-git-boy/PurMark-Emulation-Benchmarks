@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Triton Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/triton/Triton%20Benchmark.bin)** (8 KB, a program for a Transam Triton L7.2 or L5.2 with two memory cards of 8 KB)
+**[Download Triton Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/triton/Triton%20Benchmark.bin)** (8 KB, a program for a Transam Triton L7.2 or L5.2 with two memory cards of 8 KB)
 
 **The emulator needs the computer's own system file (the files of triton72), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ Sound: one short tone, in a rhythm. Each scene lasts 10.5 seconds at full speed 
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/triton/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/triton/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - **Turn the volume down first.** The computer has only one tone, and MAME plays it as loud as it can.
 - The script also puts two memory cards into the emulated computer. That starts the computer once more before the game begins.
 - There is no tape. The file belongs at address 2000 (hex) and starts there.

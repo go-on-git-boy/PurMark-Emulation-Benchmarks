@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Sega Model 3 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/sega-model-3/Sega%20Model%203%20Benchmark.zip)** (61 KB, for the Sega Model 3, an arcade board with a PowerPC processor and two Real3D chips)
+**[Download Sega Model 3 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/sega-model-3/Sega%20Model%203%20Benchmark.zip)** (61 KB, for the Sega Model 3, an arcade board with a PowerPC processor and two Real3D chips)
 
 Unpack this zip, but not the zip in it. In that folder start Supermodel:
 

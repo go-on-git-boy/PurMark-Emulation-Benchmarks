@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download gp32.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/gamepark-gp32/gp32.zip)** (32 KB, for a GamePark GP32, in MAME)
+**[Download gp32.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/gamepark-gp32/gp32.zip)** (32 KB, for a GamePark GP32, in MAME)
 
 Start this zip itself, don't unpack it. Two rules:
 

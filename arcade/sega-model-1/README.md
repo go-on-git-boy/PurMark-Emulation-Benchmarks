@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Sega Model 1 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/sega-model-1/Sega%20Model%201%20Benchmark.zip)** (649 KB, for the Sega Model 1, an arcade board of 1992 with a NEC V60 processor and Sega's own 3D chips)
+**[Download Sega Model 1 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/sega-model-1/Sega%20Model%201%20Benchmark.zip)** (649 KB, for the Sega Model 1, an arcade board of 1992 with a NEC V60 processor and Sega's own 3D chips)
 
 Unpack this zip, but not the zip in it. Put `vr.zip` into MAME's rom folder, then `mame vr`. In RetroArch open `vr.zip`.
 

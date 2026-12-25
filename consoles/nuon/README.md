@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Nuon Benchmark.cof](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/nuon/Nuon%20Benchmark.cof)** (3.0 MB, a program for Nuon DVD players)
+**[Download Nuon Benchmark.cof](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/nuon/Nuon%20Benchmark.cof)** (3.0 MB, a program for Nuon DVD players)
 
 Open it in RetroArch with the core Nuance. The core needs its own files `bios.cof`, `minibios.cof` and `minibiosX.cof` in the folder `nuance` of the system folder. They come with the emulator, not with this download.
 

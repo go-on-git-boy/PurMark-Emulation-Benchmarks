@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Uzebox Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/uzebox/Uzebox%20Benchmark.zip)** (14 KB, for the Uzebox)
+**[Download Uzebox Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/uzebox/Uzebox%20Benchmark.zip)** (14 KB, for the Uzebox)
 
 Unpack it and copy `Uzebox Benchmark.uze` to your Uzebox games.
 

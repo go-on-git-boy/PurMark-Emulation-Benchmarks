@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PC-88 VA Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pc88va/PC-88%20VA%20Benchmark.zip)** (124 KB, a start disk for a NEC PC-88 VA (1987) with 512 KB, with our own start files)
+**[Download PC-88 VA Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/pc88va/PC-88%20VA%20Benchmark.zip)** (124 KB, a start disk for a NEC PC-88 VA (1987) with 512 KB, with our own start files)
 
 Unpack it and start MAME in that folder:
 

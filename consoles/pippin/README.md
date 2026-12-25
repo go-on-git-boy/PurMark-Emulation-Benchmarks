@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download pippin.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/pippin/pippin.zip)** (152 KB, a start file for the Apple Bandai Pippin (1996) with a PowerPC processor)
+**[Download pippin.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/pippin/pippin.zip)** (152 KB, a start file for the Apple Bandai Pippin (1996) with a PowerPC processor)
 
 **This benchmark measures emulators only. It can't run on a real Pippin.** MAME has no working disc drive for this console yet, and a real one takes only discs signed by Apple. So our game sits in a start file, in the place of the console's own program. There is no disc.
 

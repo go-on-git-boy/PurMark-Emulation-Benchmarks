@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Atomiswave Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/atomiswave/Atomiswave%20Benchmark.zip)** (28 KB, for the Atomiswave, an arcade board made of Dreamcast parts)
+**[Download Atomiswave Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/atomiswave/Atomiswave%20Benchmark.zip)** (28 KB, for the Atomiswave, an arcade board made of Dreamcast parts)
 
 Unpack this zip, but not the zips in it.
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Dragon Benchmark.rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/dragon/Dragon%20Benchmark.rom)** (16 KB, a cartridge for a Dragon 64, or a Dragon 32 extended to 64 KB)
+**[Download Dragon Benchmark.rom](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/dragon/Dragon%20Benchmark.rom)** (16 KB, a cartridge for a Dragon 64, or a Dragon 32 extended to 64 KB)
 
 **The emulator needs the computer's own system file (`d64_1.rom` and `d64_2.rom`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

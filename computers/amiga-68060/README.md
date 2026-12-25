@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Amiga 68060 Benchmark.adf](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/amiga-68060/Amiga%2068060%20Benchmark.adf)** (880 KB, a start disk for a fast Amiga: A1200 or A4000 with a 68060 or 68040 and 4 MB of fast memory)
+**[Download Amiga 68060 Benchmark.adf](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/amiga-68060/Amiga%2068060%20Benchmark.adf)** (880 KB, a start disk for a fast Amiga: A1200 or A4000 with a 68060 or 68040 and 4 MB of fast memory)
 
 No system file is needed.
 

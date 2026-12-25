@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download DOSBENCH.COM](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/dos/DOSBENCH.COM)** (40 KB, for a PC with a 386, VGA and a sound card with FM voices)
+**[Download DOSBENCH.COM](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/dos/DOSBENCH.COM)** (40 KB, for a PC with a 386, VGA and a sound card with FM voices)
 
 It is an ordinary, unpacked DOS program. Browsers often warn about files that end in `.COM`.
 

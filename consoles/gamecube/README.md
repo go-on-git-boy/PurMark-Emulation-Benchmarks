@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download GameCube Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/gamecube/GameCube%20Benchmark.zip)** (175 KB, for a Nintendo GameCube)
+**[Download GameCube Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/gamecube/GameCube%20Benchmark.zip)** (175 KB, for a Nintendo GameCube)
 
 Unpack it. Open the `.dol` in Dolphin like a game. No system file is needed.
 

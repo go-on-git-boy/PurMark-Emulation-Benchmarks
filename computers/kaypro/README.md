@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download KPBENCH.COM](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/kaypro/KPBENCH.COM)** (14 KB, a program for a Kaypro II, 2, 4 or IV of 1983)
+**[Download KPBENCH.COM](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/kaypro/KPBENCH.COM)** (14 KB, a program for a Kaypro II, 2, 4 or IV of 1983)
 
 **The emulator needs the computer's own system file (81-149.u47, 81-146.u43 and one for the keyboard), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

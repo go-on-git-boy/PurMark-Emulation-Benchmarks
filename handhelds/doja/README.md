@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download DoJa Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/doja/DoJa%20Benchmark.zip)** (28 KB, for Japanese i-mode phones with DoJa 4.0 or later, and their emulators)
+**[Download DoJa Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/doja/DoJa%20Benchmark.zip)** (28 KB, for Japanese i-mode phones with DoJa 4.0 or later, and their emulators)
 
 Unpack it. It holds the game (`.jar`) and its small description (`.jam`). Keep both in one folder. In the emulator openDoJa open the `.jam` file, or:
 

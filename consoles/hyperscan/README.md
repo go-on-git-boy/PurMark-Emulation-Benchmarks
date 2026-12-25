@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download HyperScan Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/hyperscan/HyperScan%20Benchmark.bin)** (3.8 MB, a disc image for the Mattel HyperScan)
+**[Download HyperScan Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/hyperscan/HyperScan%20Benchmark.bin)** (3.8 MB, a disc image for the Mattel HyperScan)
 
 Open it in RetroArch with the core HyperScanEmu. No BIOS file is needed.
 

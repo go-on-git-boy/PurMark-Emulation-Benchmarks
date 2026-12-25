@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download V.Smile Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/v-smile/V.Smile%20Benchmark.zip)** (250 KB, a cartridge for the VTech V.Smile, with empty stand-ins for the console's own files)
+**[Download V.Smile Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/v-smile/V.Smile%20Benchmark.zip)** (250 KB, a cartridge for the VTech V.Smile, with empty stand-ins for the console's own files)
 
 Unpack it. MAME wants the console's own start program, which is copyrighted and not in this download. It isn't needed: `vsmile.zip` takes its place and holds only empty files.
 

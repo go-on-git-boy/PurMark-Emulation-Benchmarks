@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download TIC-80 Engine Benchmark.tic](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/tic80/TIC-80%20Engine%20Benchmark.tic)** (65 KB, a cartridge for TIC-80)
+**[Download TIC-80 Engine Benchmark.tic](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/tic80/TIC-80%20Engine%20Benchmark.tic)** (65 KB, a cartridge for TIC-80)
 
 No other file is needed.
 

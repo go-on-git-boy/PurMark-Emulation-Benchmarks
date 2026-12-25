@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Sord M5 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/m5/Sord%20M5%20Benchmark.bin)** (20 KB, a cartridge for a Sord M5)
+**[Download Sord M5 Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/m5/Sord%20M5%20Benchmark.bin)** (20 KB, a cartridge for a Sord M5)
 
 **The emulator needs the computer's own system file (`sordjap.ic21`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

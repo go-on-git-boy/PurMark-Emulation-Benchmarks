@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Interton VC 4000 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/vc4000/Interton%20VC%204000%20Benchmark.bin)** (6 KB, a cartridge for the Interton VC 4000 and its relatives)
+**[Download Interton VC 4000 Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/vc4000/Interton%20VC%204000%20Benchmark.bin)** (6 KB, a cartridge for the Interton VC 4000 and its relatives)
 
 No system file is needed.
 

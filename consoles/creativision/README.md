@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download CreatiVision Benchmark.rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/creativision/CreatiVision%20Benchmark.rom)** (18 KB, for the VTech CreatiVision)
+**[Download CreatiVision Benchmark.rom](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/creativision/CreatiVision%20Benchmark.rom)** (18 KB, for the VTech CreatiVision)
 
 **The official JollyCV emulator can't start this game.** It knows CreatiVision games only by a list of the old ones and takes every other file for a ColecoVision game. **You need JollyCV
 with our small fix**, which you build yourself: see [The fix for JollyCV](#the-fix-for-jollycv).

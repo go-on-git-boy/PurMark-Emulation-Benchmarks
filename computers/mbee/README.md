@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Microbee Benchmark.bee](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/mbee/Microbee%20Benchmark.bee)** (19 KB, a program for an Applied Technology Microbee IC or later, with 32 KB)
+**[Download Microbee Benchmark.bee](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/mbee/Microbee%20Benchmark.bee)** (19 KB, a program for an Applied Technology Microbee IC or later, with 32 KB)
 
 **The emulator needs the computer's own system file (bas522e.ic5, charrom.bin and others), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

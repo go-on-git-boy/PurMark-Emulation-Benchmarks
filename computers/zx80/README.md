@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download ZX80 Benchmark.o](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/zx80/ZX80%20Benchmark.o)** (15 KB, a program file for a Sinclair ZX80 with its own 4 KB system file and the 16 KB memory pack)
+**[Download ZX80 Benchmark.o](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/zx80/ZX80%20Benchmark.o)** (15 KB, a program file for a Sinclair ZX80 with its own 4 KB system file and the 16 KB memory pack)
 
 **The emulator needs the computer's own system file (zx80.rom), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -29,7 +29,7 @@ The computer has no sound. Each scene lasts 10.5 seconds at full speed and alway
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/zx80/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/zx80/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - **Loading it with `LOAD` and starting it with `RUN` is untested.**
 - The picture is made of 64 by 44 blocks. It is the smaller game that we also made for the ZX81.
 

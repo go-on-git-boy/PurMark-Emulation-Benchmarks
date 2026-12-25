@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download exen-benchmark.exn](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/exen/exen-benchmark.exn)** (47 KB, for European phones with the game system ExEn, in the emulator exen-reloaded)
+**[Download exen-benchmark.exn](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/exen/exen-benchmark.exn)** (47 KB, for European phones with the game system ExEn, in the emulator exen-reloaded)
 
 It runs in the emulator [exen-reloaded](https://github.com/zdiemer/exen-reloaded), as a program of its own:
 

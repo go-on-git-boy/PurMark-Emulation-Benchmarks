@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Dingoo A320 Benchmark.app](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/dingoo-a320/Dingoo%20A320%20Benchmark.app)** (1.8 MB, for the Dingoo A320 with its original system)
+**[Download Dingoo A320 Benchmark.app](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/dingoo-a320/Dingoo%20A320%20Benchmark.app)** (1.8 MB, for the Dingoo A320 with its original system)
 
 No system file is needed.
 

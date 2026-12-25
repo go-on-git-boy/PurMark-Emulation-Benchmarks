@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Amstrad CPC Benchmark.dsk](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/cpc/Amstrad%20CPC%20Benchmark.dsk)** (190 KB, for an Amstrad CPC with a disk drive)
+**[Download Amstrad CPC Benchmark.dsk](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/cpc/Amstrad%20CPC%20Benchmark.dsk)** (190 KB, for an Amstrad CPC with a disk drive)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 Starting the computer comes before that.

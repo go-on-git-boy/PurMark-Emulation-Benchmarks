@@ -2,9 +2,9 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download z-machine-benchmark.zblorb](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/z-machine/z-machine-benchmark.zblorb)** (1.9 MB, for the Z-machine, the text machine of 1979 that Infocom's adventures run on)
+**[Download z-machine-benchmark.zblorb](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/z-machine/z-machine-benchmark.zblorb)** (1.9 MB, for the Z-machine, the text machine of 1979 that Infocom's adventures run on)
 
-Open it in any Z-machine player that knows version 5, for example Frotz or Gargoyle. For players that can't open Blorb files there is [z-machine-benchmark.z5](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/z-machine/z-machine-benchmark.z5), the same program without sound.
+Open it in any Z-machine player that knows version 5, for example Frotz or Gargoyle. For players that can't open Blorb files there is [z-machine-benchmark.z5](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/z-machine/z-machine-benchmark.z5), the same program without sound.
 
 The window needs room for 60 letters in a line and 22 lines. Without colours the game uses reversed letters. Without timed input it runs as fast as it can and says so.
 

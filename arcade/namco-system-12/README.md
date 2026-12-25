@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Namco System 12 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/namco-system-12/Namco%20System%2012%20Benchmark.zip)** (351 KB, for the Namco System 12, an arcade board made of PlayStation parts)
+**[Download Namco System 12 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/namco-system-12/Namco%20System%2012%20Benchmark.zip)** (351 KB, for the Namco System 12, an arcade board made of PlayStation parts)
 
 Unpack this zip, but not what is in it. **MAME:** put `tekken3.zip` into the rom folder, then `mame tekken3`. In RetroArch open `tekken3.zip`. It takes a MAME from 2016 or later.
 

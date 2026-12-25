@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download ClickStart Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/clickstart/ClickStart%20Benchmark.zip)** (163 KB, for the LeapFrog ClickStart, a cartridge and our own start file)
+**[Download ClickStart Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/clickstart/ClickStart%20Benchmark.zip)** (163 KB, for the LeapFrog ClickStart, a cartridge and our own start file)
 
 Unpack the download, but not the zip in it. MAME wants a file with the console's own system program. In its place we made `clikstrt.zip`, which is empty: the console starts the cartridge itself.
 

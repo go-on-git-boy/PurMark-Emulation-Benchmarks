@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Midway Vegas Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/midway-vegas/Midway%20Vegas%20Benchmark.zip)** (38 KB, for the Midway Vegas, an arcade board with a MIPS processor and 3dfx Voodoo 2 chips)
+**[Download Midway Vegas Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/midway-vegas/Midway%20Vegas%20Benchmark.zip)** (38 KB, for the Midway Vegas, an arcade board with a MIPS processor and 3dfx Voodoo 2 chips)
 
 Unpack this zip, but not the zip in it. Put `gauntleg.zip` and the folder `gauntleg` side by side into MAME's rom folder, then `mame gauntleg`. In RetroArch open `gauntleg.zip`, with the folder `gauntleg` beside it.
 

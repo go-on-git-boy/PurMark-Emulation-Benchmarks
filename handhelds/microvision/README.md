@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Microvision Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/microvision/Microvision%20Benchmark.bin)** (1 KB, a cartridge for the Milton Bradley Microvision (1979), the kind with an Intel 8021 processor)
+**[Download Microvision Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/microvision/Microvision%20Benchmark.bin)** (1 KB, a cartridge for the Milton Bradley Microvision (1979), the kind with an Intel 8021 processor)
 
 No start file is needed.
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Mattel Aquarius Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/aquarius/Mattel%20Aquarius%20Benchmark.bin)** (16 KB, a cartridge for a Mattel Aquarius with 32 KB more memory)
+**[Download Mattel Aquarius Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/aquarius/Mattel%20Aquarius%20Benchmark.bin)** (16 KB, a cartridge for a Mattel Aquarius with 32 KB more memory)
 
 **The emulator needs the computer's own system file (`aq_s2.u2` and `aq2.u5`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

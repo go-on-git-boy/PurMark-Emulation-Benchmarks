@@ -2,9 +2,9 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Java Phone Benchmark.jar](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/java-phone/Java%20Phone%20Benchmark.jar)** (27 KB, for phones and emulators with Java (MIDP 2.0, CLDC 1.0))
+**[Download Java Phone Benchmark.jar](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/java-phone/Java%20Phone%20Benchmark.jar)** (27 KB, for phones and emulators with Java (MIDP 2.0, CLDC 1.0))
 
-No other file is needed. A small [.jad file](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/java-phone/Java%20Phone%20Benchmark.jad) lies beside it for those that want one.
+No other file is needed. A small [.jad file](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/java-phone/Java%20Phone%20Benchmark.jad) lies beside it for those that want one.
 
 - **RetroArch, FreeJ2ME-Plus 1.53:** set the core option "LCD Backlight Color" to "Disabled". Its preset is "Green", and that version then colours every game green.
 - The core needs Java on the computer, and its own file `freej2me_plus-lr.jar` in RetroArch's system folder.

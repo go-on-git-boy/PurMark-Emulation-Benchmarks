@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download My Vision Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/my-vision/My%20Vision%20Benchmark.bin)** (24 KB, a cartridge for the Nichibutsu My Vision)
+**[Download My Vision Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/my-vision/My%20Vision%20Benchmark.bin)** (24 KB, a cartridge for the Nichibutsu My Vision)
 
 No BIOS is needed.
 

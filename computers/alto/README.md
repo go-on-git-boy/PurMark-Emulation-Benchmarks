@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Xerox Alto Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/alto/Xerox%20Alto%20Benchmark.zip)** (14 KB, for the computer Xerox Alto II of the 1970s with 64K words of memory, in MAME)
+**[Download Xerox Alto Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/alto/Xerox%20Alto%20Benchmark.zip)** (14 KB, for the computer Xerox Alto II of the 1970s with 64K words of memory, in MAME)
 
 Unpack the zip into an empty folder, but leave `alto2_cpu.zip` inside it packed. Start MAME in that folder:
 

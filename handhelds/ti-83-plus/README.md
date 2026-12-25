@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download ti83p.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/ti-83-plus/ti83p.zip)** (11 KB, for the TI-83 Plus calculator in MAME)
+**[Download ti83p.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/ti-83-plus/ti83p.zip)** (11 KB, for the TI-83 Plus calculator in MAME)
 
 **Don't unpack the download and don't rename it.** The zip is the game, and it takes the place of the calculator's own programs. Put it into MAME's rom folder and start the system `ti83p` without any other file.
 

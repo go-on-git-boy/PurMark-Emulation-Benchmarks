@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download 3DS Benchmark.3dsx](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/3ds/3DS%20Benchmark.3dsx)** (139 KB, for a Nintendo 3DS)
+**[Download 3DS Benchmark.3dsx](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/3ds/3DS%20Benchmark.3dsx)** (139 KB, for a Nintendo 3DS)
 
 No system file is needed. It is meant for the emulator Azahar or Citra.
 

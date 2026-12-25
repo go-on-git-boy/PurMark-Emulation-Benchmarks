@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Game Pocket Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/game-pocket/Game%20Pocket%20Benchmark.zip)** (14 KB, a cartridge for the Epoch Game Pocket Computer (1984), with our own start file)
+**[Download Game Pocket Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/game-pocket/Game%20Pocket%20Benchmark.zip)** (14 KB, a cartridge for the Epoch Game Pocket Computer (1984), with our own start file)
 
 Unpack it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `gamepock.zip`. Six bytes in it start our game and pass on the timer.
 

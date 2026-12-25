@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Zeebo Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/zeebo/Zeebo%20Benchmark.zip)** (57 KB, for the Zeebo, in the emulator Zeebx)
+**[Download Zeebo Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/zeebo/Zeebo%20Benchmark.zip)** (57 KB, for the Zeebo, in the emulator Zeebx)
 
 **Don't unpack the download.** Open the zip in Zeebx as it is, in the program or in its RetroArch core. No system file is needed. At the start a bar grows for a second or two.
 

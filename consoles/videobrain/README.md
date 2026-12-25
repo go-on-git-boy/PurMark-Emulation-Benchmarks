@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download VideoBrain Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/videobrain/VideoBrain%20Benchmark.zip)** (6 KB, a cartridge for the VideoBrain Family Computer (1977), with our own start file)
+**[Download VideoBrain Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/videobrain/VideoBrain%20Benchmark.zip)** (6 KB, a cartridge for the VideoBrain Family Computer (1977), with our own start file)
 
 Unpack it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `vidbrain.zip`. Three bytes in it start our game.
 

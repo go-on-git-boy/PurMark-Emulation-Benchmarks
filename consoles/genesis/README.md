@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Genesis Benchmark.gen](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/genesis/Genesis%20Benchmark.gen)** (1 MB, for the Sega Genesis / Mega Drive)
+**[Download Genesis Benchmark.gen](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/genesis/Genesis%20Benchmark.gen)** (1 MB, for the Sega Genesis / Mega Drive)
 
 If your emulator wants another ending, rename the file to `.md` or `.bin`. The content is the same.
 

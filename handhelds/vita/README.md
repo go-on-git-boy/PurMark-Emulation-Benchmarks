@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PS Vita Benchmark.vpk](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/vita/PS%20Vita%20Benchmark.vpk)** (66 KB, for the emulator Vita3K)
+**[Download PS Vita Benchmark.vpk](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/vita/PS%20Vita%20Benchmark.vpk)** (66 KB, for the emulator Vita3K)
 
 **Vita3K wants Sony's own system software to be installed before it starts any game** (see the emulator's help). It is not in this download. The game needs nothing from it: we ran it with empty folders in its place.
 

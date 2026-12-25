@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download WonderSwan Benchmark.ws](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/wonderswan/WonderSwan%20Benchmark.ws)** (256 KB, for the first WonderSwan, in grey shades)
+**[Download WonderSwan Benchmark.ws](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/wonderswan/WonderSwan%20Benchmark.ws)** (256 KB, for the first WonderSwan, in grey shades)
 
 It plays by itself, needs no button and no BIOS, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 

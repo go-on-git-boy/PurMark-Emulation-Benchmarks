@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download OSBENCH.COM](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/osborne/OSBENCH.COM)** (14 KB, a program for an Osborne 1 with its own screen of 52 letters)
+**[Download OSBENCH.COM](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/osborne/OSBENCH.COM)** (14 KB, a program for an Osborne 1 with its own screen of 52 letters)
 
 **The emulator needs the computer's own system file (3a10082-00rev-e.ud11 and 7a3007-00.ud15), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ Sound: a short note after every second picture. Each scene lasts 10.5 seconds at
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/osborne/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/osborne/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - It is a program for the system CP/M. **From a disk it is untested:** copy it to a CP/M disk of the computer and type `OSBENCH`.
 - The picture is made of 96 by 46 blocks from the computer's own signs. It is the smaller game that we also made for the ZX81. We took the shapes of the signs from a description and drew our own for the test, so with the real letters it may look a little different.
 - It never goes back to CP/M. Switch the computer off or restart it.

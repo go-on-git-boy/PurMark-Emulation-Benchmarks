@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Switch Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/switch/Switch%20Benchmark.zip)** (2.4 MB, for a Nintendo Switch)
+**[Download Switch Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/switch/Switch%20Benchmark.zip)** (2.4 MB, for a Nintendo Switch)
 
 Unpack it and open the `.nro` in the emulator like a game. The emulators Ryubing and Eden started it without keys and without the console's system software. A real Switch would start it from the homebrew menu, untested.
 

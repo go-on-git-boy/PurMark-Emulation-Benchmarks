@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Alice 90 Benchmark.k7](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/alice90/Alice%2090%20Benchmark.k7)** (10 KB, a tape file for a Matra Alice 90, or an Alice 32 with the 16 KB extension)
+**[Download Alice 90 Benchmark.k7](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/alice90/Alice%2090%20Benchmark.k7)** (10 KB, a tape file for a Matra Alice 90, or an Alice 32 with the 16 KB extension)
 
 **The emulator needs the computer's own system file (alice32.rom and charset.rom), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Amiga PowerPC Benchmark.elf](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/amiga-powerpc/Amiga%20PowerPC%20Benchmark.elf)** (1.9 MB, a program for the AmigaOne with a PowerPC G4, only in the emulator QEMU)
+**[Download Amiga PowerPC Benchmark.elf](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/amiga-powerpc/Amiga%20PowerPC%20Benchmark.elf)** (1.9 MB, a program for the AmigaOne with a PowerPC G4, only in the emulator QEMU)
 
 **It works only in QEMU (version 10 or later). A real AmigaOne would show no picture,** because the game drives only the graphics card that QEMU has. No AmigaOS and no other file is needed:
 

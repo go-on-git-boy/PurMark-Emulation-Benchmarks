@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Microtan 65 Benchmark.m65](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/microtan/Microtan%2065%20Benchmark.m65)** (10 KB, a snapshot for emulators of a Tangerine Microtan 65 with its extensions TANEX and TANRAM and block graphics)
+**[Download Microtan 65 Benchmark.m65](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/microtan/Microtan%2065%20Benchmark.m65)** (10 KB, a snapshot for emulators of a Tangerine Microtan 65 with its extensions TANEX and TANRAM and block graphics)
 
 **The emulator needs the computer's own system file (tanbug23.k3, charset.rom and others), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

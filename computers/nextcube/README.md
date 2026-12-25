@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download NeXT Benchmark.img](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/nextcube/NeXT%20Benchmark.img)** (1.5 MB, a hard disk image for a NeXT Computer, NeXTcube or NeXTstation with 8 MB or more)
+**[Download NeXT Benchmark.img](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/nextcube/NeXT%20Benchmark.img)** (1.5 MB, a hard disk image for a NeXT Computer, NeXTcube or NeXTstation with 8 MB or more)
 
 **An emulator needs the computer's own system file (in MAME `rev_2.5_v66.bin`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own (`source/testrom/mkstart.py`). **It is untested with the real file.**
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Power Macintosh Benchmark.iso](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/power-macintosh/Power%20Macintosh%20Benchmark.iso)** (2.5 MB, a start disc for a Power Macintosh with a G3 or G4 processor)
+**[Download Power Macintosh Benchmark.iso](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/power-macintosh/Power%20Macintosh%20Benchmark.iso)** (2.5 MB, a start disc for a Power Macintosh with a G3 or G4 processor)
 
 No Mac OS and no file of Apple is needed. It starts in QEMU, which has its own free start program:
 

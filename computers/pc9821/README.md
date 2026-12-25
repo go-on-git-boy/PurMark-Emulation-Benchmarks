@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PC-9821 Benchmark.hdm](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pc9821/PC-9821%20Benchmark.hdm)** (1.3 MB, a start disk for a NEC PC-9821 with a 486, 256 colours and 4 MB of memory)
+**[Download PC-9821 Benchmark.hdm](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/pc9821/PC-9821%20Benchmark.hdm)** (1.3 MB, a start disk for a NEC PC-9821 with a 486, 256 colours and 4 MB of memory)
 
 No system file is needed.
 

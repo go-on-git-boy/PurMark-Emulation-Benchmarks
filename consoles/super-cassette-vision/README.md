@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Super Cassette Vision Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/super-cassette-vision/Super%20Cassette%20Vision%20Benchmark.zip)** (17 KB, a cartridge for the Epoch Super Cassette Vision, with our own start file)
+**[Download Super Cassette Vision Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/super-cassette-vision/Super%20Cassette%20Vision%20Benchmark.zip)** (17 KB, a cartridge for the Epoch Super Cassette Vision, with our own start file)
 
 Unpack it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `scv.zip`, which does nothing but start our game.
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Commodore PET Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pet/Commodore%20PET%20Benchmark.prg)** (21 KB, for a Commodore PET 8032 (80 letters a line, 32 KB))
+**[Download Commodore PET Benchmark.prg](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/pet/Commodore%20PET%20Benchmark.prg)** (21 KB, for a Commodore PET 8032 (80 letters a line, 32 KB))
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 Starting the computer comes before that.

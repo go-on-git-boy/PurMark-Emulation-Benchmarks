@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download glulx-benchmark.gblorb](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/glulx/glulx-benchmark.gblorb)** (555 KB, for Glulx, the 32-bit successor of the Z-machine for text games with pictures and sound)
+**[Download glulx-benchmark.gblorb](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/glulx/glulx-benchmark.gblorb)** (555 KB, for Glulx, the 32-bit successor of the Z-machine for text games with pictures and sound)
 
 Open it in a Glulx player that shows pictures, for example Gargoyle. The picture fits itself to the window. Without pictures or a timer the game only says so.
 

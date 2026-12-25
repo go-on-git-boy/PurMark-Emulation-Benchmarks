@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Xbox 360 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/xbox360/Xbox%20360%20Benchmark.zip)** (71 KB, for an Xbox 360)
+**[Download Xbox 360 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/xbox360/Xbox%20360%20Benchmark.zip)** (71 KB, for an Xbox 360)
 
 Unpack it. In RetroArch with the core Xenia Edge, open `Xbox 360 Benchmark.xex`. No system software and no other file is needed. Xenia as a program of its own should open it too, which is untested. Leave the core option for async shader compilation on, as it is from the start.
 

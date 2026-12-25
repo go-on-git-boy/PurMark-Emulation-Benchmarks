@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download VG 5000 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/vg5000/VG%205000%20Benchmark.bin)** (8 KB, a program for a Philips, Radiola or Schneider VG 5000 with 16 KB)
+**[Download VG 5000 Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/vg5000/VG%205000%20Benchmark.bin)** (8 KB, a program for a Philips, Radiola or Schneider VG 5000 with 16 KB)
 
 **The emulator needs the computer's own system file (vg5k11.bin, vg5k10.bin and charset.rom), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ Sound: a short note after every picture. Each scene lasts 10.5 seconds at full s
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/vg5000/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/vg5000/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - There is no tape. The file belongs at address 4C00 (hex) and starts there.
 - The picture is made of 78 by 69 blocks. It is the smaller game that we also made for the ZX81.
 - The game writes to the picture chip without asking whether it is ready. MAME can't show whether a real computer always keeps up.

@@ -2,8 +2,8 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-- **[Download C64 Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/c64-c128/C64%20Benchmark.prg)** (34 KB), version 2, for the Commodore 64
-- **[Download C128 Benchmark.prg](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/c64-c128/C128%20Benchmark.prg)** (29 KB), version 2, for the Commodore 128 in its own mode, with the 40 column picture
+- **[Download C64 Benchmark.prg](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/c64-c128/C64%20Benchmark.prg)** (34 KB), version 2, for the Commodore 64
+- **[Download C128 Benchmark.prg](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/c64-c128/C128%20Benchmark.prg)** (29 KB), version 2, for the Commodore 128 in its own mode, with the 40 column picture
 
 They are one game for two computers, with the same run, the same scenes and the same check number. Both need a **PAL** machine. LOAD the file and type `RUN`. Most emulators do that by themselves
 when they open it.

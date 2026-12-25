@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PC3D.EXE](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/windows-pc-3d/PC3D.EXE)** (100 KB, for a PC with a 3D card, in Windows or DOS)
+**[Download PC3D.EXE](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/windows-pc-3d/PC3D.EXE)** (100 KB, for a PC with a 3D card, in Windows or DOS)
 
 No other file is needed, and nothing is installed. The one file works in two ways, with the same game inside:
 

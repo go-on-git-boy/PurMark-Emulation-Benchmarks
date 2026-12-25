@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Super Acan Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/super-acan/Super%20Acan%20Benchmark.zip)** (33 KB, for the Funtech Super A'can, with our own start file)
+**[Download Super Acan Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/super-acan/Super%20Acan%20Benchmark.zip)** (33 KB, for the Funtech Super A'can, with our own start file)
 
 Unpack it. The console starts through a small file of its own, which is copyrighted and not in this download. In its place we made `supracan.zip`: 58 bytes that do nothing but start the cartridge. **Put it into MAME's rom folder only if you have
 no `supracan.zip` there, and don't replace a real one with it.** MAME warns about wrong check sums and starts it all the same. It is untested with the real files.

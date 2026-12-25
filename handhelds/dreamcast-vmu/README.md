@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download VMU Benchmark.vms](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/dreamcast-vmu/VMU%20Benchmark.vms)** (17 KB, for the VMU, the Dreamcast's memory card with a display)
+**[Download VMU Benchmark.vms](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/dreamcast-vmu/VMU%20Benchmark.vms)** (17 KB, for the VMU, the Dreamcast's memory card with a display)
 
 It plays by itself, needs no button and no BIOS file, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 

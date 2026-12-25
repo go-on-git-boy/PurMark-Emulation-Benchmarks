@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download pokitto-benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/pokitto/pokitto-benchmark.bin)** (28 KB, for the Pokitto, a small open handheld, in the emulator PokittoEmu)
+**[Download pokitto-benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/pokitto/pokitto-benchmark.bin)** (28 KB, for the Pokitto, a small open handheld, in the emulator PokittoEmu)
 
 **For emulators only.** The game sets up the screen only as far as the emulator needs it, so a real Pokitto would probably show nothing.
 

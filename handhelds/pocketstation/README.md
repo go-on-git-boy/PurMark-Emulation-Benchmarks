@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PocketStation Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/pocketstation/PocketStation%20Benchmark.zip)** (13 KB, for the PocketStation, the PlayStation's memory card with a display)
+**[Download PocketStation Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/pocketstation/PocketStation%20Benchmark.zip)** (13 KB, for the PocketStation, the PlayStation's memory card with a display)
 
 1. Unpack it and copy `PocketStation Benchmark.mcr` to your PocketStation games. It is a memory card with only this game on it.
 2. The emulators ask for the console's BIOS under the name `pocketstation.bin` in their system folder. **Our `pocketstation.bin` can take its place for this game.** It is a small

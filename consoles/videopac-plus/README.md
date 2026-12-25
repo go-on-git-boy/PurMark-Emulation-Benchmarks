@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Videopac+ G7400 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/videopac-plus/Videopac%2B%20G7400%20Benchmark.zip)** (9 KB, a cartridge for the Philips Videopac+ G7400, with our own start file)
+**[Download Videopac+ G7400 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/videopac-plus/Videopac%2B%20G7400%20Benchmark.zip)** (9 KB, a cartridge for the Philips Videopac+ G7400, with our own start file)
 
 Unpack it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `own-g7400.bin`.
 

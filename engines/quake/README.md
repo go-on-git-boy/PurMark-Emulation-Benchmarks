@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Quake Engine Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/quake/Quake%20Engine%20Benchmark.zip)** (1.5 MB, for engines that play Quake)
+**[Download Quake Engine Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/quake/Quake%20Engine%20Benchmark.zip)** (1.5 MB, for engines that play Quake)
 
 Unpack it and open `pak0.pak` in the emulator. **The file has to keep its name and stay in its folder `id1`.** The folder above can have any name.
 

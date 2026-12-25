@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download HP-85 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/hp85/HP-85%20Benchmark.zip)** (5 KB, a plug-in ROM of 8 KB for an HP-85 with 16 KB)
+**[Download HP-85 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/hp85/HP-85%20Benchmark.zip)** (5 KB, a plug-in ROM of 8 KB for an HP-85 with 16 KB)
 
 **The emulator needs the computer's own system file (romsys1.bin and five more), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

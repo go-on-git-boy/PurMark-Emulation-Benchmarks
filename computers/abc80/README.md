@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download ABC 80 Benchmark.bac](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/abc80/ABC%2080%20Benchmark.bac)** (8 KB, a program for a Luxor ABC 80 with 16 KB)
+**[Download ABC 80 Benchmark.bac](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/abc80/ABC%2080%20Benchmark.bac)** (8 KB, a program for a Luxor ABC 80 with 16 KB)
 
 **The emulator needs the computer's own system file (za3506_9913.a5, sn74s263 and others), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

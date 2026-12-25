@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Game.com Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/game-com/Game.com%20Benchmark.zip)** (88 KB, for Tiger's Game.com)
+**[Download Game.com Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/game-com/Game.com%20Benchmark.zip)** (88 KB, for Tiger's Game.com)
 
 1. Unpack it and copy `Game.com Benchmark.tgc` to your Game.com games.
 2. The emulator asks for the console's own program under the name `gamecom.zip` in its system folder. **If you have no real one, put our `gamecom.zip` there**, without unpacking

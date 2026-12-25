@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Sega CD Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/sega-cd/Sega%20CD%20Benchmark.zip)** (unpacked 1.2 MB, for the Sega CD / Mega CD)
+**[Download Sega CD Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/sega-cd/Sega%20CD%20Benchmark.zip)** (unpacked 1.2 MB, for the Sega CD / Mega CD)
 
 Unpack it and copy the folder `Sega CD Benchmark` to your Sega CD games. **Its three files `.cue`, `.bin` and `.gen` have to stay together.**
 

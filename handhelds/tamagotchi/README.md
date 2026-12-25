@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Tamagotchi Benchmark.b](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/tamagotchi/Tamagotchi%20Benchmark.b)** (12 KB, a program for the first Tamagotchi (P1, 1996))
+**[Download Tamagotchi Benchmark.b](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/tamagotchi/Tamagotchi%20Benchmark.b)** (12 KB, a program for the first Tamagotchi (P1, 1996))
 
 In RetroArch with the core TamaLIBretro, open `Tamagotchi Benchmark.b`. No other file is needed. It takes the place of the toy's own program, which isn't in this download.
 

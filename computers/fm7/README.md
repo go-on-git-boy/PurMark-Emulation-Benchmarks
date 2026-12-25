@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Fujitsu FM-7 Benchmark.d77](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/fm7/Fujitsu%20FM-7%20Benchmark.d77)** (341 KB, a disk for a Fujitsu FM-7 or NEW7)
+**[Download Fujitsu FM-7 Benchmark.d77](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/fm7/Fujitsu%20FM-7%20Benchmark.d77)** (341 KB, a disk for a Fujitsu FM-7 or NEW7)
 
 **The emulator needs the computer's own system file (`boot_dos_a.rom`, `subsys_c.rom` and `fbasic300.rom`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

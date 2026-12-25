@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Dreamcast Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/dreamcast/Dreamcast%20Benchmark.zip)** (unpacked 2 MB, NTSC, 640x480)
+**[Download Dreamcast Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/dreamcast/Dreamcast%20Benchmark.zip)** (unpacked 2 MB, NTSC, 640x480)
 
 Unpack it, copy the folder `Dreamcast Benchmark` to your Dreamcast games and open `Dreamcast Benchmark.gdi`. The three track files
 have to stay next to it. No BIOS is needed in Flycast.

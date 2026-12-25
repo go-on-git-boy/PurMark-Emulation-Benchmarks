@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download TRS-80 Benchmark.cmd](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/trs80/TRS-80%20Benchmark.cmd)** (18 KB, a program for a TRS-80 Model I or III with 48 KB)
+**[Download TRS-80 Benchmark.cmd](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/trs80/TRS-80%20Benchmark.cmd)** (18 KB, a program for a TRS-80 Model I or III with 48 KB)
 
 **The emulator needs the computer's own system file (`rom-a.z1` and others for the Model I, `8041364.u104` and others for the Model III), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

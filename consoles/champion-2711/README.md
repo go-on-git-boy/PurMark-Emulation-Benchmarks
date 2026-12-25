@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Champion 2711 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/champion-2711/Champion%202711%20Benchmark.zip)** (5 KB, for the Unisonic Champion 2711 (1978), a cartridge and our own start file)
+**[Download Champion 2711 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/champion-2711/Champion%202711%20Benchmark.zip)** (5 KB, for the Unisonic Champion 2711 (1978), a cartridge and our own start file)
 
 Unpack the download, but not the zip in it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `unichamp.zip`, with a start program and letters of our own. The game needs these letters, so it probably doesn't work with the real file.
 

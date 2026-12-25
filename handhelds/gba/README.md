@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download GBA Benchmark.gba](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/gba/GBA%20Benchmark.gba)** (256 KB, for the Game Boy Advance)
+**[Download GBA Benchmark.gba](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/gba/GBA%20Benchmark.gba)** (256 KB, for the Game Boy Advance)
 
 It plays by itself, needs no button and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Meritum I Benchmark.cmd](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/meritum/Meritum%20I%20Benchmark.cmd)** (18 KB, a program for a Mera-Elzab Meritum I, Model 2, with 48 KB)
+**[Download Meritum I Benchmark.cmd](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/meritum/Meritum%20I%20Benchmark.cmd)** (18 KB, a program for a Mera-Elzab Meritum I, Model 2, with 48 KB)
 
 **The emulator needs the computer's own system file (01.ic7 to 07.ic13 and chargen.ic72), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

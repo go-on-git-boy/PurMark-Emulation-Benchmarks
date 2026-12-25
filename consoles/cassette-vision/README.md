@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Cassette Vision Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/cassette-vision/Cassette%20Vision%20Benchmark.zip)** (6 KB, a cartridge for the Epoch Cassette Vision (1981))
+**[Download Cassette Vision Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/cassette-vision/Cassette%20Vision%20Benchmark.zip)** (6 KB, a cartridge for the Epoch Cassette Vision (1981))
 
 Open the .zip as it is. If your player can't do that, unpack it and open the `.bin777` file. No BIOS is needed. It holds the program (`.bin777`) and its pictures (`.ptn777`). If you unpack them, keep both in one folder with the same name.
 

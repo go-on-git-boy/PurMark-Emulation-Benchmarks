@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download TurboGrafx-CD Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/turbografx-cd/TurboGrafx-CD%20Benchmark.zip)** (8.5 MB, a disc for the TurboGrafx-CD / PC Engine CD (Super CD-ROM²), with our own start file)
+**[Download TurboGrafx-CD Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/turbografx-cd/TurboGrafx-CD%20Benchmark.zip)** (8.5 MB, a disc for the TurboGrafx-CD / PC Engine CD (Super CD-ROM²), with our own start file)
 
 Unpack it. Emulators want a "system card" for discs. That is a program by the maker and isn't in this download. Our own small `gexpress.pce` is enough for this game.
 

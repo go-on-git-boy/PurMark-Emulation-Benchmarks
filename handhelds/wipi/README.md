@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download wipi-benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/wipi/wipi-benchmark.zip)** (31 KB, for LG Telecom's phones in Korea with the system WIPI, and the emulator wie)
+**[Download wipi-benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/wipi/wipi-benchmark.zip)** (31 KB, for LG Telecom's phones in Korea with the system WIPI, and the emulator wie)
 
 **Don't unpack the download.** Open the zip in [wie](https://github.com/dlunch/wie) as it is.
 

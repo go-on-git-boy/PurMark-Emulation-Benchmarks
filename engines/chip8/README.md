@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download CHIP-8 Engine Benchmark.xo8](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/chip8/CHIP-8%20Engine%20Benchmark.xo8)** (63 KB, for emulators that know XO-CHIP, the largest kind of CHIP-8)
+**[Download CHIP-8 Engine Benchmark.xo8](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/chip8/CHIP-8%20Engine%20Benchmark.xo8)** (63 KB, for emulators that know XO-CHIP, the largest kind of CHIP-8)
 
 No other file is needed. An emulator for plain CHIP-8 can't run it.
 

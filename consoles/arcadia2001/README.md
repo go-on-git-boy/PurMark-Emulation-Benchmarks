@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Arcadia 2001 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/arcadia2001/Arcadia%202001%20Benchmark.bin)** (8 KB, for the Emerson Arcadia 2001)
+**[Download Arcadia 2001 Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/arcadia2001/Arcadia%202001%20Benchmark.bin)** (8 KB, for the Emerson Arcadia 2001)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 

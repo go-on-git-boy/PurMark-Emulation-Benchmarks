@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Namco System 23 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/namco-system-23/Namco%20System%2023%20Benchmark.zip)** (804 KB, for the Namco System 23, an arcade board of 1997 with a MIPS processor and Namco's own 3D chips)
+**[Download Namco System 23 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/namco-system-23/Namco%20System%2023%20Benchmark.zip)** (804 KB, for the Namco System 23, an arcade board of 1997 with a MIPS processor and Namco's own 3D chips)
 
 Unpack this zip, but not the zip in it. Put `timecrs2.zip` into MAME's rom folder, then `mame timecrs2`. In RetroArch open `timecrs2.zip`.
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download ST-V Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/st-v/ST-V%20Benchmark.zip)** (186 KB, for the ST-V, an arcade board made of Saturn parts)
+**[Download ST-V Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/st-v/ST-V%20Benchmark.zip)** (186 KB, for the ST-V, an arcade board made of Saturn parts)
 
 Unpack this zip, but not the two zips in it.
 

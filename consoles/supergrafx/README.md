@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download SuperGrafx Benchmark.sgx](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/supergrafx/SuperGrafx%20Benchmark.sgx)** (256 KB, for the PC Engine SuperGrafx)
+**[Download SuperGrafx Benchmark.sgx](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/supergrafx/SuperGrafx%20Benchmark.sgx)** (256 KB, for the PC Engine SuperGrafx)
 
 **Some emulators need a setting for it, or the picture turns black after the title page.** See [Where it runs](#where-it-runs).
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Pasopia Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pasopia/Pasopia%20Benchmark.bin)** (23 KB, a program for a Toshiba Pasopia (PA7010) with 64 KB and a colour monitor)
+**[Download Pasopia Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/pasopia/Pasopia%20Benchmark.bin)** (23 KB, a program for a Toshiba Pasopia (PA7010) with 64 KB and a colour monitor)
 
 **The emulator needs the computer's own system file (tbasic.rom and 5t_2716.ic79), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ Sound: one voice from the loudspeaker. Each scene lasts 10.5 seconds at full spe
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pasopia/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/pasopia/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - There is no tape or disk. The file belongs at address 8000 (hex) and starts there.
 - The picture has 256 by 172 points with a colour for every line.
 - MAME marks this computer as not finished, and the game follows what MAME does. A real one may behave differently.

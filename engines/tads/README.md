@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download tads-benchmark.t3](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/tads/tads-benchmark.t3)** (414 KB, for TADS 3, a machine for text games)
+**[Download tads-benchmark.t3](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/tads/tads-benchmark.t3)** (414 KB, for TADS 3, a machine for text games)
 
 Open it in QTads. Make the window wide enough for 60 letters, or the right edge of the picture is missing. "Please press a key" at the lower edge comes from QTads itself, and a key changes nothing.
 

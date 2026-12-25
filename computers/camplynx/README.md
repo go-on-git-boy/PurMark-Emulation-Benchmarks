@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Camputers Lynx 96K Benchmark.tap](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/camplynx/Camputers%20Lynx%2096K%20Benchmark.tap)** (22 KB, a tape file for a Camputers Lynx 96K, the British computer of 1983, not the Atari Lynx)
+**[Download Camputers Lynx 96K Benchmark.tap](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/camplynx/Camputers%20Lynx%2096K%20Benchmark.tap)** (22 KB, a tape file for a Camputers Lynx 96K, the British computer of 1983, not the Atari Lynx)
 
 **The emulator needs the computer's own system file (`lynx9646.ic46`, `lynx9645.ic45` and `lynx9644.ic44`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

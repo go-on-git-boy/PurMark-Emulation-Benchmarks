@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Heathkit H8 Benchmark.bin](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/h8/Heathkit%20H8%20Benchmark.bin)** (9 KB, a program for a Heathkit H8 with 16 KB, the serial card H8-5 and a terminal H19)
+**[Download Heathkit H8 Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/h8/Heathkit%20H8%20Benchmark.bin)** (9 KB, a program for a Heathkit H8 with 16 KB, the serial card H8-5 and a terminal H19)
 
 **The emulator needs the computer's own system file (2708_444-13_pam8.rom, and four files of the terminal), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
@@ -27,7 +27,7 @@ Sound: only the bell of the terminal at the beginning of each scene. Each scene 
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/h8/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
+- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/h8/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
 - **It needs MAME 0.289 or newer.** Older versions have no serial card for the H8.
 - **The picture goes in letters over a serial line to a terminal** of 80 by 24 letters, at 9600 bits a second. The game uses the control signs of the Heathkit terminal H19.
 - The game switches the serial card from 600 to 9600 bits a second. That is untested on a real card.

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download NES Benchmark.nes](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/nes/NES%20Benchmark.nes)** (288 KB, for the Nintendo Entertainment System / Famicom)
+**[Download NES Benchmark.nes](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/nes/NES%20Benchmark.nes)** (288 KB, for the Nintendo Entertainment System / Famicom)
 
 It is a cartridge with the MMC3 chip (mapper 4), which most emulators know.
 

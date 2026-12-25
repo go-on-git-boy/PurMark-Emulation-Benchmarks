@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Memotech MTX Benchmark.run](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/mtx/Memotech%20MTX%20Benchmark.run)** (17 KB, for a Memotech MTX512)
+**[Download Memotech MTX Benchmark.run](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/mtx/Memotech%20MTX%20Benchmark.run)** (17 KB, for a Memotech MTX512)
 
 **The emulator needs the computer's own system file (`mtx1a.9h` and others), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

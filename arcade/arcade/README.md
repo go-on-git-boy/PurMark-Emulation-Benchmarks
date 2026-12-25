@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Arcade Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/arcade/Arcade%20Benchmark.zip)** (1.1 MB, for the CPS-1 arcade board with a 12 MHz processor)
+**[Download Arcade Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/arcade/Arcade%20Benchmark.zip)** (1.1 MB, for the CPS-1 arcade board with a 12 MHz processor)
 
 Unpack it once. Inside is the game, `pnickj.zip`. **Keep that name and don't unpack that file.**
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Master System Benchmark.sms](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/sms/Master%20System%20Benchmark.sms)** (128 KB, for the Sega Master System / Mark III)
+**[Download Master System Benchmark.sms](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/sms/Master%20System%20Benchmark.sms)** (128 KB, for the Sega Master System / Mark III)
 
 It plays by itself, needs no button and no BIOS, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 

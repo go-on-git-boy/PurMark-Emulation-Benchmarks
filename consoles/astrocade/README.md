@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Bally Astrocade Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/astrocade/Bally%20Astrocade%20Benchmark.zip)** (11 KB, a cartridge for the Bally Astrocade, with our own start file)
+**[Download Bally Astrocade Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/astrocade/Bally%20Astrocade%20Benchmark.zip)** (11 KB, a cartridge for the Bally Astrocade, with our own start file)
 
 Unpack it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `astrocde.zip`, four bytes that jump into the cartridge.
 

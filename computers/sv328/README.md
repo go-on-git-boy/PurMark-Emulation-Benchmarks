@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Spectravideo Benchmark.rom](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/sv328/Spectravideo%20Benchmark.rom)** (32 KB, a cartridge for a Spectravideo SV-318 or SV-328)
+**[Download Spectravideo Benchmark.rom](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/sv328/Spectravideo%20Benchmark.rom)** (32 KB, a cartridge for a Spectravideo SV-318 or SV-328)
 
 **The emulator needs the computer's own system file (`svi111.rom`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Wang 2200 Benchmark.wvd](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/wang2200/Wang%202200%20Benchmark.wvd)** (320 KB, a disk for a Wang 2200MVP-C with 64 KB and a terminal 2236)
+**[Download Wang 2200 Benchmark.wvd](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/wang2200/Wang%202200%20Benchmark.wvd)** (320 KB, a disk for a Wang 2200MVP-C with 64 KB and a terminal 2236)
 
 It runs in the emulator [WangEmu](https://github.com/jtbattle/wangemu). No other file is needed: the disk takes the place of the maker's BASIC, and nothing of Wang's is on it.
 

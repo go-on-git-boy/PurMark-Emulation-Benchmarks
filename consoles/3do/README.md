@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download 3DO Benchmark.iso](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/3do/3DO%20Benchmark.iso)** (800 KB, for the 3DO)
+**[Download 3DO Benchmark.iso](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/3do/3DO%20Benchmark.iso)** (800 KB, for the 3DO)
 
 **It needs a current version of the emulator Opera, from December 2026 or newer** (commit ad9d717 was tested). Opera then starts the disc with
 its own free start program, Opera Boot. No BIOS file is needed.

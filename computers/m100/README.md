@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download TRS-80 Model 100 Benchmark.co](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/m100/TRS-80%20Model%20100%20Benchmark.co)** (9 KB, a program for a TRS-80 Model 100 with 32 KB)
+**[Download TRS-80 Model 100 Benchmark.co](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/m100/TRS-80%20Model%20100%20Benchmark.co)** (9 KB, a program for a TRS-80 Model 100 with 32 KB)
 
 **The emulator needs the computer's own system file (m100rom.m12), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

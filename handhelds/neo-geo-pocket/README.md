@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Neo Geo Pocket Benchmark.ngp](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/neo-geo-pocket/Neo%20Geo%20Pocket%20Benchmark.ngp)** (512 KB, for the Neo Geo Pocket)
+**[Download Neo Geo Pocket Benchmark.ngp](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/neo-geo-pocket/Neo%20Geo%20Pocket%20Benchmark.ngp)** (512 KB, for the Neo Geo Pocket)
 
 It plays by itself, needs no button and no BIOS, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 

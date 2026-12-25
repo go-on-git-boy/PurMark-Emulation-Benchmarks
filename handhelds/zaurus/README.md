@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download zsl5600.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/zaurus/zsl5600.zip)** (34 KB, for the Sharp Zaurus SL-5600, a pocket computer of 2003, in MAME)
+**[Download zsl5600.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/zaurus/zsl5600.zip)** (34 KB, for the Sharp Zaurus SL-5600, a pocket computer of 2003, in MAME)
 
 **Don't unpack or rename the download.** Put it alone in a folder:
 

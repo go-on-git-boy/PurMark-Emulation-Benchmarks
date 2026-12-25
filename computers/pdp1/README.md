@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PDP-1 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/pdp1/PDP-1%20Benchmark.zip)** (7 KB, for the DEC PDP-1, a computer of 1959, with its round screen and a reader for paper tape)
+**[Download PDP-1 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/pdp1/PDP-1%20Benchmark.zip)** (7 KB, for the DEC PDP-1, a computer of 1959, with its round screen and a reader for paper tape)
 
 Unpack the zip and start MAME 0.289 or newer in that folder:
 

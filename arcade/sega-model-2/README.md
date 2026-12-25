@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Sega Model 2 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/arcade/sega-model-2/Sega%20Model%202%20Benchmark.zip)** (1.3 MB, for the Sega Model 2A, an arcade board of 1994 with an Intel i960 processor and Sega's own 3D chips)
+**[Download Sega Model 2 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/sega-model-2/Sega%20Model%202%20Benchmark.zip)** (1.3 MB, for the Sega Model 2A, an arcade board of 1994 with an Intel i960 processor and Sega's own 3D chips)
 
 Unpack this zip, but not the zip in it. Put `vf2.zip` into MAME's rom folder, then `mame vf2`. In RetroArch open `vf2.zip`.
 

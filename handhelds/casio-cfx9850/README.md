@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download cfx9850.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/casio-cfx9850/cfx9850.zip)** (38 KB, for the calculator Casio CFX-9850G of 1996, in MAME)
+**[Download cfx9850.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/casio-cfx9850/cfx9850.zip)** (38 KB, for the calculator Casio CFX-9850G of 1996, in MAME)
 
 **Don't unpack or rename the download.** Put it alone in a folder:
 

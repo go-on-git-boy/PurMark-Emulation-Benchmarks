@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Amiga CD32 Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/amiga-cd32/Amiga%20CD32%20Benchmark.zip)** (2.1 MB, a disc with our own start file, for a Commodore Amiga CD32)
+**[Download Amiga CD32 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/amiga-cd32/Amiga%20CD32%20Benchmark.zip)** (2.1 MB, a disc with our own start file, for a Commodore Amiga CD32)
 
 Unpack it. In RetroArch with the core PUAE, use a system folder of its own and put `cd32/kick40060.CD32` into it. Set the core option for the model to CD32 and open the `.cue`.
 

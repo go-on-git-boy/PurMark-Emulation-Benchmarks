@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PICO-8 Benchmark.p8](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/pico8/PICO-8%20Benchmark.p8)** (41 KB, a cartridge for PICO-8, as text)
+**[Download PICO-8 Benchmark.p8](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/pico8/PICO-8%20Benchmark.p8)** (41 KB, a cartridge for PICO-8, as text)
 
 No other file is needed.
 

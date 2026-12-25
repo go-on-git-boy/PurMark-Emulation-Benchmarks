@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Pokemon mini Benchmark.min](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/pokemon-mini/Pokemon%20mini%20Benchmark.min)** (64 KB, for the Pokémon mini)
+**[Download Pokemon mini Benchmark.min](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/pokemon-mini/Pokemon%20mini%20Benchmark.min)** (64 KB, for the Pokémon mini)
 
 It plays by itself, needs no button and no BIOS file, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download MC-10 Benchmark.c10](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/mc10/MC-10%20Benchmark.c10)** (9 KB, a tape file for a TRS-80 MC-10 or the first, red Matra Alice, with the 16 KB extension)
+**[Download MC-10 Benchmark.c10](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/mc10/MC-10%20Benchmark.c10)** (9 KB, a tape file for a TRS-80 MC-10 or the first, red Matra Alice, with the 16 KB extension)
 
 **The emulator needs the computer's own system file (mc10.rom, or alice.rom for the Alice), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
 (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**

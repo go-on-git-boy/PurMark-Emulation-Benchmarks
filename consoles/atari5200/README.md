@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Atari 5200 Benchmark.a52](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/atari5200/Atari%205200%20Benchmark.a52)** (32 KB, for the Atari 5200)
+**[Download Atari 5200 Benchmark.a52](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/atari5200/Atari%205200%20Benchmark.a52)** (32 KB, for the Atari 5200)
 
 It plays by itself, needs no button, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 

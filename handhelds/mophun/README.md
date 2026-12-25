@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download load.mpn](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/mophun/load.mpn)** (192 KB, for Mophun, the game system of phones such as the Sony Ericsson T300 and T610, in the emulator MoRePhun)
+**[Download load.mpn](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/mophun/load.mpn)** (192 KB, for Mophun, the game system of phones such as the Sony Ericsson T300 and T610, in the emulator MoRePhun)
 
 Put the file into an empty folder and start the emulator [MoRePhun](https://github.com/luca1991/morephun) from that folder. **Keep the name `load.mpn`,** because MoRePhun opens no other. No system file is needed.
 

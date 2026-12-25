@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download iPhone Benchmark.ipa](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/iphone/iPhone%20Benchmark.ipa)** (45 KB, for the first iPhone and iPod touch and later ones up to the iPhone 5, and the emulator touchHLE)
+**[Download iPhone Benchmark.ipa](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/iphone/iPhone%20Benchmark.ipa)** (45 KB, for the first iPhone and iPod touch and later ones up to the iPhone 5, and the emulator touchHLE)
 
 **Don't unpack the download**, it is the whole app. Open it in touchHLE. That program may say that there is no icon, which is true and does no harm.
 

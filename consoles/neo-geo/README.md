@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Neo Geo Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/neo-geo/Neo%20Geo%20Benchmark.zip)** (88 KB, a cartridge for the Neo Geo AES, with our own start files)
+**[Download Neo Geo Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/neo-geo/Neo%20Geo%20Benchmark.zip)** (88 KB, a cartridge for the Neo Geo AES, with our own start files)
 
 Unpack it. The console starts through programs of its own, which are copyrighted and not in this download. In their place we made `aes.zip`, which starts this cartridge.
 

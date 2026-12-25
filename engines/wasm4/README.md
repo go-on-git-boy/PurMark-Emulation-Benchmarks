@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download WASM-4 Engine Benchmark.wasm](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/engines/wasm4/WASM-4%20Engine%20Benchmark.wasm)** (51 KB, a cartridge for WASM-4)
+**[Download WASM-4 Engine Benchmark.wasm](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/engines/wasm4/WASM-4%20Engine%20Benchmark.wasm)** (51 KB, a cartridge for WASM-4)
 
 No other file is needed.
 

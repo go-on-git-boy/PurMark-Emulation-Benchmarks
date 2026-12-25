@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download HP 9845C Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/hp9845/HP%209845C%20Benchmark.zip)** (6 KB, for the HP 9845C, a desktop computer of the HP 9800 family with colour graphics)
+**[Download HP 9845C Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/hp9845/HP%209845C%20Benchmark.zip)** (6 KB, for the HP 9845C, a desktop computer of the HP 9800 family with colour graphics)
 
 **No system file is needed.** Unpack the zip and keep its folder `hp9845c` as it is. FOLDER below is the folder that `hp9845c` lies in.
 

@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Playdia Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/playdia/Playdia%20Benchmark.zip)** (6.8 MB, for Bandai's Playdia)
+**[Download Playdia Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/playdia/Playdia%20Benchmark.zip)** (6.8 MB, for Bandai's Playdia)
 
 Unpack it and open `Playdia Benchmark.cue`. Keep both files together and don't rename them.
 

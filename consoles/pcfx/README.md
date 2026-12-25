@@ -2,7 +2,7 @@
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PC-FX Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/pcfx/PC-FX%20Benchmark.zip)**
+**[Download PC-FX Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/pcfx/PC-FX%20Benchmark.zip)**
 
 Unpack it and copy `PC-FX Benchmark.cue` and `PC-FX Benchmark.bin` to your PC-FX games. Open the `.cue`.
 
