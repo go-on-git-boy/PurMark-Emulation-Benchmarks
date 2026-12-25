@@ -27,7 +27,7 @@ old console can do. They don't mean that the emulator is slow.
 
 It draws straight into the picture that is shown, so pictures can tear.
 
-**The emulator is heavy.** We estimate that Uzem is too slow for full speed on an Anbernic RG35XX SP, with every Uzebox game. That is not a measurement.
+**The emulator is heavy.** We estimate that Uzem is too slow for full speed on an Anbernic RG35XX SP, with every Uzebox game. That is not a measurement. Our [faster Uzem core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/uzebox-uzem) needs 34 % of one processor core by calculation.
 
 ## The result page
 
