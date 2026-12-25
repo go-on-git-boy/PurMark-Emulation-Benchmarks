@@ -1,6 +1,6 @@
-# PSP Benchmark, version 2
+# PSP Benchmark, version 3
 
-**[Download PSP Benchmark.iso](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/psp/PSP%20Benchmark.iso)** (156 KB)
+**[Download PSP Benchmark.iso](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/psp/PSP%20Benchmark.iso)** (176 KB)
 
 It starts by itself, needs no button and stays on its result screen. A run takes **46 seconds** at full speed, from the title page
 to the results.
@@ -9,16 +9,15 @@ to the results.
 
 *The numbers in this picture are from a busy computer, not from a handheld.*
 
-## New in version 2
+## New in version 3
 
-The one run is about twice as heavy as in version 1, which ran at full speed on an Anbernic RG35XX SP. There are no levels to choose. **Results of
-version 1 can't be compared.**
+The one run is heavier again, because version 2 ran at 98 to 99 % speed on an Anbernic RG35XX SP. There are no levels to choose. **Results of
+versions 1 and 2 can't be compared.**
 
-- The view reaches twice as far, and the pictures of ground, trees, sky, skin and fire have four times the points.
-- WORLD: up to 1,400 trees instead of 220, 8 figures instead of 4.
-- CROWD: 40 figures instead of 20, 300 trees instead of 40.
-- EFFECTS: 56 flames instead of 28, 2,400 sparks instead of 1,200, 300 trees.
-- LOGIC: 600 balls instead of 300, 300 trees instead of 30.
+- Skeletons in every scene: moving poses of many bones, calculated on the console's vector unit, as games do for their figures.
+- Shadows: everything is drawn once more as the sun sees it, and that picture is laid over the ground.
+- CROWD: flags that wave in the wind, every point held by springs.
+- EFFECTS: a sheet of lava made of curved surfaces.
 
 ## The scenes
 
@@ -27,10 +26,10 @@ the scene stands still for half a second.
 
 | Scene | What it loads |
 |---|---|
-| WORLD | a landscape of 128 x 128 fields seen 96 units far, up to 1,400 trees drawn one by one with cut-out leaves (about 1,900 draws a picture), water, 8 figures with weighted vertices |
-| CROWD | 40 jointed figures with weighted vertices that chase and hit each other, matrices on the vector unit, 300 trees |
-| EFFECTS | 56 large see-through flames over each other with moving palettes, 2,400 glowing sparks in many small lists, the picture used again as a texture for a glow in four steps, 300 trees |
-| LOGIC | 600 balls that collide with each other, pictures unpacked while the scene runs, 300 trees |
+| WORLD | a landscape of 128 x 128 fields seen 96 units far, up to 1,400 trees drawn one by one with cut-out leaves, shadows of the trees, water, 8 figures with weighted vertices, 130 skeletons |
+| CROWD | 38 jointed figures with weighted vertices that chase and hit each other and throw shadows, waving flags worked out 16 times a step, 160 skeletons |
+| EFFECTS | large see-through flames over each other with moving palettes, 2,400 glowing sparks in many small lists, a sheet of lava, the picture used again as a texture for a glow in several steps, 60 skeletons |
+| LOGIC | 540 balls that collide with each other and throw shadows, pictures unpacked while the scene runs, 190 skeletons |
 
 In all scenes, figures look for their way over a grid (whole-number calculations and memory), and 28 voices of packed sound with
 echo play through the console's own sound library.
@@ -45,7 +44,7 @@ echo play through the console's own sound library.
 | GAME FPS | Pictures a second in the console's time. 60.0, unless the emulated console itself is too slow for the scene. |
 | SCORE | 1000 x the geometric mean of REAL FPS / 60 over the four scenes. 1000 is full speed. Clearly more is only possible without the emulator's speed limit. |
 | LAST TIME, BEST SCORE | Kept on the memory stick in `PSP/SAVEDATA/BNCH00001`, and also shown on the title page of the next run. |
-| SAME RUN CHECK | A number made from the positions of all figures, balls and sparks at the end of every scene. **Version 2 has to show `CDA7AD13`.** Another number means that the emulator calculated something differently. |
+| SAME RUN CHECK | A number made from the positions of all figures, balls and sparks at the end of every scene. **Version 3 has to show `9D6FDA2F`.** Another number means that the emulator calculated something differently. |
 | NO CLOCK | The file dates don't move. Then only GAME FPS is known, so time the run with a watch. |
 
 **The file date moves in steps of 2 seconds, so REAL FPS can be a few percent off in each scene.** To compare emulators that are
@@ -57,11 +56,12 @@ It can't show pictures that the emulator leaves out, or how much speed is to spa
 
 ## Where it runs
 
-- Run on computers in PPSSPP (RetroArch's PSP core): the official x86 build of 2026-12-24 with its default settings, and builds of commit
-  facf1f40 for x86 and arm64. All full runs gave the right SAME RUN CHECK.
-- Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of PPSSPP, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack): score 983, and the right check number.
-  Every scene runs there at 98 to 99 % speed. An older build scored 851, with WORLD at 58 %.
-- The emulated console is 80 to 90 % busy with it. A real PSP may be slower than that at the many see-through flames.
+- Run on computers in PPSSPP (RetroArch's PSP core), as x86 and arm64 programs, the second one with our faster core from the
+  [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack). All full runs gave the right SAME RUN CHECK.
+- **Version 3 has not been run on a handheld yet.** By calculation the emulator needs 92 to 120 % of one processor core of an Anbernic RG35XX SP, with our
+  faster core, and 26 to 41 % of another one. So it is probably below full speed there.
+- Version 2 scored 983 on that handheld with our faster core, 98 to 99 % speed in every scene.
+- The emulated console is 72 to 84 % busy with it. A real PSP may be slower than that. Nobody has listened to the sound yet.
 - Use the .iso. PPSSPP treats a bare .elf or .pbp as home-made software and then also imitates the console's second processor,
   which makes everything slower than in a normal game.
 - The program isn't signed, so a real PSP would only start it with custom firmware. That has not been tried.

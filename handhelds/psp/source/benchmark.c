@@ -1,11 +1,13 @@
-/* "PSP Benchmark" for the PSP, version 2: loads an emulator the way demanding 3D games do. Everything in it (code, pictures, models, sounds) is
-   made by this file. Four parts of 10 seconds, 60 pictures a second wanted: WORLD (landscape seen far away, trees, water), CROWD (40 jointed figures
-   with weighted vertices, matrices on the vector unit), EFFECTS (picture drawn into textures and used again, particles in many small lists, moving
-   palettes), LOGIC (colliding balls, unpacking pictures while it runs, many small draws). Sound: 28 voices with echo through the sound library. */
+/* "PSP Benchmark" for the PSP, version 3: loads an emulator the way demanding 3D games do. Everything in it (code, pictures, models, sounds) is
+   made by this file. Four parts of 10 seconds, 60 pictures a second wanted: WORLD (landscape seen far away, trees with shadows, water), CROWD
+   (38 jointed figures with weighted vertices and shadows, flags in the wind, skeletons on the vector unit), EFFECTS (picture drawn into textures and
+   used again, a curved sheet of lava, particles in many small lists, moving palettes), LOGIC (colliding balls with shadows, unpacking pictures while it
+   runs, many small draws). Sound: 28 voices with echo through the sound library. */
 typedef unsigned u32; typedef unsigned short u16; typedef unsigned char u8; typedef signed char s8; typedef short s16; typedef int s32;
 #include "font.h"
 #define A16 __attribute__((aligned(16)))
 #define A64 __attribute__((aligned(64)))
+#define MEN 38
 #ifndef PART
 #define PART -1
 #endif
@@ -51,6 +53,32 @@ static void vmul4(Mat* r,const Mat* a,const Mat* b) { register Mat* x __asm__("$
 static void vpoints(float* d,const float* s,const Mat* m,int n) { register float* x __asm__("$4")=d; register const float* y __asm__("$5")=s; register const Mat* z __asm__("$6")=m;
 	__asm__ volatile(".word %0,%1,%2,%3\n"::"i"(LVQ(0,6,0)),"i"(LVQ(1,6,16)),"i"(LVQ(2,6,32)),"i"(LVQ(3,6,48)),"r"(z),"r"(y):"memory");
 	while (n--) { __asm__ volatile(".word %2,%3,%4\n"::"r"(x),"r"(y),"i"(LVQ(4,5,0)),"i"(0xF1808080u|4u<<16|0x20u<<8|5u),"i"(SVQ(5,4,0)):"memory"); x+=4; y+=4; } }
+/* more of the vector unit's instructions. Q: 4 numbers, S: one number. Registers: 0 to 31 are columns, 32*row more for one number */
+#define VADDQ(d,s,t) (0x60008080u|(t)<<16|(s)<<8|(d))
+#define VSUBQ(d,s,t) (0x60808080u|(t)<<16|(s)<<8|(d))
+#define VDOTQ(d,s,t) (0x64808080u|(t)<<16|(s)<<8|(d))
+#define VSCLQ(d,s,t) (0x65008080u|(t)<<16|(s)<<8|(d))
+#define VMULS(d,s,t) (0x64000000u|(t)<<16|(s)<<8|(d))
+#define VSUBS(d,s,t) (0x60800000u|(t)<<16|(s)<<8|(d))
+#define VRSQ(d,s) (0xD0110000u|(s)<<8|(d))
+#define VMIDTQ(d) (0xF3838080u|(d))
+#define VROTQ(d,s,how) (0xF3A08080u|(how)<<16|(s)<<8|(d)) /* how: place of the cosine, place of the sine *4, 16 for minus sine */
+#define VMMULQ(d,a,b) (0xF0008080u|(a)<<16|((b)^0x20)<<8|(d))
+/* one bone: its three angles go from pose a to pose b (t), then the three turns and the parent's matrix come together. at: its place on the parent */
+static void turnbone(float* r,const float* a,const float* b,const float* t,const float* at,const float* parent) { register float* x __asm__("$4")=r; register const float* y __asm__("$5")=a; register const float* z __asm__("$6")=b; register const float* u __asm__("$7")=t; register const float* v __asm__("$8")=at; register const float* w __asm__("$9")=parent;
+	__asm__ volatile(".word %6,%7,%8,%9,%10,%11\n"::"r"(x),"r"(y),"r"(z),"r"(u),"r"(v),"r"(w),"i"(LVQ(28,5,0)),"i"(LVQ(29,6,0)),"i"(LVQ(30,7,0)),"i"(VSUBQ(29,29,28)),"i"(VSCLQ(29,29,30)),"i"(VADDQ(28,28,29)):"memory");
+	__asm__ volatile(".word %0,%1,%2,%3,%4,%5,%6,%7,%8,%9,%10\n"::"i"(VMIDTQ(0)),"i"(VROTQ(1,28,0x09)),"i"(VROTQ(2,28,0x16)),"i"(VMIDTQ(4)),"i"(VROTQ(4,60,0x18)),"i"(VROTQ(6,60,0x02)),"i"(VMMULQ(8,0,4)),"i"(VMIDTQ(12)),"i"(VROTQ(12,92,0x04)),"i"(VROTQ(13,92,0x11)),"i"(VMMULQ(16,8,12)):"memory");
+	__asm__ volatile(".word %3,%4,%5,%6,%7,%8,%9,%10,%11,%12\n"::"r"(x),"r"(v),"r"(w),"i"(LVQ(19,8,0)),"i"(LVQ(20,9,0)),"i"(LVQ(21,9,16)),"i"(LVQ(22,9,32)),"i"(LVQ(23,9,48)),"i"(VMMULQ(24,16,20)),"i"(SVQ(24,4,0)),"i"(SVQ(25,4,16)),"i"(SVQ(26,4,32)),"i"(SVQ(27,4,48)):"memory"); }
+/* cloth: points with 4 numbers, held together by springs. A row of n springs from a to b: both ends are pulled to the wanted distance (c: half of it, a half) */
+static void springs(float* a,float* b,int n,int skip,const float* c) { register float* x __asm__("$4")=a; register float* y __asm__("$5")=b; register const float* z __asm__("$6")=c; __asm__ volatile(".word %0\n"::"i"(LVQ(4,6,0)),"r"(z):"memory");
+	while (n--) { __asm__ volatile(".word %2,%3,%4,%5,%6,%7,%8,%9,%10,%11,%12,%13\n"::"r"(x),"r"(y),"i"(LVQ(0,4,0)),"i"(LVQ(1,5,0)),"i"(VSUBQ(2,1,0)),"i"(VDOTQ(3,2,2)),"i"(VRSQ(3,3)),"i"(VMULS(3,3,4)),"i"(VSUBS(3,36,3)),"i"(VSCLQ(2,2,3)),"i"(VADDQ(0,0,2)),"i"(VSUBQ(1,1,2)),"i"(SVQ(0,4,0)),"i"(SVQ(1,5,0)):"memory"); x+=skip; y+=skip; } }
+/* moves n points on: p, where they were q, c: wind and weight, c+4: how much of the speed stays */
+static void swing(float* p,float* q,int n,const float* c) { register float* x __asm__("$4")=p; register float* y __asm__("$5")=q; register const float* z __asm__("$6")=c; __asm__ volatile(".word %0,%1\n"::"i"(LVQ(4,6,0)),"i"(LVQ(5,6,16)),"r"(z):"memory");
+	while (n--) { __asm__ volatile(".word %2,%3,%4,%5,%6,%7,%8,%9\n"::"r"(x),"r"(y),"i"(LVQ(0,4,0)),"i"(LVQ(1,5,0)),"i"(VSUBQ(2,0,1)),"i"(VSCLQ(2,2,5)),"i"(SVQ(0,5,0)),"i"(VADDQ(2,2,4)),"i"(VADDQ(0,0,2)),"i"(SVQ(0,4,0)):"memory"); x+=4; y+=4; } }
+#define CW 16
+#define CH 12
+#define CLOTHS 24
+static struct { float p[CW*CH][4],q[CW*CH][4]; } cloth[CLOTHS] A16;
 static void ident(Mat* m) { memset(m,0,64); m->m[0]=m->m[5]=m->m[10]=m->m[15]=1; }
 static void place(Mat* m,float x,float y,float z,float yaw,float s) { ident(m); float a=fsin(yaw)*s,b=fcos(yaw)*s; m->m[0]=b; m->m[2]=-a; m->m[5]=s; m->m[8]=a; m->m[10]=b; m->m[12]=x; m->m[13]=y; m->m[14]=z; }
 static void joint(Mat* m,float x,float y,float z,float rx,float rz) { float a=fsin(rx),b=fcos(rx),c=fsin(rz),d=fcos(rz); ident(m); m->m[0]=d; m->m[1]=c; m->m[4]=-c*b; m->m[5]=d*b; m->m[6]=a; m->m[8]=c*a; m->m[9]=-d*a; m->m[10]=b; m->m[12]=x; m->m[13]=y; m->m[14]=z; }
@@ -77,7 +105,7 @@ typedef struct { s16 u,v; u32 c; s16 x,y,z,p; } V2; /* on the screen */
 typedef struct { s16 u,v; u32 c; s8 n[4]; s16 x,y,z,p; } VN; typedef struct { float u,v; u32 c; float x,y,z; } VF; typedef struct { u8 w[4]; s16 u,v; u32 c; s8 n[4]; s16 x,y,z,p; } VW;
 static u8* vram; static int page_;
 static void target(u32 off,int w,int h,int stride) { C(0x9C,off); C(0x9D,stride); C(0xD2,3); C(0xD4,0); C(0xD5,(h-1)<<10|(w-1)); C(0x15,0); C(0x16,(h-1)<<10|(w-1)); F(0x42,w*.5f); F(0x43,h*-.5f); F(0x44,32767.f); F(0x45,2048.f); F(0x46,2048.f); F(0x47,32767.f); C(0x4C,(2048-w/2)<<4); C(0x4D,(2048-h/2)<<4); }
-static void clear(u32 c,int w,int h) { V2* v=take(2*sizeof(V2)); v[0]=(V2){0,0,c,0,0,-1,0}; v[1]=(V2){0,0,c,(s16)w,(s16)h,-1,0}; C(0xD3,0x701); draw(SPR,TC16|COL|P16|THR,2,0,v); C(0xD3,0); }
+static void clear(u32 c,int w,int h,int what) { V2* v=take(2*sizeof(V2)); v[0]=(V2){0,0,c,0,0,-1,0}; v[1]=(V2){0,0,c,(s16)w,(s16)h,-1,0}; C(0xD3,what); draw(SPR,TC16|COL|P16|THR,2,0,v); C(0xD3,0); }
 static void texture(const void* p,int fmt,int lw,int lh,int stride,int swz) { C(0xA0,(u32)p); C(0xA8,((u32)p>>8)&0xff0000|stride); C(0xB8,lh<<8|lw); C(0xC3,fmt); C(0xC2,swz); C(0xCB,0); C(0x1E,1); }
 /* the same with smaller copies of the picture behind it, for things far away. bits: how many each point has */
 static void levels(const u8* p,int fmt,int bits,int lw,int n,int swz) { for (int l=0;l<n;l++) { int w=1<<(lw-l); C(0xA0+l,(u32)p); C(0xA8+l,((u32)p>>8)&0xff0000|w); C(0xB8+l,(lw-l)<<8|(lw-l)); p+=w*w*bits/8; } C(0xC3,fmt); C(0xC2,(n-1)<<16|swz); C(0xC8,0); C(0xC6,0x107); C(0xCB,0); C(0x1E,1); }
@@ -141,14 +169,29 @@ static void begin3d(void) { C(0x23,1); C(0xDE,5); C(0xE7,0); C(0x1C,1); C(0x1D,0
 	C(0x8F,0); C(0x90,0xd0e8ff); C(0x91,0); C(0x92,0); C(0x93,0x604030); C(0x94,0); C(0x5C,0x605850); C(0x5D,255); C(0x53,3); C(0x54,0); C(0x55,0xffffff); C(0x56,0xffffff); C(0x57,0); C(0x58,255); C(0x21,0); C(0x22,0); C(0xC6,0x101); C(0xC7,0); C(0xC0,0); C(0xC9,0x100); F(0x4A,0); F(0x4B,0); }
 static void skybox(void) { V2* v=take(2*sizeof(V2)); int s=(int)(yaw*1024)&1023; C(0x17,0); C(0x1F,0); C(0x23,0); C(0xE7,1); texture(sky,0,9,8,512,0); C(0xC6,0x101); C(0xC7,0x100); v[0]=(V2){(s16)(-s+1024),0,-1,0,0,0,0}; v[1]=(V2){(s16)(-s+1024+480),255,-1,480,210,0,0}; draw(SPR,TC16|COL|P16|THR,2,0,v); C(0xE7,0); C(0x23,1); C(0x1F,1); C(0x17,1); }
 static int seen(float x,float y,float z,float r) { static float p[4] A16,q[4] A16; p[0]=x; p[1]=y; p[2]=z; p[3]=1; vpoints(q,p,&vp,1); return q[3]>-r&&q[0]<q[3]+r*1.5f&&q[0]>-q[3]-r*1.5f; }
-static void drawland(void) { static Mat m; ident(&m); m.m[0]=m.m[5]=m.m[10]=128; mat43(0x3A,0x3B,0,&m); levels(grass,5,8,9,6,1); palette(pgrass,256); F(0x48,2); F(0x49,2); for (int c=0;c<N/8*(N/8);c++) { float x=(c%(N/8))*8-HALF+4,z=(c/(N/8))*8-HALF+4; if (!seen(x,hills[c/(N/8)*8+4][c%(N/8)*8+4],z,7.5f)) continue; draw(STRIP,TC16|COL|N8|P16|IX,lcount,lidx,land[c]); } F(0x48,1); F(0x49,1); C(0xC6,0x101); }
+static u8 near_[N/8*(N/8)];
+static void drawland(void) { static Mat m; ident(&m); m.m[0]=m.m[5]=m.m[10]=128; mat43(0x3A,0x3B,0,&m); levels(grass,5,8,9,6,1); palette(pgrass,256); F(0x48,2); F(0x49,2); for (int c=0;c<N/8*(N/8);c++) { float x=(c%(N/8))*8-HALF+4,z=(c/(N/8))*8-HALF+4; if (!seen(x,hills[c/(N/8)*8+4][c%(N/8)*8+4],z,7.5f)) { near_[c]=0; continue; } near_[c]=1; draw(STRIP,TC16|COL|N8|P16|IX,lcount,lidx,land[c]); } F(0x48,1); F(0x49,1); C(0xC6,0x101); }
+/* ---- shadows: everything is drawn once more as the sun sees it into a picture of 256 by 256, and that picture is laid over the ground with the graphics unit's texture matrix ---- */
+#define SHADOW 0x160000
+static float sx_,sz_; static Mat sun, sunp; static u32 actors[2][2][12000] A64; static int hasactors;
+static void sunview(float x,float z,float r) { static const float d[3]={.5f,.8f,.3f}; sx_=x; sz_=z; float l=root(.25f+.09f),a=.5f/l,b=.3f/l,h=.8f/root(.98f),v=l/root(.98f); (void)d; ident(&sun); /* right (b,0,-a), up, towards the sun */
+	sun.m[0]=b; sun.m[4]=0; sun.m[8]=-a; sun.m[1]=-a*h; sun.m[5]=v; sun.m[9]=-b*h; sun.m[2]=a*v; sun.m[6]=h; sun.m[10]=b*v; float y=height(x,z); for (int i=0;i<3;i++) sun.m[12+i]=-(x*sun.m[i]+y*sun.m[4+i]+z*sun.m[8+i]); sun.m[14]-=60; memset(&sunp,0,64); sunp.m[0]=sunp.m[5]=1/r; sunp.m[10]=-2/150.f; sunp.m[14]=-1; sunp.m[15]=1; }
+static void shadows(u32 fb,int trees_,float r) { target(SHADOW,256,256,256); clear(0xffffffff,256,256,0x301) /* only the colors: the depths still belong to the big picture */; C(0xD4,2<<10|2); C(0xD5,253<<10|253); mat43(0x3C,0x3D,0,&sun); mat44(0x3E,0x3F,&sunp); C(0x23,0); C(0xE7,1); C(0x1F,0); C(0x18,0); C(0x5C,0x808080); C(0x1D,0);
+	levels((u8*)leaf,2,16,8,4,0); C(0x22,1); C(0xDB,0xff8006); C(0xC7,0x101); C(0x12,TC16|COL|N8|P16); for (int i=0;i<trees_;i++) { float x=trees[i].x-sx_,z=trees[i].z-sz_; if (x*x+z*z>r*r*2) continue; C(0x10,((u32)treelist[i]>>8)&0xff0000); C(0x0A,(u32)treelist[i]); calls+=3; } C(0x22,0); C(0x55,0xffffff);
+	if (hasactors) { C(0x1E,0); C(0x10,((u32)actors[page_][0]>>8)&0xff0000); C(0x0A,(u32)actors[page_][0]); C(0x1E,1); }
+	target(fb,480,272,512); C(0x23,1); C(0xE7,0); C(0x1F,1); C(0x18,1); C(0x5C,0x605850); C(0xC7,0); C(0xC6,0x101); C(0x55,0xffffff); C(0x56,0xffffff); C(0x53,3); mat43(0x3C,0x3D,0,&view); mat44(0x3E,0x3F,&proj); }
+static void shade(void) { static Mat m,t,u; ident(&m); m.m[0]=m.m[5]=m.m[10]=128; vmul4(&t,&m,&sun); vmul4(&u,&t,&sunp); for (int i=0;i<4;i++) { u.m[i*4]=u.m[i*4]*.5f+(i==3)*.5f; u.m[i*4+1]=u.m[i*4+1]*-.5f+(i==3)*.5f; u.m[i*4+2]=i==3; }
+	mat43(0x3A,0x3B,0,&m); mat43(0x40,0x41,0,&u); C(0xC0,1); C(0xC9,3); C(0x17,0); C(0x1F,0); C(0x21,1); C(0xDF,0x0A); C(0xE0,0); C(0xE7,1); C(0xDE,5); texture((u8*)0x04000000+SHADOW,3,8,8,256,0); C(0xC7,0x101); C(0xC6,0x101);
+	for (int c=0;c<N/8*(N/8);c++) if (near_[c]) draw(STRIP,TC16|COL|N8|P16|IX,lcount,lidx,land[c]); C(0xC0,0); C(0xC9,0x100); C(0x17,1); C(0x1F,1); C(0x21,0); C(0xE7,0); C(0xC7,0); }
+/* the figures or balls of this picture go into a list of their own, drawn twice */
+static u32* mainlist; static void open_(int k) { mainlist=g; g=actors[page_][k]; } static void close_(void) { C(0x0B,0); g=mainlist; } static void showactors(int k) { C(0x10,((u32)actors[page_][k]>>8)&0xff0000); C(0x0A,(u32)actors[page_][k]); }
 static void drawtrees(int n) { levels((u8*)leaf,2,16,8,4,0); C(0x22,1); C(0xDB,0xff8006); C(0xC7,0x101); C(0x12,TC16|COL|N8|P16); for (int i=0;i<n;i++) { if (!seen(trees[i].x,trees[i].y+2,trees[i].z,3)) continue; C(0x10,((u32)treelist[i]>>8)&0xff0000); C(0x0A,(u32)treelist[i]); calls+=3; } C(0x55,0xffffff); C(0x22,0); C(0xC7,0); C(0xC6,0x101); }
 static void water(void) { int n=48; VF* v=take(n*(n*2+2)*sizeof(VF)); VF* o=v; float t=step*.01f; static Mat m; ident(&m); mat43(0x3A,0x3B,0,&m); C(0x17,0); C(0x21,1); C(0xDF,0x32); levels(grass,5,8,9,6,1); u32* p=take(1024); for (int i=0;i<256;i++) p[i]=0x90000000u|(u32)(150+i/4)<<16|(u32)(90+i/3)<<8|(u32)(40+i/4); palette(p,256);
 	for (int z=0;z<n;z++) { for (int x=0;x<=n;x++) for (int k=0;k<2;k++) { float px=x*2.f-n,pz=(z+k)*2.f-n; *o++=(VF){px*.1f+t*.1f,pz*.1f+t*.07f,0xffffffff,px,-.55f+.12f*fsin(px*.11f+t)+.1f*fcos(pz*.13f+t*.7f),pz}; } draw(STRIP,TCF|COL|PF,2*n+2,0,o-2*n-2); } C(0x21,0); C(0x17,1); C(0xC6,0x101); palette(pgrass,256); }
-typedef struct { float x,z,vx,vz,ph,h; int team; } Man; static Man men[40];
-static void figure(Man* a,int hi) { static Mat w,b[8],f[8]; float y=height(a->x,a->z),s=fsin(a->ph),c=fcos(a->ph); place(&w,a->x,y+1.f,a->z,a->h,1.1f); u32 col=a->team?0xffa0a0ff:0xffffb0a0; (void)col;
+typedef struct { float x,z,vx,vz,ph,h; int team; } Man; static Man men[MEN];
+static void figure(Man* a,int from,int to) { static Mat w,b[8],f[8]; float y=height(a->x,a->z),s=fsin(a->ph),c=fcos(a->ph); place(&w,a->x,y+1.f,a->z,a->h,1.1f); u32 col=a->team?0xffa0a0ff:0xffffb0a0; (void)col;
 	C(0x55,a->team?0x9090ff:0xffa090); C(0x56,a->team?0x9090ff:0xffa090); C(0x53,0); mat43(0x3A,0x3B,0,&w);
-	for (int side=0;side<(hi?2:1);side++) { float q=side?-1:1; joint(&b[0],0,0,0,.02f*s,.01f*c*q); joint(&b[1],0,.0f,0,.04f*c,.03f*s); vmul4(&f[0],&b[0],&b[0]); vmul4(&f[1],&b[1],&f[0]); joint(&b[2],0,-.4f,0,.09f*s*q+.5f,.01f); vmul4(&f[2],&b[2],&f[0]); joint(&b[3],0,0,.05f,.06f*c*q,0); vmul4(&f[3],&b[3],&f[2]); if (side) for (int i=0;i<4;i++) for (int k=0;k<4;k++) f[i].m[k*4]=-f[i].m[k*4];
+	for (int side=from;side<to;side++) { float q=side?-1:1; joint(&b[0],0,0,0,.02f*s,.01f*c*q); joint(&b[1],0,.0f,0,.04f*c,.03f*s); vmul4(&f[0],&b[0],&b[0]); vmul4(&f[1],&b[1],&f[0]); joint(&b[2],0,-.4f,0,.09f*s*q+.5f,.01f); vmul4(&f[2],&b[2],&f[0]); joint(&b[3],0,0,.05f,.06f*c*q,0); vmul4(&f[3],&b[3],&f[2]); if (side) for (int i=0;i<4;i++) for (int k=0;k<4;k++) f[i].m[k*4]=-f[i].m[k*4];
 		for (int i=0;i<4;i++) { f[i].m[0]*=4; f[i].m[1]*=4; f[i].m[2]*=4; f[i].m[4]*=4; f[i].m[5]*=4; f[i].m[6]*=4; f[i].m[8]*=4; f[i].m[9]*=4; f[i].m[10]*=4; mat43(0x2A,0x2B,i*12,&f[i]); } draw(TRI,TC16|COL|N8|P16|0x200u|3u<<14,mann,0,man); } C(0x53,3); C(0x55,0xffffff); C(0x56,0xffffff); }
 static void movemen(int n) { for (int i=0;i<n;i++) { Man* a=&men[i]; float fx=-a->x*.0006f,fz=-(a->z+4)*.0006f; for (int j=0;j<n;j++) if (j!=i) { float dx=a->x-men[j].x,dz=a->z-men[j].z,d=dx*dx+dz*dz; if (d<2.2f&&d>.0001f) { d=(1.5f-root(d))*.02f; fx+=dx*d; fz+=dz*d; } else if (men[j].team!=a->team&&d<60) { d=.0012f/(1+d); fx-=dx*d; fz-=dz*d; } } a->vx=(a->vx+fx)*.96f; a->vz=(a->vz+fz)*.96f; a->x+=a->vx; a->z+=a->vz; float sp=root(a->vx*a->vx+a->vz*a->vz); a->ph+=sp*.35f+.004f; if (sp>.002f) { float t=a->vx/(sp+.0001f); a->h+=((a->vz<0?.5f-t*.25f:t*.25f)-a->h)*.05f; } } }
 static struct { float x,y,z,vx,vy,vz; int t; } dustp[2400];
@@ -169,15 +212,30 @@ static u16 way[64*64]; static u16 q_[64*64]; static u8 wall[64*64];
 static void ways(int from) { memset(way,0xff,sizeof way); int h=0,t=0; q_[t++]=from; way[from]=0; while (h<t) { int c=q_[h++]; u16 n=way[c]+1; static const s8 d[4]={1,-1,64,-64}; for (int k=0;k<4;k++) { int e=c+d[k]; if (wall[e]||way[e]<=n) continue; way[e]=n; q_[t++]=e; } } }
 typedef struct { float x,y,z,w; } Q; static Q pose[8][32]; static Mat bone[32], world[32];
 static void skeleton(int k,float t) { const Q* a=pose[k&7]; const Q* b=pose[(k+1)&7]; for (int i=0;i<32;i++) { float d=a[i].x*b[i].x+a[i].y*b[i].y+a[i].z*b[i].z+a[i].w*b[i].w,u=d<0?-t:t,s=1-t; float x=a[i].x*s+b[i].x*u,y=a[i].y*s+b[i].y*u,z=a[i].z*s+b[i].z*u,w=a[i].w*s+b[i].w*u; d=1/root(x*x+y*y+z*z+w*w); x*=d; y*=d; z*=d; w*=d; float* m=bone[i].m; m[0]=1-2*(y*y+z*z); m[1]=2*(x*y+w*z); m[2]=2*(x*z-w*y); m[4]=2*(x*y-w*z); m[5]=1-2*(x*x+z*z); m[6]=2*(y*z+w*x); m[8]=2*(x*z+w*y); m[9]=2*(y*z-w*x); m[10]=1-2*(x*x+y*y); m[3]=m[7]=m[11]=0; m[12]=0; m[13]=.2f; m[14]=0; m[15]=1; if (i) vmul4(&world[i],&bone[i],&world[(i-1)/2]); else world[0]=bone[0]; } }
-static void minds(void) { for (int i=0;i<96;i++) { act[i].x=rnd()&4095; act[i].z=rnd()&4095; act[i].dir=rnd(); } for (int i=0;i<64*64;i++) wall[i]=(i&63)==0||(i&63)==63||i<64||i>=63*64||hash(i,3)<.28f; for (int k=0;k<8;k++) for (int i=0;i<32;i++) { float x=rn()-.5f,y=rn()-.5f,z=rn()-.5f,w=rn()+.3f,d=1/root(x*x+y*y+z*z+w*w); pose[k][i]=(Q){x*d,y*d,z*d,w*d}; } }
+static float angles[8][32][4] A16, hang[4] A16={0,.2f,0,1}; static Mat still, turned[32];
+static void turnings(int n) { for (int k=0;k<n;k++) { static float t[4] A16; t[0]=((step+k*5)&31)*(1/32.f); for (int i=0;i<32;i++) turnbone(turned[i].m,angles[k&7][i],angles[(k+1)&7][i],t,hang,i?turned[(i-1)/2].m:still.m); } }
+static void minds(void) { ident(&still); for (int k=0;k<8;k++) for (int i=0;i<32;i++) for (int j=0;j<3;j++) angles[k][i][j]=rn()*1.2f-.6f; for (int i=0;i<96;i++) { act[i].x=rnd()&4095; act[i].z=rnd()&4095; act[i].dir=rnd(); } for (int i=0;i<64*64;i++) wall[i]=(i&63)==0||(i&63)==63||i<64||i>=63*64||hash(i,3)<.28f; for (int k=0;k<8;k++) for (int i=0;i<32;i++) { float x=rn()-.5f,y=rn()-.5f,z=rn()-.5f,w=rn()+.3f,d=1/root(x*x+y*y+z*z+w*w); pose[k][i]=(Q){x*d,y*d,z*d,w*d}; } }
 static u8 room[4][128*128];
 static void work(int actors,int fields,int bones,int packs) { for (int i=0;i<actors;i++) think(&act[(step+i)%96]); for (int i=0;i<fields;i++) ways(65*20+((step+i*9)&31)+64*((i*5)&15)); for (int i=0;i<bones;i++) skeleton(i,((step+i*5)&31)*(1/32.f)); for (int i=0;i<packs;i++) unpack(room[i&3],packed[(step+i)&7],128*128); }
-#define NB 600
+static void clothstart(void) { for (int i=0;i<CLOTHS;i++) for (int k=0;k<CW*CH;k++) { float* p=cloth[i].p[k]; float* q=cloth[i].q[k]; p[0]=q[0]=(k%CW)*.12f; p[1]=q[1]=2-(k/CW)*.12f; p[2]=q[2]=fsin(k%CW*.1f+i*.2f)*.05f; p[3]=q[3]=0; } }
+static void cloths(int n,int rounds) { static const float half[4] A16={.06f,.5f,0,0}; for (int i=0;i<n;i++) { static float c[8] A16; float t=step*.013f+i*.17f; c[0]=.0018f+.0008f*fsin(t); c[1]=-.0011f; c[2]=.0016f*fsin(t*1.7f); c[3]=0; c[4]=.985f; float (*p)[4]=cloth[i].p; swing(p[0],cloth[i].q[0],CW*CH,c);
+	for (int r=0;r<rounds;r++) { for (int y=0;y<CH;y++) springs(p[y*CW],p[y*CW+1],CW-1,4,half); springs(p[0],p[CW],CW*(CH-1),4,half); for (int y=0;y<CH;y++) { p[y*CW][0]=0; p[y*CW][1]=2-y*.12f; p[y*CW][2]=0; } } } }
+static u16 cidx[(CH-1)*(CW*2+2)] A64; static int cn;
+static void drawcloths(int n) { if (!cn) for (int y=0;y<CH-1;y++) for (int x=0;x<CW;x++) { int i=y*CW+x; if (!x&&y) cidx[cn++]=i; cidx[cn++]=i; cidx[cn++]=i+CW; if (x==CW-1) cidx[cn++]=i+CW; }
+	C(0x17,0); texture(skin,5,7,7,128,1); for (int i=0;i<n;i++) { VF* v=take(CW*CH*sizeof(VF)); const float* p=cloth[i].p[0]; for (int k=0;k<CW*CH;k++,p+=4) { int l=(int)((p[2]-p[k%CW?-2:2])*900)+190; if (l<70) l=70; if (l>255) l=255; v[k]=(VF){(k%CW)*.0625f,(k/CW)*.0833f,i&1?rgb(l/3,l/3,l):rgb(l,l/3,l/4),p[0],p[1],p[2]}; }
+		float a=i/(float)n,x=fsin(a)*9.5f,z=fcos(a)*9.5f-4; static Mat m; place(&m,x,height(x,z)+2,z,a*3,1); mat43(0x3A,0x3B,0,&m); draw(STRIP,TCF|COL|PF|IX,cn,cidx,v);
+		VF* q=take(4*sizeof(VF)); for (int k=0;k<4;k++) q[k]=(VF){0,0,0xff406080,k&1?0:-.07f,k&2?-2.5f:2.1f,0}; C(0x1E,0); draw(STRIP,TCF|COL|PF,4,0,q); C(0x1E,1); } C(0x17,1); }
+/* a sheet of glowing lava: the graphics unit makes its points itself from a net of 20 by 20 (spline) */
+#define LV 20
+static void lava(void) { VF* v=take(LV*LV*sizeof(VF)); float t=step*.004f; for (int j=0;j<LV;j++) for (int i=0;i<LV;i++) { float x=i*1.7f-16,z=j*1.7f-20; int k=200+(int)(50*fsin(i*.21f+t)); v[j*LV+i]=(VF){i*.4f+t,j*.4f,rgb(k,k,k),x,.0f+.35f*fsin(i*.17f+t*3)+.35f*fcos(j*.19f+t*2+i*.05f),z}; }
+	static Mat m; ident(&m); mat43(0x3A,0x3B,0,&m); C(0x17,0); u32* p=take(1024); for (int k=0;k<256;k++) { int h=k+(int)(30*fsin(t+.3f)); p[k]=rgb(h>255?255:h<60?60:h,h>120?(h-120)*3/2>255?255:(h-120)*3/2:10,h>210?(h-210)*4>255?255:(h-210)*4:0); } palette(p,256); texture(skin,5,7,7,128,1); C(0x36,8<<8|8); C(0x37,0); C(0x12,TCF|COL|PF); C(0x10,((u32)v>>8)&0xff0000); C(0x01,(u32)v); C(0x06,3<<18|3<<16|LV<<8|LV); calls++; C(0x17,1); palette(pgrass,256); }
+#define NB 540
 #define GRID 32
 static struct { float x,y,z,vx,vy,vz; } bl[NB]; static s16 cell[GRID*GRID], nxt[NB];
 static void balls(void) { for (int sub=0;sub<2;sub++) { memset(cell,0xff,sizeof cell); for (int i=0;i<NB;i++) { bl[i].vy-=.004f; bl[i].x+=bl[i].vx; bl[i].y+=bl[i].vy; bl[i].z+=bl[i].vz; float h=height(bl[i].x,bl[i].z)+.5f; if (bl[i].y<h) { float a=height(bl[i].x-.3f,bl[i].z)-height(bl[i].x+.3f,bl[i].z),b=height(bl[i].x,bl[i].z-.3f)-height(bl[i].x,bl[i].z+.3f); bl[i].y=h; bl[i].vy*=-.55f; bl[i].vx+=a*.02f; bl[i].vz+=b*.02f; if (((step+i*5)&255)<2) bl[i].vy=.2f; } if (bl[i].x*bl[i].x>230) bl[i].vx-=bl[i].x*.002f; if (bl[i].z*bl[i].z>230) bl[i].vz-=bl[i].z*.002f; bl[i].vx*=.995f; bl[i].vz*=.995f; int c=(int)(bl[i].x+GRID/2),d=(int)(bl[i].z+GRID/2); if (c<0) c=0; if (d<0) d=0; if (c>GRID-1) c=GRID-1; if (d>GRID-1) d=GRID-1; nxt[i]=cell[d*GRID+c]; cell[d*GRID+c]=i; }
 	for (int d=0;d<GRID;d++) for (int c=0;c<GRID;c++) for (int i=cell[d*GRID+c];i>=0;i=nxt[i]) for (int dd=d;dd<=d+1&&dd<GRID;dd++) for (int cc=dd==d?c:c-1;cc<=c+1;cc++) { if (cc<0||cc>GRID-1) continue; for (int j=dd==d&&cc==c?nxt[i]:cell[dd*GRID+cc];j>=0;j=nxt[j]) { float dx=bl[i].x-bl[j].x,dy=bl[i].y-bl[j].y,dz=bl[i].z-bl[j].z,r=dx*dx+dy*dy+dz*dz; if (r>1||r<.0001f) continue; r=root(r); float k=(1-r)*.5f/r; bl[i].x+=dx*k; bl[i].y+=dy*k; bl[i].z+=dz*k; bl[j].x-=dx*k; bl[j].y-=dy*k; bl[j].z-=dz*k; float v=((bl[i].vx-bl[j].vx)*dx+(bl[i].vy-bl[j].vy)*dy+(bl[i].vz-bl[j].vz)*dz)/(r*r)*.8f; if (v<0) { bl[i].vx-=dx*v; bl[i].vy-=dy*v; bl[i].vz-=dz*v; bl[j].vx+=dx*v; bl[j].vy+=dy*v; bl[j].vz+=dz*v; } } } } }
-static void drawballs(void) { int k=(step>>2)&7; unpack(fresh[k],packed[k],128*128); C(0xC7,0); for (int i=0;i<NB;i++) { if (!(i%75)) { texture(fresh[i/75],5,7,7,128,0); palette(i&1?pgrass:pfire+0,256); } if (!(i&7)) palette(((i>>3)&1)?pbark:pgrass,256); if (!seen(bl[i].x,bl[i].y,bl[i].z,1)) continue; static Mat m; place(&m,bl[i].x,bl[i].y,bl[i].z,bl[i].x*.2f,2.f); u32 c=0x808080+(i*0x123457&0x7f7f7f); C(0x55,c); C(0x56,c); C(0x53,0); mat43(0x3A,0x3B,0,&m); { float dx=bl[i].x-ex,dz=bl[i].z-ez; int d=dx*dx+dz*dz>14*14; draw(TRI,TC16|COL|N8|P16,balln[d],0,ball[d]); } } C(0x53,3); C(0x55,0xffffff); C(0x56,0xffffff); }
+static void drawballs(void) { int k=(step>>2)&7; unpack(fresh[k],packed[k],128*128); C(0xC7,0); for (int i=0;i<NB;i++) { if (!(i%75)) { texture(fresh[i/75],5,7,7,128,0); palette(i&1?pgrass:pfire+0,256); } if (!(i&7)) palette(((i>>3)&1)?pbark:pgrass,256); if (!seen(bl[i].x,bl[i].y,bl[i].z,1)) continue; static Mat m; place(&m,bl[i].x,bl[i].y,bl[i].z,bl[i].x*.2f,2.f); u32 c=0x808080+(i*0x123457&0x7f7f7f); C(0x55,c); C(0x56,c); C(0x53,0); mat43(0x3A,0x3B,0,&m); { float dx=bl[i].x-ex,dz=bl[i].z-ez; int d=dx*dx+dz*dz>4*4; draw(TRI,TC16|COL|N8|P16,balln[d],0,ball[d]); } } C(0x53,3); C(0x55,0xffffff); C(0x56,0xffffff); }
+static void ballshadows(void) { C(0x53,0); C(0x55,0xffffff); for (int i=0;i<NB;i++) { float x=bl[i].x-sx_,z=bl[i].z-sz_; if (x*x+z*z>64) continue; static Mat m; place(&m,bl[i].x,bl[i].y,bl[i].z,0,2.f); mat43(0x3A,0x3B,0,&m); draw(TRI,TC16|COL|N8|P16,balln[1],0,ball[1]); } C(0x53,3); }
 static void flat(void) { C(0x1E,0); C(0x17,0); C(0x1F,0); C(0x23,0); C(0xE7,1); C(0x21,0); C(0x22,0); }
 static void text(int x,int y,int k,u32 c,const char* s) { flat(); for (;*s;s++,x+=7*k) { const unsigned char* f=font[(*s-32)&63]; V2* v=take(80*sizeof(V2)); int n=0; for (int j=0;j<12;j++) for (int i=0;i<8;) { if (!(f[j]>>i&1)) { i++; continue; } int e=i; while (e<8&&f[j]>>e&1) e++; v[n++]=(V2){0,0,c,(s16)(x+i*k),(s16)(y+j*k),0,0}; v[n++]=(V2){0,0,c,(s16)(x+e*k),(s16)(y+j*k+k),0,0}; i=e; } if (n) draw(SPR,TC16|COL|P16|THR,n,0,v); } C(0x1E,1); C(0x23,1); C(0xE7,0); }
 static char* num(char* p,int v,int w) { p+=w; char* e=p; *p=0; do { *--p='0'+v%10; v/=10; w--; } while (v&&w>0); while (w-->0) *--p=' '; return e; }
@@ -195,14 +253,15 @@ static int clock_(u32 a,void* b) { (void)a;(void)b; static u8 st[128] A64; for (
 
 /* What a scene took. The scenes are always STEPS steps of the game and one picture each, whatever the speed.
    The score: 1000 times the geometric mean, over the scenes, of real pictures a second divided by the 60 the scenes are made for. 1000 is full speed. Keep this formula: old numbers have to stay comparable. */
-#define VERSION 2
+#define VERSION 3
 #define STEPS 600
 #define SLOT 630
 #define INTRO 240
 #define WANTED 60
 typedef struct { u32 ticks,pics,secs,sticks,low,check; } Result; static Result res[4];
 typedef struct { u32 magic,version,runs,score,best,check,sum; } Kept; static Kept kept A64; static u32 lastscore;
-volatile u32 stat[8] A64; /* for measuring from outside: scene, step, busy microseconds of the last step */
+/* for measuring from outside: scene, step, last times, then (since step 60) vblanks, steps, sums and worst of the processor time and of the time with the graphics unit, draws, sizes */
+volatile struct { char mark[8]; u32 v[14]; } stat A64={"HARDSTAT"};
 static u32 mixin(u32 h,const void* p,u32 n) { const u8* b=p; while (n--) h=(h^*b++)*16777619u; return h; }
 static float power(float x,int up) { float l=0,y; if (up) { int n=(int)x; if (x<n) n--; float f=x-n,s=1,b=1.41421356f; for (int i=0;i<20;i++) { f*=2; if (f>=1) { s*=b; f-=1; } b=root(b); } while (n>0) { s*=2; n--; } while (n<0) { s*=.5f; n++; } return s; } while (x>=2) { x*=.5f; l+=1; } while (x<1) { x*=2; l-=1; } y=.5f; for (int i=0;i<20;i++) { x*=x; if (x>=2) { x*=.5f; l+=y; } y*=.5f; } return l; }
 static u32 keptsum(void) { return mixin(2166136261u,&kept,sizeof kept-4); }
@@ -211,7 +270,7 @@ static void finish(void) { float l=0; u32 h=2166136261u; int ok=1; for (int i=0;
 #define GREY 0xffa0a0a0
 #define WHITE 0xffffffff
 #define GOLD 0xff60e0ff
-static void page(void) { clear(0xff2c1810,480,272); text(32,20,3,WHITE,"PSP BENCHMARK"); text(320,32,1,GREY,"VERSION 2"); }
+static void page(void) { clear(0xff2c1810,480,272,0x701); text(32,20,3,WHITE,"PSP BENCHMARK"); text(320,32,1,GREY,"VERSION 3"); }
 static void line(int y,const char* what,u32 v) { char s[16]; text(32,y,1,GREY,what); num(s,v,5); text(170,y,1,WHITE,v?s:"   --"); }
 static void intro(void) { page(); text(32,76,1,WHITE,"FOUR SCENES, ABOUT 46 SECONDS."); text(32,94,1,WHITE,"IT PLAYS BY ITSELF AND SHOWS ITS NUMBERS AT THE END."); line(134,"RUNS SO FAR",kept.runs); line(152,"LAST SCORE",kept.score); line(170,"BEST SCORE",kept.best); }
 static const char* const names[4]={"WORLD","CROWD","EFFECTS","LOGIC"};
@@ -221,15 +280,20 @@ static void results(void) { char s[40]; page(); text(32,66,1,GREY,"SCENE"); text
 	line(194,"LAST TIME",lastscore); line(210,"BEST SCORE",kept.best); text(32,226,1,GREY,"SAME RUN CHECK"); for (int i=0;i<8;i++) s[i]="0123456789ABCDEF"[kept.check>>(28-i*4)&15]; s[8]=0; text(170,226,1,WHITE,s);
 	text(32,248,1,GREY,"FINISHED. THESE NUMBERS STAY HERE."); }
 /* everything that moves back to its start, so that each scene is the same on every run */
-static void begin(void) { step=0; rs=7; memset(men,0,sizeof men); memset(bl,0,sizeof bl); memset(dustp,0,sizeof dustp); memset(act,0,sizeof act); minds(); for (int i=0;i<40;i++) { men[i].x=rn()*18-9; men[i].z=rn()*18-13; men[i].team=i&1; men[i].ph=rn(); } for (int i=0;i<NB;i++) { bl[i].x=rn()*28-14; bl[i].z=rn()*28-14; bl[i].y=4+rn()*8; } for (int i=0;i<2400;i++) dustp[i].t=rnd()&63; }
+static void begin(void) { step=0; rs=7; memset(men,0,sizeof men); memset(bl,0,sizeof bl); memset(dustp,0,sizeof dustp); memset(act,0,sizeof act); minds(); clothstart(); for (int i=0;i<MEN;i++) { men[i].x=rn()*18-9; men[i].z=rn()*18-13; men[i].team=i&1; men[i].ph=rn(); } for (int i=0;i<NB;i++) { bl[i].x=rn()*28-14; bl[i].z=rn()*28-14; bl[i].y=4+rn()*8; } for (int i=0;i<2400;i++) dustp[i].t=rnd()&63; }
 /* one step and its picture. Moving happens only while the scene counts, after that it stands still until its time is over */
-static void scene(int part,u32 fb,int move) { static int hit[4][4]={{320,5,160,1},{416,5,160,0},{352,4,96,3},{384,3,48,2}}; clear(clearc,480,272); F(0x48,1); F(0x49,1); if (move) work(hit[part][0],hit[part][1],hit[part][2],hit[part][3]);
-	float t=step*(1/600.f); static const u8 far[4]={20,14,12,14}; float cx=fsin(t*.7f)*far[part],cz=fcos(t*.7f)*far[part]-4; begin3d(); camera(cx,height(cx,cz)+(part==2?3.f:2.6f),cz,t*.7f,part==3?.05f:.02f); skybox(); drawland();
-	if (part==0) { drawtrees(TREES); water(); if (move) movemen(8); for (int i=0;i<8;i++) { texture(skin,5,7,7,128,1); palette(pskin,256); figure(&men[i],1); } }
-	if (part==1) { drawtrees(300); if (move) movemen(40); texture(skin,5,7,7,128,1); palette(pskin,256); for (int i=0;i<40;i++) if (seen(men[i].x,1,men[i].z,1.5f)) figure(&men[i],1); }
-	if (part==2) { drawtrees(300); fires(56); particles(2400); glow(fb); } if (part==3) { if (move) balls(); drawballs(); drawtrees(300); }
+static void scene(int part,u32 fb,int move) {
+ static int hit[4][4]={{320,5,160,1},{120,3,60,0},{352,4,96,3},{250,3,48,2}}; clear(clearc,480,272,0x701); F(0x48,1); F(0x49,1); if (move) work(hit[part][0],hit[part][1],hit[part][2],hit[part][3]);
+	float t=step*(1/600.f); static const u8 far[4]={20,14,12,14}; float cx=fsin(t*.7f)*far[part],cz=fcos(t*.7f)*far[part]-4; begin3d(); float hx=cx-fsin(t*.7f)*(part?14:20),hz=cz-fcos(t*.7f)*(part?14:20); sunview(hx,hz,part?11:22); camera(cx,height(cx,cz)+(part==2?3.f:2.6f),cz,t*.7f,part==3?.05f:.02f); skybox(); drawland();
+	const int men_[4]={8,MEN,0,0}; int nm=men_[part]; if (move&&nm) movemen(nm); static const s16 sk[4]={130,160,60,190}; if (move) turnings(sk[part]);
+	hasactors=part!=2; for (int h=0;nm&&h<2;h++) { open_(h); if (h) { texture(skin,5,7,7,128,1); palette(pskin,256); } for (int i=0;i<nm;i++) if (seen(men[i].x,1,men[i].z,2.5f)) figure(&men[i],h,h+1); close_(); }
+	if (part==3) { if (move) balls(); open_(0); ballshadows(); close_(); }
+	if (part!=2) { float r=part?11:22; shadows(fb,part?150:TREES,r); shade(); }
+	if (part==0) { drawtrees(TREES); water(); texture(skin,5,7,7,128,1); palette(pskin,256); showactors(0); showactors(1); } if (part==1) { drawtrees(120); texture(skin,5,7,7,128,1); palette(pskin,256); showactors(0); showactors(1); if (move) cloths(12,16); drawcloths(12); }
+	if (part==2) { lava(); drawtrees(300); fires(56); particles(2400); glow(fb); } if (part==3) { drawballs(); drawtrees(150); }
 	char s[8]; text(16,240,2,WHITE,names[part]); num(s,part+1,1); memcpy(s+1," OF 4",6); text(394,240,2,GOLD,s); }
 
+static void tally(void) { static u32 last; u32 v=sceDisplayGetVcount(); if (step>60&&step<590) { stat.v[4]+=v-last; stat.v[5]++; stat.v[6]+=stat.v[2]; stat.v[7]+=stat.v[3]; if (stat.v[2]>stat.v[8]) stat.v[8]=stat.v[2]; if (stat.v[3]>stat.v[9]) stat.v[9]=stat.v[3]; } last=v; u32 l=g-list[page_],p=pp-pool[page_]; if (l>stat.v[11]) stat.v[11]=l; if (p>stat.v[12]) stat.v[12]=p; }
 static int run(u32 a,void* b) { (void)a;(void)b; vram=sceGeEdramGetAddr(); pictures(); landscape(); models(); treelists(); vags(); for (int i=0;i<8;i++) unpack(fresh[i],packed[i],128*128); sceIoMkdir("ms0:/PSP",0777); sceIoMkdir("ms0:/PSP/SAVEDATA",0777); sceIoMkdir(PLACE,0777); load();
 	sceDisplaySetMode(0,480,272); int th=sceKernelCreateThread("sound",sound,0x12,0x4000,0x80000000,0); sceKernelStartThread(th,0,0); th=sceKernelCreateThread("clock",clock_,0x18,0x4000,0x80000000,0); sceKernelStartThread(th,0,0);
 	int part=PART<0?0:PART,cur=-1,done=0,sec=-1,e0=0; u32 zero=sceDisplayGetVcount(),start=0,ep=0,et=0;
@@ -237,8 +301,7 @@ static int run(u32 a,void* b) { (void)a;(void)b; vram=sceGeEdramGetAddr(); pictu
 		if (!done&&!show&&(cur<0||(step>=STEPS&&(PART>=0||v-start>=SLOT)))) { if (cur>=0&&PART<0&&++part==4) { part=3; done=1; finish(); } if (!done) { cur=part; begin(); sec=-2; start=sceDisplayGetVcount(); } }
 		u32 fb=page_?0x88000:0; int move=!show&&!done&&step<STEPS; g=list[page_]; pp=pool[page_]; calls=0; C(0x9E,0x110000); C(0x9F,512); C(0xD6,0); C(0xD7,65535); target(fb,480,272,512);
 		if (show) intro(); else if (done) results(); else scene(part,fb,move); C(0x0F,0); C(0x0C,0);
-		sceKernelDcacheWritebackAll(); /* the graphics unit still draws the picture before this one, as in most games */ stat[2]=sceKernelGetSystemTimeLow()-t0; sceGeDrawSync(0); stat[3]=sceKernelGetSystemTimeLow()-t0; sceDisplayWaitVblankStart(); sceDisplaySetFrameBuf(vram+(page_?0:0x88000),512,3,0); sceGeListEnQueue(list[page_],0,-1,0); page_^=1; stat[0]=part;
-		 stat[1]=step; stat[4]=calls;
+		sceKernelDcacheWritebackAll(); /* the graphics unit still draws the picture before this one, as in most games */ stat.v[2]=sceKernelGetSystemTimeLow()-t0; sceGeDrawSync(0); stat.v[3]=sceKernelGetSystemTimeLow()-t0; tally(); sceDisplayWaitVblankStart(); sceDisplaySetFrameBuf(vram+(page_?0:0x88000),512,3,0); sceGeListEnQueue(list[page_],0,-1,0); page_^=1; stat.v[0]=part; stat.v[1]=step; if (calls>stat.v[10]) stat.v[10]=calls;
 		if (move) { step++; Result* q=&res[part]; int c=now_; u32 cv=nowv; if (sec==-2) { *q=(Result){0,0,0,0,999,0}; sec=c; e0=0; }
 			else if (c>=0&&c!=sec) { int d=(c-sec+3600)%3600; sec=c; if (e0) { u32 n=step-ep; q->pics+=n; q->secs+=d; q->sticks+=cv-et; if (n/d<q->low) q->low=n/d; } e0=1; ep=step; et=cv; }
 			if (step==STEPS) { q->ticks=sceDisplayGetVcount()-start; q->check=mixin(mixin(mixin(mixin(2166136261u,men,sizeof men),bl,sizeof bl),dustp,sizeof dustp),act,sizeof act); if (!q->pics) q->secs=0; if (q->low==999) q->low=0; } } }

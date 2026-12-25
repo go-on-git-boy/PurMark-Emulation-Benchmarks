@@ -1,6 +1,6 @@
-# DS Benchmark, version 1
+# DS Benchmark, version 2
 
-**[Download DS Benchmark.nds](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/nds/DS%20Benchmark.nds)** (48 KB, for a Nintendo DS)
+**[Download DS Benchmark.nds](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/handhelds/nds/DS%20Benchmark.nds)** (77 KB, for a Nintendo DS)
 
 No BIOS or firmware file is needed in melonDS DS, DeSmuME and NooDS. The older core called `melonds` stays white without such files, so use melonDS DS.
 
@@ -11,16 +11,27 @@ how long a run really took. At full speed it is 42.1 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
+## New in version 2
+
+The one run is heavier than in version 1. **Results of version 1 can't be compared.**
+
+- Clouds, rain, snow, leaves, smoke, dust and fog, made of up to 128 turning, half see-through sprites in front of the 3D picture.
+- Moving water, whose picture is calculated anew for every step, and three scenes with a little more in them than before.
+- The lower screen has a second turned layer with clouds, and up to 128 sprites.
+- The console's second processor works too: it calculates 12 more voices of strings and plays them as a stream.
+
+By calculation this needs 14 to 59 % more of the processor than version 1, depending on the scene and the emulator.
+
 ## The scenes
 
 | Scene | What it loads |
 |---|---|
-| FLIGHT | 40 aircraft over hills with a forest of up to 2,000 trees, glowing exhausts |
-| RACE | 28 cars on a road between houses and lamps |
-| CROWD | 30 jointed figures (10 parts each) that chase and push each other between crates |
-| BATTLE | 44 balls that hit each other, 200 sparks, 10 fires whose picture is calculated anew for every step, light beams, and the finished picture mixed with the one before it (the console's picture capture) |
+| FLIGHT | 42 aircraft over hills with a forest of up to 2,000 trees, glowing exhausts, layers of cloud, moving water |
+| RACE | 31 cars in the rain on a road between houses and lamps, exhaust smoke, moving water, every picture mixed with the one before it (the console's picture capture) |
+| CROWD | 36 jointed figures (10 parts each) that chase and push each other between crates, dust behind every one, banks of fog |
+| BATTLE | 46 balls that hit each other, 210 sparks, 10 fires whose picture is calculated anew for every step, columns of smoke, light beams, every picture mixed with the one before it |
 
-All scenes: fog, 3D on the upper screen, a turned and scaled map with figures on the lower screen, 14 voices of sound. Up to 1,550 of the 2,048 polygons that the console can show in a picture. Each scene has 600 steps, one picture each.
+All scenes: fog, 3D on the upper screen, a turned and scaled map with figures on the lower screen, 14 voices of sound and the 12 strings. Up to 1,619 of the 2,048 polygons and 6,122 of the 6,144 corner points that the console can show in a picture. Each scene has 600 steps, one picture each.
 
 ## The result page
 
@@ -28,7 +39,7 @@ All scenes: fog, 3D on the upper screen, a turned and scaled map with figures on
 |---|---|
 | SPEED | 4210 / your measured seconds, in per cent. |
 | GAME FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. Full speed shows 60 everywhere. |
-| SAME RUN CHECK | A number made from everything that moves. **Version 1 has to show `26E2B4B3`** and "as it should be". Another number means that the emulator calculated something differently. |
+| SAME RUN CHECK | A number made from everything that moves. **Version 2 has to show `262C7C00`** and "as it should be". Another number means that the emulator calculated something differently. |
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 
@@ -36,14 +47,16 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 ## Where it runs
 
-Full runs on a computer gave the right number in RetroArch's official x86 core of melonDS DS, and in the official cores of DeSmuME and NooDS.
+Full runs on a computer gave the right number in RetroArch's official x86 core of melonDS DS, in its ARM (arm64) core, and in the official cores of DeSmuME and NooDS.
+
+**It is far too heavy for an Anbernic RG35XX SP in melonDS DS and DeSmuME**, and so was version 1. By calculation one processor core there would have to be about 4 to 9 times as fast. DraStic wasn't tried, and its load isn't known.
 
 It has not been run on a handheld or on a real DS. Nobody has listened to its sound yet, only its loudness was measured. The place for the maker's logo in the file is empty, so a real console's start program
 would refuse it. Flash cards usually don't look.
 
 ## Build
 
-`bash source/nds/build.sh "DS Benchmark.nds"` on Ubuntu 24.04 with gcc-arm-none-eabi (13.2.1), libnewlib-arm-none-eabi and python3. This gives exactly the file above.
+`bash source/nds/build.sh "DS Benchmark.nds"` on Ubuntu 24.04 with gcc-arm-none-eabi (13.2.1) and python3. This gives exactly the file above.
 
 ## License
 

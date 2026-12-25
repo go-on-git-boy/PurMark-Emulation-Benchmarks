@@ -76,5 +76,5 @@ typedef unsigned u32; typedef unsigned short u16; typedef unsigned char u8; type
 #define POLY_CULL_BACK (2u<<6)
 /* what the two processors tell each other, in main memory that is not cached */
 typedef struct { volatile u32 on, freq_len, loud; } Voice;
-typedef struct { volatile u32 awake, write, read, wave[16], len[16]; struct { volatile u32 voice, wave, timer, loud, side; } ev[64]; } Shared;
+typedef struct { volatile u32 awake, write, read, wave[16], len[16], busy7; struct { volatile u32 voice, wave, timer, loud, side; } ev[64]; } Shared;
 #define SHARED ((Shared*)0x27FF000)
