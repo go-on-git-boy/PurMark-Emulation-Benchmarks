@@ -46,7 +46,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 A full run in RetroArch's official x86 core of PrBoom (commit 7a34800) on a computer gave the right numbers. The official arm64 core did so too, on a computer.
 
-It ran on one handheld, an Anbernic RG35XX SP with our own system. The usual PrBoom core needed 70.2 seconds instead of 45.3, which is 65 % speed. Our [faster PrBoom core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/doom-prboom) needed 48.1 seconds, 94 % speed.
+It ran on one handheld, an Anbernic RG35XX SP with our own system. The usual PrBoom core needed 70.2 seconds instead of 45.3, which is 65 % speed. Our [faster PrBoom core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/doom-prboom) needed 48.1 seconds in its version 1, 94 % speed. The newer version 2 hasn't been run there yet.
 The numbers on the result page were right with the test build. FLIGHT is the heaviest scene.
 
 Nobody has listened to its sound yet.
