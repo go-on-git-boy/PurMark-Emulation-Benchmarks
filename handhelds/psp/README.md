@@ -59,8 +59,8 @@ It can't show pictures that the emulator leaves out, or how much speed is to spa
 
 - Run on computers in PPSSPP (RetroArch's PSP core): the official x86 build of 2026-12-24 with its default settings, and builds of commit
   facf1f40 for x86 and arm64. All full runs gave the right SAME RUN CHECK.
-- Version 2 has not been run on a handheld yet. Version 1 ran at full speed on an Anbernic RG35XX SP. By our estimate version 2 is too heavy for
-  full speed there in WORLD.
+- Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of PPSSPP, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack): score 851, and the right check number.
+  WORLD is too heavy there with 58 % speed. Version 1 ran at full speed.
 - The emulated console is 80 to 90 % busy with it. A real PSP may be slower than that at the many see-through flames.
 - Use the .iso. PPSSPP treats a bare .elf or .pbp as home-made software and then also imitates the console's second processor,
   which makes everything slower than in a normal game.

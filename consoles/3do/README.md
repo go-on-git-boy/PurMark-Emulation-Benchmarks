@@ -49,7 +49,8 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 - Full runs were made on computers in RetroArch's official Opera cores for x86 and arm64 (commit ad9d717, December 2026) and gave the right check number.
 - Leave the core on its default settings. High resolution, a faster processor or a faster cel engine change the work, and maybe the number.
 - Older versions of Opera need the console's BIOS. The game is untested there.
-- It has not been run on a handheld or on a real console yet. The disc isn't signed, so a normal console won't start it.
+- Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of Opera, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack): 99 % speed, and the right check number.
+- It has not been run on a real console yet. The disc isn't signed, so a normal console won't start it.
 - It is made for 60 pictures a second (America, Japan). Nobody has listened to its sound yet.
 
 ## Build
