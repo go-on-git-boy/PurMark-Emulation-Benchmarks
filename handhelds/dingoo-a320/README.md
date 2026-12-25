@@ -30,7 +30,7 @@ of sound. It is much like our [3DO Benchmark](../../consoles/3do/).
 
 **This one is very heavy.** By calculation our [faster DingooEmu core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/dingoo-a320-dingooemu) needs 19 to 26 % of one processor core of an
 Anbernic RG35XX SP, and 38 % for the slowest picture. The unchanged emulator needed 58 to 88 % for version 1, and up to 389 % for its slowest pictures, so version 2 is too heavy for it there.
-These numbers are calculated, not measured.
+These numbers are calculated. On the handheld our core took up to 30 %.
 
 ## The result page
 
@@ -47,7 +47,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of DingooEmu and in our faster core for 64-bit ARM, in a simulated processor. We know of no other emulator for it. A real console was not there to test it on, and may be slower.
 
-It has not been run on a handheld yet. Nobody has listened to its sound yet.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, in our [faster core](https://github.com/go-on-git-boy/h700-core-pack): 42.3 seconds instead of 42.0, with at most 30 % of one processor core, and the right check number. Nobody has listened to its sound yet.
 
 ## Build
 

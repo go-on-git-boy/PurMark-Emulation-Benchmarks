@@ -50,9 +50,9 @@ A full run in RetroArch's official x86 core of piece-emu 0.3 on a computer gave 
 The emulator may keep a save file (`.srm`) beside the game. The game never writes to it.
 
 By our calculation the emulator needs 118 % of one processor core of an Anbernic RG35XX SP, so it is too slow for full speed there. Our
-[faster piece-emu core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/p-ece-piece-emu) needs at most 32 %. That is not a measurement.
+[faster piece-emu core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/p-ece-piece-emu) needs at most 32 % by calculation, and took up to 24 % when we measured it there.
 
-It has not been run on a handheld yet. Nobody has listened to its sound yet.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, in our [faster core](https://github.com/go-on-git-boy/h700-core-pack): 42.3 seconds instead of 42.0, with at most 24 % of one processor core, and the right check number. Nobody has listened to its sound yet.
 
 ## Build
 

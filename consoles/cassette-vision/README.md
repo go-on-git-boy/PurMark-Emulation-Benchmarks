@@ -45,7 +45,7 @@ Full runs on a computer gave the right number in RetroArch's official x86 core o
 - The original core gives its sound in a way that not every player supports ("audio callback"). Without it the game is silent.
 - **Our [faster PD777 core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/cassette-vision-pd777) repairs both** and needs at most 16 % by calculation. It gave the right number too.
 
-It has not been run on a handheld or on a real Cassette Vision. Nobody has listened to its sound yet, only its loudness was measured.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, in our [faster core](https://github.com/go-on-git-boy/h700-core-pack): 42.5 seconds instead of 42.0, with at most 21 % of one processor core, and the right check number. It has not been run on a real Cassette Vision. Nobody has listened to its sound yet, only its loudness was measured.
 
 ## Build
 

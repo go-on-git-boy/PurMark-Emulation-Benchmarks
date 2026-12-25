@@ -29,7 +29,7 @@ long a run really took. At full speed it is 45.7 seconds in the core CD-i 2015.
 The screen is dark for about a second before each scene, while its pictures are unpacked. The game doesn't test the speed of the disc or films.
 
 **This one is very heavy.** By calculation the unchanged core CDi 2015 needs about 1.5 times what one processor core of an Anbernic RG35XX SP can do. Our
-[faster CDi 2015 core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/cdi-mame2015) needs at most 54 %. That is not a measurement.
+[faster CDi 2015 core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/cdi-mame2015) needs at most 54 % by calculation, and took up to 61 % when we measured it there.
 
 ## The result page
 
@@ -52,7 +52,7 @@ is then 100 times the console's own clock on the result page, divided by your me
 
 It has not been run on a real console.
 
-It has not been run on a handheld yet. Nobody has listened to its sound yet.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, in our [faster core](https://github.com/go-on-git-boy/h700-core-pack): 46.7 seconds instead of 45.7, with at most 61 % of one processor core, and the right check number. Nobody has listened to its sound yet.
 
 ## Build
 

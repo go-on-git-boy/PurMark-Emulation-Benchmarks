@@ -45,7 +45,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 A full run in RetroArch's official x86 core of vitaQuakeII (December 2026) on a computer, with the software renderer, went as it should.
 
-On one handheld, an Anbernic RG35XX SP, it ran at about 92 % speed at 320 x 240 with our [faster vitaQuakeII core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/quake2-vitaquake2). FLIGHT is the heaviest scene there with about 80 %. The unchanged core hasn't been run there.
+On one handheld, an Anbernic RG35XX SP, it ran at about 92 % speed at 320 x 240 with our [faster vitaQuakeII core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/quake2-vitaquake2). FLIGHT is the heaviest scene there with about 82 %. The unchanged core hasn't been run there.
 
 Nobody has listened to its sound yet.
 

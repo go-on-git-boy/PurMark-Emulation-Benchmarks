@@ -60,7 +60,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 - Run on a computer, in RetroArch's official x86 cores of VICE 3.10 (commit cd72607) with their default settings: the C64
   game in x64, the C128 game in x128. All full runs gave the right SAME RUN CHECK. In x64sc only version 1 of the C64 game was tried.
 - The C64 game ran on one handheld, an Anbernic RG35XX SP with our own system, with the right check number: 42.2 seconds, with at most 37 % of one processor core.
-- Version 2 of the C128 game has not been run on a handheld yet. Version 1 ran there at full speed, with at most 92 % of one processor core, but "Restart" broke it in the usual core. A [repaired and faster one](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/c128-vice-x128) needs about 45 % for either version by calculation. It hasn't run on the handheld yet.
+- Version 2 of the C128 game has not been run on a handheld yet. Version 1 ran there at full speed, with at most 92 % of one processor core, but "Restart" broke it in the usual core. A [repaired and faster one](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/c128-vice-x128) needs about 45 % for either version by calculation. It ran version 1 on the handheld at full speed too, 41.8 seconds, with at most 53 %, and "Restart" worked.
 - Neither game has been run on a real C64 or C128.
 - It is made for PAL, 50 pictures a second. It wasn't tried on an NTSC machine, where it would run about 20 % faster.
 - The 80 column picture of the C128 is not used.

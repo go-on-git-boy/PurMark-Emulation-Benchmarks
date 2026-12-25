@@ -44,7 +44,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of MicroW8 0.2.2 and in our faster core for 64-bit ARM, in a simulated processor.
 
-It has not been run on a handheld yet. Nobody has listened to its sound yet.
+Version 1 ran on one handheld, an Anbernic RG35XX SP with our own system, in our [faster core](https://github.com/go-on-git-boy/h700-core-pack): 42.2 seconds instead of 42.0, with at most 33 % of one processor core, and the right check number. Version 2 has not been run there yet. Nobody has listened to its sound yet.
 
 ## Build
 

@@ -27,7 +27,7 @@ old console can do. They don't mean that the emulator is slow.
 
 It draws straight into the picture that is shown, so pictures can tear.
 
-**The emulator is heavy.** We estimate that Uzem is too slow for full speed on an Anbernic RG35XX SP, with every Uzebox game. That is not a measurement. Our [faster Uzem core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/uzebox-uzem) needs 34 % of one processor core by calculation.
+**The emulator is heavy.** We estimate that Uzem is too slow for full speed on an Anbernic RG35XX SP, with every Uzebox game. That is not a measurement. Our [faster Uzem core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/uzebox-uzem) needs 34 % of one processor core by calculation, and took up to 47 % when we measured it there.
 
 ## The result page
 
@@ -44,7 +44,7 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 Full runs in RetroArch's official x86 cores on a computer gave the right check number: Uzem 2.0.
 
-It has not been run on a handheld or on a real console yet. Nobody has listened to its sound yet.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, in our [faster core](https://github.com/go-on-git-boy/h700-core-pack): 42.7 seconds instead of 42.0, with at most 47 % of one processor core, and the right check number. It has not been run on a real console yet. Nobody has listened to its sound yet.
 
 ## Build
 
