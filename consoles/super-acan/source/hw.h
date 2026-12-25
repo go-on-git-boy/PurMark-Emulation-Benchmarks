@@ -26,7 +26,7 @@ static void obj_begin(void) { ns=0; }
 /* a thing: its squares stand in a table in the picture memory, made once for each scene */
 static u16 at_[200],wide_[200]; static s16 oy_[200];
 #define obj obj
-static void obj(u8 id,s16 x,s16 y,u8 f) { volatile u16* o; if (ns>=MAXS||x<=-32||x>=W||y<=-32||y>=H-8) return; o=AT(LIST_+(bk?0x800:0)+(u16)(MAXS-ns)*8); o[0]=0x4000|(wide_[id]&0xFF00)|((y+oy_[id]+8)&511); o[1]=0x4000|(f?0x800:0)|(wide_[id]&255); o[2]=x&511; o[3]=at_[id]; ns++; }
+static void obj(u8 id,s16 x,s16 y,u8 f) { volatile u16* o; if (ns>=MAXS||x<=-32||x>=W||y<=-32||y>=H-8) return; o=AT(LIST_+(bk?0x800:0)+(u16)(MAXS-ns)*8); o[0]=0x4000|(wide_[id]&0xFF00)|((y+oy_[id]+8)&511); o[1]=0x4000|(f?0x800:0)|(wide_[id]&255); o[2]=(x&511)|5<<11; o[3]=at_[id]; ns++; }
 static void names(u8 a,u8 b) { u16 to=NAMES_/2; for (;a<b;a++) { const u8* p=objl+objo[a]; u8 n=p[0],i,k,wide,high=0,lg=0; s16 top=99; const u8* q; volatile u16* o; wide=(p[2]+8)>>3; while ((1<<lg)<wide) lg++; for (q=p+3,i=0;i<n;i++,q+=3) { if ((s8)q[1]<top) top=(s8)q[1]; } for (q=p+3,i=0;i<n;i++,q+=3) { k=((s8)q[1]-top)>>3; if (k+1>high) high=k+1; }
 	o=AT((unsigned long)to*2); for (i=0;i<high<<lg;i++) o[i]=1023; for (q=p+3,i=0;i<n;i++,q+=3) o[((((s8)q[1]-top)>>3)<<lg)+(q[0]>>3)]=q[2]|(u16)(8+p[1])<<12; at_[a]=high==1&&!lg?q[-1]|(u16)(8+p[1])<<12:to>>1; wide_[a]=(u16)(high-1)<<9|lg; oy_[a]=top; to+=(high<<lg)+1&~1; } }
 static void show(void) { ready=1; while (ready); }
@@ -60,7 +60,7 @@ void vblank_c(void) { tick++; if (ready&&(u16)(tick-shown_)>=every) { VID(0x20)=
 	VID(0x194)=(MAPS+(nt?0x2000:0))>>2; VID(0x198)=(TAB+BK)>>2; VID(0x19A)=(TAB+0x400+BK)>>2; VID(0x19E)=(TAB+0x800+BK)>>2; bk^=1;
 	if (ba) { put_ent(ba,H/8-1,STAT[sc][bt]); ba=0; } shown_=tick; ready=0; } music(); }
 static void setup(void) { u16 i,k; u8* s=(u8*)0xE80000; layers(0); R16(0xE9001C)=0x0A; zero(VR(0),0); zero(VR(LIST_),0x400); for (k=0;k<2;k++) for (i=0;i<256;i++) *AT(TAB+(k?0xC00:0)+i*2)=0x100;
-	VID(0x180)=0x2C22; VID(0x184)=VID(0x186)=VID(0x188)=VID(0x18A)=0; VID(0x18C)=VID(0x18E)=VID(0x190)=VID(0x192)=0; VID(0x196)=0; VID(0x26)=0;
+	VID(0x180)=0x2C22; VID(0x184)=VID(0x186)=VID(0x188)=VID(0x18A)=0; VID(0x18C)=VID(0x18E)=VID(0x190)=VID(0x192)=0; VID(0x182)=0xC140; VID(0x196)=0; VID(0x26)=0;
 #define RAM8(a,v) R16(0xE80000+(a))=(v)
 	for (i=0;i<64;i+=2) { RAM8(0x1000+i,i<32?0xC0C0:0x4040); RAM8(0x1040+i,i<16?0xC8C8:0x5C5C); RAM8(0x1080+i,((i<32?64+i*4:320-i*4))*0x0101); } k=0x1234; for (i=0;i<8192;i+=2) { k^=k<<7; k^=k>>9; k^=k<<8; RAM8(0x2000+i,k); }
 	for (i=0;i<16;i++) SND(0x17,i); for (i=0;i<4;i++) { SND(0x50+i,i==3?14:0); SND(0x60+i,i==3?0:0); SND(0x70+i,i==3?0x80:0x40+i); SND(0x90+i,0); } SND(0x23,0); SND(0x33,2); VID(0x1F0)=1; R16(0xE90010)=0x8080; }

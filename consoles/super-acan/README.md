@@ -40,11 +40,14 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 ## Where it runs
 
-Full runs in MAME 0.264 and 0.289 on a computer gave the right number. Start it with:
+Full runs on a computer gave the right number in MAME 0.289 and in Funacan 1.0.3, a small emulator for this console alone. Start it in MAME with:
 
 ```sh
 mame supracan -cart "Super Acan Benchmark.bin"
 ```
+
+**The file was repaired on December 25, 2026.** Funacan showed no backgrounds, because the game left two settings out that MAME doesn't need. The scenes and the SAME RUN CHECK are the same as before, so results of both files can be compared.
+MAME 0.264 ran only the first file.
 
 MAME calls its own Super A'can unfinished, and little is known for certain about this console. MAME is too heavy for most handhelds.
 
