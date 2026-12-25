@@ -181,8 +181,7 @@ static void sparks(int floor,int size) { for (int i=0;i<nspk;i++) { Spark* p=&sp
 #define DIMT 0x504050
 static void large_text(int x,int y,u32 c,const char* t) { for (;*t;t++,x+=11) { int q=*t-32; if (q<=0||q>63) continue; u32 v=192+(q>>5)*10<<8|(q&31)<<3,X=x<<wide,W=11<<wide; int e=q%32==31?7:8; u32* p=pk; p[1]=0x2C000000|c; p[2]=y<<16|X; p[3]=FONT|v; p[4]=y<<16|X+W; p[5]=TP(0)|v+e; p[6]=y+16<<16|X; p[7]=v+(10<<8); p[8]=y+16<<16|X+W; p[9]=v+(10<<8)+e; LINK(2,9); } }
 static void centre(int y,u32 c,const char* t) { int n=0; while (t[n]) n++; text(160-n*4,y,c,t); }
-static void say(int a,int b,const char* t) { if (step<a||step>=b) return; centre(206,BONE,t); int n=0; while (t[n]) n++; for (int i=0;i<4;i++) text(160-n*4+(i&1?1:-1),206+(i&2?1:-1),0x181018,t); }
-static void hud(const char* n) { text(16,14,GOLD,n); box(3,236,17,68,6,0x60100818); box(2,237,18,1+step*66/STEPS[sc],4,0x6040D0FF); mode(3,10); }
+static void hud(void) { box(3,236,17,68,6,0x60100818); box(2,237,18,1+step*66/STEPS[sc],4,0x6040D0FF); mode(3,10); }
 #include "draw.h"
 #include "scenes.h"
 

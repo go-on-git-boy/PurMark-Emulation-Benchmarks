@@ -23,7 +23,7 @@ the result page.** The console has no clock that shows the real time, so the gam
 | CROWD | the microphone tells the jokes, the comedian is its stand | 71 heads that turn and jump, lit walls and curtains |
 | BATTLE | the band plays at its own funeral, seven cats hang on the strings | 7 cats, 4 musicians, 7 dancers, bent strings, beams of light |
 
-FLIGHT, RACE and BATTLE also show a film that the console's video unit unpacks. Each scene always has the same steps, whatever the speed.
+There are no words in the scenes, only a bar that shows how far each one is. FLIGHT, RACE and BATTLE also show a film that the console's video unit unpacks. Each scene always has the same steps, whatever the speed.
 
 ## The result page
 
@@ -43,8 +43,8 @@ All these full runs were made on computers and gave the right SAME RUN CHECK:
 | Emulator | PS1 FPS | Full speed |
 |---|---|---|
 | PCSX-ReARMed, x86 | 60, 60, 60, 60 | 42.0 seconds |
-| PCSX-ReARMed, arm64, "PSX CPU Clock Speed" on 100 | 60, 60, 60, 60 | 42.0 seconds |
-| PCSX-ReARMed, arm64, as it comes | 55, 60, 47, 58 | 44.8 seconds |
+| PCSX-ReARMed, arm64, "PSX CPU Clock Speed" on 100 (measured just before the last small change) | 60, 60, 60, 60 | 42.0 seconds |
+| PCSX-ReARMed, arm64, as it comes | 56, 60, 50, 58 | 43.8 seconds |
 | SwanStation, x86 | 60, 60, 60, 60 | |
 | Beetle PSX, x86, with the `.exe` | 60, 60, 60, 60 | |
 

@@ -3,7 +3,7 @@
    turn, size, place, thing, eye      a model with its light in it, turned, stretched and set down; back to the eye
    look, project                      where the eye is; a place in the world to a place in the picture
    glow, wire, ribbon, neck, grid, beam, film_board, film_ring, sky, fill, panel      the few other things that are drawn
-   say, hud, hit, burst, sparks       words, sounds and sparks
+   hud, hit, burst, sparks            the small bar at the top, sounds and sparks. No words in the scenes
    The scenes move in steps: 60 a second in FLIGHT and RACE, 30 in CROWD and BATTLE. All are drawn 60 times a second: now counts the pictures there, half_ is 1 in the picture between two steps.
    All numbers are whole numbers: 1024 is a full turn, 4096 is 1.0, 100 is about the size of a head. */
 /* ---- the cat: its seven whiskers are wound strings, the low one is gold ---- */
@@ -27,7 +27,7 @@ static void flight_out(void) { int bank=isin(step*2)>>8,ny=fyaw; look(fx,cy,fz,f
 	T(3) /* the cat: every head comes out of the mouth of the one before, for ever */ { s32 s=isin(ny),c=icos(ny); int ph=step*4096/150%4096; static s32 at[8][3]; static int sz[8]; int k=4096+(ph*2511>>12); /* 1.613 at the start of a step, 1 at its end */ k=6607-(ph*2511>>12); s32 h=(k-4096)*860/4096*430/163+0; h=-h*100/100; int n0=step/150; for (int i=0;i<6;i++) { int sw=isin(step*4+(i-n0&7)*310+ph/16*0)*k>>13; s32 u=isin(step*3+i*220-ph*220/4096)*k/4096*170>>12; s32 f=2350; at[i][0]=fx+((s*f+c*(u-260))>>12); at[i][1]=towy-250-h; at[i][2]=fz+((c*f-s*(u-260))>>12); sz[i]=k; h+=k*860>>12; k=k*2540>>12; (void)sw; }
 		for (int i=0;i<6;i++) { int g=(isin(step*3+i*220-ph*220/4096+256)*60>>12); turn(&m,-84,ny+512+g,g); place(&m,at[i][0],at[i][1],at[i][2]); size(&m,sz[i],sz[i],sz[i]); M w=m; if (i<3) thing(&towerfar,&m); else { m=w; size(&m,4096*4,4096*4,4096*4); thing(&watcherfan,&m); } if (i<5) whiskers(&w,400,26*sz[i]>>12,0); if (i<5) { s32 o[3]; mvec(&w,0,348,350,o); eye(); s32 p[4][3]; for (int q=0;q<3;q++) { p[0][q]=o[q]+at[i][q]; p[3][q]=at[i+1][q]; } p[3][1]+=sz[i+1]*250>>12; int l=sz[i]*330>>12; p[1][0]=p[0][0]-(s*l>>12); p[1][1]=p[0][1]-l/8; p[1][2]=p[0][2]-(c*l>>12); p[2][0]=p[3][0]-(s*l>>12)*2/3; p[2][1]=p[3][1]+(l*3>>2); p[2][2]=p[3][2]-(c*l>>12)*2/3; neck(p,sz[i]*150>>12,sz[i+1]*210>>12,ny); } } }
 	T(4) /* smaller ones that already left */ for (int i=0;i<nact;i++) { Act* a=&act[i]; turn(&m,a->hit?isin(a->hit*40)>>5:-60,ny+512+(a->b<<1),a->hit?a->hit*21:-(a->b*5)); place(&m,a->x,a->y,a->z); size(&m,3700,3700,3700); thing(&watcherfan,&m); u32 pa=0,pb=0; for (int k=0;k<15;k++) { int n=((step>>1)-k)&15; s32 w=20+k*3,wx=icos(ny)*w>>12,wz=-isin(ny)*w>>12,p[3]={trail[i][n].x-wx,trail[i][n].y+k*14,trail[i][n].z-wz},q[3]={p[0]+wx*2,p[1],p[2]+wz*2}; u32 c,d; int z=project(p,&c); if (z<150||project(q,&d)<150) break; int l=(15-k)*8; u32 col=l>>2|(l*3>>2)<<8|l<<16; col=(l>>1)<<16|(l*13>>4)<<8|l; if (k) haze(c,d,pa,pb,col,z); pa=c; pb=d; } }
-	T(5) for (int i=0;i<4;i++) { s32 x=(i*5003+step*8&16383)-8192,z=(i*7919&16383)-8192; x=(s16)((x-(fx&16383))<<2)>>2; z=(s16)((z-(fz&16383))<<2)>>2; film_board(fx+x,-2500-(i&1)*400,fz+z,620,430,ny+(i*50-75)); } sparks(0,40); for (int i=0;i<CLOUDS;i++) { s32 x=(i*2917&16383)-8192,z=(i*7177&16383)-8192; x=(s16)((x-(fx&16383))<<2)>>2; z=(s16)((z-(fz&16383))<<2)>>2; glow(fx+x,-3000-(i&3)*260,fz+z,700+(i&7)*60,11,0x1C1A2A,1); } T(6) say(60,300,"YOU WERE BORN WITH SEVEN."); hud("FLIGHT"); }
+	T(5) for (int i=0;i<4;i++) { s32 x=(i*5003+step*8&16383)-8192,z=(i*7919&16383)-8192; x=(s16)((x-(fx&16383))<<2)>>2; z=(s16)((z-(fz&16383))<<2)>>2; film_board(fx+x,-2500-(i&1)*400,fz+z,620,430,ny+(i*50-75)); } sparks(0,40); for (int i=0;i<CLOUDS;i++) { s32 x=(i*2917&16383)-8192,z=(i*7177&16383)-8192; x=(s16)((x-(fx&16383))<<2)>>2; z=(s16)((z-(fz&16383))<<2)>>2; glow(fx+x,-3000-(i&3)*260,fz+z,700+(i&7)*60,11,0x1C1A2A,1); } hud(); }
 
 /* ---- RACE: the road is a tongue, and every car is driven by a smaller car ---- */
 static s32 trk(int s,int k,int c) { return track[((s&127)*7+k)*3+c]; }
@@ -43,7 +43,7 @@ static void race_out(void) { s32 p=act[0].x; int h=headat(p+60); s32 s=isin(h),c
 	T(2) for (int i=0;i<VIEW;i++) { int t=(p>>8)-1+i; for (int e=0;e<2;e++) for (int f=0;f<(i<8?2:1);f++) { int d=e?5:1; s32 X=trk(t,d,0),Y=trk(t,d,1),Z=trk(t,d,2); if (f) { X=X+trk(t+1,d,0)>>1; Y=Y+trk(t+1,d,1)>>1; Z=Z+trk(t+1,d,2)>>1; } int r=(t*7+e*3+f*5)&7; turn(&m,0,heading[t&127]+(e?-256:256)+r*3-10,(e?-18:18)*0); place(&m,X,Y+40,Z); size(&m,i<8?5300:9400,4700+r*170,4600); thing(&tooth,&m); } }
 	T(3) for (int i=nact-1;i>=0;i--) carat(i);
 	T(4) /* the finish line says sorry and walks away */ { s32 q=p+4300+(isin(step*5)*700>>12)+step*3; int a=headat(q); s32 X=lerpt(q,0,0),Y=lerpt(q,0,1),Z=lerpt(q,0,2); int bow=isin(step*14)*20>>12; turn(&m,bow,a+512,isin(step*7)*8>>12); place(&m,X,Y-(isin(step*28)*30>>12)-20,Z); thing(&sorry,&m); s32 cs=icos(a),sn=isin(a); for (int e=0;e<2;e++) { s32 u=e?760:-760; int sw=isin(step*14+e*512)*70>>12; turn(&m,sw,a+512,0); place(&m,X+(cs*u>>12),Y-1060-(isin(step*28)*30>>12),Z-(sn*u>>12)); thing(&sorryleg,&m); } }
-	T(5) for (int i=4;i<VIEW-4;i++) { int t=(p>>8)+i; if (t%16==5) film_board(trk(t,t&16?1:5,0),trk(t,3,1)-1150,trk(t,t&16?1:5,2),460,320,heading[t&127]); } sparks(3000,20); T(6) say(60,240,"HE IS LATE."); hud("RACE"); }
+	T(5) for (int i=4;i<VIEW-4;i++) { int t=(p>>8)+i; if (t%16==5) film_board(trk(t,t&16?1:5,0),trk(t,3,1)-1150,trk(t,t&16?1:5,2),460,320,heading[t&127]); } sparks(3000,20); hud(); }
 
 #include "jokes.h"
 /* ---- CROWD: the microphone tells the joke, the comedian is its stand, and one cat is the audience, a hundred times ---- */
@@ -59,7 +59,7 @@ static void crowd_out(void) { s32 px=isin(now*3/2)*160>>12; look(px,-760+(icos(n
 	T(1) disc(6,0,-110,800,760,0x80A0D0); s32 mx=isin(now*7/2)*24>>12; turn(&m,0,512,isin(now*7/2)*10>>12); place(&m,mx/2,-110-196,840); thing(&comic,&m); turn(&m,isin(now*11/2)*18>>12,512,isin(now*7/2+90)*16>>12); place(&m,mx,-110-196-820-60,800); thing(&mike,&m); turn(&m,0,512,isin(now*7/2+90)*16>>12); place(&m,mx,-110-196-820-60-70,632); size(&m,6400,2600+open*2,4096); thing(&mikemouth,&m);
 	T(2) /* the laughter */ { Act* a=&act[0]; int st=isin(a->ph),bob=(st<0?-st:st)*16>>12,sit=a->y*4; turn(&m,-20,a->a,st*8>>12); place(&m,a->x,-430-bob+sit,a->z); size(&m,4096,4096+(a->t>=39&&step&2?900:0),4096); thing(&laughter,&m); s32 s=isin(a->a),c=icos(a->a); for (int e=0;e<2;e++) { s32 u=e?62:-62; turn(&m,(e?st:-st)*70>>12,a->a,0); place(&m,a->x+(c*u>>12),-310-bob+sit,a->z-(s*u>>12)); thing(&shank,&m); } }
 	T(3) for (int i=0;i<ROWS*SEATS;i++) { if (i==EMPTY) continue; int r=i/SEATS; turn(&m,-14,hd[i].yaw-(half_?hd[i].by>>1:0),0); place(&m,sx(i%SEATS,r),-150+hd[i].y-(half_?hd[i].vy>>1:0),sz(r)); size(&m,3500,3500,3500); thing(&watcherdark,&m); }
-	T(4) beam((s32[3]){260,-2600,300},(s32[3]){0,-110,800},430,0x30485A); sparks(0,24); T(5) say(20,100,"THIS SEAT IS TAKEN."); hud("CROWD"); }
+	T(4) beam((s32[3]){260,-2600,300},(s32[3]){0,-110,800},430,0x30485A); sparks(0,24); hud(); }
 
 /* ---- BATTLE: the band plays at its own funeral; what hangs on the strings was somebody ---- */
 static const s16 REST[7][3]={{-1250,-760,560},{-860,-1150,380},{-560,-640,260},{60,-1330,300},{560,-600,260},{880,-1100,380},{1260,-740,560}}; static const u8 ORDER[7]={3,1,5,2,4,0,6}; /* which string goes when; the gold one is the last */
@@ -79,7 +79,7 @@ static void battle_out(void) { static const Thing* const KIT[7]={&kitten0,&kitte
 	for (int i=7;i<nact;i++) { Act* a=&act[i]; turn(&m,-30,a->a,a->vy*4); place(&m,a->x,80+a->y,a->z); size(&m,4200,4200,4200); thing(i&1?&watcherfan:&watcher,&m); }
 	T(5) for (int e=0;e<4;e++) { static const s16 F[4]={-1080,-420,420,1080}; int l=100+(rnd2()&27); for (int j=0;j<1;j++) glow(F[e]+(isin(now*50/2+e*200+j*300)*20>>12),-225-(j*75)-(e&1)*30,1240-j*20,215+(kick>>3),16,l<<16|l<<8|l,1); }
 	static const u32 LC[4]={0x201030,0x103028,0x301828,0x201030}; for (int i=0;i<2;i++) { s32 u=isin(now*(5+i)/2+i*256)*700>>12; beam((s32[3]){-900+i*1800,-1850,900},(s32[3]){-600+i*1200+u,60,200+(i&1)*300},140,LC[i]); }
-	T(6) sparks(200,20); T(7) say(150,230,"NOT THAT ONE."); hud("BATTLE"); }
+	T(6) sparks(200,20); hud(); }
 
 /* ---- RESULTS: you were inside the whole time ---- */
 static void mouth(void) { look(0,-60,-1000,0,isin(now*2/2)*5>>12,0); fill(0x180618); int gap=step<50?(50-step)*(50-step)*620/2500:0; gap+=isin(now*4/2)*8>>12; M m; for (int e=0;e<2;e++) for (int i=0;i<13;i++) { int a=(i-6)*31; s32 x=isin(a)*1050>>12,z=(icos(a)*1000>>12)-250; int r=(i*5+e*3)&7; turn(&m,0,a+512,e?512:0); place(&m,x,e?-262-gap:262+gap,z); size(&m,6100,4700+r*60,4000); thing(&tooth,&m); turn(&m,0,a+512,e?512:0); place(&m,x,e?-560-gap:560+gap,z-60); size(&m,5600,11000,5000); thing(&gum,&m); } turn(&m,0,0,0); place(&m,0,560+gap/2,-150); size(&m,4096,3300+(isin(now*6/2)*200>>12),4096); thing(&tongue,&m); glow(0,0,900,500+gap/2,7,0x2858A0,1); }
