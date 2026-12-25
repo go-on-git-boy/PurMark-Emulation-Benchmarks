@@ -25,7 +25,7 @@ Sound: one voice from the loudspeaker. Each scene lasts 10.5 seconds at full spe
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **MAME can't load this file by itself.** It is a list of bytes with their addresses (Motorola S records). It needs an emulator that can load such a list, or a script for MAME like the one we used for our runs. The program starts at address 4440 (hex). There is no tape or disk, because we found no public description of its form.
+- **MAME can't load this file by itself**, so there is a small script of ours for it: [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/bml3/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. The script puts the game into the memory and starts it. The game is a list of bytes with their addresses (Motorola S records) and starts at address 4440 (hex), for emulators that can load such a list. There is no tape or disk, because we found no public description of its form.
 - **It needs an older MAME such as 0.264.** In 0.289 the computer's own programs always cover the memory above A000, so the game can't run.
 - Every line of points has one colour on black. The better colours of the Mark 5 aren't used.
 
@@ -43,10 +43,10 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 ## Where it runs
 
-A full run in MAME 0.264 on a computer gave the right number. This starts the computer, without the game:
+A full run in MAME 0.264 on a computer gave the right number. Start it with:
 
 ```sh
-mame bml3
+mame bml3 -autoboot_script "start in MAME.lua" -autoboot_delay 3
 ```
 
 It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.

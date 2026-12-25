@@ -25,7 +25,7 @@ Sound: a short note after every picture. Each scene lasts 10.5 seconds at full s
 
 **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
 
-- **MAME can't load this file by itself.** It is a list of bytes with their addresses (Motorola S records). It needs an emulator that can load such a list, or a script for MAME like the one we used for our runs. The program starts at address 2100 (hex). There is no tape, because we found no public description of its form.
+- **MAME can't load this file by itself**, so there is a small script of ours for it: [start in MAME.lua](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/computers/bmjr/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. The script puts the game into the memory and starts it. The game is a list of bytes with their addresses (Motorola S records) and starts at address 2100 (hex), for emulators that can load such a list. There is no tape, because we found no public description of its form.
 - It doesn't run on the first Basic Master models (MB-6880 and MB-6881).
 - The picture is made of 64 by 44 blocks. It is the smaller game that we also made for the ZX81.
 
@@ -43,10 +43,10 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 ## Where it runs
 
-A full run in MAME 0.289 on a computer gave the right number. In the older MAME 0.264 the screen stayed black. This starts the computer, without the game:
+A full run in MAME 0.289 on a computer gave the right number. In the older MAME 0.264 the screen stayed black. Start it with:
 
 ```sh
-mame bmjr
+mame bmjr -autoboot_script "start in MAME.lua" -autoboot_delay 3
 ```
 
 It runs in MAME. That emulator is too heavy for most handhelds, and an Anbernic RG35XX SP has no emulator for this computer.
