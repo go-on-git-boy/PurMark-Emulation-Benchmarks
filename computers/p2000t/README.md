@@ -73,7 +73,9 @@ make -C src/libretro
 ```
 
 This makes `src/libretro/m2000_libretro.so` for the computer that builds it. We ran it only on a computer (x86), and only with this game: it showed `7A478053` and
-"as it should be", at the same FPS. It has not been built for or run on a handheld, and no other P2000T program was tried.
+"as it should be", at the same FPS. No other P2000T program was tried.
+
+For handhelds with the Allwinner H700 chip, the [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack/blob/main/cores/p2000t-m2000/README.md) has a script that builds M2000 with this fix. That build showed `7A478053` too, on a computer. It hasn't run on a handheld yet.
 
 M2000 is by Marcel de Kogel and the M2000 team, under the [GNU GPL version 3](https://github.com/p2000t/M2000/blob/main/LICENSE), and our fix is under the same license, not under the
 license of the game. It isn't part of M2000 and isn't approved by its makers.
