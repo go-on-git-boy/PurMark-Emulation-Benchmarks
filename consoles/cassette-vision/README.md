@@ -2,7 +2,7 @@
 
 **[Download Cassette Vision Benchmark.zip](https://github.com/go-on-git-boy/emulator-benchmark-roms/raw/main/consoles/cassette-vision/Cassette%20Vision%20Benchmark.zip)** (6 KB, a cartridge for the Epoch Cassette Vision (1981))
 
-Open the .zip as it is. No BIOS is needed. It holds the program (`.bin777`) and its pictures (`.ptn777`). If you unpack them, keep both in one folder with the same name.
+Open the .zip as it is. If your player can't do that, unpack it and open the `.bin777` file. No BIOS is needed. It holds the program (`.bin777`) and its pictures (`.ptn777`). If you unpack them, keep both in one folder with the same name.
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
@@ -39,9 +39,11 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of PD777 (1.01.01). We found no other emulator for this console.
 
-- **It may be too slow on an Anbernic RG35XX SP.** We estimate 90 to 98 % of one processor core in the four scenes. That is a calculation, not a measurement.
-- This core works through about four pictures at a time. In a player that doesn't wait for the display, the game can run about four times too fast.
-- The core gives its sound in a way that not every player supports ("audio callback"). Without it the game is silent.
+- **The original core may be too slow on an Anbernic RG35XX SP.** By calculation it needs 71 to 78 % of one processor core for each picture of the console, and
+  four times as much in a player that asks for a picture 60 times a second. That is not a measurement.
+- The original core works through about four pictures at a time. In a player that doesn't wait for the display, the game can run about four times too fast.
+- The original core gives its sound in a way that not every player supports ("audio callback"). Without it the game is silent.
+- **Our [faster PD777 core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/cassette-vision-pd777) repairs both** and needs at most 16 % by calculation. It gave the right number too.
 
 It has not been run on a handheld or on a real Cassette Vision. Nobody has listened to its sound yet, only its loudness was measured.
 

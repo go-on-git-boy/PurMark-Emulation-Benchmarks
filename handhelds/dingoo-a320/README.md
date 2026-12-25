@@ -23,8 +23,8 @@ long a run really took. At full speed it is 42.0 seconds.
 Each scene lasts 10.5 seconds at full speed and shows 20 pictures a second. The console has no 3D chip: its processor draws every surface and mixes nine voices
 of sound. It is much like our [3DO Benchmark](../../consoles/3do/).
 
-**This one is very heavy.** We estimate that the unchanged emulator needs about three times what one processor core of an Anbernic RG35XX SP can do. That is
-not a measurement.
+**This one is very heavy.** By calculation the unchanged emulator needs up to 389 % of one processor core of an Anbernic RG35XX SP for its slowest pictures.
+Our [faster DingooEmu core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/dingoo-a320-dingooemu) needs at most 41 % for them. That is not a measurement.
 
 ## The result page
 
