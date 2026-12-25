@@ -28,7 +28,7 @@ fine layer, all smoothed, clouds and their shadows, shots that light up floor an
 The cartridge draws every point by itself, 320 by 240 of them in 256 colours. Each scene lasts 10.5 seconds at full speed.
 
 **This one is very heavy.** By calculation our [faster MicroW8 core](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/microw8-uw8) needs 43 to 74 % of one processor core of an Anbernic RG35XX SP,
-and 94 % for the slowest picture. The unchanged emulator is too slow for it there: version 1 was already too heavy in part. These numbers are calculated, not measured.
+and 94 % for the slowest picture. The unchanged emulator is too slow for it there: version 1 was already too heavy in part. These numbers are calculated. On the handheld our core took up to 74 %.
 
 ## The result page
 
@@ -44,7 +44,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of MicroW8 0.2.2 and in our faster core for 64-bit ARM, in a simulated processor.
 
-Version 1 ran on one handheld, an Anbernic RG35XX SP with our own system, in our [faster core](https://github.com/go-on-git-boy/h700-core-pack): 42.2 seconds instead of 42.0, with at most 33 % of one processor core, and the right check number. Version 2 has not been run there yet. Nobody has listened to its sound yet.
+Version 1 ran on one handheld, an Anbernic RG35XX SP with our own system, in our [faster core](https://github.com/go-on-git-boy/h700-core-pack): 42.2 seconds instead of 42.0, with at most 33 % of one processor core, and the right check number. Version 2 took 42.2 seconds too, with at most 74 %, and showed the right check number. Nobody has listened to its sound yet.
 
 ## Build
 
