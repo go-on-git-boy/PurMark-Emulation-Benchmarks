@@ -1,0 +1,1 @@
+SECTIONS { . = 0x100; .all : { *(.start) *(.text*) *(.rodata*) *(.data*) } _bss_start = .; .bss : { *(.bss*) *(COMMON) } _bss_end = .; /DISCARD/ : { *(.note*) *(.eh_frame*) *(.comment) } ASSERT(_bss_end < 0xF800, "too big") }
