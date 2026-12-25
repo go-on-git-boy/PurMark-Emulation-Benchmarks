@@ -1,4 +1,4 @@
-# Emulator benchmark ROMs
+# PurMark Emulation Benchmarks
 
 **Total: 295 ROMs** (75 for home consoles, 59 for handhelds, 124 for home computers, 20 for arcade, 17 for game engines)
 
