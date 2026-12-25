@@ -1,0 +1,54 @@
+! z.inf : the Z-machine's part: put the changed signs on the screen, wait, and the result page. game.inf is made from game.c
+!% -~S
+!% -v5
+Release 1; Serial "261225";
+Global ox; Global oy; Global timed; Global coloured; Global heard; Global lasts;
+Array oldc --> 1320; Array olda --> 1320;
+[ Main i;
+ i=0->$20; if (i==0 or 255 || i>60) i=24; if (i<22) oy=0; else oy=(i-22)/2;
+ @split_window i; @set_window 1; @buffer_mode 0;
+ i=0->$21; if (i==0 || i>200) i=80; ox=(i-60)/2; if (ox<0) ox=0;
+ timed=(0->1)&128; coloured=(0->1)&1; heard=(0-->8)&128;
+ if (coloured) @set_colour 9 2; @erase_window 1;
+ for (i=0:i<1320:i++) { oldc-->i=32; olda-->i=0; }
+ f_game();
+ for (::) @read_char 1 -> i;
+];
+Include ">game.inf";
+[ f_show p i x y a c last n;
+ last=-1; p=0;
+ for (y=0:y<22:y++) {
+  n=-1;
+  for (x=0:x<60:x++) {
+   c=a_CC-->i; a=a_CA-->i;
+   if (c~=oldc-->i || a~=olda-->i) {
+    oldc-->i=c; olda-->i=a;
+    if (n~=x) { c=y+oy+1; n=x+ox+1; @set_cursor c n; c=a_CC-->i; }
+    n=x+1;
+    if (a~=last) {
+     last=a;
+     if (coloured) { p=(a&7)+2; a=a/8+2; @set_colour p a; }
+     else { if (a>=8) { @set_text_style 0; @set_text_style 1; } else @set_text_style 0; }
+    }
+    @print_char c;
+   }
+   i++;
+  }
+ }
+ if (coloured) @set_colour 9 2; else @set_text_style 0;
+ y=oy+22; @set_cursor y 1;
+];
+[ ended; rtrue; ];
+[ f_pause n k; if (timed==0) return; do { @read_char 1 n ended -> k; } until (k==0); ];
+[ f_beat; f_pause(1); ];
+[ f_begin; ];
+[ f_ends n; n=0; ];
+[ f_noise n; n=0; ]; ! one sound at a time here, and that is the music
+! tunes 3 to 6 are in the Blorb file only. Each lasts a little longer than a scene. They may play four times for slow machines, but the last
+! one only once: SDL Frotz can't stop a tune, and a routine for the end of a tune makes it stop with an error
+[ f_sound n v; if (heard==0) return; if (lasts) @sound_effect lasts 3; lasts=n; if (n) { lasts=n+2; v=$0408; if (n==4) v=$0108; @sound_effect lasts 2 v; } ];
+[ f_results_own;
+ if (timed) {
+  f_words(6,5,T_1,7); f_words(6,6,T_2,7); f_words(6,8,T_3,7); f_words(6,9,T_4,7); f_words(6,11,T_5,7);
+ } else { f_words(6,5,T_6,7); f_words(6,6,T_7,7); }
+];

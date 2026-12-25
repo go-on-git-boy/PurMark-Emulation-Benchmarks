@@ -1,0 +1,62 @@
+! glulx.inf : the Glulx machine's part: pictures, clock, sounds, result page. game.inf is made from game.c and glulx.c
+!% -~S
+!% -G
+Release 1; Serial "261225";
+Global grid; Global gfx; Global sw; Global sh; Global sf; Global x0; Global y0; Global song; Global noise; Global able; Global clock;
+Global t0; Global last; 
+Array tv --> 3; Array ev --> 4; Array sz --> 2; Array fps --> 4; Array slow --> 4;
+[ Main;
+ @setiosys 2 0;
+ able=glk($0004,6,0) && glk($0004,7,5) && glk($0004,5,0); clock=glk($0004,20,0);
+ ! the letters' colours: 0 grey-white, 1 yellow, 2 green, 3 red, 4 blue-green, all on black
+ hint(0,$E8E8E8); hint(2,$FFD040); hint(3,$60D060); hint(4,$FF6050); hint(9,$60D0E0);
+ if (glk($0004,8,0)) { song=glk($00F2,0); noise=glk($00F2,1); }
+ pages();
+ if (able==0) { say("THIS PLAYER SHOWS NO PICTURES OR HAS NO TIMER."); for (::) wait_key(); }
+ f_game();
+ for (::) wait_key();
+];
+[ hint s c; glk($00B0,4,s,7,c); glk($00B0,4,s,8,0); ];
+[ say t; glk($002B,grid,2,1); print (string) t; ];
+[ wait_key; glk($00D2,grid); do glk($00C0,ev); until (ev-->0==2); ];
+[ style a; switch (a) { 3: return 2; 2: return 3; 1: return 4; 6: return 9; default: return 0; } ];
+Include ">game.inf";
+[ pages; if (gfx) { glk($0024,gfx,0); gfx=0; } if (grid) glk($0024,grid,0); grid=glk($0023,0,0,0,4,1); glk($002F,grid); ];
+! one line for the name of the scene, the rest is picture
+[ stage; glk($0024,grid,0); gfx=glk($0023,0,0,0,5,2); grid=glk($0023,gfx,$13,2,4,1); glk($00EB,gfx,0); glk($002A,gfx); glk($0025,gfx,sz,sz+4); fit(); ];
+[ fit; glk($0025,gfx,sz,sz+4); sw=sz-->0; sh=sz-->1; sf=sw*256/640; if (sh*256/400<sf) sf=sh*256/400; if (sf<64) sf=64; x0=(sw-640*sf/256)/2; y0=(sh-400*sf/256)/2; ];
+[ f_box x y w h c a; 
+ w=w+x; h=h+y; if (x<0) x=0; if (y<0) y=0; if (w>640) w=640; if (h>400) h=400; if (w<=x || h<=y) return;
+ a=x0+x*sf/256; w=x0+w*sf/256-a; x=a; a=y0+y*sf/256; h=y0+h*sf/256-a; if (w<1) w=1; if (h<1) h=1;
+ glk_box(c,x,a,w,h); ];
+[ glk_box c x y w h; glk($00EA,gfx,c,x,y,w,h); ];
+[ f_pic n x y w h a; if (x>=640 || y>=400 || x+w<=0 || y+h<=0) return; w=w+x; h=h+y; a=x0+x*sf/256; w=x0+w*sf/256-a; x=a; a=y0+y*sf/256; h=y0+h*sf/256-a; if (w<1) w=1; if (h<1) h=1; glk($00E2,gfx,n,x,a,w,h); ];
+! the pages and the line of the scene: only the text window
+[ f_show p i x y a l;
+ if (p==0) {
+  frame();
+  glk($002F,grid); glk($0086,0); glk($002B,grid,0,1); for (x=0:x<58:x++) glk($0080,32);
+  glk($002B,grid,1,1); f_word(a_TXS-->g_scene);
+  glk($002B,grid,24,1); l=g_fr*30/STEPS_; glk($0086,2); for (x=0:x<30:x++) { if (x==l) glk($0086,0); if (x<l) glk($0080,'#'); else glk($0080,'-'); }
+  return;
+ }
+ pages(); glk($0025,grid,sz,sz+4); x=(sz-->0-60)/2; if (x<0) x=0; y=(sz-->1-22)/2; if (y<0) y=0; tv-->0=x; l=-1;
+ for (i=0:i<1320:i++) { if (i%60==0) glk($002B,grid,tv-->0,y+i/60); a=a_CA-->i; if (a_CC-->i==32) a=7; if (a~=l) { glk($0086,style(a)); l=a; } glk($0080,a_CC-->i); }
+];
+[ f_word t; while (a_TXT-->t) { glk($0080,a_TXT-->t); t++; } ];
+[ frame; ! black around the picture, over anything that stuck out
+ if (x0>0) { glk_box(0,0,0,x0,sh); glk_box(0,x0+640*sf/256,0,sw,sh); } if (y0>0) { glk_box(0,0,0,sw,y0); glk_box(0,0,y0+400*sf/256,sw,sh); } ];
+! thousandths of a second
+[ ms; if (clock==0) return 0; glk($0160,tv); return (tv-->1%1000)*1000+tv-->2/1000+(tv-->1/1000%1000)*1000000; ];
+[ f_pause n; glk($00D6,n*100); do glk($00C0,ev); until (ev-->0==1); glk($00D6,0); ];
+[ f_begin; stage(); glk($00D6,5); t0=0; ];
+[ f_beat t; do { glk($00C0,ev); if (ev-->0==5) { fit(); } t=ms(); } until (ev-->0==1 && (clock==0 || t-t0>=g_fr*1000/30)); if (last && t-last>slow-->g_scene) slow-->g_scene=t-last; last=t; ];
+[ f_ends n t; t=ms()-t0; if (t<1) t=1; fps-->n=(STEPS_*20000/t+1)/2; ];
+[ f_sound n; if (song) glk($00FA,song); if (n && song) { glk($00F9,song,n+2,-1,0); glk($00FB,song,$C000); } t0=ms(); last=t0; if (n==0) glk($00D6,0); ];
+[ f_noise n; if (noise) { glk($00F9,noise,n+7,1,0); } ];
+[ f_results_own i;
+ f_words(6,4,T_1,7);
+ for (i=0:i<4:i++) { f_words(6,6+i,a_TXS-->i,7); f_number(20,6+i,fps-->i/10,2); a_CC-->(60*(6+i)+22)='.'; f_number(23,6+i,fps-->i%10,1); f_number(33,6+i,slow-->i,4); a_CA-->0=0; }
+ f_words(6,11,T_2,7); f_words(6,12,T_3,7);
+ if (clock==0) f_words(6,12,T_4,1);
+];
