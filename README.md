@@ -50,7 +50,7 @@ Measured with these games on an Anbernic RG35XX SP (Allwinner H700 at 1512 MHz, 
 | [PICO-8](engines/pico8/) | 2 | FAKE-08, sped-up (release 1) | 98 % speed: 42.7 seconds instead of 42 | up to 47 % |
 | [PICO-8](engines/pico8/) | 2 | FAKE-08, usual core | 76 % speed: 55.1 seconds instead of 42 | up to 57 % |
 | [Quake engine](engines/quake/) | 1 | TyrQuake, sped-up | about 98 % speed | up to 99 % |
-| [Quake II engine](engines/quake2/) | 1 | vitaQuakeII, sped-up (releases 1 and 2 alike), 320 x 240 | about 92 % speed, FLIGHT about 80 to 82 % | up to 100 % |
+| [Quake II engine](engines/quake2/) | 1 | vitaQuakeII, sped-up (releases 1 and 2 alike, release 3 not run yet), 320 x 240 | about 92 % speed, FLIGHT about 80 to 82 % | up to 100 % |
 | [Arduboy](handhelds/arduboy/) | 1 | Arduous, sped-up | 99 % speed | at most 22 % |
 | [Commander X16](computers/x16/) | 1 | x16emu, sped-up (release 2) | 98 % speed | up to 79 % |
 | [Commander X16](computers/x16/) | 1 | x16emu, sped-up (release 1) | 97 to 100 % speed | 49 to 99 % |
