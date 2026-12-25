@@ -8,6 +8,8 @@ Unpack it and open `pak0.pak` in the emulator. **The file has to keep its name a
 
 **Choose the software renderer in the options of the emulator (`tyrquake_renderer` = `software`) and start the game again.** RetroArch may choose OpenGL by itself. In our test on a computer the picture then stayed black.
 
+**If you downloaded it before December 24, 2026, 6 PM (Pacific time), get the new file.** With the old one, "Restart" in the pause menu ended in the engine's text console. Now it starts the run again. The run itself is the same, so results of both files can be compared.
+
 It plays by itself, needs no button, and stays on its result page. At full speed it takes about **47 seconds** from the title page to the results.
 
 **Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game can't see the real time, so it can't know how
@@ -50,7 +52,7 @@ Nobody has listened to its sound yet.
 ## Build
 
 `GMQCC=/path/to/gmqcc ERICW=/path/to/ericw-tools/bin bash source/build.sh OUT` on Ubuntu 24.04 with python3, numpy, gmqcc 0.3.6 and ericw-tools 0.18.1.
-It makes `OUT/id1/pak0.pak`.
+It makes `OUT/id1/pak0.pak`. The level for "Restart" is a copy of the title level that we put into the finished file. We haven't built that file again from the start.
 
 ## License
 
