@@ -47,7 +47,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 mame gamepock -cart "Game Pocket Benchmark.bin"
 ```
 
-It was tried on an Anbernic RG35XX SP in MAME, but the screen stayed black: MAME ran out of memory.
+It was tried on an Anbernic RG35XX SP in MAME. At first the screen stayed black (MAME ran out of memory). With a repaired MAME it now starts, but a whole run hasn't been made.
 
 It has not been run on a real console. MAME is too heavy for slower handhelds. Nobody has listened to its sound yet, only its loudness was measured.
 

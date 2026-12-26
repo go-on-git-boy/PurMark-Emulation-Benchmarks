@@ -51,7 +51,7 @@ Full runs in MAME 0.264 on two computers gave the right number. It has not been 
 mame cd2650 -quik "Signetics 2650 Benchmark.pgm"
 ```
 
-It runs in MAME. We haven't tried it on a handheld yet.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, and reached its result page with the right check number, in MAME. The time couldn't be measured. Nobody has listened to it there.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

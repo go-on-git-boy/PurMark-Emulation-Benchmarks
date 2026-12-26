@@ -43,6 +43,8 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 | [Sega Saturn](consoles/saturn/)<br>version 1 | YabaSanshiro<br>**too slow, 67&nbsp;% speed**: 62.9 seconds, full speed is 42 | up to 82&nbsp;% |
 | [Philips P2000T](computers/p2000t/)<br>version 2 | M2000<br>full speed: 41.7 seconds instead of 42. The original calculates wrong, this one right | up to 12&nbsp;% |
 | [Commodore 128](computers/c64-c128/)<br>version 2 | VICE x128<br>99&nbsp;% speed | up to 53&nbsp;% |
+| [TIC-80](engines/tic80/)<br>version 2 | TIC-80, our faster one<br>42.5 of 42 seconds | average 43&nbsp;% |
+| [WASM-4](engines/wasm4/)<br>version 2 | WASM-4, our faster one<br>42.3 of 42 seconds | average 14&nbsp;% |
 
 <details>
 <summary><b>Older versions of cores and games</b></summary>
@@ -114,6 +116,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Sega Pico](consoles/sega-pico/)<br>version 1 | PicoDrive<br>42.2 of 42 seconds | 31&nbsp;% |
 | [SG-1000](consoles/sg1000/)<br>version 2 | PicoDrive<br>42.6 of 42.2 seconds | 13&nbsp;% |
 | [SNES](consoles/snes/)<br>version 2 | Snes9x<br>42.4 of 42 seconds | 72&nbsp;% |
+| [Super A'can](consoles/super-acan/)<br>version 1 | Funacan<br>42.2 of 42.2 seconds | average 47&nbsp;% |
 | [Super Cassette Vision](consoles/super-cassette-vision/)<br>version 1 | EmuSCV<br>full speed, the seconds weren't noted | 16&nbsp;% |
 | [Super Game Boy](consoles/sgb/)<br>version 1 | mGBA<br>44.0 of 42.8 seconds | 30&nbsp;% |
 | [SuperGrafx](consoles/supergrafx/)<br>version 2 | Beetle SuperGrafx<br>42.1 of 42.2 seconds | 24&nbsp;% |
@@ -172,7 +175,8 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Atari 800 / XL / XE](computers/atari800/)<br>version 2 | Atari800<br>42.2 of 42 seconds | 11&nbsp;% |
 | [Atari ST](computers/atarist/)<br>version 2 | hatariB, with the free EmuTOS<br>43.4 of 42 seconds. It needs "Core Sync" on Native in NextUI's player, else it runs too fast | 57&nbsp;% |
 | [Bandai RX-78](computers/rx78/)<br>version 1 | MAME<br>43.5 of 42 seconds | average 98&nbsp;% |
-| [Camputers Lynx](computers/camplynx/)<br>version 1 | MAME<br>**too slow, 59&nbsp;% speed**: 71.6 of 42 seconds | average 53&nbsp;% |
+| [Camputers Lynx](computers/camplynx/)<br>version 1 | MAME<br>42.9 of 42 seconds. An earlier run took 71.6 | average 93&nbsp;% |
+| [Central Data 2650 (Signetics 2650)](computers/cd2650/)<br>version 1 | MAME<br>right result page, time not measured | average 66&nbsp;% |
 | [Commodore 64](computers/c64-c128/)<br>version 2 | VICE x64<br>42.2 of 42 seconds | 37&nbsp;% |
 | [Commodore PET](computers/pet/)<br>version 2 | VICE xpet<br>42.3 of 42 seconds | 34&nbsp;% |
 | [Commodore Plus/4](computers/plus4/)<br>version 2 | VICE xplus4<br>43.2 of 42 seconds | 34&nbsp;% |
@@ -189,24 +193,34 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Grundy NewBrain](computers/newbrain/)<br>version 1 | MAME<br>**too slow, about 90&nbsp;% speed**: 45 to 48 of 42 seconds | average 99&nbsp;% |
 | [Hector 2HR, 2HR+, HRX](computers/hector/)<br>version 1 | MAME<br>42.0 of 42 seconds | average 33&nbsp;% |
 | [Hitachi Basic Master Jr.](computers/bmjr/)<br>version 1 | MAME<br>43.0 of 42 seconds | average 31&nbsp;% |
+| [HP-85](computers/hp85/)<br>version 1 | MAME<br>43.0 of 42 seconds | average 40&nbsp;% |
 | [Interact Family Computer, Hector 1](computers/interact/)<br>version 1 | MAME<br>43.4 of 42 seconds | average 16&nbsp;% |
+| [Jupiter Ace](computers/jupace/)<br>version 1 | MAME<br>40.9 of 42 seconds | average 67&nbsp;% |
+| [Kaypro II](computers/kaypro/)<br>version 1 | MAME<br>right result page, time not measured | average 94&nbsp;% |
 | [Luxor ABC 80](computers/abc80/)<br>version 1 | MAME<br>42.2 of 42 seconds | average 75&nbsp;% |
 | [Matra Alice 32, Alice 90](computers/alice90/)<br>version 1 | MAME<br>43.3 of 42 seconds | average 66&nbsp;% |
 | [Mattel Aquarius](computers/aquarius/)<br>version 1 | MAME<br>42.4 of 42 seconds | 80&nbsp;% |
 | [Memotech MTX](computers/mtx/)<br>version 1 | MAME<br>42.6 of 42 seconds | 79&nbsp;% |
 | [Meritum I](computers/meritum/)<br>version 1 | MAME<br>42.1 of 42 seconds | average 37&nbsp;% |
 | [Microbee](computers/mbee/)<br>version 1 | MAME<br>42.3 of 42 seconds | average 68&nbsp;% |
+| [Mitsubishi Multi 8](computers/multi8/)<br>version 1 | MAME<br>41.4 of 42 seconds | average 99&nbsp;% |
 | [MSX](computers/msx/)<br>version 2 | blueMSX, with C-BIOS<br>42.9 of 42 seconds | 24&nbsp;% |
 | [Nascom 2](computers/nascom/)<br>version 1 | MAME<br>42.1 of 42 seconds | average 44&nbsp;% |
+| [National JR-100](computers/jr100/)<br>version 1 | MAME<br>43.3 of 42 seconds | average 66&nbsp;% |
+| [NEC PC-6001](computers/pc6001/)<br>version 1 | MAME<br>65.6 of 64.6 seconds | average 60&nbsp;% |
 | [NEC PC-88](computers/pc88/)<br>version 2 | QUASI88, with our own start files<br>42.5 of 42 seconds | 14&nbsp;% |
 | [NEC PC-98](computers/pc98/)<br>version 2 | Neko Project II kai<br>42.5 of 42 seconds | 32&nbsp;% |
 | [NEC TK-80](computers/tk80/)<br>version 1 | MAME<br>42.5 of 42 seconds | average 15&nbsp;% |
+| [Ohio Scientific Challenger 1P](computers/osi/)<br>version 1 | MAME<br>43.3 of 42 seconds | average 90&nbsp;% |
 | [Oric](computers/oric/)<br>version 1 | MAME<br>42.1 of 42 seconds | 34&nbsp;% |
+| [Osborne 1](computers/osborne/)<br>version 1 | MAME<br>**too slow, 82&nbsp;% speed**: 51.5 of 42 seconds | average 99&nbsp;% |
 | [PEL Orao](computers/orao/)<br>version 1 | MAME<br>**too slow, 95&nbsp;% speed**: 44.8 of 42.5 seconds | average 35&nbsp;% |
 | [Philips VG 5000](computers/vg5000/)<br>version 1 | MAME<br>42.1 of 42 seconds | average 61&nbsp;% |
 | [PMD 85](computers/pmd85/)<br>version 1 | MAME<br>42.1 of 42 seconds | average 38&nbsp;% |
+| [PolyMorphic Poly-88](computers/poly88/)<br>version 1 | MAME, repaired<br>**too slow, 92&nbsp;% speed**: 43.0 of 39.4 seconds | average 99&nbsp;% |
 | [RCA COSMAC VIP](computers/vip/)<br>version 1 | MAME<br>42.5 of 42 seconds | average 35&nbsp;% |
 | [Research Machines 380Z](computers/rm380z/)<br>version 1 | MAME<br>42.7 of 42 seconds | average 78&nbsp;% |
+| [SAM Coupé](computers/sam/)<br>version 1 | MAME<br>**too slow, 52&nbsp;% speed**: 81.1 of 42 seconds | average 99&nbsp;% |
 | [Samsung SPC-1000](computers/spc1000/)<br>version 1 | MAME<br>**too slow, 95&nbsp;% speed**: 45.2 of 43.1 seconds | average 31&nbsp;% |
 | [Science of Cambridge MK14](computers/mk14/)<br>version 1 | MAME<br>about 42 of 42 seconds | average 36&nbsp;% |
 | [Sharp MZ-2000, MZ-2200, MZ-80B](computers/mz2000/)<br>version 1 | MAME<br>**too slow, 88&nbsp;% speed**: 47.5 of 42 seconds | 99&nbsp;% |
@@ -221,6 +235,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Spectravideo SV-318/328](computers/sv328/)<br>version 1 | MAME<br>42.8 of 42 seconds | 71&nbsp;% |
 | [SWTPC 6800](computers/swtpc/)<br>version 1 | MAME<br>about 42 of 42 seconds | average 98&nbsp;% |
 | [Tandy Color Computer](computers/coco/)<br>version 1 | MAME<br>43.8 of 42.8 seconds | 47&nbsp;% |
+| [Tangerine Microtan 65](computers/microtan/)<br>version 1 | MAME, repaired<br>42.4 of 42 seconds | average 59&nbsp;% |
 | [Tatung Einstein](computers/einstein/)<br>version 1 | MAME<br>42.2 of 42 seconds | 65&nbsp;% |
 | [Thomson MO5](computers/thomson/)<br>version 2 | Theodore<br>43.3 of 42 seconds | 14&nbsp;% |
 | [Timex Sinclair 2068](computers/ts2068/)<br>version 1 | MAME<br>**too slow, 79&nbsp;% speed**: 53.2 of 42 seconds | 99&nbsp;% |
@@ -246,15 +261,19 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 
 | Game | Core and result | Load |
 |---|---|---|
+| [CHIP-8 (XO-CHIP)](engines/chip8/)<br>version 1 | JAXE<br>42.2 of 42 seconds | average 2&nbsp;% |
+| [Flashback engine](engines/flashback/)<br>version 2 | REminiscence<br>about 42 of 42 seconds | average 6&nbsp;% |
+| [LowRes NX](engines/lowresnx/)<br>version 2 | LowRes NX<br>42.6 of 42 seconds | average 21&nbsp;% |
 | [PICO-8, without FLIGHT](engines/pico8/)<br>version 1 | FAKE-08<br>31.2 of 31.5 seconds | 36&nbsp;% |
+| [ScummVM](engines/scummvm/)<br>version 2 | ScummVM<br>42.3 of 42 seconds | average 30&nbsp;% |
+| [Wolfenstein 3D engine](engines/wolf3d/)<br>version 2 | ECWolf<br>42.2 of 42 seconds. It needs "Core Sync" on Native in NextUI's player | average 63&nbsp;% |
 
 ### Tried, but it doesn't work
 
 These aren't counted as run.
 
 - **Naomi 2** in Flycast: far too slow, the first scene alone took 86 seconds.
-- **Epoch Game Pocket Computer** and **KIM-1** in MAME: the screen stays black, MAME runs out of memory.
-- **Microtan 65** and **Poly-88** in MAME: the screen stays black, we don't know why yet.
+- **Epoch Game Pocket Computer** and **KIM-1** in MAME: with a repaired MAME they now start, but a whole run hasn't been made.
 
 ## Original cores, to compare
 

@@ -51,7 +51,7 @@ Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number. Start
 mame poly88 -dump "Poly-88 Benchmark.img"
 ```
 
-It was tried on an Anbernic RG35XX SP in MAME, but the screen stayed black. We don't know why.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, with the right check number, **but too slow:** 43.0 seconds from the first scene to the result page, full speed is 39.4. That is 92 % speed, in a repaired MAME 0.289. Nobody has listened to it there.
 
 It has not been run in another emulator, or on a real computer.
 

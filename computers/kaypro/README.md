@@ -53,7 +53,7 @@ A full run in MAME 0.289 on a computer gave the right number. Start it with:
 mame kayproii -flop1 YOUR-CPM-DISK -quik KPBENCH.COM
 ```
 
-It runs in MAME. We haven't tried it on a handheld yet.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, and reached its result page with the right check number, in MAME. The time couldn't be measured. Nobody has listened to it there.
 
 It has not been run in another emulator, or on a real computer.
 

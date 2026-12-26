@@ -50,7 +50,7 @@ A full run in RetroArch's official x86 core of LowRes NX 1.2 on a computer gave 
 
 We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 25 %, RACE 25 %, CROWD 22 %, BATTLE 26 %. That is a calculation, not a measurement.
 
-It has not been run on a handheld yet. Nobody has listened to its sound yet.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, with the right check number: 42.6 seconds from the first scene to the result page, full speed is 42, in LowRes NX. Nobody has listened to it there.
 
 <details>
 <summary><b>Build</b></summary>

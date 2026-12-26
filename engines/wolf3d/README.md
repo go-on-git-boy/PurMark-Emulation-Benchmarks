@@ -57,7 +57,7 @@ A full run in RetroArch's official x86 core of ECWolf on a computer gave the rig
 
 We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 39 %, RACE 37 %, CROWD 37 %, BATTLE 37 %. That is a calculation, not a measurement.
 
-It has not been run on a handheld yet. Nobody has listened to its sound yet.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, with the right check number: 42.2 seconds from the first scene to the result page, full speed is 42, in ECWolf, with "Core Sync" on Native in NextUI's player. Nobody has listened to it there.
 
 <details>
 <summary><b>Build</b></summary>

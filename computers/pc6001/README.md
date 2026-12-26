@@ -50,7 +50,7 @@ A full run in MAME 0.264 on a computer gave the right number. Start it with:
 mame pc6001 -cart1 "NEC PC-6001 Benchmark.bin"
 ```
 
-It runs in MAME. We haven't tried it on a handheld yet.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, with the right check number: 65.6 seconds from the first scene to the result page, full speed is 64.6, in MAME (this computer itself needs 64.6 seconds). Nobody has listened to it there.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

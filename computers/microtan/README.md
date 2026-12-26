@@ -51,7 +51,7 @@ A full run in MAME 0.289 on a computer gave the right number. Start it with:
 mame mt65 -dump "Microtan 65 Benchmark.m65"
 ```
 
-It was tried on an Anbernic RG35XX SP in MAME, but the screen stayed black. We don't know why.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, with the right check number: 42.4 seconds from the first scene to the result page, full speed is 42, in a repaired MAME. Nobody has listened to it there.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

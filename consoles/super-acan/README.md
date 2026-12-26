@@ -40,7 +40,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 ## Where it runs
 
-Full runs on a computer gave the right number in MAME 0.289 and in Funacan 1.0.3, a small emulator for this console alone. The published Funacan refuses our own start file, so we changed it to accept it; that change isn't public yet. Start it in MAME with:
+Full runs on a computer gave the right number in MAME 0.289 and in Funacan 1.0.3, a small emulator for this console alone. The published Funacan refuses our own start file, so we changed it to accept it; our build of it is in the [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack). **In Funacan our benchmark made no sound** on a computer, we don't know why. Start it in MAME with:
 
 ```sh
 mame supracan -cart "Super Acan Benchmark.bin"
@@ -51,7 +51,7 @@ MAME 0.264 ran only the first file.
 
 MAME calls its own Super A'can unfinished, and little is known for certain about this console. MAME is too heavy for most handhelds.
 
-It has not been run on a handheld or on a real console. Nobody has listened to its sound yet, only its loudness was measured.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, with the right check number: 42.2 seconds from the first scene to the result page, full speed is 42.2, in our build of Funacan, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack). Nobody has listened to it there.
 
 <details>
 <summary><b>Build</b></summary>

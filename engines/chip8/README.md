@@ -45,7 +45,7 @@ A full run in RetroArch's official x86 core of JAXE on a computer gave the right
 
 **It is loud:** the emulator plays the beeper at full loudness, so turn the volume down first.
 
-It has not been run on a handheld yet. Nobody has listened to its sound yet.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, with the right check number: 42.2 seconds from the first scene to the result page, full speed is 42, in JAXE. Nobody has listened to it there.
 
 <details>
 <summary><b>Build</b></summary>

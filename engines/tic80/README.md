@@ -49,9 +49,9 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 A full run in RetroArch's official x86 core of TIC-80 on a computer gave the right number. The official arm64 core did so too, on a computer.
 
-We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 116 %, RACE 113 %, CROWD 85 %, BATTLE 73 %. So FLIGHT and RACE may run a little below full speed there. That is a calculation, not a measurement.
+We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 116 %, RACE 113 %, CROWD 85 %, BATTLE 73 %. So FLIGHT and RACE may run a little below full speed there. That is a calculation, not a measurement. The measured run is below.
 
-It has not been run on a handheld yet. Our [TIC-80 core with a translator for Lua](https://github.com/go-on-git-boy/h700-core-pack/tree/main/cores/tic80-tic80) ran it on a computer with the right CHECK. By calculation it needs 46 to 56 % there. Nobody has listened to its sound yet.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, with the right check number: 42.5 seconds from the first scene to the result page, full speed is 42, in our TIC-80 core from the [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack). Nobody has listened to it there.
 
 <details>
 <summary><b>Build</b></summary>

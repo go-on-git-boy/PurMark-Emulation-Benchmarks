@@ -50,7 +50,7 @@ A full run in MAME 0.289 on a computer gave the right number. Start it with:
 mame hp85 -rom1 hp85bench -hashpath FOLDER/hash -rompath "FOLDER;YOUR SYSTEM FILES"
 ```
 
-It runs in MAME. We haven't tried it on a handheld yet.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, with the right check number: 43.0 seconds from the first scene to the result page, full speed is 42, in MAME. Nobody has listened to it there.
 
 It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
 

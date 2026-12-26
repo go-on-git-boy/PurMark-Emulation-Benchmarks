@@ -51,9 +51,9 @@ A full run in RetroArch's official x86 core of WASM-4 on a computer gave the rig
   ran about 28 times too fast. In RetroArch switch on **Settings > Video > Synchronization > Sync to Exact Content Framerate (G-Sync, FreeSync)**. With it the run took 42 seconds.
 - Players other than RetroArch may refuse to load the official core, because it doesn't name the mathematics library that it needs.
 
-We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 60 %, RACE 78 %, CROWD 65 %, BATTLE 90 %. That is a calculation, not a measurement.
+We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 60 %, RACE 78 %, CROWD 65 %, BATTLE 90 %. That is a calculation, not a measurement. The measured run is below.
 
-It has not been run on a handheld yet. Nobody has listened to its sound yet.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, with the right check number: 42.3 seconds from the first scene to the result page, full speed is 42, in our WASM-4 core from the [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack). Nobody has listened to it there.
 
 <details>
 <summary><b>Build</b></summary>

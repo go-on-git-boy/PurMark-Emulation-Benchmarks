@@ -54,7 +54,7 @@ A full run in RetroArch's official x86 core of REminiscence 0.3.6 on a computer 
 
 We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 3 %, RACE 2 %, CROWD 7 %, BATTLE 2 %. That is a calculation, not a measurement.
 
-It has not been run on a handheld yet. Nobody has listened to its sound yet.
+It ran on one handheld, an Anbernic RG35XX SP with our own system, and reached its result page at full speed, about 42 seconds, in REminiscence. It shows no check number. Nobody has listened to it there.
 
 <details>
 <summary><b>Build</b></summary>
