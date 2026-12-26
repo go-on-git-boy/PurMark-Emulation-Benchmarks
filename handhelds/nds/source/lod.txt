@@ -1,0 +1,9 @@
+{ # name in the scenes: (model of the Dreamcast version, triangles)
+"head_title":("head_title",1100),"head_open":("head_open",560),"head_open2":("head_open2",360),"head_far":("head_open2",130),
+"back0":("back0",44),"back1":("back1",24),"back2":("back2",14),
+"comedian":("comedian",360),"mic":("mic",150),"micmouth":("micmouth",90),"laughter":("laughter",150),"leg":("leg",36),
+"kitten0":("kitten0",100),"kitten1":("kitten1",100),"kitten2":("kitten2",100),"kitten3":("kitten3",100),"kitten4":("kitten4",100),"kitten5":("kitten5",100),"kitten6":("kitten6",100),
+"bigguitar":("bigguitar",130),"guitar":("guitar",44),"person0":("person0",60),"person1":("person1",60),"person2":("person2",60),
+"toothfar":("tooth0","box"),"tiny0":("far0",(26,"box")),"tiny1":("far1",(26,"box")),"tiny2":("far2",(26,"box")),
+"tooth0":("tooth0",24),"tooth1":("tooth1",24),"tooth2":("tooth2",24),"wide0":("wide0",60),"wide1":("wide1",60),"wide2":("wide2",60),"wide3":("wide3",60),
+"car0":("car0",(190,"hex")),"car1":("car1",(190,"hex")),"car2":("car2",(190,"hex")),"far0":("far0",(50,"box")),"far1":("far1",(50,"box")),"far2":("far2",(50,"box")) }

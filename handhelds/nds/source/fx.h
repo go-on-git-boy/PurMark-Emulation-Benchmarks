@@ -1,0 +1,12 @@
+/* fx.h : numbers with 16 bits behind the point that behave like floats. So the scenes of the Dreamcast version run as they are on a processor that knows only whole numbers */
+#define INL __attribute__((always_inline)) inline
+s32 fxdiv(s32 a,s32 b); s32 fxroot(s32 a);
+struct Fx { s32 v; Fx()=default; constexpr INL Fx(int x):v(x*65536) {} constexpr INL Fx(u32 x):v((s32)x*65536) {} constexpr INL Fx(float x):v((s32)(x*65536.f+(x<0?-.5f:.5f))) {} constexpr INL Fx(double x):v((s32)(x*65536.+(x<0?-.5:.5))) {} static constexpr INL Fx raw(s32 x) { Fx r(0); r.v=x; return r; }
+	INL explicit operator int() const { return (v+((v>>31)&65535))>>16; } INL explicit operator u32() const { return (u32)((v+((v>>31)&65535))>>16); }
+	constexpr INL Fx operator-() const { return raw(-v); } INL Fx& operator+=(Fx b) { v+=b.v; return *this; } INL Fx& operator-=(Fx b) { v-=b.v; return *this; } INL Fx& operator*=(Fx b) { v=(s32)((s64)v*b.v>>16); return *this; } INL Fx& operator/=(Fx b) { v=fxdiv(v,b.v); return *this; } };
+#define FXOP(T) INL Fx operator+(Fx a,T b) { return Fx::raw(a.v+Fx(b).v); } INL Fx operator-(Fx a,T b) { return Fx::raw(a.v-Fx(b).v); }
+#define FXBOTH(T) FXOP(T) INL Fx operator+(T a,Fx b) { return Fx::raw(Fx(a).v+b.v); } INL Fx operator-(T a,Fx b) { return Fx::raw(Fx(a).v-b.v); } INL Fx operator/(Fx a,T b) { return Fx::raw(fxdiv(a.v,Fx(b).v)); } INL Fx operator/(T a,Fx b) { return Fx::raw(fxdiv(Fx(a).v,b.v)); } INL bool operator<(Fx a,T b) { return a.v<Fx(b).v; } INL bool operator>(Fx a,T b) { return a.v>Fx(b).v; } INL bool operator<(T a,Fx b) { return Fx(a).v<b.v; } INL bool operator>(T a,Fx b) { return Fx(a).v>b.v; } INL bool operator<=(Fx a,T b) { return a.v<=Fx(b).v; } INL bool operator==(Fx a,T b) { return a.v==Fx(b).v; }
+FXOP(Fx) FXBOTH(int) FXBOTH(float) FXBOTH(double)
+INL Fx operator*(Fx a,Fx b) { return Fx::raw((s32)((s64)a.v*b.v>>16)); } INL Fx operator*(Fx a,int b) { return Fx::raw(a.v*b); } INL Fx operator*(int a,Fx b) { return Fx::raw(a*b.v); } INL Fx operator*(Fx a,float b) { return a*Fx(b); } INL Fx operator*(float a,Fx b) { return Fx(a)*b; }
+INL Fx operator/(Fx a,Fx b) { return Fx::raw(fxdiv(a.v,b.v)); } INL bool operator<(Fx a,Fx b) { return a.v<b.v; } INL bool operator>(Fx a,Fx b) { return a.v>b.v; } INL bool operator<=(Fx a,Fx b) { return a.v<=b.v; } INL bool operator>=(Fx a,Fx b) { return a.v>=b.v; } INL bool operator==(Fx a,Fx b) { return a.v==b.v; }
+constexpr INL Fx operator""_x(long double x) { return Fx((double)x); } /* 1.5_x: a number with a point, known before the program runs */

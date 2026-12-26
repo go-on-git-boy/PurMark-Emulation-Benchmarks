@@ -1,6 +1,5 @@
 /* regs.h : the console's registers that the game uses, names in the usual style */
 typedef unsigned u32; typedef unsigned short u16; typedef unsigned char u8; typedef signed char s8; typedef short s16; typedef int s32; typedef long long s64;
-#define T_TYPES
 #define R32(a) (*(volatile u32*)(a))
 #define R16(a) (*(volatile u16*)(a))
 #define R8(a) (*(volatile u8*)(a))
@@ -74,7 +73,7 @@ typedef unsigned u32; typedef unsigned short u16; typedef unsigned char u8; type
 /* polygons: both sides, outer side; fog */
 #define POLY_CULL_NONE (3u<<6)
 #define POLY_CULL_BACK (2u<<6)
-/* what the two processors tell each other, in main memory that is not cached */
-typedef struct { volatile u32 on, freq_len, loud; } Voice;
-typedef struct { volatile u32 awake, write, read, wave[16], len[16], busy7; struct { volatile u32 voice, wave, timer, loud, side; } ev[64]; } Shared;
+/* what the two processors tell each other, in main memory that is not cached. order: ORDERS<<8 | a counter <<3 | the piece */
+typedef struct { volatile u32 order, rate, at[5][2], words[5][2]; } Shared;
 #define SHARED ((Shared*)0x27FF000)
+#define ORDERS 0x5A
