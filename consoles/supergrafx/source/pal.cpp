@@ -1,0 +1,28 @@
+// pal IN OUT NPAL : cells of 16x16 points (RGBA, A 0 = clear), in groups that share a palette -> 16 palettes of 15 colours, the palette of every group, the drawing of every cell
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cmath>
+#include <vector>
+#include <algorithm>
+using namespace std; typedef unsigned char u8; typedef unsigned short u16; static const float CW[3]={1,1.6f,.8f}; static float P[16][16][3]; static int PQ[16][16][3]; static float d2(const float* a,const float* b) { float x=a[0]-b[0],y=a[1]-b[1],z=a[2]-b[2]; return x*x+y*y+z*z; }
+static const int B4[16]={0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5};
+int main(int c,char** v) { FILE* f=fopen(v[1],"rb"); int h[2]; fread(h,4,2,f); int G=h[0],N=h[1],NP=atoi(v[3]); float DS=getenv("DS")?atof(getenv("DS")):.5f; vector<int> g(N); fread(g.data(),4,N,f); vector<u8> px((size_t)N*1024); fread(px.data(),1,px.size(),f); fclose(f);
+	vector<vector<float>> s(G); { vector<int> n(G); for (int i=0;i<N;i++) for (int j=0;j<256;j++) { u8* p=&px[(size_t)i*1024+j*4]; if (p[3]) for (int k=0;k<3;k++) s[g[i]].push_back(p[k]*CW[k]); } } // the points of every group
+	vector<vector<float>> t(G); for (int i=0;i<G;i++) { size_t n=s[i].size()/3,st=n/200+1; for (size_t j=0;j<n;j+=st) t[i].insert(t[i].end(),&s[i][j*3],&s[i][j*3]+3); } vector<int> as(G); srand(3);
+	{ vector<vector<float>> m(G,vector<float>(6)); for (int i=0;i<G;i++) { int n=max<size_t>(1,t[i].size()/3); for (int k=0;k<3;k++) { float a=0,b=0; for (int j=0;j<n;j++) a+=t[i][j*3+k]; a/=n; for (int j=0;j<n;j++) b+=(t[i][j*3+k]-a)*(t[i][j*3+k]-a); m[i][k]=a; m[i][k+3]=sqrtf(b/n)*1.2f; } } auto D=[&](vector<float>& a,vector<float>& b) { float d=0; for (int k=0;k<6;k++) d+=(a[k]-b[k])*(a[k]-b[k]); return d; }; vector<vector<float>> ce{m[0]}; vector<float> dm(G,1e30f); while ((int)ce.size()<NP) { double u=0; for (int i=0;i<G;i++) dm[i]=min(dm[i],D(m[i],ce.back())),u+=dm[i]; double r=rand()/(RAND_MAX+1.)*u; int i=0; while (i<G-1&&(r-=dm[i])>0) i++; ce.push_back(m[i]); }
+		for (int it=0;it<20;it++) { vector<vector<float>> z(NP,vector<float>(7)); for (int i=0;i<G;i++) { float b=1e30; for (int p=0;p<NP;p++) { float d=D(m[i],ce[p]); if (d<b) b=d,as[i]=p; } for (int k=0;k<6;k++) z[as[i]][k]+=m[i][k]; z[as[i]][6]++; } for (int p=0;p<NP;p++) if (z[p][6]) for (int k=0;k<6;k++) ce[p][k]=z[p][k]/z[p][6]; } }
+	for (int it=0;it<14;it++) {
+		#pragma omp parallel for
+		for (int p=0;p<NP;p++) { unsigned sd=p*7+it; vector<const float*> q; for (int i=0;i<G;i++) if (as[i]==p) for (size_t j=0;j<t[i].size();j+=3) q.push_back(&t[i][j]); if (q.empty()) continue; float m[15][3]; if (!it) { vector<float> dm(q.size(),1e30f); const float* l=q[0]; for (int e=0;e<15;e++) { memcpy(m[e],l,12); double u=0; for (size_t i=0;i<q.size();i++) dm[i]=min(dm[i],d2(q[i],l)),u+=dm[i]; double r=rand_r(&sd)/(RAND_MAX+1.)*u; size_t i=0; while (i<q.size()-1&&(r-=dm[i])>0) i++; l=q[i]; } } else for (int e=0;e<15;e++) memcpy(m[e],P[p][e+1],12);
+			for (int u=0;u<(it?4:12);u++) { double z[15][4]={}; for (auto x:q) { int b=0; float bd=1e30; for (int e=0;e<15;e++) { float d=d2(x,m[e]); if (d<bd) bd=d,b=e; } for (int k=0;k<3;k++) z[b][k]+=x[k]; z[b][3]++; } for (int e=0;e<15;e++) if (z[e][3]) for (int k=0;k<3;k++) m[e][k]=z[e][k]/z[e][3]; else memcpy(m[e],q[rand_r(&sd)%q.size()],12); }
+			for (int e=0;e<15;e++) for (int k=0;k<3;k++) { P[p][e+1][k]=m[e][k]; int l=(int)(m[e][k]/CW[k]/36.43f+.5f); PQ[p][e+1][k]=l>7?7:l; } }
+		if (it>=12) for (int p=0;p<NP;p++) for (int e=1;e<16;e++) { for (int tr=0;tr<20;tr++) { int dup=0; for (int r=1;r<e;r++) if (!memcmp(PQ[p][e],PQ[p][r],12)) dup=1; if (!dup) break; int k=rand()%3,l=PQ[p][e][k]+(rand()&1?1:-1); if (l>=0&&l<8) PQ[p][e][k]=l; } for (int k=0;k<3;k++) P[p][e][k]=PQ[p][e][k]*36.43f*CW[k]; }
+		#pragma omp parallel for
+		for (int i=0;i<G;i++) { double bd=1e30; for (int p=0;p<NP;p++) { double e=0; for (size_t j=0;j<t[i].size();j+=3) { float b=1e30; for (int q=1;q<16;q++) b=min(b,d2(&t[i][j],P[p][q])); e+=b; } if (e<bd) bd=e,as[i]=p; } } }
+	{ static const int order[15]={1,2,4,8,3,5,6,9,10,12,7,11,13,14,15}; // frequent colours get numbers with few bits: more empty bytes
+	for (int p=0;p<NP;p++) { vector<pair<int,int>> n(15); for (int e=0;e<15;e++) n[e]={0,e+1}; for (int i=0;i<G;i++) if (as[i]==p) for (size_t j=0;j<t[i].size();j+=3) { int a=1; float b=1e30; for (int q=1;q<16;q++) { float d=d2(&t[i][j],P[p][q]); if (d<b) b=d,a=q; } n[a-1].first-=1; } sort(n.begin(),n.end()); float o[16][3]; int oq[16][3]; memcpy(o,P[p],sizeof o); memcpy(oq,PQ[p],sizeof oq); for (int e=0;e<15;e++) { memcpy(P[p][order[e]],o[n[e].second],12); memcpy(PQ[p][order[e]],oq[n[e].second],12); } } }
+	vector<u8> out((size_t)N*256); double err=0,cnt=0;
+	#pragma omp parallel for reduction(+:err,cnt)
+	for (int i=0;i<N;i++) for (int j=0;j<256;j++) { u8* q=&px[(size_t)i*1024+j*4]; if (!q[3]) continue; int p=as[g[i]]; float s0[3]={q[0]*CW[0],q[1]*CW[1],q[2]*CW[2]},e[3]={0,0,0}; int ch[8]; for (int n=0;n<8;n++) { float t[3]; for (int k=0;k<3;k++) t[k]=s0[k]+e[k]*DS; int b=1; float bd=1e30; for (int a=1;a<16;a++) { float d=d2(t,P[p][a]); if (d<bd) bd=d,b=a; } ch[n]=b; for (int k=0;k<3;k++) e[k]+=s0[k]-P[p][b][k]; } auto L=[&](int a) { return P[p][a][0]+2*P[p][a][1]+.5f*P[p][a][2]; }; sort(ch,ch+8,[&](int a,int b) { return L(a)<L(b)||(L(a)==L(b)&&a<b); }); int x=j&15,y=j>>4; int a=ch[B4[(y&3)*4+(x&3)]/2]; out[(size_t)i*256+j]=a; err+=d2(s0,P[p][a]); cnt+=3; }
+	f=fopen(v[2],"wb"); for (int p=0;p<16;p++) for (int e=0;e<16;e++) { u16 w=p<NP&&e?PQ[p][e][1]<<6|PQ[p][e][0]<<3|PQ[p][e][2]:0; fwrite(&w,2,1,f); } for (int i=0;i<G;i++) { u8 a=as[i]; fwrite(&a,1,1,f); } fwrite(out.data(),1,out.size(),f); fclose(f); printf("%d cells, %d groups, error %.1f\n",N,G,sqrt(err/max(1.,cnt))); }

@@ -1,0 +1,1 @@
+set -e; cd "$(dirname "$0")"; cp host0.c host.c; python3 make.py source; python3 patch.py; sed -i 's/LT_/LT/g; /#define LT LT/d' host.c; C="gcc -O3 -march=native -ffast-math -w -fno-strict-aliasing"; $C host.c -o host -lm; python3 plain.py; $C host.c -o hostp -lm
