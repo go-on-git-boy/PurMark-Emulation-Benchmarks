@@ -27,7 +27,7 @@ how long a run really took. At full speed it is 42 seconds.
 | CROWD | 16 walking people with shadows between brick walls on a turned floor |
 | BATTLE | 8 robots of many parts, 20 flying boxes, sparks, a film unpacked by the processor on the wall behind |
 
-This is our [Saturn Benchmark](../../consoles/saturn/) with the start of the arcade board.
+This is version 1 of our [Saturn Benchmark](../../consoles/saturn/) with the start of the arcade board. Its source is in `saturn-source`.
 
 ## The result page
 
@@ -50,7 +50,7 @@ It has not been run on a handheld or on a real board. Nobody has listened to its
 <details>
 <summary><b>Build</b></summary>
 
-`SATURN=../../../consoles/saturn/source bash source/build.sh` on Ubuntu 24.04 with gcc-sh-elf, gcc-m68k-linux-gnu and python3-numpy. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+`bash source/build.sh` on Ubuntu 24.04 with gcc-sh-elf, gcc-m68k-linux-gnu and python3-numpy. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
 
 </details>
 

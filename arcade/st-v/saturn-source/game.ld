@@ -1,0 +1,1 @@
+SECTIONS { . = 0x06004000; .text : { *(.head) *(.text*) *(.rodata*) *(.data*) . = ALIGN(4); } __bss = .; .bss : { *(.bss*) *(COMMON) . = ALIGN(4); } __end = .; ASSERT(__end < 0x060FE000, "too long") /DISCARD/ : { *(.comment) *(.eh_frame*) *(.note*) } }

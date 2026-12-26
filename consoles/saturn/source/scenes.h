@@ -1,113 +1,106 @@
-/* ---- FLIGHT: over hills and a sea, with ships, clouds and smoke ---- */
-#define GM 44
-#define SEA (-26*9)
-static u8 shade[4096]; static u32 gxy[GM+1][GM+1]; static u16 gz[GM+1][GM+1],gc[GM+1][GM+1];
-static s32 hillh(int i,int j) { int h=hills[(j&63)<<6|(i&63)]; return h<26?SEA:-h*9; }
-static s32 floorat(s32 x,s32 z) { int i=x>>9,j=z>>9; s32 a=x&511,b=z&511,p=hillh(i,j),q=hillh(i+1,j),r=hillh(i,j+1),s=hillh(i+1,j+1); p+=(q-p)*a>>9; r+=(s-r)*a>>9; return p+((r-p)*b>>9); }
-static const V3 shpv[12]={{0,0,260},{-70,-10,-60},{70,-10,-60},{0,-60,-80},{0,40,-60},{-280,20,-150},{280,20,-150},{-60,0,-170},{60,0,-170},{0,-130,-190},{0,-20,-170},{0,20,60}};
-static const V3 shpn[12]={{0,-1000,3900},{-2500,-3200,0},{2500,-3200,0},{0,-4000,500},{0,4000,0},{-1500,-3800,0},{1500,-3800,0},{-1500,-2000,-3000},{1500,-2000,-3000},{0,-2000,-3500},{0,0,-4096},{0,4000,0}};
-static const u8 shpf[13][4]={{0,3,1,1},{3,0,2,2},{0,1,4,4},{2,0,4,4},{5,1,7,7},{1,5,7,7},{2,6,8,8},{6,2,8,8},{3,9,1,10},{9,3,10,2},{1,3,7,10},{3,2,10,8},{7,10,4,8}}; static const Model ship={12,13,shpv,shpn,shpf};
-static s32 fx,fz; static int fyaw,gx0,gy0; static struct { s32 x,y,z; } trail[12][16];
-#ifndef SHIPS
-#define SHIPS 10
-#define CLOUDS 44
-#define LAND 43
-#endif
-static void flight(void);
-static void flight_in(void) { colours(0); skies(0,0); for (int j=0;j<64;j++) for (int i=0;i<64;i++) { int l=150+(hillh(i+1,j)-hillh(i,j))/5+(hillh(i,j+1)-hillh(i,j))/7; shade[j<<6|i]=l<50?50:l>235?235:l; }
-	farz=LAND*256; fx=fz=0; fyaw=100; nact=SHIPS; for (int i=0;i<nact;i++) { act[i].k=i; act[i].ph=rnd(); act[i].t=60+i*37; act[i].x=(i%5-2)*500; act[i].z=1800+(rnd()&1023); act[i].y=-1700; } nspk=200; sparksize=20; for (step=0;step<32;step++) flight(); step=0; lamps(3600,3500,3200,900); }
-static void flight(void) { sparks(); fyaw+=(step&1)?isin(step*2)>>10:0; fx+=isin(fyaw)*36>>12; fz+=icos(fyaw)*36>>12; s32 s=isin(fyaw),c=icos(fyaw); s32 y=floorat(fx+(s*900>>12),fz+(c*900>>12))-700,y2=floorat(fx,fz)-520; if (y>y2) y=y2; view.y+=(y-view.y)>>5; if (view.y>y2) view.y=y2;
-	for (int i=0;i<nact;i++) { Act* a=&act[i]; a->ph+=4+(i%5>>1); s32 r=(i%5-2)*420+(isin(a->ph)*300>>12),d=1700+i%3*500+i/5*700+(icos(a->ph*3>>2)*500>>12),x=fx+((c*r+s*d)>>12),z=fz+((c*d-s*r)>>12),h=floorat(x,z)-420-(isin(a->ph+i*200)*160>>12); a->b=(x-a->x-(s*36>>12))*2; a->x=x; a->z=z; a->y+=(h-a->y)>>4; if (a->hit) a->hit--; if (--a->t<0) { a->t=140+(rnd()&127); a->hit=48; burst(x,a->y,z,24,0x3080FF,0x1800); }
-		int k=step>>1&15; trail[i][k].x=x; trail[i][k].y=a->y; trail[i][k].z=z; } }
-/* corners of the land: half the rows for each processor. Haze: far corners lose their own colour */
-static void land1(int id) { const View* v=&view; const s16* m=v->m.m; int near=LAND*110,fg=4096/(LAND*8); int to=id?LAND+1:LAND/2; for (int j=id?LAND/2:0;j<to;j++) { s32 z=((gy0+j)<<9)-v->z,x=(gx0<<9)-v->x; int hj=(gy0+j&63)<<6; s32 X=m[0]*x+m[2]*z,Y=m[3]*x+m[5]*z,Z=m[6]*x+m[8]*z; for (int i=0;i<=LAND;i++,X+=m[0]<<9,Y+=m[3]<<9,Z+=m[6]<<9) { int k=hj|(gx0+i&63),hh=hills[k]; s32 h=(hh<26?SEA:-hh*9)-v->y; s32 d=(Z+m[7]*h)>>12; if (d<130) { gxy[j][i]=BAD; gz[j][i]=0; continue; } SPLIT(v->h<<16,d); s32 a=(X+m[1]*h)>>12,b=(Y+m[4]*h)>>12; gz[j][i]=d; int l=shade[k],c; if (d<near) c=(l>>3)*0x421; else { int f=(d-near)*fg>>11; if (f>32) f=32; int r,g,q; if (hh<120) r=l*74>>10,g=l*121>>10,q=l*38>>10; else r=l*127>>10,g=l*112>>10,q=l*100>>10; c=g15(r+((25-r)*f>>5),g+((27-g)*f>>5),q+((29-q)*f>>5)); } gc[j][i]=c; s32 r=DVDNT; if (a>16000||a<-16000) gxy[j][i]=BAD; else gxy[j][i]=screen(v,a,b,r); } } }
-static void land2(int id) { int near=LAND*110,most=LAND*253+10; for (int j=id;j<LAND;j+=2) for (int i=0;i<LAND;i++) { u32 a=gxy[j+1][i],b=gxy[j+1][i+1],c=gxy[j][i],d=gxy[j][i+1]; if (out4(a,b,c,d)) continue; int z0=gz[j][i],z1=gz[j][i+1],z2=gz[j+1][i],z3=gz[j+1][i+1]; int z=(z0+z1+z2+z3)>>2; if (z>most) continue; const int h=hills[(gy0+j&63)<<6|(gx0+i&63)]; if (h<26&&hills[(gy0+j&63)<<6|(gx0+i+1&63)]<26&&hills[(gy0+j+1&63)<<6|(gx0+i&63)]<26&&hills[(gy0+j+1&63)<<6|(gx0+i+1&63)]<26) continue; /* the sea is the other chip's */
-		if (side(a,b,c)<=0&&side(b,d,c)<=0) continue; int q=depth(z)+3; if (q>OTN-5) q=OTN-5; if (z0<near&&z1<near&&z2<near&&z3<near) { int t=h<120?T_GRASS:T_ROCK; gt4(q,a,b,c,d,gc[j+1][i],gc[j+1][i+1],gc[j][i],gc[j][i+1],t,0,z<1300?0:z<2600?1:2,0); }
-		else { int e[4]={gc[j+1][i],gc[j+1][i+1],gc[j][i],gc[j][i+1]}; const int zz[4]={z2,z3,z0,z1}; if (z0<near||z1<near||z2<near||z3<near) for (int k=0;k<4;k++) if (zz[k]<near) { int l=(e[k]&31)<<3; e[k]=h<120?g15(l*74>>10,l*121>>10,l*38>>10):g15(l*127>>10,l*112>>10,l*100>>10); } g4(q,a,b,c,d,e[0],e[1],e[2],e[3],0); } } }
-static int bank; static void flight3(int id) { for (int i=id;i<nact;i+=2) { Act* a=&act[i]; M r; turn(&r,a->hit?isin(a->hit*40)>>5:0,fyaw+(a->b<<1),a->hit?a->hit*21:-(a->b*5)); r.t[0]=a->x; r.t[1]=a->y; r.t[2]=a->z; model(&ship,&r,T_METAL,1+i%5,0);
-		s32 bx=-isin(fyaw)*170>>12,bz=-icos(fyaw)*170>>12; sprite(a->x+bx,a->y,a->z+bz,60+(step&6)*6,T_GLOW,0,g15(28,20,10),0); u32 pa=BAD,pb=BAD; for (int k=0;k<15;k++) { int n=((step>>1)-k)&15; s32 x=trail[i][n].x,y=trail[i][n].y,z=trail[i][n].z; int w=24+k*3; s32 wx=icos(fyaw)*w>>12,wz=-isin(fyaw)*w>>12; int d,e; u32 p=point(x-wx,y,z-wz,&d),q=point(x+wx,y,z+wz,&e); if (p==BAD||q==BAD) break; if (k&&!out4(p,q,pa,pb)) { int l=31-k; g4(depth(d),pa,pb,p,q,g15(l-6,l-3,31),g15(l-6,l-3,31),g15(l-7,l-4,31),g15(l-7,l-4,31),MESH); } pa=p; pb=q; } }
-	for (int i=id;i<CLOUDS;i+=2) { s32 x=(i*2917&16383)-8192,z=(i*7177&16383)-8192; x=(s16)((x-(fx&16383))<<2)>>2; z=(s16)((z-(fz&16383))<<2)>>2; sprite(fx+x,-2700-(i&3)*200,fz+z,700+(i&7)*60,T_CLOUD,0,-1,HALF); } sparks_out(id); }
-static void flight_out(void) { bank=isin(step*2)>>7; look(&view,fx,view.y,fz,fyaw,10,bank,160,102,256); int ah=5600*LAND/30; gx0=(fx+(isin(fyaw)*ah>>12)>>9)-LAND/2; gy0=(fz+(icos(fyaw)*ah>>12)>>9)-LAND/2; skyx=fyaw; skyy=151-122; ground(&view,(SEA-view.y)*3>>5,(fx*3>>5)+step/3,fz*3>>5,1); par(land1); par(land2); par(flight3); }
+/* scenes.h : the title page, the four scenes and the inside of the mouth, after scenes.h of the DREAMCAST version, which is the master for every console: the same places, sizes, colours, cameras and times, in whole numbers.
+   What a console can't do is made simpler here and nothing else is changed. It doesn't touch the hardware; a console has to bring what draw.h and game.c have.
+   Every scene has 600 steps of 1/60 second and one picture for each: now is the step. y goes down here, up in the Dreamcast version. 1024 is a full turn, 4096 is 1.0 */
+#define U 80 /* one step of the Dreamcast version's world */
+#define V(f) ((int)((f)*U))
+#define A(f) ((int)((f)*1024))
+#define F(f) ((int)((f)*4096))
+#define W(f,ph) isin(S8(now*(int)((f)*4369.07f))+(ph)) /* sine of time * f + ph */
+#define MU(a,b) (S12((a)*(b)))
+static int dice6(int x,int y) { return dice[(y&15)*64+(x&63)]; } /* 0 to 255 */
+/* ---- everything that belongs to the SAME RUN CHECK: 24 springs that push each other away, sparks, the beat ---- */
+typedef struct { s32 x,y,z; s16 vx,vy,vz,life; } Bit; static Bit bits[96]; /* gs: 1<<20 is 1.0 */
+#define GS(i) (gs[i]>>8)
+static void logic(int part) { static const s16 fall[4]={-41,123,41,143}; static const u8 every[4]={4,2,4,1},beats[4]={40,20,40,15};
+	if (step%every[part]==0) for (int i=0;i<(part==3?72:96);i++) if (bits[i].life<=0) { Bit* p=&bits[i]; int a=(int)(rnd()&4095)-2048,b=(int)(rnd()&4095)-2048; p->life=4096; p->vx=quo(a*6,10); p->vz=quo(b*6,10);
+#define B(f) ((int)((f)*20480))
+#define R12(f) ((s32)(rnd()&4095)*(int)((f)*5))
+		if (part==0) { p->x=a*150+B(3); p->y=-B(3)-R12(10); p->z=b*150+B(6); p->vy=-B(.05f); } else if (part==1) { p->x=(rnd()&1?B(3):-B(3))+a*5; p->y=-B(1.6f); p->z=R12(20)-B(2); p->vy=-B(.08f)-(R12(1)/10); p->vz=-B(.1f); } else if (part==2) { p->x=a*70; p->y=-R12(9)-B(3); p->z=b*40+B(4); p->vy=0; } else { p->x=((int)(rnd()&3)*2-3)*B(3.2f)+a*5; p->y=-B(.5f); p->z=B(12); p->vy=-B(.17f)-R12(1)*14/100; } break; }
+	for (int i=0;i<96;i++) { Bit* p=&bits[i]; if (p->life<=0) continue; p->x+=p->vx; p->y+=p->vy; p->z+=p->vz; p->vy+=fall[part]; if (p->y>-B(.1f)) { p->y=-B(.1f); p->vy=-(p->vy*5>>3); } p->life-=35; }
+	if (step%beats[part]==0) shake=4096; shake=S12(shake*3686);
+	for (int i=0;i<24;i++) { s32 want=part==1?isin((now*(218+i*26)>>8)+i*379)*666:isin((now*917>>8)+i*317)*256; gv[i]+=(want-gs[i]>>8)-(gv[i]>>4); }
+	for (int i=0;i<24;i++) { s32 a=gs[i],f=0; for (int j=0;j<i;j++) { s32 d=a-gs[j]>>16; if (d>126||d<-126) continue; s32 q=push[d+127]; f+=q; gv[j]-=q; } gv[i]+=f; }
+	for (int i=0;i<24;i++) gs[i]+=gv[i]; }
+static void sparks_at(s32 zo,int size,int big,u32 c) { for (int i=0;i<96;i++) { Bit* p=&bits[i]; if (p->life<=0) continue; int l=p->life>>4; sprite((p->x>>8)<<big,(p->y>>8)<<big,((p->z>>8)<<big)+zo,size,7,((c&255)*l>>8)|((c>>8&255)*l>>8)<<8|((c>>16&255)*l>>8)<<16,1); } }
+/* ---- poses ---- */
+static void pose(M* m,s32 x,s32 y,s32 z,int yaw,int k) { turn(m,0,yaw,0); if (k!=4096) for (int i=0;i<9;i+=2) m->m[i]=S12(m->m[i]*k); place(m,x,-y,z); }
+static void child(M* o,const M* p,s32 x,s32 y,s32 z,int rx,int ry,int rz) { M t,r; turn(&t,-rx,ry,-rz); s32 v[3]; mmul(&r,p,&t); mvec_again(x,-y,z,v); for (int i=0;i<3;i++) r.t[i]=p->t[i]+v[i]; *o=r; }
+static void at_(const M* p,s32 x,s32 y,s32 z,s32* o) { mvec(p,x,-y,z,o); for (int i=0;i<3;i++) o[i]+=p->t[i]; }
+/* seven wound strings, the low one is gold. u: how many units the head's 1.0 has */
+static void whiskers(const M* r,int u,int thick,int bend) { if (!thick) { whiskers_thin(r,u,bend); return; } int near_=bend&&thick; s32 o[7][3][3]; setrot(r); for (int i=0;i<7;i++) { int s=i<4?-1:1,q=i<4?i*100:(i-4)*100+50,y=-12-quo(q*12,100); const s16 p[3][3]={{s*35,-25,-104},{s*100,y+2,-100},{s*175,y+18-quo(q*17,100),-75}}; for (int j=0;j<3;j+=2-bend) { mvec_again(quo(p[j][0]*u,100),-quo(p[j][1]*u,100),quo(p[j][2]*u,100),o[i][j]); for (int c=0;c<3;c++) o[i][j][c]+=r->t[c]; } }
+	eye(); for (int i=0;i<7;i++) for (int j=0;j<2;j+=2-bend) { u32 c=near_?i==6?0x205C7C:0x544C4C:i==6?0x2890C0:0x908884; if (thick) ribbon(o[i][j],o[i][bend?j+1:2],i==6?thick*3/2:thick,c,j); else wire(o[i][j],o[i][bend?j+1:2],c); } }
 
-/* ---- RACE: a course with cars, a mirror that shows what is behind, and a ceiling of clouds ---- */
-BOX(bod,-90,90,-70,-20,-190,190); BOX(cab,-70,70,-120,-70,-110,70); BOX(whl,-22,22,-40,0,-40,40); BOX(spo,-95,95,-130,-118,-190,-150); BOX(hou,-420,420,-1100,0,-420,420); BOX(pol,-14,14,-700,0,-14,14);
-#ifndef CARS
-#define CARS 12
+/* ---- TITLE: a cat is being measured ---- */
+static void title(void) { focal(348); look(0,-90,-2464,0,0,0); shade4(OTN-3,0,0,320,240,0x10040A,0x30184A); M m,q; pose(&m,0,-112,0,S12(W(.07f,0)*20),4096); child(&q,&m,0,0,0,S12(W(.11f,0)*8),0,S12(W(.09f,0)*6)); eye(); thing(&titlehead,&q,4096); whiskers(&q,400,5,1);
+	name(96,0); words(160,41,7,BONE,"EMULATION BENCHMARKS",1); words(160,211,7,BONE,CONSOLE,1); words(160,222,7,ROSE,"YOU ARE BEING MEASURED",1); words(12,229,7,GREY,"VERSION " VERSION,0); }
 
-#define AHEAD 42
-#define BEHIND 20
-#endif
-static s32 trk(int s,int k,int c) { return track[((s&127)*7+k)*3+c]; }
-static s32 lerpt(s32 pos,int lane,int c) { int s=pos>>8,f=pos&255; s32 a=trk(s,3,c),b=trk(s+1,3,c); a+=(b-a)*f>>8; if (lane) { s32 p=trk(s,4,c)-trk(s,3,c),q=trk(s+1,4,c)-trk(s+1,3,c); p+=(q-p)*f>>8; a+=p*lane/330; } return a; }
-static int headat(s32 pos) { int s=pos>>8; int a=heading[s&127],b=heading[s+1&127]; b=((b-a+512)&1023)-512; return a+(b*(pos&255)>>8); }
-static void race_in(void) { colours(3); skies(1,0); farz=12700; nact=CARS; for (int i=0;i<nact;i++) { Act* a=&act[i]; a->x=i*110+300; a->y=(i&1)?160:-160; a->v=30+(i*7%5); a->k=i; a->t=20+(rnd()&31); } act[0].x=200; nspk=100; sparksize=8; lamps(3700,3000,2400,1000); }
-static void race(void) { sparks(); for (int i=0;i<nact;i++) { Act* a=&act[i]; if (--a->t<0) { a->t=40+(rnd()&63); a->vx=(s32)(rnd()%9)-4; a->k=28+(rnd()%14); } if (step&1) { a->v+=a->v<a->k?1:-1; if (i==0&&a->v<34) a->v+=2; } a->y+=(a->vx+(step&1))>>1; if (a->y>250) { a->y=250; a->vx=-2; } if (a->y<-250) { a->y=-250; a->vx=2; }
-		for (int k=0;k<nact;k++) if (k!=i) { Act* b=&act[k]; s32 d=b->x-a->x,e=b->y-a->y; if (d>-235&&d<330&&e<215&&e>-215) { a->vx=e>0?-6:6; if (d>235&&a->v>b->v) a->v=b->v-1; if (d>-235&&d<235) { s32 p=(216-(e<0?-e:e))>>2; a->y+=e>0?-p:p; if (e<150&&e>-150&&d>0&&a->v>b->v-4) a->v=b->v-4; if (!a->hit&&!b->hit) { a->hit=60; burst(lerpt(a->x,a->y+e/2,0),lerpt(a->x,a->y,1)-60,lerpt(a->x,a->y+e/2,2),10,0x60C0FF,0x1400); } } } } if (a->hit) a->hit--; a->x+=(a->v+(step&1))>>1; if (i&&a->x<act[0].x-2600) a->x+=5200; if (i&&a->x>act[0].x+2600) a->x-=5200; } BOXS(4)=0x6800+act[0].v*8; }
-typedef struct { u32 p[7]; u16 z[7]; } Row; static Row rows[2][2];
-static void places(Row* r,int s,int f) { for (int k=0;k<7;k++) { s32 q[3]; const s16 *a=track+((s&127)*7+k)*3,*b=track+((s+1&127)*7+k)*3; for (int c=0;c<3;c++) q[c]=a[c]+((b[c]-a[c])*f>>2); int d; r->p[k]=point(q[0],q[1],q[2],&d); r->z[k]=d<0?0:d; } }
-static void course(int id,int s0,int dir,int from,int to,int mir) { Row* rw=rows[id]; int r=0; places(&rw[0],s0+from*dir,0); for (int i=from;i<to;i++) { int s=s0+i*dir,sub=(i<4&&!mir)?4:1; for (int f=1;f<=sub;f++) { r^=1; if (f==sub) places(&rw[r],s+dir,0); else places(&rw[r],s,f); Row *n=&rw[r^1],*o=&rw[r]; int far=i*240/AHEAD,l=128-far/6;
-		for (int k=0;k<6;k++) { int m=mir?5-k:k,m1=mir?m+1:m+1; u32 a=n->p[m],b=n->p[m1],d=o->p[m],e=o->p[m1]; if (out4(a,b,d,e)) continue; int z=(n->z[m]+n->z[m1]+o->z[m]+o->z[m1])>>2;
-			if (mir) { int q=8+(z>>8); if (q>70) q=70; f4(q,a,b,d,e,m==2||m==3?g15(9,9,10):(s&1)?g15(6,11,5):g15(8,14,6),P_CLIP); continue; }
-			int q=depth(z)+5; if (q>OTN-5) q=OTN-5; int c=GREY(l); if (m==2||m==3) gt4(q,a,b,d,e,c,c,c,c,m==2?T_ROADL:T_ROADR,0,mip(z),0); else { if (s&1) c=GREY(l*7/8); gt4(q,a,b,d,e,c,c,c,c,T_GRASS,0,mip(z),0); if (m==1||m==4) { /* the kerb */ u32 p0=m==1?b:a,p1=m==1?e:d,o0=m==1?a:b,o1=m==1?d:e; s32 x0=(s32)p0>>16,x1=(s32)p1>>16,y0=(s16)p0,y1=(s16)p1,X0=(s32)o0>>16,X1=(s32)o1>>16,Y0=(s16)o0,Y1=(s16)o1; f4(q-1,XY(x0+(X0-x0)/7,y0+(Y0-y0)/7),p0,XY(x1+(X1-x1)/7,y1+(Y1-y1)/7),p1,((s*4+f)&2)?g15(24,4,4):g15(24,24,24),0); } } } } } }
-static s32 cs0; static void race1(int id) { course(id,cs0,1,id?10:0,id?AHEAD:10,0); }
-static void race2(int id) { C->v=&mirror; course(id,cs0,-1,id?BEHIND/2:0,id?BEHIND:BEHIND/2,1); for (int i=1+id;i<nact;i+=2) { int d; u32 q=point(lerpt(act[i].x,act[i].y,0),lerpt(act[i].x,act[i].y,1),lerpt(act[i].x,act[i].y,2),&d); if (q==BAD||d<200||d>6000) continue; int w=90*90/d+1,g=100*90/d+1; box(8+(d>>8),((s32)q>>16)-w,(s16)q-g,w*2,g,(i&1)?g15(6,16,28):g15(28,26,8),P_CLIP); } C->v=&view;
-	for (int i=id;i<AHEAD;i++) { int t=cs0+1+i; if (t%4||t/4%2!=id) continue; for (int e=0;e<2;e++) { int d=e?1:5; s32 X=trk(t,d,0),Y=trk(t,d,1),Z=trk(t,d,2); int l=128-i*32/AHEAD; X+=(X-trk(t,3,0))>>2; Z+=(Z-trk(t,3,2))>>2; sprite(X,Y-420,Z,430,T_TREE,0,GREY(l),0); } }
-	for (int i=0;i<AHEAD-4;i++) { int t=cs0+1+i; if ((t%8==1&&!id)||(t%8==4&&id)) { M r; int d=t%8==1?0:6; turn(&r,0,heading[t&127],0); r.t[0]=trk(t,d,0); r.t[1]=trk(t,d,1)+60; r.t[2]=trk(t,d,2); int far; point(r.t[0],r.t[1]-500,r.t[2],&far); if (far>1300) model(&hou,&r,t&8?T_BRICK:T_METAL,t&16?11:12,0); } if (t%4==2) { M r; turn(&r,0,heading[t&127],0); int e=id; { r.t[0]=(trk(t,e?1:5,0)*3+trk(t,3,0)*2)/5; r.t[1]=trk(t,3,1); r.t[2]=(trk(t,e?1:5,2)*3+trk(t,3,2)*2)/5; model(&pol,&r,T_METAL,24,1); sprite(r.t[0],r.t[1]-700,r.t[2],60,T_GLOW,0,g15(26,23,14),0); } } }
-	for (int i=id;i<nact;i+=2) { Act* a=&act[i]; if (i&&a->x<act[0].x-40&&a->x>act[0].x-900) continue; M r,q; s32 x=lerpt(a->x,a->y,0),y=lerpt(a->x,a->y,1),z=lerpt(a->x,a->y,2); int t=6+i%5; int h=headat(a->x)+(a->vx*3)+(a->hit?isin(a->hit*50)>>6:0); turn(&r,0,h,0); r.t[0]=x; r.t[1]=y; r.t[2]=z; model(&bod,&r,T_CAR,t,0); model(&cab,&r,T_FACE,31,1); model(&spo,&r,T_CAR,t,1); s32 s=isin(h),c=icos(h); for (int k=0;k<4;k++) { s32 u=k&1?88:-88,w=k&2?120:-120; turn(&q,k&2?a->vx*8:0,h,0); q.t[0]=x+((c*u+s*w)>>12); q.t[1]=y; q.t[2]=z+((c*w-s*u)>>12); model(&whl,&q,T_FACE,29,1); }
-		for (int k=0;k<2;k++) { s32 u=k?60:-60,w=-196; sprite(x+((c*u+s*w)>>12),y-48,z+((c*w-s*u)>>12),30,T_GLOW,0,g15(28,8,6),0); } } sparks_out(id); }
-static void race_out(void) { s32 p=act[0].x; int h=headat(p+60); s32 s=isin(h),c=icos(h),x=lerpt(p,act[0].y/2,0),y=lerpt(p,0,1),z=lerpt(p,act[0].y/2,2); cs0=(p>>8)-1;
-	look(&mirror,x,y-330,z,h+512,6,0,160,30,90); for (int j=0;j<3;j++) mirror.m.m[j]=-mirror.m.m[j]; f4(71,XY(112,10),XY(207,10),XY(112,49),XY(207,49),g15(28,20,16),0); f4(71,XY(110,8),XY(209,8),XY(110,51),XY(209,51),g15(3,3,3),0);
-	s32 ex=x-(s*620>>12),ez=z-(c*620>>12),ey=lerpt(p-150,0,1); if (ey>y) ey=y; look(&view,ex,ey-330,ez,h+(act[0].vx),14,-(act[0].vx*2),160,100,256); skyx=h; skyy=151-120; ground(&view,60,(ex>>6)+step/3,ez>>6,-1); par(race1); par(race2); { char b[12]; text(16,16,INK_WHITE,"KM/H"); text(56,16,INK_GOLD,num(b+12,act[0].v*6,0)); } }
+/* ---- FLIGHT: a cat falls upward out of its own mouth, over a land of breathing loudspeakers. Six people are the mountains ---- */
+static const Thing* const NEAR_[7]={&chain_near0,&chain_near1,&chain_near2,&chain_near3,&chain_near4,&chain_near5,&chain_near6}; static const Thing* const MID_[7]={&chain_mid0,&chain_mid1,&chain_mid2,&chain_mid3,&chain_mid4,&chain_mid5,&chain_mid6}; static const Thing* const SMALL_[7]={&chain_far0,&chain_far1,&chain_far2,&chain_far3,&chain_far4,&chain_far5,&chain_far6};
+static s32 travel;
+static void flight_in(void) { land_in(); }
+static void flight(void) { travel=quo(now*V(4),60); sun(FLIGHT_L); focal(185); s32 sw=W(.05f,0); look(V(3)+MU(sw,V(3)),-V(7)-(S12(shake*5)),travel-V(17),-31-(S12(sw*14)),-33,-(S12(W(.07f,0)*6)));
+	sky(0,now>>4,172); land(); boxes_out();
+	T(1) static const Thing* const PE[3]={&person0,&person1,&person2}; M m; for (int i=0;i<7;i++) if (i!=4) { s32 x=(i-3)*V(21),z=V(112)-(i<3?3-i:i-3)*V(4); pose(&m,x,-V(3)+MU(W(.09f,i*307),V(1.2f)),z+travel,(quo(x*13,1000))+(S12(W(.05f,i*205)*20)),4096); thing(PE[i%3],&m,4096);
+		s32 h=MU(W(1.3f,i*410),V(1.5f)),a[3]={x,-V(8+i),travel+V(105)},b[3]={quo(x*6,10)+h/2,-V(50),travel+V(68)},c[3]={quo(x,10),-V(100),travel+V(18)}; wire(a,b,0x786C90); wire(b,c,0x786C90); } { s32 a[3]={V(20),V(2),travel+V(106)},b[3]={V(24),-V(11)-MU(W(.2f,0),V(2)),travel+V(100)},c[3]={V(31),-V(5),travel+V(94)}; wire(a,b,0x3888B0); wire(b,c,0x3888B0); }
+	T(2) s32 bz=travel+V(34); screen(V(15),-V(15)-MU(W(.13f,0),V(1.2f)),bz,V(9)/2,(S12(W(.07f,0)*30))+31,1);
+	/* the chain of heads: each is .6 of the one it falls out of. The chain moves on without end */
+	int ph=quo(now*F(.16f),60),first=S12(ph),q=ph&4095; s32 s=MU(18842,grow[q>>6]+((grow[(q>>6)+1]-grow[q>>6])*(q&63)>>6)),x=-V(2.2f),y=V(4.2f),z=V(13)+travel; { s32 a=MU(s-18842,V(2.55f)); y-=quo(a*9,10); x+=quo(a,20); }
+	for (int i=0;i<6;i++) { int id=i+first,o=(id&1?-35:31)+(S12(W(.21f,id*307)*8)); M p,h; pose(&p,x,y,z,-quo(o*8,10),s); child(&h,&p,0,0,0,A(.085f),0,o); eye(); thing(i<CLOSE_HEADS?NEAR_[id%7]:i<CLOSE_HEADS+1?MID_[id%7]:SMALL_[id%7],&h,s); s32 n[3],w[3]; at_(&h,0,-V(.82f),-V(1.1f),w); s32 ns=quo(s*6,10),L=MU(ns,U); if (i<3) whiskers(&h,U,0,i<2); else eye();
+		n[0]=w[0]-quo(o*L*30,1024); n[1]=-w[1]+MU(s,V(2.05f)); n[2]=w[2]-L*15/100;
+		if (i<5&&y<V(34)) { s32 a[3]={w[0],w[1]+L/10,w[2]+L*35/100},b[3]={(w[0]+n[0])/2+(S12(quo(W(.5f,id*379)*L*3,10))),(w[1]-n[1])/2,w[2]-L*3/2},c[3]={n[0],-n[1]+L/2,n[2]+L/10}; pipe_near=2+L/8; pipe(a,b,c,L*44/100,L*38/100,L*42/100,i<2?4:3,i<2?6:5,FURC[(id+1)%7],2); pipe_near=0; }
+		x=n[0]; y=n[1]; z=n[2]; s=ns; if (y>V(60)) break; }
+	T(3) for (int i=0;i<CLOUDS;i++) { s32 cz_=V(98)-i*V(6); cloud(S8((dice6(i,1)-128)*V(180))+MU(W(.03f,i*102),V(6)),-V(3)-S8(dice6(i,2)*V(9)),cz_+travel,V(14)+S8(dice6(i,3)*V(9)),V(4),0x080A14); }
+	sparks_at(travel,V(.26f),0,0x90B8E0); hud(); }
 
-/* ---- CROWD: jointed figures that find their way over a square ---- */
-BOX(tor,-34,34,-60,0,-18,18); BOX(hip,-28,28,-4,26,-17,17); BOX(hed,-18,18,-44,-4,-18,20); BOX(arm,-9,9,-4,46,-9,9); BOX(leg,-12,12,-2,56,-12,12); BOX(fot,-11,11,48,60,-14,32); BOX(wal,-300,300,-260,0,-40,40);
-#ifndef PEOPLE
-#define PEOPLE 16
-#endif
-#ifndef WAYS
-#define WAYS 10
-#endif
-static const Model* const PM[12]={&hip,&tor,&hed,&arm,&arm,&arm,&arm,&leg,&leg,&leg,&leg,&fot};
-typedef struct { s8 up; s16 x,y,z; } Joint; static const Joint JT[12]={{-1,0,-116,0},{0,0,-4,0},{1,0,-58,0},{1,-44,-54,0},{3,0,46,0},{1,44,-54,0},{5,0,46,0},{0,-16,24,0},{7,0,56,0},{0,16,24,0},{9,0,56,0},{0,0,0,0}};
-static u8 way[24][24]; static const u8 blocks[6][2]={{6,6},{16,5},{11,11},{5,16},{17,17},{18,11}};
-static int solid(int x,int z) { for (int i=0;i<6;i++) if (z==blocks[i][1]&&x>=blocks[i][0]-1&&x<=blocks[i][0]+1) return 1; return 0; }
-static void crowd_in(void) { colours(1); skies(0,0); farz=9000; nact=PEOPLE; for (int i=0;i<nact;i++) { Act* a=&act[i]; do { a->x=(s32)(rnd()%3600)-1800; a->z=(s32)(rnd()%3600)-1800; } while (solid((a->x+2400)/200,(a->z+2400)/200)); a->a=rnd()&1023; a->v=9+(rnd()&7); a->ph=rnd()&1023; a->k=i; a->t=rnd()&63; } nspk=80; sparksize=10; lamps(3600,3300,2900,1300); }
-static void ways(int tx,int tz) { static u16 q[600]; memset(way,255,sizeof way); int a=0,b=0; way[tz][tx]=0; q[b++]=tz<<5|tx; while (a<b) { int k=q[a++],x=k&31,z=k>>5,d=way[z][x]; static const s8 n[4][2]={{1,0},{-1,0},{0,1},{0,-1}}; for (int i=0;i<4;i++) { int X=x+n[i][0],Z=z+n[i][1]; if (X<0||Z<0||X>23||Z>23||way[Z][X]!=255||solid(X,Z)) continue; way[Z][X]=d+1; q[b++]=Z<<5|X; } } }
-static s32 root(u32 v) { u32 r=0,b=1u<<30; while (b>v) b>>=2; while (b) { if (v>=r+b) { v-=r+b; r=(r>>1)+b; } else r>>=1; b>>=2; } return r; }
-static void crowd(void) { sparks(); int t=step/75; static const u8 aim[4][2]={{12,2},{21,14},{8,21},{2,9}}; if (step%WAYS==0) ways(aim[t&3][0],aim[t&3][1]); for (int i=0;i<nact;i++) { Act* a=&act[i]; int x=(a->x+2400)/200,z=(a->z+2400)/200; if (x<1) x=1; if (z<1) z=1; if (x>22) x=22; if (z>22) z=22; int want=a->a; if (i%3) { int d=way[z][x]; if (way[z][x+1]<d) want=256; else if (way[z][x-1]<d) want=768; else if (way[z+1][x]<d) want=0; else if (way[z-1][x]<d) want=512; } else if (--a->t<0) { a->t=40+(rnd()&63); a->b=rnd()&1023; } if (i%3==0) want=a->b; int d=((want-a->a+512)&1023)-512; a->a+=d>24?24:d<-24?-24:d;
-		s32 X=a->x+(isin(a->a)*a->v>>12),Z=a->z+(icos(a->a)*a->v>>12); if (X<-2200||X>2200||Z<-2200||Z>2200||solid((X+2400)/200,(Z+2400)/200)) { a->a+=60; a->b+=300; } else { a->x=X; a->z=Z; } a->ph+=a->v*3;
-		for (int k=0;k<i;k++) { Act* b=&act[k]; s32 u=a->x-b->x,w=a->z-b->z; if (u<90&&u>-90&&w<90&&w>-90) { s32 q=u*u+w*w; if (q<8100&&q>0) { s32 r=root(q),p=(90-r)*2048/r; u=u*p>>12; w=w*p>>12; a->x+=u; a->z+=w; b->x-=u; b->z-=w; if (!a->hit) a->hit=20; } } } if (a->hit) a->hit--; } if (step%50==20) { Act* a=&act[rnd()%nact]; burst(a->x,-260,a->z,10,0x40FF80,0x0C00); } }
-static void figure(const Act* a) { { const s32 q[3]={a->x-view.x,-60-view.y,a->z-view.z}; s32 o[3]; mvec(&view.m,q[0],q[1],q[2],o); if (o[2]<150) return; s32 k=(o[2]>>1)+(o[2]>>3)+200; if (o[0]>k||o[0]<-k) return; }
-	M w[12],m,j; s32 s=isin(a->ph),c=icos(a->ph); int k=13+a->k%6; turn(&m,0,a->a,0); s32 bob=c<0?-c>>10:c>>10; m.t[0]=a->x; m.t[1]=JT[0].y+bob; m.t[2]=a->z; w[0]=m; if (a->hit) { M t; turn(&t,a->hit*3,a->a,0); for (int i=0;i<9;i++) w[0].m[i]=t.m[i]; }
-	int sw=s*90>>12,kn=c>0?c*110>>12:0,kn2=c<0?-c*110>>12:0; const s16 ang[12]={0,-20,10,sw,30+(sw>0?sw>>1:0),-sw,30+(sw<0?-sw>>1:0),-sw,-kn,sw,-kn2,0};
-	for (int i=1;i<11;i++) { s32 t[3]; const M* u=&w[JT[i].up]; turn(&j,ang[i],i==1?s>>8:0,i==3?-20:i==5?20:0); mmul(&w[i],u,&j); mvec(u,JT[i].x,JT[i].y,JT[i].z,t); for (int q=0;q<3;q++) w[i].t[q]=u->t[q]+t[q]; }
-	for (int i=0;i<11;i++) model(PM[i],&w[i],i==2?T_FACE:T_CAR,i==2||i==4||i==6?19:i>6?28:k,(i&1)&&i>2); model(&fot,&w[8],T_METAL,30,1); model(&fot,&w[10],T_METAL,30,1);
-	/* the shadow */ int d; s32 x=a->x,z=a->z; u32 p=point(x-60,0,z+60,&d),q=point(x+60,0,z+60,&d),r=point(x-60,0,z-60,&d),v=point(x+60,0,z-60,&d); if (!out4(p,q,r,v)) f4(OTN-5,p,q,r,v,0,MESH); }
-static void crowd1(int id) { for (int i=id;i<6;i+=2) { M m; turn(&m,0,0,0); m.t[0]=blocks[i][0]*200-2300; m.t[1]=0; m.t[2]=blocks[i][1]*200-2300; model(&wal,&m,T_BRICK,20,0); } for (int i=id;i<nact;i+=2) figure(&act[i]); sparks_out(id); }
-static void crowd_out(void) { int yaw=step*2+100; s32 s=isin(yaw),c=icos(yaw),r=1500+(isin(step*5)*250>>12); look(&view,-(s*r>>12),-560,-(c*r>>12),yaw,62,0,160,105,256); skyx=yaw; skyy=151-20; ground(&view,560*3>>4,view.x*3>>4,view.z*3>>4,1); par(crowd1); }
+/* ---- RACE: a road made of tongue between teeth. Every car is driven by a smaller car. The finish line apologizes and walks backwards ---- */
+static s32 bendx(s32 z) { return MU(isin(z*73>>10),V(7))+(quo(z*z,72727)); } /* 7*sin(z*.00557)+z*z*.0011 */
+static s32 bendy(s32 z) { return MU(isin(z*156>>10),V(1.4f)); }
+static void race_in(void) { teeth_in(); }
+static s32 carz(int i) { static const s16 z0[6]={-V(4.6f),V(1),V(9),V(19),V(31),V(44)}; return z0[i]+MU(W(.07f,i*236),V(2)); }
+static void race(void) { travel=quo(now*V(22),60); sun(RACE_L); focal(192); look(bendx(-V(12))+MU(W(.13f,0),V(1.2f)),-V(5.4f)-MU(W(.4f,0),V(.12f))-(S12(shake*4)),-V(13.5f),0,17,-(S12(W(.11f,0)*8))); fill(0x3C1A50); sky(1,now>>4,190);
+	road(); T(1) jaws(); T(2)
+	static const Thing* const CAR[2][3]={{&truckfar0,&truckfar1,&truckfar2},{&truck0,&truck1,&truck2}}; for (int i=0;i<6;i++) { s32 z=carz(i),l=(i&1?V(2.6f):-V(2.6f))+(S12(GS(i)*36)),k=F(1.45f),h=0; int n=TOWER(i),wob=gv[i]*819>>20; M p,q; pose(&p,bendx(z)+l,bendy(z)+V(1.1f)-quo(l*l*22,80000),z,5+wob,k); dark(p.t[0],p.t[1],z,V(1.3f),V(2.2f));
+		for (int j=0;j<n;j++) { s32 hop=MU(ab(isin((now*(5680+j*1748)>>8)+i*307+j*205)),V(.07f))*(j+1); child(&q,&p,0,h+hop,j*V(.1f),S12(W(1.1f,j*205+i*1024)*6*j),wob*2*j+(S12(W(.5f,j*307+i*205)*20*j)),0); eye(); int c=(i+j)%3; thing(CAR[i<CLOSE_TOWERS&&j<2-i][(c+2)%3],&q,k); h=V(1.27f/.62f); k=S12(k*2540); for (int e=0;e<9;e++) q.m[e]=S12(q.m[e]*2540); p=q; } }
+	T(3) screen(bendx(V(60))-V(15),-bendy(V(60))-V(19)-MU(W(.17f,0),V(.6f)),V(60),V(11)/2,-20,1);
+	/* the finish line */ { int d=quo(now*369,60)&4095; s32 z=V(48)-S12(d*V(16))+(d>3277?S12((d-3277)*V(80)):0),x=bendx(z),y=bendy(z)+V(1); M p,b; pose(&p,x,y,z,S12(W(.2f,0)*12),4096); child(&b,&p,0,V(11.5f)+MU(ab(W(1.4f,0)),V(.4f)),0,0,0,S12(W(.35f,0)*12)); s32 c[4][3]; for (int k=0;k<4;k++) at_(&b,k&1?V(8.5f):-V(8.5f),k&2?-V(1.65f):V(1.65f),-V(.3f),c[k]); s32 L[2][3][3]; for (int s=0;s<2;s++) { int g=s?1:-1; s32 w=MU(W(1.4f,s?512:0),V(1.3f)),u=w>0?quo(w*6,10):0; at_(&p,g*V(7),V(10.2f),0,L[s][0]); at_(&p,g*V(10.4f),V(5.6f)+u,-V(2.4f),L[s][1]); at_(&p,g*V(7.2f),u,w,L[s][2]); } eye(); pane(c,12,0x808080);
+		for (int s=0;s<2;s++) { pipe(L[s][0],L[s][1],L[s][2],V(.62f),V(.55f),V(.6f),5,5,0x90A8E0,-1); s32 e[3]={L[s][2][0],L[s][2][1]-V(.1f),L[s][2][2]-V(1.9f)},f[3]={L[s][2][0],L[s][2][1]-V(.3f),L[s][2][2]-V(.8f)}; pipe(L[s][2],f,e,V(.6f),V(.8f),V(.3f),2,5,0x90A8E0,-1); } }
+	for (int i=0;i<4;i++) for (int k=0;k<PUFFS;k++) { int a=(quo(now*7427,60))/1+k*(4096/PUFFS)+i*410&4095; s32 z=carz(i)-V(1.6f)-S12(a*V(3.4f)); int l=(4096-a)>>7; cloud(bendx(z)+(i&1?V(2.6f):-V(2.6f))+(S12(GS(i)*36)),-V(1.5f)-S12(a*V(.9f))-bendy(z),z,V(.4f)+S12(a*V(1.1f)),V(.4f)+S12(a*V(.8f)),l*2|l<<8|(l*5/4)<<16); }
+	sparks_at(0,V(.12f),0,0x90A8F0); hud(); }
 
-/* ---- BATTLE: big machines and small ones, in front of a wall that shows a film ---- */
-BOX(bto,-100,100,-190,-10,-60,60); BOX(bhd,-46,46,-90,-6,-46,50); BOX(bsh,-60,60,-50,50,-60,60); BOX(bar,-34,34,-10,150,-34,34); BOX(bfi,-46,46,130,200,-50,60); BOX(bhi,-80,80,-20,50,-52,52); BOX(ble,-40,40,-10,170,-42,42); BOX(bsn,-46,46,-16,150,-38,50); BOX(bft,-52,52,-30,18,-56,116); BOX(bgn,-24,24,-24,24,0,260); BOX(drn,-50,50,-34,34,-70,70);
-static const Joint BJ[16]={{-1,0,-380,0},{0,0,-20,0},{1,0,-196,0},{1,-150,-160,0},{3,0,30,0},{4,0,150,0},{1,150,-160,0},{6,0,30,0},{7,0,150,0},{0,-60,30,0},{9,0,168,0},{0,60,30,0},{11,0,168,0},{1,-90,-200,0},{10,0,164,0},{12,0,164,0}}; static const Model* const BM[16]={&bhi,&bto,&bhd,&bsh,&bar,&bfi,&bsh,&bar,&bfi,&ble,&bsn,&ble,&bsn,&bgn,&bft,&bft};
-#ifndef ROBOTS
-#define ROBOTS 8
-#define DRONES 20
-#define SPARKS 300
+/* ---- CROWD: the microphone tells the jokes, the comedian is its stand, one cat sits there many times ---- */
+#undef U
+#define U 160 /* nothing is far away here: twice as fine */
+#include "jokes.h"
+#ifndef NOFART
+#define NOFART 0
 #endif
-static void battle_in(void) { colours(2); skies(1,0); farz=9000; nact=ROBOTS+DRONES; for (int i=0;i<nact;i++) { Act* a=&act[i]; a->k=i; a->ph=rnd()&1023; a->t=30+(rnd()&63); if (i<ROBOTS) { a->x=i&1?380:-380; a->z=(i/2)*760-(ROBOTS/2-1)*380; a->a=i&1?768:256; } else { a->x=(s32)(rnd()%2400)-1200; a->z=(s32)(rnd()%2400)-1200; a->y=-500-(s32)(rnd()%700); a->a=rnd()&1023; } } nspk=SPARKS; sparksize=14; lamps(3400,3300,3600,1000); }
-static void battle(void) { sparks(); for (int i=0;i<ROBOTS;i++) { Act* a=&act[i]; Act* b=&act[i^1]; s32 d=b->x-a->x; a->ph+=20; if (--a->t<0) { a->t=26+(rnd()&31); a->b=rnd()&3; a->vz=14; } if (a->vz) { a->vz--; if (a->vz==7) { s32 k=d<0?-d:d; if (k<700&&a->b<3) { b->hit=16; b->vx=a->x<b->x?26:-26; burst((a->x+b->x)/2,-460,a->z,34,0x40A0FF,0x2400); } else burst(a->x,-700,a->z,16,0xFF8040,0x1000); } } int go=d>620?7:d<-620?-7:0; a->x+=go+a->vx; a->vx=a->vx*7/8; if (a->hit) a->hit--; if (a->x>1100) a->x=1100; if (a->x<-1100) a->x=-1100; a->a=d>0?256:768; }
-	for (int i=ROBOTS;i<nact;i++) { Act* a=&act[i]; a->a+=(isin(a->ph)>>9)+4; a->ph+=9; a->x+=isin(a->a)*22>>12; a->z+=icos(a->a)*22>>12; a->y+=isin(a->ph*2)>>9; if (a->y>-300) a->y=-300; if (a->y<-1400) a->y=-1400; if (a->x>1700||a->x<-1700||a->z>1700||a->z<-1700) a->a+=40; for (int k=ROBOTS;k<i;k++) { Act* b=&act[k]; s32 u=a->x-b->x,v=a->z-b->z,w=a->y-b->y; if (u*u+v*v+w*w<40000&&!a->hit) { a->hit=b->hit=40; burst(a->x,a->y,a->z,20,0x8060FF,0x1800); } } if (a->hit) a->hit--; if (--a->t<0) { a->t=50+(rnd()&63); burst(a->x,a->y,a->z,8,0x60FF60,0x0800); } } }
-static void robot(const Act* a) { M w[16],j; s32 s=isin(a->ph),c=icos(a->ph); int hit=a->vz?isin((14-a->vz)*36)*200>>12:0,b=a->hit*5; turn(&w[0],-b/2,a->a,s>>9); w[0].t[0]=a->x; w[0].t[1]=BJ[0].y+(c>>9)+8; w[0].t[2]=a->z; const s16 ax[16]={0,hit/4-b/3,s>>8,a->b&1?40:hit+30,60+(a->b&1?0:-hit/4),0,a->b&1?hit+30:40,60,0,(s>>7)-20,34-(s>>8),-(s>>7)-20,34+(s>>8),a->b==2?hit/3:0,-14-(s>>8),-14+(s>>8)}, ay[16]={0,a->b&1?-hit/3:hit/3};
-	for (int i=1;i<16;i++) { s32 t[3]; const M* u=&w[BJ[i].up]; turn(&j,ax[i],ay[i],i==3?-30:i==6?30:0); mmul(&w[i],u,&j); mvec(u,BJ[i].x,BJ[i].y,BJ[i].z,t); for (int q=0;q<3;q++) w[i].t[q]=u->t[q]+t[q]; } int k=a->k&3; static const u8 cc[4]={21,22,15,23}; for (int i=0;i<16;i++) model(BM[i],&w[i],i==2?T_CAR:T_METAL,i==2||i==5||i==8||i>12?24:i==0||i==4||i==7||i==9||i==11?25:cc[k],0);
-	for (int i=5;i<9;i+=3) sprite(w[i].t[0],w[i].t[1]+60,w[i].t[2],a->vz?90:44,T_GLOW,0,k==0?g15(12,20,30):k==1?g15(30,14,10):k==2?g15(14,30,14):g15(30,26,12),0); }
-/* the film: looked up square by square, 16 bits a point; the wall is 24 pieces of 40 points */
-static int filmat; static u32 film_to(int half,int col) { return filma+half*35840+col*8960; }
-static void film1(int id) { const u16* n=film+(filmat>>1&15)*1120; int half=filmat>>1&1; if (filmat&1) return; for (int x=id*20;x<id*20+20;x++) { u32 to=VRAM1+film_to(half,x/10)+(x%10)*8; const u16* m=n+x; for (int y=0;y<28;y++,m+=40,to+=320) { const u32* b=(const u32*)(film_book+(*m<<4)); vu32* d=(vu32*)to; d[0]=b[0]; d[1]=b[1]; d[20]=b[2]; d[21]=b[3]; d[40]=b[4]; d[41]=b[5]; d[60]=b[6]; d[61]=b[7]; } } }
-static void ringw(int id,s32 r,s32 y0,s32 y1,int film) { u32 p0=BAD,p1=BAD; int l0=0; for (int i=id*12;i<=id*12+12;i++) { int a=i*1024/24; s32 x=isin(a)*r>>12,w=icos(a)*r>>12; int d; u32 q0=point(x,y0,w,&d),q1=point(x,y1,w,&d); int l=26-(d>>7); if (l<4) l=4; l*=0x421; if (i>id*12&&!out4(p0,q0,p1,q1)) { if (film) { Cmd* c=cmd(OTN-3); c->ctrl=0x1002; c->pmod=0x0028|P_SOLID; c->colr=0; c->srca=film_to(filmat>>1&1,(i-1)&3)>>3; c->size=5<<8|112; c->a=p0; c->b=q0; c->c=q1; c->d=p1; } else gt4(OTN-3,p0,q0,p1,q1,l0,l,l0,l,T_METAL,0,1,0); } p0=q0; p1=q1; l0=l; } }
-static void battle1(int id) { film1(id); ringw(id,2500,-1500,-1000,0); ringw(id,2500,-1000,-300,1); ringw(id,2500,-300,0,0); for (int i=id;i<ROBOTS;i+=2) robot(&act[i]);
-	for (int i=ROBOTS+id;i<nact;i+=2) { Act* a=&act[i]; s32 x=a->x-view.x,z=a->z-view.z; if (x<450&&x>-450&&z<450&&z>-450) continue; M m; turn(&m,a->hit*20,a->a,isin(a->ph)>>5); m.t[0]=a->x; m.t[1]=a->y; m.t[2]=a->z; model(&drn,&m,T_METAL,i&2?26:27,0); sprite(a->x,a->y+40,a->z,60,T_GLOW,0,g15(12,24,28),0); }
-	/* waves that run over the ground after a hit */ for (int k=id;k<ROBOTS;k+=2) { Act* a=&act[k]; if (!a->hit) continue; int r0=(17-a->hit)*60,l=12+a->hit; u32 p0=0,p1=0; for (int i=0;i<=24;i++) { int q=i*1024/24,d,e; u32 a0=point(a->x+(isin(q)*r0>>12),-20,a->z+(icos(q)*r0>>12),&d),a1=point(a->x+(isin(q)*(r0+160)>>12),-20,a->z+(icos(q)*(r0+160)>>12),&e); if (i&&!out4(a0,a1,p0,p1)) g4(OTN-5,p0,p1,a0,a1,g15(4,l,l),g15(2,6,10),g15(4,l,l),g15(2,6,10),MESH); p0=a0; p1=a1; } }
-	sparks_out(id); }
-static void battle_out(void) { filmat=step; int yaw=step*2+(isin(step*3)>>6); s32 s=isin(yaw),c=icos(yaw),r=1750+(icos(step*4)*250>>12); look(&view,-(s*r>>12),-620-(isin(step*3)*180>>12),-(c*r>>12),yaw,30,isin(step*5)>>8,160,108,256); skyx=yaw; skyy=0; ground(&view,-view.y*3>>4,view.x*3>>4,view.z*3>>4,1); par(battle1);
-	text(16,14,INK_BLUE,"BLUE"); text(272,14,INK_RED,"RED"); for (int i=0;i<2;i++) { box(3,i?214:52,16,50,6,g15(5,5,5),0); int v=48-(step*(i?5:6)>>6); box(2,i?215:53,17,v,4,i?g15(28,12,8):g15(8,16,26),0); } }
-static const struct { void (*in)(void),(*go)(void),(*out)(void); } SET[4]={{flight_in,flight,flight_out},{race_in,race,race_out},{crowd_in,crowd,crowd_out},{battle_in,battle,battle_out}};
+static const u8 FART[6]={25,22,36,36,18,28}; /* how loud each of the six sounds is without the disc */
+static void crowd_in(void) { room_in(); }
+static void crowd(void) { if (!cd_ok) for (int i=0;i<(int)(sizeof JOKE/sizeof*JOKE);i++) if (step==JOKE[i][0]*2) hit(13,16+JOKE[i][1],S12(1024*JOKE[i][2]),NOFART?0:quo(FART[JOKE[i][1]]*JOKE[i][3]*110,100)); /* without the disc the console says it itself */
+	sun(CROWD_L); focal(225); s32 sw=W(.06f,0); look(-V(.8f)+MU(sw,V(2.4f)),-V(4.7f)-MU(W(.09f,0),V(.5f)),-V(11.2f),6-(S12(sw*20)),8,0); fill(0x140A17); shade4(OTN-3,0,0,320,60,0x0A0205,0x140A17); room(); T(1)
+	int talk=MOUTH[now>>1]<<4; { M p,m,o_; s32 x=MU(W(.21f,0),V(.3f)); pose(&p,x,V(2.2f)+MU(W(1,0),V(.1f)),V(7.6f),S12(W(.5f,0)*12),4096); child(&m,&p,0,V(4.75f),-V(.6f),-31+(S12(talk*30)),S12(W(.17f,0)*92),12+(S12(W(.4f,0)*31))); child(&o_,&m,0,V(.33f),-V(.12f),0,0,0); int k=F(.55f)+talk; for (int i=1;i<9;i+=3) o_.m[i]=S12(o_.m[i]*k); eye(); shadow_on(x+V(2.0f),-V(1.7f),V(11.8f),V(1.5f),V(2.2f)); dark_disc(x+V(.5f),V(.5f),V(8.2f),V(1.1f)); thing(&comedian,&p,4096); thing(&mic,&m,4096); thing(&micmouth,&o_,6300); child(&o_,&p,-V(.15f),V(1.75f),V(.25f)-V(.5f),-90,0,52); whiskers(&o_,V(1),0,0); }
+	T(2) /* the laughter */ { int a=now<180?0:now<480?(now-180)*4096/300:4096; s32 x=V(15)-MU(a,V(7.4f)),y=V(1.3f)+MU(ab(W(1.6f,0)),a<4096?V(.3f):V(.08f)); M p,l,q[2]; pose(&p,x,y,V(5.4f),-92-(S12(a*31)),4096); l=p; int o_=F(.7f)+(quo(ab(W(2.3f,0))*4,10)); p.m[4]=S12(p.m[4]*o_); p.t[1]-=MU(4096-o_,V(2.4f)); for (int s=0;s<2;s++) child(&q[s],&l,s?V(.5f):-V(.5f),V(1.7f),0,a<4096?S12(W(1.6f,s*512)*102):0,0,0); eye(); if (now>150) { thing(&laughter,&p,5000); thing(&leg,&q[0],4096); thing(&leg,&q[1],4096); } }
+	T(3) seats_out(); T(4)
+	ray((s32[3]){V(2),-V(17),-V(1)},(s32[3]){MU(W(.21f,0),V(.4f)),-V(1),V(7.6f)},V(1),V(4.6f),0x384850,0x202A30); ray((s32[3]){-V(9),-V(13),-V(3)},(s32[3]){V(7),-V(2),V(5)},V(.6f),V(2.6f),0x201420,0x140A14); ray((s32[3]){0,-V(14),V(9)},(s32[3]){MU(W(.1f,0),V(6)),0,-V(4)},V(1),V(3),0x301C18,0x060403);
+	for (int k=0;k<SMOKE;k++) { int t=now*3+k*700; cloud(((t/2+k*V(9))%V(26))-V(13),-V(3)-(k&1)*V(2.1f)-MU(W(.09f,k*300),V(.5f)),V(3)+(k%3)*V(1.4f),V(5),V(1.3f),0x18100E); }
+	for (int i=0;i<FLYING_DUST;i++) { int t=quo(now*205,60)+dice6(i,7)*16&4095; sprite(S8((dice6(i,8)-128)*V(7))+MU(W(.1f,i*102),V(1)),-MU(t,V(9)),V(3)+S8(dice6(i,9)*V(5)),V(.07f),7,0x70A0B0,1); }
+	sparks_at(0,V(.1f),1,0x80A0C0); hud(); }
+
+/* ---- BATTLE: a band plays its own funeral. The guitar is as tall as a church, its strings hold seven small cats ---- */
+static void battle_in(void) { stage_in(); }
+static void kitten(int i,s32* p) { static const s16 e[7]={V(1.6f),V(3.2f),V(1.2f),V(4.6f),V(1.4f),V(3),V(1.9f)}; int s=i-3; p[0]=s*V(3.05f)+(S12(GS(i)*128)); p[1]=V(3.75f)+e[i]+MU(W(.3f,i*297),V(.7f))+(S12(shake*40)); p[2]=V(2.2f)+(i&1)*V(1.6f); int loose=now-72*i-60; if (loose>0) { s32 d=quo(loose*V(.12f),60); p[1]+=d; p[2]-=d; } }
+static void player(int i,s32 x,s32 z,int yaw) { static const Thing* const BO[4]={&band0,&band1,&band2,&band3}; static const Thing* const HE[4]={&bandhead0,&bandhead1,&bandhead2,&bandhead3}; int b=W(2,i*102); b=b>0?S12(b*b):0; M p,h; pose(&p,x,-(S12(shake*8)),z,yaw,F(1.15f)); child(&h,&p,0,V(2.45f),-MU(b,V(.1f)),-(S12(b*133)),0,S12(GS(i+12)*30)); eye(); dark_disc(x,0,z+V(.2f),V(.9f)); thing(BO[i],&p,4710); thing(HE[i],&h,4710); }
+static void battle(void) { sun(BATTLE_L); focal(208); s32 sw=W(.08f,0); look(MU(sw,V(4)),-V(5.2f)-MU(W(.11f,0),V(.9f)),-V(12.5f)+(S12(shake*19)),-(S12(sw*28)),-3,0); stage(); T(1)
+	for (int i=0;i<4;i++) screen(i*V(4.7f)-V(7.05f),-V(8.2f)-MU(W(.3f,i*256),V(.15f)),V(16),V(4.5f)/2,0,0);
+	M m,q; pose(&m,0,V(4.1f),V(11),0,F(2.35f)); m.m[1]=573; m.m[3]=-573; thing(&bigguitar,&m,9625); T(2)
+	static const Thing* const KI[7]={&kitten0,&kitten1,&kitten2,&kitten3,&kitten4,&kitten5,&kitten6}; for (int i=0;i<7;i++) { s32 k[3]; kitten(i,k); int s=i-3; s32 t=MU(W(5,i*205),V(.12f)); u32 c=i==0?0x2890C0:0x908C90; s32 a[3]={s*V(.13f),-V(3.2f)-i*V(.12f),V(10.4f)},b[3]={s*V(2.2f)+t,-k[1]-V(4.2f)-t,V(6.4f)},e[3]={k[0],-k[1]-V(1.4f),k[2]}; curve(a,b,e,c);
+		pose(&m,k[0],k[1],k[2],(i-3)*14+(S12(GS(i+7)*51)),F(.55f)); child(&q,&m,0,V(1),0,S12(W(.7f,i*307)*51),0,S12(GS(i)*92)); child(&q,&q,0,-V(1),0,0,0,0); eye(); thing(KI[i],&q,2253); child(&m,&q,0,V(1.9f),0,0,0,0); whiskers(&m,U,0,0); }
+	T(3) M l; pose(&m,0,0,V(5.4f),0,4096); child(&l,&m,0,V(1)+(S12(shake*48)),V(.8f),174+(S12(shake*20)),0,0); eye(); dark_disc(0,0,V(5.4f),V(2.9f)); thing(&coffin,&m,4096); thing(&coffinlid,&l,4096);
+	player(0,-V(7.4f),V(7.6f),41); player(1,-V(4.4f),V(5.4f),20); player(2,V(4.4f),V(5.4f),-20); player(3,V(7.4f),V(7.6f),-41); T(4) candles(); pit(); T(5)
+	static const s16 fx[4]={-V(9.6f),-V(3.4f),V(3.4f),V(9.6f)}; for (int i=0;i<4;i++) for (int k=0;k<FLAMES;k++) flame(fx[i]+S8((dice6(i,k)-128)*V(1.6f)),V(13.4f)-k*V(.2f),V(2.3f)+k*V(.2f),V(5.2f)+(S12(shake*V(1.5f)))-k*V(1.2f),(now>>2)+i+k,0x384060);
+	static const u32 BC[6]={0x5030FF,0x48D0C8,0xFF5090,0x5030FF,0xFFA040,0x60C0FF}; for (int i=0;i<LIGHTS;i++) { s32 x=i*V(2.6f)-V(14.3f),s=isin((now*(743+i*57)>>8)+i*307); u32 c=BC[i%6]; ray((s32[3]){x,-V(13.4f),V(7)},(s32[3]){-quo(x*4,10)+MU(s,V(8)),V(1),V(6)-(i&1)*V(7)},V(.18f),V(1.25f),(c>>2&0x3F3F3F)+(c>>4&0x0F0F0F),c>>4&0x0F0F0F); sprite(x,-V(13.4f),V(6.8f),V(.55f),7,0xA0A0A0,1); }
+	sprite(0,-V(5),V(10.8f),V(6),7,0x301450,1); for (int k=0;k<SMOKE;k++) cloud(k*V(6)-V(15)+MU(W(.07f,k*200),V(2)),-V(.7f)-MU(W(.19f,k*170),V(.2f)),V(3.4f)+(k&1)*V(4),V(4.5f),V(.8f),0x302438);
+	sparks_at(0,V(.22f),1,0x3080E0); hud(); }
+
+/* ---- the numbers, seen from inside the mouth ---- */
+static void mouth(void) { sun(INSIDE_L); focal(208); look(0,-V(.6f),-V(8),0,10,0); int open=now<180?4096-now*4096/180:0; bowl_out(); M m; for (int k=0;k<2;k++) for (int i=0;i<14;i++) { int a=(2*i-13)*408/28; pose(&m,MU(isin(a),V(8.2f)),0,MU(icos(a),V(8))-V(.5f),a,4096); s32 h=V(2.35f)+MU(open,V(1.6f))+MU(icos(a*2),V(.22f)); m.t[1]=(k?-h:h)-V(.2f); if (!k) for (int e=0;e<9;e++) if (e%3<2) m.m[e]=-m.m[e]; thing(i&1?&wide1:&wide0,&m,4096); } }
