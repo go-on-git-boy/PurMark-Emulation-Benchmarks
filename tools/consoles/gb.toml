@@ -1,0 +1,35 @@
+# Game Boy. 4 greys, tiles of 16 bytes, two pulse tones, a wave and noise
+name = "Game Boy"
+file = "Game Boy Benchmark.gb"
+group = "handhelds/gb"
+engine = "gb"
+core = "gambatte"
+[screen]
+size = [160, 144]
+cell = [8, 8]
+fit = "crop"
+[color]
+space = "grey"
+greys = 4
+mode = "free"
+colors = 4
+palette = [3, 2, 1, 0]            # fixed: number 0 is white on this console
+[tiles]
+format = "rows2"
+count = 255
+[map]
+stride = 32                       # places from one row of the map to the next
+bytes = 1
+[show]
+every = [6, 6, 6, 6]
+camera = "still"
+sparks = 10
+[budget]
+bytes_a_picture = 150
+map_changes = 140
+[sound]
+gain = [2.264, 1.884, 1.462, 2.238]   # for each scene, set by tune.py
+chip = "gb"
+[rom]
+bank = 16384
+most = 8388608

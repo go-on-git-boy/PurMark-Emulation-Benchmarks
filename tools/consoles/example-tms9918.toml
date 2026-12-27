@@ -1,0 +1,35 @@
+# Every console and computer with the TMS9918 picture chip (MSX, SG-1000, CreatiVision, Memotech, Sord M5 ...): two of 15 colours in each line of 8 points.
+# Only for a cartridge with banks (MSX: MegaROM); without banks use figures.py. No engine part yet: con_tiles has to send the 8 bytes of dots and the 8 of colours to their two places
+name = "TMS9918"
+file = "TMS9918 Benchmark.rom"
+group = "computers/msx"
+core = "bluemsx"
+[screen]
+size = [256, 192]
+cell = [8, 8]
+[color]
+space = "list"
+list = "000000 21C842 5EDC78 5455ED 7D76FC D4524D 42EBF5 FC5554 FF7978 D4C154 E6CE80 21B03B C95BBA CCCCCC FFFFFF"
+mode = "pair"
+colors = 15
+block = [8, 1]
+# with few fixed colours the nearest one is often the wrong one (grey and brown cats turn red here). Set the important ones by hand: colour in the show, colour of the console
+swap = [["8a8494", "CCCCCC"], ["7f7a80", "CCCCCC"], ["5a565c", "5455ED"], ["b9803f", "D4C154"], ["7a4a1c", "D4C154"], ["6b2a4a", "5455ED"], ["3c1a3c", "5455ED"]]
+[tiles]
+format = "tms"
+count = 255
+[map]
+bytes = 1
+[show]
+every = [6, 6, 6, 6]
+camera = "still"
+sparks = 10
+[budget]
+bytes_a_picture = 500
+map_changes = 300
+[sound]
+chip = "ay"
+clock = 1789773
+[rom]
+bank = 16384
+most = 2097152

@@ -1,0 +1,33 @@
+# Sega Master System. 16 colours for the picture, tiles, a sound chip with 3 tones and noise
+name = "Master System"
+file = "Master System Benchmark.sms"
+group = "consoles/sms"
+engine = "sms"                    # engine/console_sms.c and engine/build_sms.sh
+core = "genesis_plus_gx"          # the emulator check.py uses
+[screen]
+size = [256, 192]
+cell = [8, 8]
+fit = "stretch"                   # the Dreamcast's 640x480 over the whole screen, as a television shows it. "crop": cut left and right
+[color]
+space = "rgb222"
+mode = "free"                     # free: one palette. sets: a palette for every cell. pair: two colours in a small block
+colors = 16
+[tiles]
+format = "rows4"
+count = 447                       # places in the picture memory for tiles
+[map]
+bytes = 2
+[show]
+every = [4, 3, 4, 4]              # steps (60 a second) a new picture stays, for each scene
+camera = "still"                  # still: ground and road run as loops, much less changes. moves: as on the Dreamcast
+sparks = 10
+[budget]
+bytes_a_picture = 814             # tile bytes the console can take in a sixtieth of a second, beside its game
+map_changes = 330                 # map places it can change in one pause between two pictures
+[sound]
+gain = [2.951, 2.851, 1.758, 2.819]   # for each scene, set by tune.py
+chip = "sn76489"
+clock = 3579545
+[rom]
+bank = 16384
+most = 4194304

@@ -1,0 +1,18 @@
+# Atari 5200: 32 KB, 4 colours in a line. Too small for a film: figures.py
+name = "Atari 5200"
+file = "Atari 5200 Benchmark.a52"
+group = "consoles/atari5200"
+core = "a5200"
+[screen]
+size = [160, 192]
+cell = [4, 8]
+[color]
+space = "rgb333"                  # near enough to choose from; the worker sets the real colour numbers
+[sprites]
+colors = 3
+format = "left2"
+wide = 4
+path_every = 10
+[rom]
+bank = 0
+most = 32768

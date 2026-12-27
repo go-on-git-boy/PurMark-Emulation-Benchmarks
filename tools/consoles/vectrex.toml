@@ -1,0 +1,13 @@
+# Vectrex: draws lines, no colours. lines.py makes a sketch, not a finished look
+name = "Vectrex"
+file = "Vectrex Benchmark.vec"
+group = "consoles/vectrex"
+core = "vecx"
+[lines]
+most = 110                        # lines in one picture
+moments = 4                       # pictures of each scene
+tolerance = 2.0                   # how far a line may be off, in points of 320
+shortest = 4
+[rom]
+bank = 0
+most = 32768

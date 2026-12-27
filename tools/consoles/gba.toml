@@ -1,0 +1,35 @@
+# Game Boy Advance. 256 colours of 32768, tiles of 64 bytes, plays recorded sound
+name = "Game Boy Advance"
+file = "GBA Benchmark.gba"
+group = "handhelds/gba"
+engine = "gba"
+core = "mgba"
+[screen]
+size = [240, 160]
+cell = [8, 8]
+fit = "stretch"
+[color]
+space = "rgb555"
+mode = "free"
+colors = 250
+[tiles]
+format = "bytes"
+count = 990
+[map]
+stride = 32                       # places from one row of the map to the next
+bytes = 2
+[show]
+every = [2, 2, 2, 2]
+camera = "moves"
+sparks = 0
+[budget]
+bytes_a_picture = 13000
+map_changes = 600
+tolerance = 3
+[sound]
+gain = [1.718, 1.585, 1.396, 1.718]   # for each scene, set by tune.py
+chip = "pcm8"
+rate = 13379
+[rom]
+bank = 0
+most = 33554432

@@ -1,0 +1,34 @@
+# Game Boy Color: 8 palettes of 4 colours, one for each cell. An example for consoles with palettes for cells (NES: sets = 4, set_cells = 2, shared = 1)
+name = "Game Boy Color"
+file = "Game Boy Color Benchmark.gbc"
+group = "handhelds/gbc"
+core = "gambatte"
+[screen]
+size = [160, 144]
+cell = [8, 8]
+fit = "crop"
+[color]
+space = "rgb555"
+mode = "sets"
+sets = 8
+colors = 4
+shared = 0
+[tiles]
+format = "rows2"
+count = 511
+[map]
+bytes = 2
+stride = 32
+palette_shift = 9
+[show]
+every = [4, 3, 4, 4]
+camera = "still"
+sparks = 10
+[budget]
+bytes_a_picture = 700
+map_changes = 250
+[sound]
+chip = "gb"
+[rom]
+bank = 16384
+most = 8388608
