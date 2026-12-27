@@ -8,7 +8,7 @@ Make a console's benchmark from the Dreamcast show with as little reading and lo
 
 1. Copy the limits file in `consoles/` that is most like it, and set screen, colors, tiles, map, sound, cartridge size.
 2. `./pm make consoles/NAME.toml made/NAME --draft`, look once at `preview.png`. Wrong colors: `[color] swap`. Then without `--draft`.
-3. No part for this console in `engine/` yet: fill in the ten small functions of `console_new.c` (40 to 60 lines; `console_sms.c`, `console_gb.c`, `console_gba.c` show how) and a `build_NAME.sh`. Consoles with a Z80 take `logic_z80.s` along.
+3. No part for this console in `engine/` yet: fill in the ten small functions of `console_new.c`, and write a start file and a `build_NAME.sh` (counted: 83 lines in all for Game Boy Advance, 234 for Master System, 264 for Game Boy; `console_sms.c`, `console_gb.c`, `console_gba.c` show how). Consoles with a Z80 take `logic_z80.s` along.
 4. `./pm tune consoles/NAME.toml made/NAME`: finds the most the console can take at full speed, and sets the loudness.
 5. `./pm game consoles/NAME.toml made/NAME`: makes, builds, runs, checks. One line when all is right, else only the faults.
 6. Look once at `made/NAME/check/side-by-side.jpg`, at the seconds the line names. Repair, go to 5.
