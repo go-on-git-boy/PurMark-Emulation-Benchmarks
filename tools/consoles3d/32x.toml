@@ -1,0 +1,14 @@
+# Sega 32X for pm3
+name = "32X"
+version = 2
+check = "DF0A76C1"          # SAME RUN CHECK the game has to show (the PlayStation's: the same sums)
+group = "consoles/32x"      # folder in the repository
+file = "32X Benchmark.32x"
+engine = "32x"              # folder in engine3d/
+core = "picodrive"          # libretro core that checks it
+options = ""
+fps = "5.45,6,5.45,4.6"    # the fixed rates of the four scenes (PACE0..3 in main.c)
+picture = "320 by 224"
+rates = "5.5/6/5.5/4.6 pictures a second, half as many lines in the scenes"
+emulator = "PicoDrive (as a RetroArch core) on a computer"
+needs = "with gcc-sh-elf, gcc-m68k-linux-gnu, python3, numpy and Pillow installed"
