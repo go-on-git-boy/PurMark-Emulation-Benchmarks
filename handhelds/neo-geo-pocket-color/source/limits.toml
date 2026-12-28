@@ -1,0 +1,42 @@
+# Neo Geo Pocket Color. 160 x 152, two planes of 8 x 8 tiles with 3 colours and "see through", 16 lists for each plane out of 4096, 512 tiles, 64 sprites,
+# two 8 bit sound converters that the processor's own copying machine feeds, a cartridge of up to 4 MB
+name = "Neo Geo Pocket Color"
+file = "Neo Geo Pocket Color Benchmark.ngc"
+group = "handhelds/neo-geo-pocket-color"
+engine = "ngpc"                    # engine/make_ngpc.py, console_ngpc.c and build_ngpc.sh
+core = "mednafen_ngp"
+version = 3                        # the old look was version 2
+[screen]
+size = [160, 152]
+cell = [8, 8]
+fit = "crop"
+point_width = 1.12                 # a little of the sides is cut off (6 % each), the rest is pressed together
+[color]
+space = "rgb444"
+candidates = [26, 30, 28, 40, 48, 48]   # shades of the Dreamcast picture that are kept, for each scene, title, result page: few make flat clean areas
+[tiles]
+format = "left2"
+count = 512
+[map]
+bytes = 2
+[show]
+every = [3, 3, 3, 3]
+camera = "moves"
+sparks = 10
+[budget]
+bytes_a_picture = [1200, 1150, 1200, 1450, 1150, 1150]   # tile bytes a step, for each scene: what fits into the cartridge
+tolerance = [12, 12, 12, 12, 0, 0]
+calm = [10, 10, 14, 10, 0, 0]                          # near shades go over to what their neighbours have
+front_gain = [300, 300, 90, 250, 0, 0]
+at_the_change = [120, 120, 60, 90, 120, 120]   # late tiles a picture: more, and CROWD and BATTLE miss a step
+[page]
+title_cat = [40, 135, 35, 79]      # the cat: rows of the drawing, then where and how tall
+title_rows = [25, 118, 130, 141]
+[sound]
+gain = [2.9, 2.7, 2.4, 2.9]
+limit = 0.98
+chip = "pcm8u"
+rate = 12000
+[rom]
+bank = 65536
+most = 4194304
