@@ -103,9 +103,10 @@ static void draw_picture(float zoom_) { (void)zoom_; begin_(); nrun=0; apart=0;
 	apart=nrun; qsort(order,ng,4,farther); for (int i=0;i<ng;i++) one(strip_+order[i]);
 	window((SW-W)/2,0,W,H); screen_of(640,480); forget(); draw_runs(0,a);
 	/* shadows, as the Dreamcast makes them: each is a closed solid of 12 triangles. A place is inside one if an odd number of its faces are nearer than what is there
-	   (bit 1 turns over with each such face, whichever way the face looks), and in shadow if it is inside any of them (that is then kept in bit 2). Those places are darkened to 135/255 */
+	   (bit 1 turns over with each such face, whichever way the face looks). The last triangle of a solid sets the bit instead of turning it over, as the
+	   Dreamcast version shows it in Flycast (its "inside last polygon" order): that makes the thin shadows on the side walls in BATTLE. A place is in shadow if it is inside any of them (that is then kept in bit 2). Those places are darkened to 135/255 */
 	if (ns) { plain(); blendstate(0); REG(0x2104,0);
-		for (int i=0;i+36<=ns;i+=36) { stencil_(0,255,1); depth(1,0,1,7,5); triangles(sv+i,36); stencil_(2,1,3); depth(0,0,1,5,2); triangles(sv+i,36); }
+		for (int i=0;i+36<=ns;i+=36) { stencil_(0,255,1); depth(1,0,1,7,5); triangles(sv+i,33); stencil_(1,255,1); depth(1,0,1,7,2); triangles(sv+i+33,3); stencil_(2,1,3); depth(0,0,1,5,2); triangles(sv+i,36); }
 		REG(0x2104,15); stencil_(0,2,0); depth(0,0,1,5,0); blendstate(3); triangles(full,6); }
 	forget(); draw_runs(a,nrun); }
 /* the finished list goes to the chip, and its picture on the screen as soon as the chip has finished it. Never more than one whole picture ahead of the chip */

@@ -99,9 +99,11 @@ static void draw_picture(float zoom_) { (void)zoom_; int seg=frame&1; gv=(GV*)(i
 	window(0,0,SW,SH); M2(0x1D8C,0,0xFF000000); M1(0x1D94,0xF3); /* black all over, depth "far", nothing counted */
 	window((SW-W)/2,0,W,H); draw_runs(0,a);
 	/* shadows, as the Dreamcast makes them: each is a closed solid of 12 triangles. A place is inside one if an odd number of its faces are nearer than what is there
-	   (bit 1 turns over with each such face, whichever way the face looks), and in shadow if it is inside any of them (that is then kept in bit 2). Those places are darkened to 135/255 */
+	   (bit 1 turns over with each such face, whichever way the face looks). The last triangle of a solid sets the bit instead of turning it over, as the
+	   Dreamcast version shows it in Flycast (its "inside last polygon" order): that makes the thin shadows on the side walls in BATTLE. A place is in shadow if it is inside any of them (that is then kept in bit 2). Those places are darkened to 135/255 */
 	if (ns) { plain(); blendstate(0); M1(0x324,0); M1(0x328,1);
-		for (int i=0;i+36<=ns;i+=36) { M1(0x32C,1); *cb++=3<<18|0x330; *cb++=0x207; *cb++=0; *cb++=0xFF; *cb++=3<<18|0x33C; *cb++=0x1E00; *cb++=0x1E00; *cb++=0x150A; zstate(1,0); triangles(sv+i,36);
+		for (int i=0;i+36<=ns;i+=36) { M1(0x32C,1); *cb++=3<<18|0x330; *cb++=0x207; *cb++=0; *cb++=0xFF; *cb++=3<<18|0x33C; *cb++=0x1E00; *cb++=0x1E00; *cb++=0x150A; zstate(1,0); triangles(sv+i,33);
+			*cb++=3<<18|0x330; *cb++=0x207; *cb++=1; *cb++=0xFF; *cb++=3<<18|0x33C; *cb++=0x1E00; *cb++=0x1E00; *cb++=0x1E01; triangles(sv+i+33,3);
 			M1(0x32C,3); *cb++=3<<18|0x330; *cb++=0x205; *cb++=2; *cb++=1; *cb++=3<<18|0x33C; *cb++=0x1E00; *cb++=0x1E00; *cb++=0x1E01; zstate(0,0); triangles(sv+i,36); }
 		M1(0x324,0x01010101); *cb++=3<<18|0x330; *cb++=0x205; *cb++=0; *cb++=2; *cb++=3<<18|0x33C; *cb++=0x1E00; *cb++=0x1E00; *cb++=0x1E00; blendstate(3); zstate(0,0); triangles(full,6); M1(0x328,0); M1(0x32C,0xFF); }
 	forget(); draw_runs(a,nrun); }
