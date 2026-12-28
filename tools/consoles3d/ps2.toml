@@ -9,6 +9,7 @@ core = "play"               # libretro core that checks it
 options = ""
 fps = "20,20,30,30"
 rates = "20/20/30/30 pictures a second"
+licenses = ["ps2sdk-LICENSE.txt", "newlib-LICENSE.txt"]
 emulator = "Play! (as a RetroArch core) on a computer"
 needs = "with Docker and python3 with numpy"
 differs = [
