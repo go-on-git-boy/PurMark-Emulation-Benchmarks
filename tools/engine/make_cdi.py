@@ -11,6 +11,7 @@ P=tomllib.load(open(H+'/consoles/vsmile.toml','rb'))['every_figure']
 LEFT,PW,PH=N.LEFT,N.PW,N.PH; K=1.2          # a cut picture has 320 points to the screen, the CD-i 384
 STEP=3; PICS=200; RATE=75                    # a new picture every 3 steps (20 a second), 75 sectors a second
 AUDIO_EVERY=16                               # one sector in 16 is sound (18.9 kHz, one channel)
+LATE=26                                      # sectors a piece of memory is kept after its last picture: a slow picture is still being drawn then
 BW=512; X0=round(LEFT*K)-48                  # backgrounds: 512 points wide; point X0 of them is the screen's left edge
 A_RING=(0x4D000,0x80000); B_RING=(0x20B000,0x280000)
 BE=lambda f,*a:struct.pack('>'+f,*a)
@@ -412,20 +413,20 @@ def main(O,names=('flight','race','crowd','battle')):
         for key,(a,b) in use.items():
             if key not in sc.things:
                 rgb,m=sc.raw[key]; sc.things[key]=[(enc(near(rgb,sc.palA[1:])+1,m),0,0)]
-            data=b''.join(p[0] for p in sc.things[key]); c=dict(name=(sc.name,key),data=data,need=when(sc,a)-2 if not isinstance(key[0],str) or key[0] in ('bar','string') else sc.start-2,free=when(sc,b)+8 if not isinstance(key[0],str) or key[0] in ('bar','string') else when(sc,PICS)+4,ring=ringA); sc.chunk[key]=c; chunks.append(c)
+            data=b''.join(p[0] for p in sc.things[key]); c=dict(name=(sc.name,key),data=data,need=when(sc,a)-2 if not isinstance(key[0],str) or key[0] in ('bar','string') else sc.start-2,free=when(sc,b)+LATE if not isinstance(key[0],str) or key[0] in ('bar','string') else when(sc,PICS)+LATE,ring=ringA); sc.chunk[key]=c; chunks.append(c)
         use={}
         for n,(bands,o) in enumerate(sc.pics):
             for b in bands:
                 if len(b)>4: use.setdefault(b[4],[n,n])[1]=n
         sc.extrac={}
         for key,(a,b) in use.items():
-            d=sc.extra[key]; e=dict(name=(sc.name,key),data=d+b'\0'*(-len(d)%4),need=when(sc,a)-2,free=when(sc,b)+8,ring=ringB); sc.extrac[key]=e; chunks.append(e)
+            d=sc.extra[key]; e=dict(name=(sc.name,key),data=d+b'\0'*(-len(d)%4),need=when(sc,a)-2,free=when(sc,b)+LATE,ring=ringB); sc.extrac[key]=e; chunks.append(e)
         say(f'  {sc.name}: {len(sc.extrac)} more background pictures, {sum(len(e["data"]) for e in sc.extrac.values())//1024} KB')
-        sc.bgc=dict(name=(sc.name,'background'),data=sc.bg+b'\0'*(-len(sc.bg)%4),need=sc.start-2,free=when(sc,PICS)+8,ring=ringB); chunks.append(sc.bgc)
+        sc.bgc=dict(name=(sc.name,'background'),data=sc.bg+b'\0'*(-len(sc.bg)%4),need=sc.start-2,free=when(sc,PICS)+LATE,ring=ringB); chunks.append(sc.bgc)
         assert len(sc.bg)<=(B_RING[1]-B_RING[0])//2,len(sc.bg)
         say(f'  {sc.name}: background {len(sc.bg)//1024} KB, figures {sum(len(c["data"]) for c in sc.chunk.values())//1024} KB (strings {sum(len(c["data"]) for k,c in sc.chunk.items() if k[0]=='string')//1024}) in {len(sc.chunk)} pictures')
     say('  pages'); title,result=page(0),page(1)
-    for sc,need,free,nm in ((title,100,scenes[0].start+8,'title'),(result,scenes[0].start+42*RATE,END+RATE*600,'result')):
+    for sc,need,free,nm in ((title,100,scenes[0].start+LATE,'title'),(result,scenes[0].start+42*RATE,END+RATE*600,'result')):
         sc.bgc=dict(high=nm=='title',name=(nm,'page'),data=sc.data,need=need,free=free,ring=ringB); chunks.append(sc.bgc)
     data=plan(chunks,END)
     # ---- the film: in the start program. For each picture: its lines and its sprites

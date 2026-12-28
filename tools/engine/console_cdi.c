@@ -124,6 +124,7 @@ static void scene(u16 sc){
     if(due<n)continue;
     picture(sc,due); show(); n=due+1; shown[sc]++; in++;
   }
+  black();                             /* half a second of black between the scenes, as on the Dreamcast; the memory is filled anew meanwhile */
   steps(750);
 }
 int main(void){
