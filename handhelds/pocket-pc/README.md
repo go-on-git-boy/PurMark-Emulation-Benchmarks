@@ -16,21 +16,9 @@ No system file is needed. The game takes the place of Windows, and nothing of Mi
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | 40 aircraft over a land with trees and clouds |
-| RACE | 30 cars on a street between houses, with lamps |
-| CROWD | 30 figures and boxes that push each other |
-| BATTLE | 80 balls, 200 sparks, 10 fires and 5 beams of light, one over the other |
-
-The picture has 240 by 320 points and 65536 colours. The computer's processor draws the whole 3D picture alone. Every scene always has the same steps. When the machine is late, pictures are left out first, and only after that the run takes longer.
 
 ## The result page
 
@@ -45,20 +33,15 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+When the machine is late, pictures are left out first, and only after that the run takes longer.
+
 ## Where it runs
 
 Full runs in CERF (development version of December 2026) on two computers gave the right number, with the same pictures a second. It is the same number as in our [Zaurus](../zaurus/), [Newton](../newton/), [DoJa](../doja/) and [WIPI](../wipi/) benchmarks, because the same things move.
 
 We ran CERF on Linux with a small front of our own. **Its finished program for Windows was not tried,** so the start line above comes from its description. Microsoft's own emulator was not tried either.
 
-It has not been run on a handheld or on a real Pocket PC. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/pocket-pc/build.sh pocket-pc-benchmark.bin` on Ubuntu 24.04 with gcc-arm-none-eabi, libnewlib-arm-none-eabi and python3. This gives exactly the file above.
-
-</details>
+It has not been run on a handheld or on a real Pocket PC.
 
 ## License
 

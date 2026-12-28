@@ -4,8 +4,6 @@
 
 **[Download TurboGrafx-CD Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/turbografx-cd/TurboGrafx-CD%20Benchmark.zip)** (8.8 MB, a disc for the TurboGrafx-CD / PC Engine CD (Super CD-ROM²) **with Arcade Card**, with our own start file)
 
-The same show as the [Dreamcast version](../dreamcast/) of PurMark: its scenes, figures, camera, colors, order and timing, drawn as clean pixel art, at 60 pictures a second in every scene (version 1: 20 to 60). The film of version 1 is gone.
-
 ## How to start it
 
 Unpack the download. Emulators want a "system card" for discs. That is a program by the maker and isn't in this download. Our own small `gexpress.pce` is enough for this game.
@@ -16,21 +14,9 @@ Unpack the download. Emulators want a "system card" for discs. That is a program
 
 Then open `TurboGrafx-CD Benchmark.cue`. Loading takes about 17 seconds (Geargrafx: 25).
 
-It plays by itself, needs no button, and stays on its result page.
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42.1 seconds.
+It plays by itself, needs no button, and stays on its result page. **Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42.1 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What happens |
-|---|---|
-| FLIGHT | a cat falls upward out of its own mouth |
-| RACE | every car is driven by a smaller car, on a tongue |
-| CROWD | the microphone tells the jokes, the comedian is its stand |
-| BATTLE | the band plays at its own funeral, cats hang on the strings |
-
-There are no words in the scenes. Each scene always has the same steps, whatever the speed.
 
 ## The result page
 
@@ -45,19 +31,9 @@ There are no words in the scenes. Each scene always has the same steps, whatever
 ## Where it runs
 
 - Full runs on computers gave the right number and 60 pictures a second in Beetle PCE Fast, Beetle PCE, Beetle SuperGrafx and Geargrafx (x86), and in Beetle PCE Fast for arm64, with our start file.
-- By calculation an Anbernic RG35XX SP needs 13 to 14 % of one processor core for it, with Beetle PCE Fast.
-- **Version 2 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode: full speed, with the right check number, 60 pictures a second. Version 1 ran on an Anbernic RG35XX SP with the right check number, 42.7 seconds instead of 42.2.
+- **Version 2 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode: full speed, with the right check number, 60 pictures a second.
 - Geargrafx plays the disc about 6 dB louder than the Beetle emulators.
 - The console shows at most 16 sprites in one line. Where many figures meet, a part of a far one can be missing.
-- Nobody has listened to it yet, and it has not been run on a real console.
-
-<details>
-<summary><b>Build</b></summary>
-
-`LLVM_MOS=/path/to/llvm-mos bash source/make.sh OUTPUT-FOLDER` on Ubuntu 24.04 with `gcc` and `g++` (with `-m32`), `python3`, `python3-numpy`, `python3-pil` and `ffmpeg`.
-`LLVM_MOS` has to be the folder of the llvm-mos compiler (clang 24.0.0git, commit 5421e27). It builds the TurboGrafx-16, SuperGrafx and TurboGrafx-CD versions, about 35 minutes on 4 processors, and needs a processor of the x86-64-v3 level.
-
-</details>
 
 ## License
 

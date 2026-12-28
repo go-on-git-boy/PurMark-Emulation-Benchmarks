@@ -22,21 +22,6 @@ It plays by itself, needs no button, and stays on its last picture. A run takes 
 
 ![The title page, the four scenes and the result](pictures.png)
 
-## The scenes
-
-| Scene | What it does |
-|---|---|
-| FLIGHT | a land of lines and hills, your own craft, two others, two clouds |
-| RACE | a bending road drawn line by line, hills, three cars and your own craft |
-| CROWD | 12 figures that run and jump on two floors |
-| BATTLE | a maze, a ray for each of 16 columns, one robot |
-
-The picture has 64 by 32 blocks in black and white, with 16 lines of letters above. Each scene lasts about 10.5 seconds at full speed and always has the same number of pictures: 19, 17, 24 and 10. The whole game fits into 2 KB of memory.
-
-Sound: a short tone at the beginning of each scene. Nobody has listened to its sound yet, only its loudness was measured.
-
-**The one or two pictures a second are what the emulated computer can draw. They don't mean that the emulator is slow.**
-
 ## The result page
 
 | Name | Meaning |
@@ -49,6 +34,8 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+They don't mean that the emulator is slow.**
+
 ## Where it runs
 
 Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number.
@@ -56,13 +43,6 @@ Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number.
 Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: about 42 seconds from the first scene to the result page, full speed is 42, with 36 % of one processor core on average, in MAME.
 
 It has not been run on a real MK14.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh mk14-benchmark.bin` with python3. This gives exactly the program and the `mk14vdu.zip` in the download. The assembler and the control program are our own.
-
-</details>
 
 ## License
 

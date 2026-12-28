@@ -18,21 +18,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What it does |
-|---|---|
-| FLIGHT | a land of lines that is made up on the way, three craft that turn, three clouds |
-| RACE | a bending road drawn line by line, hills, four cars and your own |
-| CROWD | 12 figures that run, jump and push on two floors |
-| BATTLE | a maze, a ray for each of 32 columns, five robots |
-
-Sound: only the bell of the terminal at the beginning of each scene. Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
-
-**The few pictures a second are about what the original computer can draw. They don't mean that the emulator is slow.** SIMH runs faster than the real computer, so the game keeps to a pace that we worked out from 170,000 instructions a second and a line of 9600 bits a second.
-
-The picture is made of 64 by 48 blocks in ordinary letters. It is the smaller game that we also made for the ZX81.
-
 ## The result page
 
 | Name | Meaning |
@@ -45,18 +30,13 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+Sound: only the bell of the terminal at the beginning of each scene. **The few pictures a second are about what the original computer can draw. They don't mean that the emulator is slow.**
+
 ## Where it runs
 
 Full runs in SIMH 3.8-1 on two computers gave the right number, and one in SIMH 3.12-2. The game should also run on other PDP-11 computers that know the order MTPS, such as the 11/23 and 11/34, untested.
 
 MAME can't run it. We haven't tried it on a handheld yet. It has not been run on a real computer.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh heathkit-h11-benchmark.lda` with gcc, python3 and pycparser from PyPI. This gives exactly the file in the download. The small compiler and the assembler in `source` are our own.
-
-</details>
 
 ## License
 

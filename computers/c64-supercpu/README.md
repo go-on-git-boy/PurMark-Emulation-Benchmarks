@@ -14,21 +14,9 @@ It also starts on a C64 without a SuperCPU, but is far too slow there. For that 
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it does |
-|---|---|
-| FLIGHT | a land of lines that is made up on the way, three craft that turn, five clouds |
-| RACE | a bending road, hills, three cars and three trees in four sizes |
-| CROWD | 48 figures that run, jump and push on three floors |
-| BATTLE | a maze, a ray for each strip of the picture, eight robots and their shots |
-
-Sound: two voices, a bass and noise of the SID. With 60 pictures a second the clock leaves out every sixth tick, so that a run takes the same time. That is untested.
 
 ## The result page
 
@@ -46,14 +34,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs in VICE 3.10 (xscpu64) on a computer gave the right number.
 
-It has not been run in another emulator, or on a real computer. We haven't tried it on a handheld yet. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh "SuperCPU Benchmark.prg"` on Ubuntu 24.04 with cc65, python3 and Pillow. A second build from the source here gave exactly the same file.
-
-</details>
+It has not been run in another emulator, or on a real computer. We haven't tried it on a handheld yet.
 
 ## License
 

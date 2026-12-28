@@ -6,25 +6,9 @@
 
 It plays by itself, needs no button and no BIOS, and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The console has no clock that shows
-the real time, so the game can't know how long a run really took. At full speed it takes 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The console has no clock that shows the real time, so the game can't know how long a run really took. At full speed it takes 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-Both SH2 processors of the 32X work on every picture: they turn corners, light, sort and draw textured surfaces. The Genesis shows the background,
-its sound processor (Z80) plays music on the FM chip, and the 32X's two sound channels play along.
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | land of 18 x 18 textured cells with hills and a river, about 110 trees, 11 ships, haze in the distance |
-| RACE | a hilly course with 18 pieces in sight, 14 cars that make room for each other, trees, houses, arches, exhaust smoke |
-| CROWD | 26 figures with six moving parts each that run, jump and push each other, shadows, pillars, crystals |
-| BATTLE | a large walking robot, 8 small ones, 16 houses, up to 72 shots, see-through fire and smoke |
-
-There are 58 textures of 64 x 64 points in 12 brightnesses. Each scene is made for 15 pictures a second, lasts 10.5 seconds at full speed and always
-has the same steps of the game, whatever the speed.
 
 ## The result page
 
@@ -41,19 +25,9 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 ## Where it runs
 
 - Full runs were made on computers in PicoDrive: RetroArch's official x86 core, and the arm64 build 2.01 (b0be121). All gave the right SAME RUN CHECK.
-- On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.5 seconds from the first scene to the result page instead of 42.0, with at most 47 % of one processor core, in the core PicoDrive. It has not been run on a real console. A real console probably won't start it: cartridges for it contain a start program
-  by Sega, and this one has its own instead. It could also be slower there, because PicoDrive doesn't count waiting for slow memory.
+- On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.5 seconds from the first scene to the result page instead of 42.0, with at most 47 % of one processor core, in the core PicoDrive. It has not been run on a real console. A real console probably won't start it: cartridges for it contain a start program by Sega, and this one has its own instead. It could also be slower there, because PicoDrive doesn't count waiting for slow memory.
 - It is made for consoles with 60 pictures a second (America, Japan).
-- Land and road jump a little where a surface passes the edge of the screen close to the eye, and the land in FLIGHT ends before the mountains.
-  That is how the game is, not a fault of the emulator.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh "32X Benchmark.32x"` on Ubuntu 24.04 with the packages `gcc-sh-elf`, `gcc-m68k-linux-gnu` (13), `sdcc` (4.2), `python3`, `python3-numpy`
-and `python3-pil`. This gives exactly the file above. Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
-
-</details>
+- Land and road jump a little where a surface passes the edge of the screen close to the eye, and the land in FLIGHT ends before the mountains. That is how the game is, not a fault of the emulator.
 
 ## License
 

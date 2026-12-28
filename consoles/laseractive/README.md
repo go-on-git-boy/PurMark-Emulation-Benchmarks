@@ -10,21 +10,9 @@ Unpack it. Copy `pac-n10.bin` into the system folder of RetroArch, then open `La
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42.2 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42.2 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What the console draws | What the disc shows behind it |
-|---|---|---|
-| FLIGHT | A land in perspective, every line moved, 14 ships and saucers, 20 flakes | Clouds, a sun, three rows of mountains |
-| RACE | A road with bends, every line new, 20 cars and 56 trees in six sizes, sorted by distance | Sunset behind a city with lit windows |
-| CROWD | 64 figures that jump and push each other, 16 crystals, water in waves | A night sky with stars, clouds, birds, an airship |
-| BATTLE | A maze with 32 rays, 19 robots, 24 sparks | A flight through a tunnel of rings and stars |
-
-Behind the game the disc shows clouds and mountains, a sunset over a city, a night sky with stars, and a flight through a tunnel. **If the sky is black, the disc isn't playing.** The check number doesn't cover it. The disc also plays wind, an engine, water and a machine. The game itself is the same as our [TurboGrafx-16 Benchmark](../turbografx-16/).
 
 ## The result page
 
@@ -42,14 +30,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of Geargrafx (1.8.11), and the disc was seen in every scene. We know of no other emulator that plays discs of the NEC pack.
 
-**It will be too slow on an Anbernic RG35XX SP.** By calculation it needs about 220 % of one processor core in FLIGHT and RACE. It has not been run there. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`BOOT=pac-n10.bin LLVM_MOS=FOLDER bash source/build.sh "LaserActive Benchmark.mmi"` with [llvm-mos](https://github.com/llvm-mos/llvm-mos-sdk), python3 and Pillow. This gives exactly the two files in the download.
-
-</details>
+**It will be too slow on an Anbernic RG35XX SP.** It has not been run there.
 
 ## License
 

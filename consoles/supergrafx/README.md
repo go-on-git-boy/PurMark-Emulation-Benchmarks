@@ -4,25 +4,11 @@
 
 **[Download SuperGrafx Benchmark.sgx](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/supergrafx/SuperGrafx%20Benchmark.sgx)** (2.5 MB, for the PC Engine SuperGrafx)
 
-The same show as the [Dreamcast version](../dreamcast/) of PurMark: its scenes, figures, camera, colors, order and timing, drawn as clean pixel art, at 60 pictures a second in every scene (version 2: 20 to 30).
-
 **Some emulators need a setting for it, or the picture turns black.** See [Where it runs](#where-it-runs).
 
-It plays by itself, needs no button and no BIOS, and stays on its result page.
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42.1 seconds.
+It plays by itself, needs no button and no BIOS, and stays on its result page. **Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42.1 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What happens |
-|---|---|
-| FLIGHT | a cat falls upward out of its own mouth |
-| RACE | every car is driven by a smaller car, on a tongue |
-| CROWD | the microphone tells the jokes, the comedian is its stand |
-| BATTLE | the band plays at its own funeral, cats hang on the strings |
-
-There are no words in the scenes. Each scene always has the same steps, whatever the speed.
 
 ## The result page
 
@@ -37,19 +23,10 @@ There are no words in the scenes. Each scene always has the same steps, whatever
 ## Where it runs
 
 - Full runs on computers gave the right number and 60 pictures a second in Beetle SuperGrafx, Beetle PCE and Geargrafx (x86), and in Beetle SuperGrafx for arm64.
-- In RetroArch, switch on the Beetle SuperGrafx option that forces SuperGrafx emulation (`sgx_forcesgx`). Geargrafx needs no setting. This was found with version 2.
-- By calculation an Anbernic RG35XX SP needs about 19 % of one processor core for it, with Beetle SuperGrafx.
-- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode: full speed, with the right check number, 60 pictures a second. Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
+- In RetroArch, switch on the Beetle SuperGrafx option that forces SuperGrafx emulation (`sgx_forcesgx`). Geargrafx needs no setting.
+- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode: full speed, with the right check number, 60 pictures a second.
 - The console shows at most 16 sprites in one line. Where many figures meet, a part of a far one can be missing.
-- It is only for the SuperGrafx. Nobody has listened to it yet, and it has not been run on a real console.
-
-<details>
-<summary><b>Build</b></summary>
-
-`LLVM_MOS=/path/to/llvm-mos bash source/make.sh OUTPUT-FOLDER` on Ubuntu 24.04 with `gcc` and `g++` (with `-m32`), `python3`, `python3-numpy`, `python3-pil` and `ffmpeg`.
-`LLVM_MOS` has to be the folder of the llvm-mos compiler (clang 24.0.0git, commit 5421e27). It builds the TurboGrafx-16, SuperGrafx and TurboGrafx-CD versions, about 35 minutes on 4 processors, and needs a processor of the x86-64-v3 level.
-
-</details>
+- It is only for the SuperGrafx.
 
 ## License
 

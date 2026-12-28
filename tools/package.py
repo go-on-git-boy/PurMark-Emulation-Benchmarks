@@ -26,19 +26,11 @@ T=f"""# {J['name']} Benchmark, version {J['version']}
 
 **[Download {J['file']}]({url})** ({kb} KB, for the {J['name']})
 
-The same show as the [Dreamcast version](../../consoles/dreamcast/) of PurMark: its scenes, figures, colors, order and timing, drawn as clean pixel art.
 It plays by itself, needs no button and stays on its result page.
 
 **Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 41.9 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-<details>
-<summary><b>What differs from the Dreamcast version</b></summary>
-
-{chr(10).join('- '+d for d in dif)}
-
-</details>
 
 ## The result page
 
@@ -54,12 +46,11 @@ It plays by itself, needs no button and stays on its result page.
 
 - A full run on a computer gave the right number in {R['core']}. No other emulator was tried.
 - **It has not been run on a handheld yet**, nor on a real console.
-- Nobody has listened to it yet.
 {chr(10).join('- '+n for n in rm.get('notes',[]))}
 <details>
 <summary><b>Build</b></summary>
 
-`bash source/build.sh "{J['file']}"` on Ubuntu 24.04 with {TOOL[1]}. The pictures in `film.bin` were calculated from the Dreamcast version's own program with the limits in `limits.toml`.
+`bash source/build.sh "{J['file']}"` on Ubuntu 24.04 with {TOOL[1]}.
 
 </details>
 
@@ -71,4 +62,4 @@ The program, scenes, cat, band, pictures and letters were made for this game. No
 {chr(10).join('- '+u for u in used)}
 {('One part by others is linked into it: '+TOOL[2]+'.') if TOOL[2] else 'No library is linked in.'}
 """
-open(D+'/README.md','w').write(T); print(f"packed: {D} ({J['file']}, {kb} KB, md5 {R['md5'][:8]}, check {J['check']})")
+open(D+'/README.md','w').write(T); import userpage; userpage.clean(D+'/README.md'); print(f"packed: {D} ({J['file']}, {kb} KB, md5 {R['md5'][:8]}, check {J['check']})")

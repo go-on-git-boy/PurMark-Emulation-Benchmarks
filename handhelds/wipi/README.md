@@ -14,18 +14,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | 40 ships and saucers with light, haze and glowing engines over a land with trees and water |
-| RACE | a road between houses with lamps, 30 cars with shadows |
-| CROWD | 30 figures of 14 parts each that find their way between crates and push each other |
-| BATTLE | 80 balls that push each other, 200 sparks, 10 fires whose picture is made anew every time, 5 beams, 4 large figures |
-| Sound | a finished tune in the phone format SMAF for every scene, 7 to 10 notes at once |
-
-The phone's processor draws everything itself, on 240 by 320 points: up to 4,400 pieces with pictures on them in one view. Each scene has 600 steps in real time. When the machine is late, pictures are left out, but at most three in a row, so below 15 pictures a second the run takes longer.
-
 ## The result page
 
 | Name | Meaning |
@@ -38,18 +26,13 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+When the machine is late, pictures are left out, but at most three in a row, so below 15 pictures a second the run takes longer.
+
 ## Where it runs
 
 Three full runs in wie (its development version of December 2026) on a computer gave the right number, at 60 pictures a second. It is the same number as in our [DoJa Benchmark](../doja/) and [Java Phone Benchmark](../java-phone/), because the same things move.
 
 It has not been run on a handheld, on a real phone or in another emulator. **Nobody has heard its tunes yet.** The emulator took all four and started and stopped them at the right times, but that computer had no device that plays them.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/wipi/build.sh wipi-benchmark.zip` on Ubuntu 24.04 with gcc-arm-none-eabi, libnewlib-arm-none-eabi and python3. This gives exactly the file above. No development kit of the phone's maker is needed, and nothing of one is in it.
-
-</details>
 
 ## License
 

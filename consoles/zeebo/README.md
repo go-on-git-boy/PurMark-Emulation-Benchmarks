@@ -10,21 +10,9 @@ A real Zeebo starts only programs that its maker has signed. This one isn't, so 
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | Full speed | What it loads |
-|---|---|---|
-| FLIGHT | 60 | a land with mountains and water, 12 ships with light trails |
-| RACE | 60 | a course with 8 cars, trees, a town, and a mirror that draws the course a second time to the back |
-| CROWD | 30 | 18 jointed dancers, drawn twice because the floor mirrors them, beams and coloured lamps |
-| BATTLE | 30 | 4 walking machines, a town around them, up to 400 sparks, fire and smoke |
-
-The picture has 640 by 480 points and is drawn by the 3D chip with three lamps and fog. The processor mixes the music and the noises. Each scene has 600 steps, whatever the speed.
 
 ## The result page
 
@@ -42,14 +30,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Two full runs on a computer gave the right number in the RetroArch core of Zeebx 0.8.0, and our test program for the PC gives the same one.
 
-It has not been run on a handheld or with a graphics chip: that computer had none. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh "Zeebo Benchmark.zip"` with Docker (image devkitpro/devkitarm) and python3. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+It has not been run on a handheld or with a graphics chip: that computer had none.
 
 ## License
 

@@ -6,27 +6,11 @@
 
 Unpack it and copy `Arduboy Benchmark.hex` to your Arduboy games. The text files are the licenses.
 
-It starts by itself, needs no button and stays on its result screen. A run takes **46 seconds** at full speed, from the title page
-to the results.
+It starts by itself, needs no button and stays on its result screen. A run takes **46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result screen.** The Arduboy has no clock that
-shows the real time, so the game can't know how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result screen.** The Arduboy has no clock that shows the real time, so the game can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result screen](pictures.png)
-
-## The scenes
-
-Each scene is always 300 steps of the game, made for 30 a second, whatever the speed. If the emulated console can't draw a picture
-in time, the picture is left out and the step is still done.
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | a landscape and ships of filled, shaded triangles, turned and lit |
-| RACE | a road drawn line by line, trees and cars drawn in many sizes |
-| CROWD | figures that run, jump and bump into each other over a moving background |
-| BATTLE | walls and pillars in a room, one ray for each column of the screen |
-
-All scenes play a tune with two voices, made by two timers that switch the speaker's two pins.
 
 ## The result screen
 
@@ -43,19 +27,9 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 ## Where it runs
 
-- Run on computers in Arduous: RetroArch's official x86 core of 2026-12-24 with its default settings, and builds of
-  commit 831b83e for x86. All full runs gave the right CHECK.
+- Run on computers in Arduous: RetroArch's official x86 core of 2026-12-24 with its default settings, and builds of commit 831b83e for x86. All full runs gave the right CHECK.
 - Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of the emulator, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack). The check number was right.
 - It has not been run on a real Arduboy yet.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` on Ubuntu 24.04 with the packages `gcc-avr` (7.3.0), `binutils-avr` (2.26), `avr-libc` (2.0.0) and
-`python3`. This gives exactly the game in the download. `bash source/build.sh test.hex -DPART=2` repeats one scene (0 to 3)
-without an end, for measuring.
-
-</details>
 
 ## License
 

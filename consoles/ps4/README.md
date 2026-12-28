@@ -16,17 +16,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | Full speed | What it loads |
-|---|---|---|
-| FLIGHT | 60 | a large land with rough rock, water, 60 ships with light trails; ships and hills throw shadows on the land |
-| RACE | 60 | a course with 24 shining cars and their lamps, trees, a town, and a mirror that draws the course a second time to the back |
-| CROWD | 30 | 135 jointed dancers, drawn twice because the floor mirrors them, beams and coloured lamps |
-| BATTLE | 30 | 16 walking machines, a town around them, up to 5000 sparks, fire and smoke that light up the ground |
-
-The picture has 1920 by 1080 points, with shadows, three lamps and rough surfaces for every point, darkened corners, a glow and smoothed edges. 48 voices of music and noises are mixed while playing. Each scene has 600 steps, 60 a second. A slow emulator leaves pictures out, but no steps, so the run always takes the same time.
-
 ## The result page
 
 | Name | Meaning |
@@ -42,14 +31,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of shadPS4 (0.21.1). That computer had no graphics chip and reached only one to three pictures a second, so **full speed hasn't been seen yet**. On a computer that is far too slow the sound crackles.
 
-It has not been run on a real console, which refuses a file that isn't signed by its maker. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` on Ubuntu 24.04 with clang, lld and llvm 18, and python3. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+It has not been run on a real console, which refuses a file that isn't signed by its maker.
 
 ## License
 

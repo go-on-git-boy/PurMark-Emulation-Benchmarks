@@ -4,34 +4,13 @@
 
 **[Download Hector Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/hector/Hector%20Benchmark.bin)** (24 KB, a program for a Hector 2HR, 2HR+ or HRX with 48 KB)
 
-**The emulator needs the computer's own system file (hector2hrp.rom, hector2hrx.rom or 2hr.bin), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
-(`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
+**The emulator needs the computer's own system file (hector2hrp.rom, hector2hrx.rom or 2hr.bin), which is copyrighted and not in this download.** We ran the game only with a small start file of our own (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it does |
-|---|---|
-| FLIGHT | a land of lines that is made up on the way, three craft that turn, five clouds |
-| RACE | a bending road, hills, three cars and three trees in four sizes |
-| CROWD | 24 figures that run, jump and push on three floors |
-| BATTLE | a maze, a ray for each strip of the picture, eight robots and their shots |
-
-Sound: a short note after every picture. Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
-
-**The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
-
-- **The start line needs a small script of ours:** [start in MAME.lua](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/hector/start%20in%20MAME.lua). Save it in the same folder as the game and start MAME in that folder. It puts the game into the memory and starts it.
-- For the other models write `hec2hrx` or `hec2hr` instead of `hec2hrp`. It ran there too, with the same number.
-- There is no tape. The file belongs at address 4000 (hex) and starts there.
-- The picture has 224 by 172 points in three colours on black.
-- The first Hector has [a game of its own](../interact/).
 
 ## The result page
 
@@ -45,6 +24,8 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+**The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
+
 ## Where it runs
 
 A full run in MAME 0.289 on a computer gave the right number. Start it with:
@@ -55,14 +36,7 @@ mame hec2hrp -autoboot_script "start in MAME.lua" -autoboot_delay 3
 
 Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.0 seconds from the first scene to the result page, full speed is 42, with 33 % of one processor core on average, in MAME.
 
-It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh "Hector Benchmark.bin"` on Ubuntu 24.04 with the packages sdcc 4.2.0 and python3. This gives exactly the file above. Another version of the tools can give a slightly different file.
-
-</details>
+It has not been run in another emulator, or on a real computer.
 
 ## License
 

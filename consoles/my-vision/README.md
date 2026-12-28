@@ -8,24 +8,9 @@ No BIOS is needed.
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42.2 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42.2 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | land whose stripes get new colours all the time, 20 ships and saucers that push each other, 24 flakes |
-| RACE | a road with three bends, stripes in new colours, 7 cars and 12 trees in six sizes |
-| CROWD | 32 figures that run, jump and push each other on floors, 8 crystals |
-| BATTLE | a maze, one ray for each of 32 columns, 13 robots, 11 sparks |
-| Sound | three voices and noise |
-
-Sound: three voices and noise. Each scene always has the same steps, whatever the speed. The game is made from our SG-1000 Benchmark.
-
-The console shows only four things in front on one line, and 32 in all, so many of them flicker or are missing. That is the console, not a fault.
 
 ## The result page
 
@@ -49,14 +34,7 @@ mame myvision -cart "My Vision Benchmark.bin"
 
 On slower handhelds MAME may be too heavy.
 
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 43.2 seconds from the first scene to the result page, full speed is 42.2, with at most 22 % of one processor core, in the core JollyCV. It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh mv "My Vision Benchmark.bin"` on Ubuntu 24.04 with sdcc (4.2), python3 and python3-pil. This gives exactly the file above.
-
-</details>
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 43.2 seconds from the first scene to the result page, full speed is 42.2, with at most 22 % of one processor core, in the core JollyCV. It has not been run on a real console.
 
 ## License
 

@@ -16,22 +16,9 @@ MAME has no cartridge slot for this console. It knows each cartridge as a machin
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42.2 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42.2 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | a land in perspective, every line of the picture placed by its own interrupt, clouds in front, 80 ships and saucers that turn and hit each other, 80 flakes: up to about 250 things at once, the chip can show 256 |
-| RACE | a road with bends, every line new, 40 cars and 85 trees in six sizes, sorted by distance |
-| CROWD | 200 figures that jump and push each other, 48 crystals, parts of the picture at different speeds, grass in front, water in waves |
-| BATTLE | a maze seen from inside, 64 rays and as many textured slices of wall in 62 heights, a colour of its own behind every line, 60 robots, 100 sparks |
-| Sound | two tunes of own notes, bass, drums and hits as samples on up to 13 of the chip's 16 voices |
-
-The console's chip puts up to about 250 things on the screen at once. Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
 
 ## The result page
 
@@ -49,14 +36,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs in MAME 0.264 on two computers gave the right number, and the same game built for a PC gives it too.
 
-It has not been run in another emulator, on a handheld or on a real console. MAME marks this console as not working yet, and what it knows of the picture chip was found out by watching the maker's games. A real one may show something else. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`LLVM_MOS=FOLDER bash source/build.sh xavtenni.zip` with [llvm-mos](https://github.com/llvm-mos/llvm-mos) (commit `5421e27`), python3, Pillow and numpy. Two builds on the computer where it was made gave the same file. On a second computer, with the other compiler version `a40207a`, the program part came out different. That build showed the same check number and FPS in a full run.
-
-</details>
+It has not been run in another emulator, on a handheld or on a real console. MAME marks this console as not working yet, and what it knows of the picture chip was found out by watching the maker's games. A real one may show something else.
 
 ## License
 

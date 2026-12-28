@@ -10,22 +10,9 @@ Don't unpack it. It takes the place of the console's one chip, so it has to keep
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | 42 saucers and 3 ships over a striped land |
-| RACE | a road, 4 cars, houses on the horizon |
-| CROWD | 60 figures on ten floors |
-| BATTLE | a maze and a robot |
-| Sound | two voices of the console's own chip |
-
-This is our [Atari 2600 Benchmark](../atari2600/), version 2, in the shape this console needs. It is for the kind with 60 pictures a second (`tvboyn`), not for the European ones.
 
 ## The result page
 
@@ -43,14 +30,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 A full run in MAME 0.289 (RetroArch's official x86 core) on a computer gave the right number.
 
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.2 seconds from the first scene to the result page, full speed is 42, with at most 86 % of one processor core, in the core MAME. It has not been run on a real console. On slower handhelds MAME may be too heavy. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh tvboyn.zip` on Ubuntu 24.04 with cc65 and python3. This gives exactly the file above.
-
-</details>
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.2 seconds from the first scene to the result page, full speed is 42, with at most 86 % of one processor core, in the core MAME. It has not been run on a real console. On slower handhelds MAME may be too heavy.
 
 ## License
 

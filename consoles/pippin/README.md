@@ -10,22 +10,9 @@ Don't unpack it. Put `pippin.zip` into MAME's rom folder **only if you have no `
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42.2 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42.2 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | A land in perspective, one freely moved line of the picture for every line of the screen, 96 ships and saucers, 140 flakes |
-| RACE | A road with bends, every line new, 40 cars and 120 trees in six sizes, sorted by distance |
-| CROWD | 180 figures that jump and push each other, 60 crystals, four parts of the picture at different speeds, water in waves |
-| BATTLE | A maze, 160 rays and as many textured strips, 48 robots, 120 sparks |
-| Sound | Two pulses, a triangle and noise, made by the processor, 22050 a second in stereo, sent by the console's own sound channel |
-
-The processor paints the picture of 320 by 240 points, and it is shown twice as large. The processor also makes the sound: two pulses, a triangle and noise.
 
 ## The result page
 
@@ -49,14 +36,7 @@ mame pippin
 
 MAME 0.264 can't run it. MAME counts the processor's time only roughly, so a real console would be slower.
 
-It has not been run on a handheld. MAME is too heavy for most of them. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh pip pippin.zip` on Ubuntu 24.04 with gcc-powerpc-linux-gnu, python3 and Pillow. This gives exactly the file above.
-
-</details>
+It has not been run on a handheld. MAME is too heavy for most of them.
 
 ## License
 

@@ -15,25 +15,9 @@ The 2200B, 2200T and 2200VP can't run it.
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it does |
-|---|---|
-| FLIGHT | lines on the ground that run together at the horizon, hills, stars, an aeroplane |
-| RACE | a bending road drawn line by line, hills, three cars and your own |
-| CROWD | 12 figures that run and shoot on two floors |
-| BATTLE | a corridor of 16 columns, two robots |
-
-Sound: the terminal's bell, in a rhythm. Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
-
-**The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
-
-It is a smaller game than the ones for other computers. The picture has 128 by 32 points, made of the terminal's block signs. On a real computer the clock may differ, and then the run is longer or shorter.
 
 ## The result page
 
@@ -47,18 +31,13 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+Sound: the terminal's bell, in a rhythm. **The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.** The picture has 128 by 32 points, made of the terminal's block signs.
+
 ## Where it runs
 
 Full runs in WangEmu on two computers gave the right number. We built it on Linux from its source, with small repairs to the build.
 
 MAME has no Wang 2200, and an Anbernic RG35XX SP has no emulator for it. It has not been run on a real computer. **Nobody has heard its bell yet.**
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh "Wang 2200 Benchmark.wvd"` with python3. This gives exactly the file above. Our own small program in `source/tiny` turns the game into the processor's code.
-
-</details>
 
 ## License
 

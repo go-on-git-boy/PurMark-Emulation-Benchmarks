@@ -16,21 +16,9 @@ The small XML file tells Supermodel about our game. Without it Supermodel says t
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 43.4 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 43.4 seconds.
 
 ![The four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it shows |
-|---|---|
-| FLIGHT | 190 aircraft over land and water |
-| RACE | 40 cars on a road with houses and trees |
-| CROWD | 54 figures and glowing crystals |
-| BATTLE | 40 robots in a maze, explosions, moving light |
-
-This is our [PC 3D Benchmark](../../computers/windows-pc-3d/) as a program for this board, set to what the board holds at 28.8 pictures a second. The board's own sound processor plays the tune and the noises.
 
 ## The result page
 
@@ -51,14 +39,7 @@ Full runs in Supermodel (source of 2026-03-01) on a computer gave the right numb
 
 With `-legacy3d` all models of one kind have the same colour, and a scene's name can lack letters. The normal engine is right. Where glass lies over glass only the nearest one is seen.
 
-It has not been run on a real board, and wouldn't start there: the start program sets up only what the emulator asks for. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh OUTFOLDER` on Ubuntu 24.04 with gcc-powerpc-linux-gnu, gcc-m68k-linux-gnu and python3. A second build from the source here gave exactly the same file.
-
-</details>
+It has not been run on a real board, and wouldn't start there: the start program sets up only what the emulator asks for.
 
 ## License
 

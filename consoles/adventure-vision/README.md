@@ -10,22 +10,9 @@ Unpack it. The console starts through a program of its own, which is copyrighted
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | Twelve aircraft that bounce and explode, two rows of hills at two speeds, stars, three ships, one of them shoots |
-| RACE | A road with bends, trees and lamps that come nearer, five other cars in three sizes, hills |
-| CROWD | Sixteen people who walk and jump on three floors, lamps |
-| BATTLE | A maze seen from inside: thirty rays for each picture, walls with four patterns over the whole height, and a robot in three sizes that the walls hide |
-| Sound | A tune, one voice. The console's sound processor plays each note from a small program of ours in the start file |
-
-The console has one row of 40 red lights and a turning mirror. The mirror turns 14 times a second, so more pictures aren't possible. After columns 50 and 100 there is a slightly wider gap. That belongs to the game, not to the emulator.
 
 ## The result page
 
@@ -47,14 +34,7 @@ Full runs in MAME 0.289 and 0.264 on a computer gave the right number. Start it 
 mame advision -cart "Adventure Vision Benchmark.bin"
 ```
 
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.5 seconds from the first scene to the result page, full speed is 42, with at most 60 % of one processor core, in the core MAME. It has not been run on a real console. On slower handhelds MAME may be too heavy. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`BOOT=advision.zip bash source/build.sh "Adventure Vision Benchmark.bin"` with python3 alone. The translator for the console's processor (8048) is our own. A second build from the source here gave exactly the same file.
-
-</details>
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.5 seconds from the first scene to the result page, full speed is 42, with at most 60 % of one processor core, in the core MAME. It has not been run on a real console. On slower handhelds MAME may be too heavy.
 
 ## License
 

@@ -12,21 +12,9 @@ Unpack it. In RetroArch with the core PUAE, use a system folder of its own and p
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it does |
-|---|---|
-| FLIGHT | hills of filled, shaded areas (9 by 13 corners), six ships, clouds, explosions, sun |
-| RACE | a bending road drawn line by line, 6 cars and 6 trees in many sizes, hills |
-| CROWD | 72 figures that run and jump on moving floors, hills that move at another speed |
-| BATTLE | a maze, one ray for each strip of the picture, 16 robots, up to 10 shots |
-
-A CDTV is an Amiga 500 with a CD drive, so this is **the same program as our [Amiga Benchmark](../../computers/amiga/), version 2**, on a disc: the same scenes, check number and score. The title page says AMIGA BENCHMARK.
 
 ## The result page
 
@@ -44,14 +32,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of PUAE (5.3.1), and in PUAE 2021. If a run there takes clearly less than 42 seconds, switch on VSync or "Sync to Exact Content Framerate".
 
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.5 seconds from the first scene to the result page, full speed is 42, with at most 44 % of one processor core, in the core PUAE 2021, with a free start program. It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` on Ubuntu 24.04 with gcc-m68k-linux-gnu 13, genisoimage and python3. It takes the program from the [Amiga Benchmark](../../computers/amiga/), whose source is there. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.5 seconds from the first scene to the result page, full speed is 42, with at most 44 % of one processor core, in the core PUAE 2021, with a free start program. It has not been run on a real console.
 
 ## License
 

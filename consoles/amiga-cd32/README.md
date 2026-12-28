@@ -12,23 +12,9 @@ Unpack it. In RetroArch with the core PUAE, use a system folder of its own and p
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 51 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 44 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 44 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | Steps a second | What it loads |
-|---|---|---|
-| FLIGHT | 6.2 | mountains and lakes from a map of heights, drawn by the processor, turned into a picture by the Akiko chip, 40 ships, 256 colours |
-| RACE | 12.5 | a bending road, 18 cars and 40 trees, copied by the blitter, 256 colours, music from the disc |
-| CROWD | 16.6 | two picture layers of 16 colours that glide by hardware, 36 figures by the blitter, 14 crystals as sprites |
-| BATTLE | 7.1 | a maze with textured walls, robots and explosions, drawn by the processor, Akiko again |
-
-Music from the disc plays in RACE. Each scene lasts 11 seconds at full speed and always has the same steps.
-
-**The steps a second are what the console itself can do. They don't mean that the emulator is slow.**
 
 ## The result page
 
@@ -42,18 +28,13 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+They don't mean that the emulator is slow.**
+
 ## Where it runs
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of PUAE (5.3.1), and in PUAE 2021. If a run there takes clearly less than 44 seconds, switch on VSync or "Sync to Exact Content Framerate". In MAME the screen stays black, we don't know why.
 
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 44.1 seconds from the first scene to the result page, full speed is 44, with at most 97 % of one processor core, in the core PUAE 2021, with a free start program. It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` on Ubuntu 24.04 with gcc-m68k-linux-gnu 13, genisoimage, python3, numpy and Pillow. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 44.1 seconds from the first scene to the result page, full speed is 44, with at most 97 % of one processor core, in the core PUAE 2021, with a free start program. It has not been run on a real console.
 
 ## License
 

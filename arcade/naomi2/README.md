@@ -12,21 +12,9 @@ In MAME it starts, but most of the picture is missing, because MAME doesn't draw
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (STAGE) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42.8 seconds.
+**Take the time with a watch, from the start of the first scene (STAGE) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42.8 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it shows |
-|---|---|
-| STAGE | the park from a high box, then a ride |
-| FIGHT | 2 large fighters, sparks |
-| TEAM | 4 fighters |
-| SUPER | 4 fighters with shadows, large beams and glows |
-
-It is version 1 of our [Naomi Benchmark](../naomi/), rebuilt for the geometry chip: the park lies in that chip's memory, is shown nine times over up to the horizon, and is lit by a sun and seven coloured lamps that wander through it. Each picture has 55,000 to 90,000 pieces. The second picture chip gets no work of its own.
 
 ## The result page
 
@@ -46,14 +34,7 @@ A full run on a computer gave the right number in the x86 core of Flycast.
 
 It was tried on an Anbernic RG35XX SP in Flycast, but it is **far too slow** there: the first scene alone took 86 seconds instead of about 10.
 
-It has not been run on a real board, where half of the picture might be missing. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh naomi2 OUTFOLDER` on Ubuntu 24.04 with gcc-sh4-linux-gnu and python3. This gives exactly the two files of the download.
-
-</details>
+It has not been run on a real board, where half of the picture might be missing.
 
 ## License
 

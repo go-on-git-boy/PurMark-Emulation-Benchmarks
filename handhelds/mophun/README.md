@@ -14,17 +14,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | a land in perspective, trees, saucers, clouds, shots and explosions |
-| RACE | a road with curves, trees and cars |
-| CROWD | 30 figures that push each other, sorted by depth |
-| BATTLE | a walk through a maze with robots |
-
-Each scene always has the same 168 steps, 16 a second, with one picture each. A slow device takes longer for a run. The game is silent, because MoRePhun has no sound.
-
 ## The result page
 
 | Name | Meaning |
@@ -37,18 +26,13 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+A slow device takes longer for a run.
+
 ## Where it runs
 
 Full runs in MoRePhun (version of July 2021, built from its source on Linux) on two computers gave the right number, at full speed.
 
 It has not been run on a handheld or on a real phone.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/mophun/build.sh load.mpn` on Ubuntu 24.04 with gcc-riscv64-unknown-elf and python3. This gives exactly the file above. There is no free compiler for the processor that Mophun phones imitate. So the game is compiled for a RISC-V processor, and our own `rv2pip.py` translates the result.
-
-</details>
 
 ## License
 

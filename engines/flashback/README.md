@@ -10,33 +10,9 @@ Unpack it and open `LEVEL1.MAP` in the folder `Flashback Engine Benchmark`. Keep
 
 It plays by itself, needs no button, and stays on its result page. Don't press Y: it skips a film. At full speed it takes about **47 seconds** from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game can't see the real time, so it can't know how
-long a run really took. At full speed it is 42.0 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game can't see the real time, so it can't know how long a run really took. At full speed it is 42.0 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-<details>
-<summary><b>New in version 2</b></summary>
-
-The one run is heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
-
-More trees, houses, clouds, rings, saucers, cars, figures, robots and blasts.
-
-</details>
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | a turning landscape with fields, a river, trees, houses, rings and saucers; about 2,000 forms a picture |
-| RACE | a road with bends, 16 cars, trees, lamps, houses |
-| CROWD | 156 marching figures and beasts; several thousand forms a picture |
-| BATTLE | a flight through a hall with robots, saucers, shots, blasts |
-
-This engine plays films that it draws from filled shapes. The run is made of such films, 140 pictures for each scene, and no level is played, so the figures and collisions
-of a real game aren't tested.
-
-**This one is very light.** It shows that the emulator works, not how fast the handheld is.
 
 ## The result page
 
@@ -52,16 +28,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 A full run in RetroArch's official x86 core of REminiscence 0.3.6 on a computer went as it should. The official arm64 core showed the same pictures, on a computer.
 
-We estimate the load on one core of an Anbernic RG35XX SP: FLIGHT 3 %, RACE 2 %, CROWD 7 %, BATTLE 2 %. That is a calculation, not a measurement.
-
-It ran on one handheld, an Anbernic RG35XX SP with our own system, and reached its result page at full speed, about 42 seconds, in REminiscence. It shows no check number. Nobody has listened to it there.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh OUT` on Ubuntu 24.04 with python3 and numpy (2.5.3). This gives exactly the files in the download.
-
-</details>
+It ran on one handheld, an Anbernic RG35XX SP with our own system, and reached its result page at full speed, about 42 seconds, in REminiscence. It shows no check number.
 
 ## License
 

@@ -20,20 +20,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | a land in perspective, 32 trees, 8 saucers, clouds, shots and explosions |
-| RACE | a road with curves, trees and 12 cars |
-| CROWD | 30 figures that push each other, sorted by depth |
-| BATTLE | a walk through a maze with 4 robots |
-| Sound | one phone tune (SMAF) for each scene, played by the phone's sound chip |
-
-The picture has 240 by 297 points in full colour. The game draws 120 by 148 points, each as 2 by 2. Each scene always has the same 168 steps, 16 a second, with one picture each. A slow device takes longer for a run.
-
-Each scene has a phone tune. wie plays it through the MIDI device of the computer. Ours had none, so **nobody has heard the tunes yet.**
-
 ## The result page
 
 | Name | Meaning |
@@ -46,18 +32,13 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+A slow device takes longer for a run.
+
 ## Where it runs
 
 Full runs in wie (development version of December 2026, built from its source on Linux) on two computers gave the right number, at full speed.
 
 It has not been run on a handheld or on a real phone.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/gnex/build.sh gnex-benchmark.sgs` with python3. This gives exactly the file above. No tool of the makers was used: our own `sgs.py` translates the game into the commands of GNEX.
-
-</details>
 
 ## License
 

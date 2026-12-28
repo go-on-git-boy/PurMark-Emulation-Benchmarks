@@ -11,34 +11,13 @@ Unpack it once. Inside is the game, `megaman.zip`. **Keep that name and don't un
 
 If you own the old game with this file name, keep the two files in different folders, and take ours out of `fbneo/patched` to play the old one.
 
-The same show as the [Dreamcast version](../../consoles/dreamcast/) of PurMark: same figures, places, camera and timing, at 60 pictures a second.
-
-It plays by itself, needs no button or coin, and stays on its result page.
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42 seconds.
+It plays by itself, needs no button or coin, and stays on its result page. **Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42 seconds.
 
 ![The title page and the four scenes](pictures.png)
 
 ## Why the file is called megaman
 
 Arcade emulators have no empty board for new games. They only know a fixed list of old games. This benchmark uses the place of "Mega Man: The Power Battle", which ran on a board with enough picture memory. **Nothing of that game is in it**: all chips hold our own data. It isn't made or approved by Capcom.
-
-## The scenes
-
-| Scene | What happens |
-|---|---|
-| FLIGHT | a cat falls upward out of its own mouth |
-| RACE | every car is driven by a smaller car, on a tongue |
-| CROWD | the microphone tells the jokes, the comedian is its stand |
-| BATTLE | the band plays at its own funeral, cats hang on the strings |
-
-<details>
-<summary><b>What differs from the Dreamcast version</b></summary>
-
-- The board can't draw 3D, so it shows pictures that the Dreamcast version's own drawing program made: 384 x 224 points, 15 colors in each small block.
-- Figures get a new picture every 5 to 12 steps and slide in between. Some haze, mist and drool is left out. Faint square patches show in some backdrops.
-- A very short black pause between scenes. The sound is mono.
-
-</details>
 
 ## The result page
 
@@ -54,20 +33,7 @@ Arcade emulators have no empty board for new games. They only know a fixed list 
 
 - Full runs on a computer gave the right number and 60 pictures a second in FBNeo (x86 and arm64) and MAME 2003-Plus (x86).
 - MAME 2003 and MAME 2000 were not tried.
-- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode: full speed, with the right check number, 60 pictures a second. Version 1 ran on an Anbernic RG35XX SP in FBNeo, with its right check number: 42.8 seconds instead of 42.
-- Nobody has listened to it yet.
-
-<details>
-<summary><b>Build</b></summary>
-
-From `source/`, on Ubuntu 24.04 with gcc, gcc-m68k-linux-gnu, sdcc 4.2, python3, numpy, Pillow and ffmpeg (needs 1.5 GB):
-
-    bash cutter/cut.sh dreamcast/source cuts
-    ALL=1 bash cps/build.sh out
-
-`out/megaman.zip` is exactly the file in the download.
-
-</details>
+- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode: full speed, with the right check number, 60 pictures a second.
 
 ## License
 

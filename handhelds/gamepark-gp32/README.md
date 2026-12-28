@@ -13,21 +13,9 @@ MAME warns about wrong check sums. That is expected.
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42.6 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42.6 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | 14 aircraft over hills with forest, glowing exhausts |
-| RACE | 14 cars between houses, lamps and trees; up to about 1,000 textured pieces |
-| CROWD | 12 jointed figures that chase each other between crates; about 1,250 pieces |
-| BATTLE | 18 balls that hit each other, 4 large figures, 5 fires whose picture is calculated anew for every step, sparks, light beams; about 1,200 pieces |
-
-All scenes: 320 x 240 points in 32,768 colours, textures, light, haze, water, 14 voices of sound. The console has no 3D chip, its processor draws everything. Each scene has 600 steps, and one picture is meant for every four steps.
 
 ## The result page
 
@@ -45,14 +33,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 A full run on a computer gave the right number in RetroArch's official x86 core of MAME (0.289). MAME calls its own GP32 unfinished. It is too heavy for most handhelds.
 
-It has not been run on a handheld or on a real GP32, and there is no file for a real one here. Nobody has listened to its sound yet, only its loudness was measured. The short click at the very start comes from MAME.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/gp32/build.sh OUTFOLDER` with Docker, or inside the image devkitpro/devkitarm, and python3. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+It has not been run on a handheld or on a real GP32, and there is no file for a real one here. The short click at the very start comes from MAME.
 
 ## License
 

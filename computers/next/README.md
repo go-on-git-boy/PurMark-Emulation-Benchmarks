@@ -4,32 +4,13 @@
 
 **[Download Spectrum Next Benchmark.nex](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/next/Spectrum%20Next%20Benchmark.nex)** (48 KB, a program for a ZX Spectrum Next with 1 MB or more)
 
-**The emulator needs the computer's own system file (`boot-30204.bin` or an older version), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
-(`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
+**The emulator needs the computer's own system file (`boot-30204.bin` or an older version), which is copyrighted and not in this download.** We ran the game only with a small start file of our own (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it does |
-|---|---|
-| FLIGHT | a land of lines that is made up on the way, three craft that turn, five clouds |
-| RACE | a bending road, hills, three cars and three trees in four sizes |
-| CROWD | 24 figures that run, jump and push on three floors |
-| BATTLE | a maze, a ray for each strip of the picture, eight robots and their shots |
-
-Sound: two voices, a bass and noise. Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
-
-**The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
-
-- It uses the fast mode of the processor (28 MHz) and 256 colours.
-- On a screen with 60 pictures a second the run should take the same time. That is untested.
-- For the old ZX Spectrum there is the [ZX Spectrum Benchmark](../spectrum/).
 
 ## The result page
 
@@ -43,20 +24,15 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+**The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
+
 ## Where it runs
 
 Full runs in MAME 0.289 on a computer gave the right number. Start `mame tbblue`, wait until the system runs, and choose the file as a snapshot in MAME's menu. **It needs a new MAME, we used 0.289.** MAME's own loader put the file into the memory. The Next's own system hasn't opened it yet.
 
 It runs in MAME. We haven't tried it on a handheld yet.
 
-It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh "Spectrum Next Benchmark.nex"` on Ubuntu 24.04 with the packages sdcc and python3. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+It has not been run in another emulator, or on a real computer.
 
 ## License
 

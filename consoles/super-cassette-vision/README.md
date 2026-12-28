@@ -13,22 +13,9 @@ Unpack it. The console starts through a program of its own, which is copyrighted
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | Up to 128 things at once, all the picture chip has: birds, saucers, rocks, shots, stars, over a landscape in five strips that move at their own speeds, and explosions |
-| RACE | A road of 14 rows drawn anew each time, cars and trees in ten sizes, sorted by distance, posts on both sides |
-| CROWD | Runners who jump, duck and climb on five floors in ten colours, up to 128 things, over water |
-| BATTLE | A maze seen from inside, by one ray for each of the 24 columns, with smoothed edges, robots and shots |
-| Sound | A tune of 32 steps with drums on the console's sound chip |
-
-Up to 128 things are on the screen at once, which is all the picture chip has. The console has no second picture to draw on, so the road and the walls change while they are shown.
 
 ## The result page
 
@@ -46,14 +33,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of EmuSCV (0.15) and in MAME 0.289 and 0.264.
 
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: full speed, with at most 16 % of one processor core, in the core EmuSCV. It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`BOOT=scv.zip bash source/build.sh "Super Cassette Vision Benchmark.bin"` with python3 alone. It writes the `.cart` file too. A second build from the source here gave exactly the same file.
-
-</details>
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: full speed, with at most 16 % of one processor core, in the core EmuSCV. It has not been run on a real console.
 
 ## License
 

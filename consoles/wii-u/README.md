@@ -14,17 +14,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What is in it | Triangles a picture, up to | More for the shadows, up to |
-|---|---|---|---|
-| FLIGHT | 40 planes in turns over an island with mountains, a lake, water with waves and a forest | 649,000 | 132,000 |
-| RACE | 28 cars on a ring road through a city in the evening, seen from cameras that change | 143,000 | 62,000 |
-| CROWD | 560 people with moving arms and legs on a square with a bandstand, houses around it, coloured lights, fireworks | 485,000 | 648,000 |
-| BATTLE | 28 walking machines and 130 flying ones that shoot at each other in a canyon | 225,000 | 176,000 |
-
-The shadows are drawn first, 2048 points wide, then the scene in 1280 by 720 with reflections of the sky, rough surfaces and a glow in five steps. Music and noises are calculated while playing. Each scene has 630 steps, 60 a second.
-
 ## The result page
 
 | Name | Meaning |
@@ -40,16 +29,9 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 ## Where it runs
 
-A full run on a computer gave the right number in the official x86 libretro core of Cemu, with OpenGL. In Cemu 2.6 itself, with Vulkan, a test version that draws only every 45th picture gave the same number. That computer had no graphics chip and reached only one or two pictures a second, so **full speed hasn't been seen yet**.
+A full run on a computer gave the right number in the official x86 libretro core of Cemu, with OpenGL. That computer had no graphics chip and reached only one or two pictures a second, so **full speed hasn't been seen yet**.
 
-It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` with devkitPro (devkitPPC r51, wut 1.9.2), or with Docker alone. The shaders were translated beforehand with [CafeGLSL](https://github.com/Exzap/CafeGLSL). Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+It has not been run on a real console.
 
 ## License
 

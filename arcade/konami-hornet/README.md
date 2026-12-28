@@ -10,23 +10,9 @@ Unpack this zip, but not the zip in it. Put `gradius4.zip` alone in a folder, th
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 47 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42.7 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42.7 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it shows |
-|---|---|
-| FLIGHT | 96 aircraft over land and water |
-| RACE | 31 cars on a road with houses and trees |
-| CROWD | 25 figures and glowing crystals |
-| BATTLE | 54 robots in a maze, explosions, moving light |
-
-The PowerPC plays the game and writes a list of models and places. A program of ours in the signal processor turns, lights and cuts them and drives the 3D chip. A picture has up to about 10,000 triangles, all with pictures on them, with haze, glass and glow.
-
-Some letters have strokes of uneven width, and the picture is black for a moment between two scenes. That is the game's fault, not the emulator's.
 
 ## The result page
 
@@ -47,14 +33,7 @@ Full runs in MAME 0.289 on two computers gave the right number.
 
 **The older MAME cores 2010 and 2016 can't run it.** 2016 stops with an error, and 2010 wants another name for one of the files.
 
-It has not been run on a handheld or on a real board. MAME gives the 3D chip little time of its own, so a real board might not draw everything in time. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh OUTFOLDER` on Ubuntu 24.04 with gcc, g++-powerpc-linux-gnu, gcc-m68k-linux-gnu and python3. This gives exactly the `gradius4.zip` in the download. The program for the signal processor needs no compiler, only our own assembler `sasm.py`.
-
-</details>
+It has not been run on a handheld or on a real board. MAME gives the 3D chip little time of its own, so a real board might not draw everything in time.
 
 ## License
 

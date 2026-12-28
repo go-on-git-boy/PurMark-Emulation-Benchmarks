@@ -4,35 +4,13 @@
 
 **[Download 3DO Benchmark.iso](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/3do/3DO%20Benchmark.iso)** (800 KB, for the 3DO)
 
-**It needs a current version of the emulator Opera, from December 2026 or newer** (commit ad9d717 was tested). Opera then starts the disc with
-its own free start program, Opera Boot. No BIOS file is needed.
+**It needs a current version of the emulator Opera, from December 2026 or newer** (commit ad9d717 was tested). Opera then starts the disc with its own free start program, Opera Boot. No BIOS file is needed.
 
-It plays by itself, needs no button, and stays on its result page. Opera Boot shows its own page for about 8 seconds first. Then a run takes
-**46 seconds** at full speed, from the title page to the results.
+It plays by itself, needs no button, and stays on its result page. Opera Boot shows its own page for about 8 seconds first. Then a run takes **46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated console's own
-time, so it can't know how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated console's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | Pictures a second | What is in it |
-|---|---|---|
-| FLIGHT | 15 | nine ships over hills, fields and a river, about 100 trees, haze |
-| RACE | 15 | 14 cars on a hilly course with a road, trees, houses, arches, dust |
-| CROWD | 15 | 18 figures with moving parts that run, jump and push each other on a square, 14 crystals, 8 pillars, shadows |
-| BATTLE | 15 | a large robot and eight small ones between 16 houses, up to 72 shots, explosions and smoke |
-
-Each scene lasts 10.5 seconds at full speed and always has the same 150 steps, whatever the speed.
-
-The processor plays the game, the matrix unit turns the corners, the cel engine draws every surface as a textured cel with light, haze, holes or
-see-through, and the sound chip runs a program of its own with nine voices and a filter. The disc drive isn't used after the start.
-
-**This one is heavy.** We expect the unchanged emulator to reach about two thirds of full speed on an Anbernic RG35XX SP. That is an estimate,
-not a measurement.
-
-A robot, car or figure right in front of the camera can miss a side. That is a fault of the game and not of the emulator.
 
 ## The result page
 
@@ -53,17 +31,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 - Older versions of Opera need the console's BIOS. The game is untested there.
 - Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of Opera, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack): 99 % speed, and the right check number.
 - It has not been run on a real console yet. The disc isn't signed, so a normal console won't start it.
-- It is made for 60 pictures a second (America, Japan). Nobody has listened to its sound yet.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh "3DO Benchmark.iso"` on Ubuntu 24.04 with python3, numpy, Pillow and curl. This gives exactly the file above. The console's
-processor is too old for today's compilers, so `source/tools.sh` fetches GCC 6.3.1 and binutils 2.27 (GPL) and the library isl 0.17.1 (MIT)
-into a folder of its own. Nothing of them is in the game.
-Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
-
-</details>
+- It is made for 60 pictures a second (America, Japan).
 
 ## License
 

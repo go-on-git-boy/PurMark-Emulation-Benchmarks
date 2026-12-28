@@ -10,22 +10,9 @@ Unpack it. The console starts through a program of its own, which is copyrighted
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | 18 ships and saucers that push each other, a ship of ours, two clouds, land in stripes that runs under them |
-| RACE | a road that bends, 6 cars and 8 trees in several sizes, stripes that run towards us |
-| CROWD | 21 figures that run, jump and push each other on three floors |
-| BATTLE | a maze, one ray for each of 40 columns, 6 robots that are as tall as they are near |
-| Sound | three voices and noise of the console's own chip |
-
-The console has only 4 KB of memory, and the picture lies in it too, so 496 bytes were left for everything else. It draws straight onto the screen it is showing, so things can flicker, as in its own games.
 
 ## The result page
 
@@ -47,14 +34,7 @@ Full runs in MAME 0.289 and 0.264 on a computer gave the right number. Start it 
 mame astrocde -cart "Bally Astrocade Benchmark.bin"
 ```
 
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.9 seconds from the first scene to the result page, full speed is 42, with at most 99 % of one processor core, in the core MAME. It has not been run on a real console. On slower handhelds MAME may be too heavy. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`BOOT=astrocde.zip bash source/build.sh "Bally Astrocade Benchmark.bin"` on Ubuntu 24.04 with sdcc and python3. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.9 seconds from the first scene to the result page, full speed is 42, with at most 99 % of one processor core, in the core MAME. It has not been run on a real console. On slower handhelds MAME may be too heavy.
 
 ## License
 

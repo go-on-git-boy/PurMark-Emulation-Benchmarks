@@ -10,22 +10,9 @@ Unpack it. The console starts through a program of its own, which is copyrighted
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | Eight aircraft that bounce and explode, five strips of land that move at different speeds, twelve stars, a ship that shoots |
-| RACE | A road with bends, three other cars and eight trees in order of distance, all in three sizes |
-| CROWD | Twelve people who walk, jump and meet on three floors, six moving lamps |
-| BATTLE | A maze seen from inside, 32 rays for each picture, three robots in three sizes hidden behind the walls |
-| Sound | One voice through the console's loudspeaker, which the processor itself switches while it waits for the next picture |
-
-The picture has 64 by 32 coarse points in eight colours. The processor makes the sound itself, so the melody pauses for a moment whenever it draws.
 
 ## The result page
 
@@ -47,14 +34,7 @@ Full runs in MAME 0.289 and 0.264 on a computer gave the right number. Start it 
 mame apfm1000 -cart "APF MP1000 Benchmark.bin"
 ```
 
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 43.5 seconds from the first scene to the result page, full speed is 42, with at most 38 % of one processor core, in the core MAME. It has not been run on a real console. On slower handhelds MAME may be too heavy. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`BOOT=apfm1000.zip bash source/build.sh "APF MP1000 Benchmark.bin"` with python3 alone. The translator for the console's processor (6800) is our own. A second build from the source here gave exactly the same file.
-
-</details>
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 43.5 seconds from the first scene to the result page, full speed is 42, with at most 38 % of one processor core, in the core MAME. It has not been run on a real console. On slower handhelds MAME may be too heavy.
 
 ## License
 

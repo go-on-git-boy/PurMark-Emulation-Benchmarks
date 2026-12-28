@@ -18,23 +18,9 @@ For the older PC-8801 there is the [PC-88 Benchmark](../pc88/).
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 50 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 44 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 44 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | Steps a second | What it loads |
-|---|---|---|
-| FLIGHT | 2.5 | mountains and lakes from a map of heights with 256 by 256 places, drawn by the processor; 36 ships in many sizes by the picture processor |
-| RACE | 5.0 | a bending road and grass from pictures, point by point by the processor, 10 cars and 26 trees by the picture processor |
-| CROWD | 15.0 | the whole screen copied anew by the picture processor, 64 figures, 10 crystals |
-| BATTLE | 3.0 | a maze with textured walls, floor and ceiling by the processor, 40 robots, sparks |
-
-The picture has 320 by 200 points in 65536 colours. Land, road and maze are drawn by the processor, the figures by the picture processor. Three voices of the FM chip play, and three more for echo and drums.
-
-**MAME runs this computer at twice the real processor speed** (16 MHz, the real one has 8), and its picture processor takes no time. The game was made for that. So a real PC-88 VA, or a more exact emulator, should be slower and need more than 44 seconds.
 
 ## The result page
 
@@ -52,14 +38,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs in MAME 0.289 on a computer gave the right number.
 
-It has not been run in another emulator, or on a real computer. MAME is too heavy for most handhelds, and an Anbernic RG35XX SP has no other emulator for this computer. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`WATCOM=<folder of Open Watcom 2> bash source/build.sh` on Ubuntu 24.04 with Open Watcom 2, nasm, python3, numpy and Pillow. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+It has not been run in another emulator, or on a real computer. MAME is too heavy for most handhelds, and an Anbernic RG35XX SP has no other emulator for this computer.
 
 ## License
 

@@ -4,6 +4,10 @@ Make a console's benchmark from the Dreamcast show with as little reading and lo
 
 **Once on a computer:** `apt-get install -y ffmpeg imagemagick gcc sdcc gcc-arm-none-eabi` (compilers only for the consoles you make), `python3 -m pip install numpy pillow` (Python 3.12 or newer), emulator cores into a folder named by `CORES=`. Then `./pm setup`: draws the renderer from the Dreamcast source (20 seconds).
 
+## Game pages
+
+A page says only what a player needs: download, how to start it, the result page and check number, where it ran, known problems, license and credits. No scene descriptions, no comparison with the Dreamcast, no build story (that goes to `source/BUILD.md`). `package.py` and `pm3` do this through `userpage.py`; run `python3 userpage.py FOLDER` on a page written by hand.
+
 ## A new console
 
 1. Copy the limits file in `consoles/` that is most like it, and set screen, colors, tiles, map, sound, cartridge size.

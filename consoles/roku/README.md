@@ -15,18 +15,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | 120 turned pictures of ships, up to 240 see-through clouds of smoke, eight large clouds, three rows of hills |
-| RACE | A road of 180 lines, up to six rectangles each, 80 cars, trees and signs from very small to very large, sorted by distance |
-| CROWD | 300 people who walk, jump and look out for each other, 16 see-through lamps |
-| BATTLE | A maze seen from inside: 320 rays calculated by the program, 320 stripes of the walls' pictures, 16 robots, 16 shots |
-| Sound | A tune of 10 seconds, started with each scene |
-
-The app is written in BrightScript and draws with roScreen, the way 2D games on Roku are made, on 1280 by 720 points. Each scene has 630 steps, 60 a second. When the machine is late, pictures are left out, but no steps. At the latest every tenth step is drawn, so a very slow machine takes longer than 42 seconds.
-
 ## The result page
 
 | Name | Meaning |
@@ -39,18 +27,13 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+When the machine is late, pictures are left out, but no steps. At the latest every tenth step is drawn, so a very slow machine takes longer than 42 seconds.
+
 ## Where it runs
 
 Full runs in brs-engine 2.7.3 in Chromium gave the right number, at 17 to 51 pictures a second. That computer has no graphics chip, so these speeds say nothing about yours.
 
-It has not been run on a real Roku. An Anbernic RG35XX SP has no emulator for it. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` with python3 and Pillow 13.0. This gives exactly the file above. Another version of Pillow can draw the edges a little differently.
-
-</details>
+It has not been run on a real Roku. An Anbernic RG35XX SP has no emulator for it.
 
 ## License
 

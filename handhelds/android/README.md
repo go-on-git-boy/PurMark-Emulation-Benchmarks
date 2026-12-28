@@ -14,18 +14,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | 80 ships and saucers with light, haze and glowing engines over a land with trees and water |
-| RACE | a road between houses with lamps, 64 cars with shadows |
-| CROWD | 54 figures of 14 parts each that find their way between crates and push each other |
-| BATTLE | 200 balls that push each other, 1,500 sparks, 24 fires whose picture is made anew every time, 12 beams, and the finished view laid over itself so that it shines |
-| Sound | music and effects of the game's own mixer in stereo, 44,100 points a second |
-
-The graphics chip draws everything with OpenGL ES 2.0, over the whole display. Each scene has 600 steps in real time. A slow device shows fewer pictures, but the run takes 42 seconds as long as no scene falls below 15 pictures a second.
-
 ## The result page
 
 | Name | Meaning |
@@ -42,14 +30,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Six full runs on a computer gave the right number in [Android Translation Layer](https://gitlab.com/android_translation_layer/android_translation_layer), which runs Android apps on Linux. Without a graphics chip it reached 34 to 60 pictures a second at 640 by 360 points.
 
-**It has not been run on a phone, a handheld or in an Android emulator.** Only the part for 64 bit x86 has ever run. The parts for ARM and 32 bit x86 come from the same source, but were only built. The app asks for Android 2.2 or later, and nothing older than Android 6 has been tried. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`JDK8=FOLDER bash source/android/build.sh android-benchmark.apk` on Ubuntu 24.04 with clang, lld, a JDK 8, python3 and the packages libandroid-23-java, dalvik-exchange, aapt, apksigner and zipalign. Two builds on the computer where it was made had the same contents. Only the signature differs, because every build makes a new key. We haven't built it on a second one.
-
-</details>
+**It has not been run on a phone, a handheld or in an Android emulator.** Only the part for 64 bit x86 has ever run. The parts for ARM and 32 bit x86 come from the same source, but were only built. The app asks for Android 2.2 or later, and nothing older than Android 6 has been tried.
 
 ## License
 

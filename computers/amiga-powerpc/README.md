@@ -18,17 +18,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | mountains and lakes from a map of heights with 512 by 512 places, seen twice as far, 240 ships in any size |
-| RACE | a bending road and grass from pictures, softened between their points, with haze, 24 cars and 60 trees |
-| CROWD | the whole screen drawn anew from a garden of 1024 by 512 points, 420 figures, 60 crystals that shine through |
-| BATTLE | a maze with softened walls, floor and ceiling, 60 robots, 80 sparks |
-
-It is the same game as our [Power Macintosh Benchmark](../power-macintosh/), so the results of the two can be compared. Everything is drawn by the processor, in 640 by 480 points and real colours, 30 pictures a second. Each scene lasts 11 seconds. **The game has no sound.**
-
 ## The result page
 
 | Name | Meaning |
@@ -47,13 +36,6 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 Full runs in QEMU 11.1.2 on a computer gave the right number at full speed.
 
 It has not been run in another emulator. We haven't tried it on a handheld yet.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` on Ubuntu 24.04 with gcc-powerpc-linux-gnu 13, python3, numpy and Pillow. Builds on two computers gave the same file.
-
-</details>
 
 ## License
 

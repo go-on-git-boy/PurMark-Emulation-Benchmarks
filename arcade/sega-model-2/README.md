@@ -10,23 +10,9 @@ Unpack this zip, but not the zip in it. Put `vf2.zip` into MAME's rom folder, th
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 48 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 43.5 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 43.5 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it shows |
-|---|---|
-| FLIGHT | 82 aircraft over land and water |
-| RACE | 26 cars on a road with houses and trees |
-| CROWD | 60 figures and glowing crystals |
-| BATTLE | 44 robots in a maze, explosions, moving light |
-
-This is our [PC 3D Benchmark](../../computers/windows-pc-3d/) as a program for this board, set to what the board holds at 28.8 pictures a second. The sound chip plays the tune and the noises, with our own program in the sound board's processor.
-
-The far land shows its haze in six steps with visible edges, smoke and shadows are a pattern of points, and corners of things that touch can show in the wrong order for a moment. That belongs to the board and the game, not to the emulator.
 
 ## The result page
 
@@ -45,14 +31,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of MAME (0.289). We haven't tried it in another emulator.
 
-It has not been run on a handheld or on a real board. This board is very heavy to emulate, and we don't expect an Anbernic RG35XX SP to reach full speed. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`I960=FOLDER bash source/build.sh OUTFOLDER` on Ubuntu 24.04 with gcc, gcc-m68k-linux-gnu and python3. `bash source/compiler.sh FOLDER` makes the compiler for the board's processor first, from GCC 3.4.6 and binutils 2.25 (also needs bison, flex and texinfo). This gives exactly the `vf2.zip` in the download.
-
-</details>
+It has not been run on a handheld or on a real board. This board is very heavy to emulate, and we don't expect an Anbernic RG35XX SP to reach full speed.
 
 ## License
 

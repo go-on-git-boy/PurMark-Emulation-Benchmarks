@@ -8,22 +8,9 @@ No start file is needed.
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | Hills and clouds that scroll by, point by point, a ship that goes up and down |
-| RACE | A road with bends, drawn from the bottom to the horizon, middle line, a car that comes nearer, own car |
-| CROWD | Twelve people on three floors, every floor walks its own way |
-| BATTLE | A town seen from inside, worked out with 16 rays, one side of every house shaded |
-| Sound | A tune on the loudspeaker |
-
-The display has 16 by 16 points and forgets everything at once, so the program sends its rows again and again. BATTLE is paler than the other scenes, because it takes most of the processor's time. That belongs to the console, not to the emulator.
 
 ## The result page
 
@@ -47,14 +34,7 @@ mame microvsn -cart "Microvision Benchmark.bin"
 
 Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, in MAME. The time wasn't measured. **It started one time in two,** otherwise the screen stayed black.
 
-It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh "Microvision Benchmark.bin"` with python3 alone. This gives exactly the file above.
-
-</details>
+It has not been run on a real console.
 
 ## License
 

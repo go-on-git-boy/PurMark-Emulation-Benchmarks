@@ -10,23 +10,9 @@ Daphne, Hypseus and MAME don't take a laserdisc game of our own.
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 45 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 40 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 40 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it shows |
-|---|---|
-| FLIGHT | aircraft over land and water, five clips |
-| RACE | cars on a road, five clips |
-| CROWD | figures and glowing crystals, five clips |
-| BATTLE | robots in a maze, five clips |
-
-A small program steers a film. It jumps to another place in it 20 times and lays arrows, points and a bar over it. The film was recorded from our [Konami Viper Benchmark](../konami-viper/).
-
-The film has 30 dark seconds at its end, which the game never shows. DirkSimple 0.3 can't jump any more once it has read to the end of a film.
 
 ## The result page
 
@@ -42,14 +28,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 ## Where it runs
 
-Full runs on a computer gave the right number in RetroArch's official x86 core of DirkSimple (0.3). It has not been run on a handheld. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh OUTFOLDER` makes the game program. For the film, build the Viper game with `-DFILM`, run it in MAME for 3300 pictures, and save each picture as `vi-N.ppm` and the sound as `vi.raw` (16 bit, stereo) in one folder. Then `bash source/build.sh OUTFOLDER THATFOLDER`. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+Full runs on a computer gave the right number in RetroArch's official x86 core of DirkSimple (0.3). It has not been run on a handheld.
 
 ## License
 

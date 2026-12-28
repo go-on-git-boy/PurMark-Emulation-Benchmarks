@@ -6,8 +6,7 @@
 
 **This console is far too heavy for an Anbernic RG35XX SP.** The game is meant for stronger devices.
 
-Unpack it. In RetroArch with the core xemu, copy the two files from `start-files` into the folder `xemu` of RetroArch's system folder. `mcpx_1.0.bin` keeps its name, and `flash.bin` has to be called `Complex_4627v1.03.bin` there,
-because the core looks for that name. Then open the disc image.
+Unpack it. In RetroArch with the core xemu, copy the two files from `start-files` into the folder `xemu` of RetroArch's system folder. `mcpx_1.0.bin` keeps its name, and `flash.bin` has to be called `Complex_4627v1.03.bin` there, because the core looks for that name. Then open the disc image.
 
 **If you already have files with these names, keep them, and don't put ours in their place.** Ours are a small start program made by us. It knows only what this game needs and starts no other game. With the real files our disc is untested.
 
@@ -16,17 +15,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 **No watch is needed:** xemu gives the game the real time.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | Full speed | What it loads |
-|---|---|---|
-| FLIGHT | 60 | a large land in two layers of texture, moving water, ships with shining hulls and light trails, clouds |
-| RACE | 60 | a course with shining cars, trees, a town, and a mirror that draws the course a second time to the back |
-| CROWD | 30 | jointed dancers, drawn twice because the floor mirrors them, beams of light, falling sparks |
-| BATTLE | 30 | walking machines, a town around them, fire and smoke in several layers |
-
-All scenes: the picture chip turns and lights every point with three lamps and mixes the textures, and the finished picture gets a soft glow. The processor mixes 48 voices of music and noises. Each scene has 600 steps, 60 a second. A slow emulator leaves pictures out, but no steps, so the run always takes the same time.
 
 ## The result page
 
@@ -43,14 +31,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 A full run on a computer gave the right number in RetroArch's official x86 core of xemu (0.8.136), with its option for OpenGL. That computer had no graphics chip and reached only 5 pictures a second, so **full speed hasn't been seen yet**.
 
-It has not been run on a real console, with a real BIOS, in xemu as a program of its own, or with Vulkan. Nobody has listened to its sound yet, only its loudness was measured. The game plays its music in two ways, because xemu lets only one of them be heard. If an emulator lets both be heard, it can sound like a short echo.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` with clang, lld, make, python3 and [nxdk](https://github.com/XboxDev/nxdk) (commit 112f0f4), built in `/nxdk`. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+It has not been run on a real console, with a real BIOS, in xemu as a program of its own, or with Vulkan. The game plays its music in two ways, because xemu lets only one of them be heard. If an emulator lets both be heard, it can sound like a short echo.
 
 ## License
 

@@ -16,17 +16,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | Full speed | What it loads |
-|---|---|---|
-| FLIGHT | 60 | a large land with rough rock, water, 44 ships with light trails; ships and hills throw shadows on the land |
-| RACE | 60 | a course with 18 shining cars and their lamps, trees, a town, and a mirror that draws the course a second time to the back |
-| CROWD | 30 | 99 jointed dancers, drawn twice because the floor mirrors them, beams and coloured lamps |
-| BATTLE | 30 | 12 walking machines, a town around them, up to 3000 sparks, fire and smoke that light up the ground |
-
-The picture has 1280 by 720 points, with shadows, moving lamps, rough surfaces, a glow and smoothed edges. 48 voices of music and noises are mixed by the processor. Each scene has 600 steps, 60 a second. A slow emulator leaves pictures out, but no steps.
-
 ## The result page
 
 | Name | Meaning |
@@ -42,14 +31,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of Xenia Edge (20261208.0). That computer had no graphics chip and was far too slow, so **full speed hasn't been seen yet**.
 
-It has not been run on a real console, which refuses a file that isn't signed by its maker. Nobody has listened to its sound yet.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` on Ubuntu 24.04 with gcc-powerpc64-linux-gnu and python3. A second build from the source here gave exactly the same file.
-
-</details>
+It has not been run on a real console, which refuses a file that isn't signed by its maker.
 
 ## License
 

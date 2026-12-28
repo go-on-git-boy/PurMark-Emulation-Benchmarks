@@ -4,31 +4,13 @@
 
 **[Download Colour Genie Benchmark.cas](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/genie/Colour%20Genie%20Benchmark.cas)** (21 KB, a tape file for an EACA Colour Genie with 32 KB)
 
-**The emulator needs the computer's own system file (`cg_rom1.z1` and others, and `cgenie1.fnt`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own
-(`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
+**The emulator needs the computer's own system file (`cg_rom1.z1` and others, and `cgenie1.fnt`), which is copyrighted and not in this download.** We ran the game only with a small start file of our own (`source/testrom/mkstart.py`), which does nothing but start the game. **It is untested with the real file.**
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it does |
-|---|---|
-| FLIGHT | a land of lines that is made up on the way, three craft that turn, five clouds |
-| RACE | a bending road, hills, three cars and three trees in four sizes |
-| CROWD | 24 figures that run, jump and push on three floors |
-| BATTLE | a maze, a ray for each strip of the picture, eight robots and their shots |
-
-Sound: two voices, a bass and noise of the sound chip. Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed.
-
-**The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
-
-- The FPS on the result page are always the same, because this computer has no clock that a program could read. The time of each step was measured once in MAME and built in. **Only the watch shows the speed.**
-- The computer makes 54 pictures a second while the scenes are shown. On a real television that is untested.
 
 ## The result page
 
@@ -42,20 +24,15 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+**The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
+
 ## Where it runs
 
 A full run in MAME 0.264 on a computer gave the right number. Start `mame cgenie -ramsize 32K -cass "Colour Genie Benchmark.cas"`, type `SYSTEM`, then the name `BENCH`, then `/`. **Loading it from the tape is untested:** our test put the program from the tape file into the memory and started it there.
 
 Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.2 seconds from the first scene to the result page, full speed is 42, with 50 % of one processor core on average, in MAME.
 
-It has not been run in another emulator, or on a real computer. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh "Colour Genie Benchmark.cas"` on Ubuntu 24.04 with the packages sdcc, python3 and python3-pil. This gives exactly the file above.
-
-</details>
+It has not been run in another emulator, or on a real computer.
 
 ## License
 

@@ -14,17 +14,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What is in it | Triangles a picture, up to | More for the shadows, up to |
-|---|---|---|---|
-| FLIGHT | 48 planes in turns over an island with mountains, a lake, water with waves and a forest | 651,000 | 136,000 |
-| RACE | 32 cars on a ring road through a city in the evening, seen from cameras that change | 149,000 | 72,000 |
-| CROWD | 640 people with moving arms and legs on a square with a bandstand, houses around it, coloured lights, fireworks | 550,000 | 737,000 |
-| BATTLE | 32 walking machines and 150 flying ones that shoot at each other in a canyon | 258,000 | 234,000 |
-
-The shadows are drawn first, 2048 points wide, then the scene in 1280 by 720 with reflections of the sky, rough surfaces and a glow in five steps. Music and noises are calculated while playing. Each scene has 630 steps, 60 a second.
-
 ## The result page
 
 | Name | Meaning |
@@ -40,16 +29,9 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 ## Where it runs
 
-A full run on a computer gave the right number in Ryubing 1.3.3. A test version that draws only every 45th picture gave the same number there and in Eden 0.2.1. That computer had no graphics chip and reached only one or two pictures a second, so **full speed hasn't been seen yet**.
+A full run on a computer gave the right number in Ryubing 1.3.3. That computer had no graphics chip and reached only one or two pictures a second, so **full speed hasn't been seen yet**.
 
-It has not been run on a real console. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` with devkitPro (devkitA64 r29.2, libnx 4.12.0), or with Docker alone. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+It has not been run on a real console.
 
 ## License
 

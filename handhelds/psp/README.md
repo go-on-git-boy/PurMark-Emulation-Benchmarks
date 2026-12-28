@@ -4,25 +4,13 @@
 
 **[Download PSP Benchmark.iso](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/psp/PSP%20Benchmark.iso)** (7.8 MB)
 
-The same show as the [Dreamcast version](../../consoles/dreamcast/) of PurMark: its scenes, figures, camera, movements, lights and shadows, at 60 pictures a second in every scene. The picture is wider, so a little more can be seen at the left and right.
+The picture is wider, so a little more can be seen at the left and right.
 
 It starts by itself, needs no button and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
 *The speeds in this picture are from a slow computer without a graphics chip, not from a handheld.*
-
-## The scenes
-
-| Scene | What happens | What it loads |
-|---|---|---|
-| FLIGHT | a chain of cats, each out of the mouth of the one below | 95,000 triangles a picture: land, loudspeakers that bend, a sky painted while it plays, mist |
-| RACE | every car is driven by a smaller car, on a tongue between teeth | 73,000 triangles: a road calculated anew for every picture, see-through drool, shadows |
-| CROWD | the microphone tells the jokes, its stand is the comedian | 69,000 triangles: a hall of cats turned and lit by the processor, waving curtains, smoke, light rays |
-| BATTLE | the band plays at its own funeral, kittens hang on the strings | 91,000 triangles: 4 musicians, a wall of loudspeakers, calculated fire, 12 lights, shadows |
-
-In every scene the console's vector unit also calculates how up to 480 sparks, drops and specks of dust push each other.
-Each scene is always 600 steps with one picture each, whatever the speed. There are no words in the scenes, only a bar that shows how far each one is.
 
 ## The result page
 
@@ -39,26 +27,17 @@ Each scene is always 600 steps with one picture each, whatever the speed. There 
 
 **The file date moves in steps of 2 seconds, so REAL FPS can be a few percent off in each scene.** To compare emulators that are close to each other, do several runs.
 
-**Compare only results of the same version.** Version 4 has new scenes, so its numbers can't be compared with those of older versions.
+**Compare only results of the same version.**
 
 It can't show pictures that the emulator leaves out, or how much speed is to spare while the speed limit is on.
 
 ## Where it runs
 
 - Three full runs on computers in PPSSPP (RetroArch's PSP core), two as an x86 and one as an arm64 program, gave the right number and 60.0 GAME FPS in every scene.
-- **Version 4 ran on an Anbernic RG35XX SP** on 2026-12-25 with our faster core: score 976 of 1000, 56.1 to 59.8 pictures a second, with the right check number. By calculation the emulator needs 72 to 89 % of one processor core of an Anbernic RG35XX SP, with our [faster core](https://github.com/go-on-git-boy/h700-core-pack), and 20 to 29 % of another one. Version 3 needed 92 to 120 % by the same method. The time of the graphics chip isn't in these numbers.
-- Version 2 scored 983 on that handheld with our faster core, 98 to 99 % speed in every scene.
+- **Version 4 ran on an Anbernic RG35XX SP** on 2026-12-25 with our faster core: score 976 of 1000, 56.1 to 59.8 pictures a second, with the right check number.
 - The emulated console is busy for 13 to 16 of the 16.7 milliseconds of a picture. A real PSP may be slower than that.
-- Nobody has listened to it yet, and it has not been run on a real PSP. The program isn't signed, so a real PSP would only start it with custom firmware.
+- The program isn't signed, so a real PSP would only start it with custom firmware.
 - Use the .iso. PPSSPP treats a bare .elf or .pbp as home-made software and then also imitates the console's second processor.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh "PSP Benchmark.iso"` on Ubuntu 24.04 with the packages `gcc-mipsel-linux-gnu` (12.4.0), `binutils-mipsel-linux-gnu`, `gcc`, `ffmpeg`, `python3`, `python3-numpy` and `python3-pil`. This gives exactly the file above.
-Add `-DPART=2` to repeat one scene (0 to 3) without an end, for measuring.
-
-</details>
 
 ## License
 

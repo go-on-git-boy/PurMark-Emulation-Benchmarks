@@ -10,22 +10,9 @@ Unpack it. The console starts through a program of its own, which is copyrighted
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42.2 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42.2 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | A field in perspective that flows towards you, hills, clouds, trees and saucers in several sizes, shots and explosions |
-| RACE | A road drawn line by line in curves, 8 trees and 6 cars sorted by distance |
-| CROWD | 12 runners who bounce off each other and jump, sorted from back to front, on a moving floor |
-| BATTLE | A maze seen from inside, one ray for each of the 19 columns, up to 44 steps long, with robots and shots |
-| Sound | A tune of 32 notes made by the processor's timer, falling tones for the explosions |
-
-The display has 75 by 64 points, black or white. The processor draws every point itself, so 4 to 6 pictures a second are what the console can do here.
 
 ## The result page
 
@@ -49,14 +36,7 @@ mame gamepock -cart "Game Pocket Benchmark.bin"
 
 It was tried on an Anbernic RG35XX SP in MAME. At first the screen stayed black (MAME ran out of memory). With a repaired MAME it now starts, but a whole run hasn't been made.
 
-It has not been run on a real console. MAME is too heavy for slower handhelds. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`BOOT=gamepock.zip bash source/build.sh "Game Pocket Benchmark.bin"` with python3 alone. The translator for the console's processor (uPD78C06) is our own. A second build from the source here gave exactly the same file.
-
-</details>
+It has not been run on a real console. MAME is too heavy for slower handhelds.
 
 ## License
 

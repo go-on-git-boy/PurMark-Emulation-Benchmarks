@@ -48,7 +48,8 @@ def package(L,O,repo):
 
 **[Download {os.path.basename(z)}]({url})** ({os.path.getsize(z)//1024} KB, for a {n})
 
-The [Dreamcast version](../dreamcast/) of PurMark on this console: its scenes, figures, camera, colors, order, timing and music, 640 by 480, 60 pictures a second in every scene.
+Unpack it and start `{L['file']}`.
+
 It plays by itself, needs no button and stays on its result page. A run takes about 46 seconds at full speed.
 
 **Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42 seconds.
@@ -56,14 +57,19 @@ SAME RUN CHECK has to be **{L['check']}**. Results of different versions can't b
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## What is different from the Dreamcast, because this console can't do it
-"""+''.join(f'- {d}\n' for d in L['differs'])+f"""
-## Checked
-Dolphin as a libretro core on a computer without a graphics chip: check number {J['check']}, {J['run_seconds']} s for the four scenes, 60 new pictures a second in each, sound {'/'.join('%.0f'%l[0] for l in J['loudness'])} LUFS. **Not run on a handheld or on a real GameCube.**
+## Where it runs
+
+A full run in Dolphin (as a RetroArch core) on a computer gave the right number. **Not run on a handheld or on a real GameCube.**
+
+## License
+
+[PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
+The licenses of the music and the libraries are in the zip.
 
 ## Build
 `bash source/build.sh "{L['file']}"` with devkitPro installed, or with Docker alone. It is made from the Dreamcast's files with `tools/pm3 game {L['id']}`.
 """)
+    import userpage; userpage.clean(P+'/README.md')
     print('packed into',P)
 def main():
     c,*a=sys.argv[1:] or ['help']

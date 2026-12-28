@@ -13,21 +13,9 @@ For the Amiga 500 there is the [Amiga Benchmark](../amiga/).
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 48 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 44 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 44 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | Steps a second | What it loads |
-|---|---|---|
-| FLIGHT | 6.2 | mountains and lakes from a map of heights with 512 by 512 places, 110 ships in any size |
-| RACE | 8.3 | a bending road and grass from pictures, point by point, with haze, 24 cars and 60 trees |
-| CROWD | 6.2 | the whole screen drawn anew from a garden of 1024 by 512 points, 100 figures, 10 crystals |
-| BATTLE | 5.5 | a maze with textured walls, floor and ceiling, 40 robots, sparks |
-
-The picture has 640 by 400 points in 256 colours. The processor draws everything in its own memory and then turns it into the Amiga's picture. Four voices play a tune, bass, chords and drums. Each scene lasts 11 seconds.
 
 ## The result page
 
@@ -45,14 +33,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of PUAE (5.3.1) and in FS-UAE (3.2.35). PUAE 2021 stopped at once with these settings, we don't know why.
 
-This is a heavy one: even a computer had little time to spare. It has not been run on a handheld or on a real Amiga. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` on Ubuntu 24.04 with gcc-m68k-linux-gnu 13, python3, numpy and Pillow. This gives exactly the file above.
-
-</details>
+This is a heavy one: even a computer had little time to spare. It has not been run on a handheld or on a real Amiga.
 
 ## License
 

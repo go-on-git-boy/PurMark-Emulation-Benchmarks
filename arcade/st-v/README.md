@@ -13,21 +13,9 @@ Unpack this zip, but not the two zips in it.
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | 10 ships with wings and light trails over turned land with water, hills and 44 clouds, 200 to 300 sparks |
-| RACE | a course with 12 cars, trees, houses, lamps, kerbs, a mirror and cloud ceiling |
-| CROWD | 16 walking people with shadows between brick walls on a turned floor |
-| BATTLE | 8 robots of many parts, 20 flying boxes, sparks, a film unpacked by the processor on the wall behind |
-
-This is version 1 of our [Saturn Benchmark](../../consoles/saturn/) with the start of the arcade board. Its source is in `saturn-source`.
 
 ## The result page
 
@@ -45,14 +33,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 cores of Beetle Saturn and MAME (0.289). MAME draws the far water in FLIGHT above the hills sometimes. Kronos doesn't recognize the file.
 
-It has not been run on a handheld or on a real board. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` on Ubuntu 24.04 with gcc-sh-elf, gcc-m68k-linux-gnu and python3-numpy. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+It has not been run on a handheld or on a real board.
 
 ## License
 

@@ -10,22 +10,9 @@ Unpack it. The console starts through a program of its own, which is copyrighted
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42.6 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42.6 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | Eight aircraft that bounce and explode, a row of hills, three strips of land that move at different speeds, a ship that shoots; the sky changes to the ground in the middle of every picture |
-| RACE | A road with bends out of ten blocks with moving stripes, three other cars in two sizes, hills, sky and road split in the middle of the picture |
-| CROWD | Twelve people who walk and jump on three floors |
-| BATTLE | A maze seen from inside: twelve rays for each picture, each one a hardware object of its own, and a robot in three sizes that the walls hide |
-| Sound | One voice through the console's 2-bit converter, which the processor itself switches while it waits for the next picture |
-
-The picture chip has 16 objects of any size with one colour each, and the game uses all of them. The change from sky to ground is made by the program at the right line, so its edge moves by some lines. That belongs to the game.
 
 ## The result page
 
@@ -47,14 +34,7 @@ Full runs in MAME 0.289 and 0.264 on a computer gave the right number. Start it 
 mame vidbrain -cart "VideoBrain Benchmark.bin"
 ```
 
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 43.0 seconds from the first scene to the result page, full speed is 42.6, with at most 55 % of one processor core, in the core MAME. It has not been run on a real console. On slower handhelds MAME may be too heavy. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`BOOT=vidbrain.zip bash source/build.sh "VideoBrain Benchmark.bin"` with python3 alone. The translator for the console's processor (F8) is our own. A second build from the source here gave exactly the same file.
-
-</details>
+Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 43.0 seconds from the first scene to the result page, full speed is 42.6, with at most 55 % of one processor core, in the core MAME. It has not been run on a real console. On slower handhelds MAME may be too heavy.
 
 ## License
 

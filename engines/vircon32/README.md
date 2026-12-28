@@ -10,22 +10,9 @@ No other file is needed. The emulator shows its own start picture first.
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | a land in perspective, one stretched row of the map for every line of the picture, 70 turned and enlarged ships and saucers with shadows, 100 glowing shots |
-| RACE | a road with bends and hills over 90 pieces, up to two stretched rows for every line, 24 cars, trees, lamps and people hidden by hills |
-| CROWD | 200 people and beasts with shadows on a square, sorted by distance, 6 large lights |
-| BATTLE | a maze, 320 textured columns from as many rays, 80 robots, explosions |
-| Sound | a tune with drums, bass, melody and a long chord, engine and shots, up to 12 of the 16 channels |
-
-Up to 12 of the 16 sound channels play at once. Each scene has 630 steps, 60 a second.
 
 ## The result page
 
@@ -44,14 +31,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 A full run on a computer gave the right number in RetroArch's official x86 core of Vircon32 (October 2026).
 
-It has not been run on a handheld. Nobody has listened to its sound yet, only its loudness was measured. The check number counts places, not colours.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh "Vircon32 Benchmark.v32"` on Ubuntu 24.04 with python3, numpy, Pillow and the [Vircon32 tools](https://github.com/vircon32/ComputerSoftware) (folder DevelopmentTools). We haven't built it on a second computer.
-
-</details>
+It has not been run on a handheld. The check number counts places, not colours.
 
 ## License
 

@@ -19,17 +19,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | mountains and lakes from a map of heights with 512 by 512 places, smoothed near the viewer, 240 ships in any size |
-| RACE | a bending road and grass from smoothed pictures, with haze, 24 cars and 60 trees |
-| CROWD | the whole screen drawn anew from a garden, 420 figures that bump into each other, 60 half transparent crystals |
-| BATTLE | a maze with smoothed walls, floor and ceiling, one ray for each column, 60 robots, 80 sparks |
-
-Everything is drawn by the processor, in 640 by 480 points and real colours, 30 pictures a second. Each scene lasts 11 seconds. **The game has no sound.**
-
 ## The result page
 
 | Name | Meaning |
@@ -48,13 +37,6 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 Full runs in QEMU 11.1.2 on a computer gave the right number at full speed, as a G4 and as a G3.
 
 It has not been run in another emulator, or on a real Power Macintosh, which may not start the disc. We haven't tried it on a handheld yet.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` on Ubuntu 24.04 with gcc-powerpc-linux-gnu, gcc, genisoimage, python3, numpy and Pillow. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
 
 ## License
 

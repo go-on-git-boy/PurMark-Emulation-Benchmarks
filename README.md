@@ -97,7 +97,7 @@ The same goes for games that you make or sell. The exact words are in [BUNDLING.
 
 ## Build
 
-Each folder has the full source and a `build.sh`. Its page lists the tools it needs.
+Each folder has the full source and a `build.sh`. The tools it needs are in `source/BUILD.md`.
 
 ## License
 

@@ -14,18 +14,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | Steps | What it loads |
-|---|---|---|
-| FLIGHT | 226 | Nine cards that fly and turn round at the edges, land that moves by below |
-| RACE | 112 | A road with bends, drawn anew cell by cell at every step, three other cars, trees |
-| CROWD | 133 | 78 cards that change their suit at every step, some come and some go |
-| BATTLE | 255 | Two armies of twelve cards, nine shots. A hit card loses one point |
-| Sound | | One voice with a melody and a low beat, the console has no more |
-
-This console can only show letters and playing cards, so the cards are the aircraft, cars, people and soldiers. A thing can only move by whole places. The console has 256 bytes of memory for everything. Sound: one voice.
-
 ## The result page
 
 | Name | Meaning |
@@ -46,14 +34,7 @@ Full runs in MAME 0.264 on a computer gave the right number. Start it with:
 mame unichamp -cart "Champion 2711 Benchmark.bin"
 ```
 
-It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` with python3 alone. The compiler for the console's processor is our own. This gives exactly the two files in the download.
-
-</details>
+It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds.
 
 ## License
 

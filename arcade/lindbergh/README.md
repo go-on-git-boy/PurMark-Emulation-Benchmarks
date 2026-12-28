@@ -17,17 +17,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What is in it |
-|---|---|
-| FLIGHT | 40 planes over an island with mountains, a lake, water with waves and a forest |
-| RACE | 28 cars on a ring road through a city in the evening |
-| CROWD | 560 people on a square with a bandstand, coloured lights, fireworks |
-| BATTLE | 28 walking machines and 130 flying ones that shoot at each other in a canyon |
-
-This is the same game as our [Wii U Benchmark](../../consoles/wii-u/): shadows, glowing light, reflections, uneven surfaces and smoothed edges, all in shaders of its own. Each scene has 630 steps with one picture each, so a slow computer takes longer for a run.
-
 ## The result page
 
 | Name | Meaning |
@@ -41,18 +30,13 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+Each scene has 630 steps with one picture each, so a slow computer takes longer for a run.
+
 ## Where it runs
 
 A full run on a computer gave the right number in RetroArch's official x86 core of linuxloader (3.0.14). That computer had no graphics chip and reached only 2 to 4 pictures a second, a score of 56, so **full speed hasn't been seen yet**.
 
-**It can't start on a real board as it is**, because the board's Linux is too old for it (it needs glibc 2.34). Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh OUT.elf` on Ubuntu 24.04 with gcc-multilib and the 32-bit packages of libgl-dev, libx11-dev and libxext-dev. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+**It can't start on a real board as it is**, because the board's Linux is too old for it (it needs glibc 2.34).
 
 ## License
 

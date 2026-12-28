@@ -14,17 +14,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | 110 aircraft over hills with a forest of up to 2,000 solid trees, glowing exhausts; about 440 draws and 295,000 corner points a picture |
-| RACE | 80 cars on a road between houses and lamps; about 1,070 draws, 279,000 points |
-| CROWD | 72 jointed figures (10 parts each) that chase and push each other between crates; about 2,300 draws, 183,000 points |
-| BATTLE | 280 balls that hit each other, 2,000 sparks, 28 fires whose picture is calculated anew for every step, light beams; the view is drawn into a picture first, which is then laid over itself five more times so that bright things shine; about 1,100 draws, 719,000 points |
-
-All scenes: 960 by 544 points, light and haze as layers of their own, water, 14 voices of sound. Each scene has 600 steps, 60 a second. When the emulator is slow, up to four steps share one picture. If it is slower than that, the run takes longer.
-
 ## The result page
 
 | Name | Meaning |
@@ -37,20 +26,15 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+If it is slower than that, the run takes longer.
+
 ## Where it runs
 
-A full run on a computer gave the right number in the official x86 libretro core of Vita3K (0.2.1). That computer had no graphics chip and reached only 2 to 7 pictures a second, so **full speed with pictures hasn't been seen**. A test version that draws no scenes ran at 60 pictures a second there.
+A full run on a computer gave the right number in the official x86 libretro core of Vita3K (0.2.1). That computer had no graphics chip and reached only 2 to 7 pictures a second, so **full speed with pictures hasn't been seen**.
 
 In a second test, inside RetroArch itself with empty folders in place of the system software, the core stopped at the start. We don't know why yet.
 
-It has not been run on a real PS Vita. Nobody has listened to its sound yet, only its loudness was measured. An error line about a missing font module is harmless.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/vita/build.sh "PS Vita Benchmark.vpk"` with Docker, or inside the image vitasdk/vitasdk (of 2026-08-25). Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+It has not been run on a real PS Vita. An error line about a missing font module is harmless.
 
 ## License
 

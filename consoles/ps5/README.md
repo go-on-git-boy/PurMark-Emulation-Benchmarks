@@ -16,17 +16,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | Full speed | What it loads |
-|---|---|---|
-| FLIGHT | 60 | a large land with rough rock, water, 100 ships with light trails; ships and hills throw shadows on the land |
-| RACE | 60 | a course with 40 shining cars and their lamps, trees, a town, and a mirror that draws the course a second time to the back |
-| CROWD | 60 | 225 jointed dancers, drawn twice because the floor mirrors them, beams and coloured lamps |
-| BATTLE | 60 | 24 walking machines, a town around them, up to 9000 sparks, fire and smoke that light up the ground |
-
-The picture has 3840 by 2160 points, with shadows, three lamps and rough surfaces for every point, darkened corners, a glow and smoothed edges. 48 voices of music and noises are mixed while playing. Each scene has 600 steps, 60 a second. A slow emulator leaves pictures out, but no steps, so the run always takes the same time.
-
 ## The result page
 
 | Name | Meaning |
@@ -49,14 +38,7 @@ Three full runs on a computer gave the right number in SharpEmu (source of 24 De
 - With some Linux drivers the pictures can be too bright and pale. That comes from the colour format of the window, not from the game.
 - On a computer that is far too slow the sound can stay silent for some seconds at the start of a scene.
 
-It has not been run in Windows, in another emulator, or on a real console, which refuses a file that isn't signed by its maker. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` on Ubuntu 24.04 with clang, lld and llvm 18.1.3, and python3. This gives exactly the `eboot.bin` in the download.
-
-</details>
+It has not been run in Windows, in another emulator, or on a real console, which refuses a file that isn't signed by its maker.
 
 ## License
 

@@ -12,21 +12,9 @@ The core writes its settings into `dsi_nand.bin`. That is normal.
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42.1 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42.1 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | 40 aircraft over hills with a forest of up to 2,000 trees, glowing exhausts |
-| RACE | 28 cars on a road between houses and lamps |
-| CROWD | 30 jointed figures (10 parts each) that chase and push each other between crates |
-| BATTLE | 44 balls that hit each other, 200 sparks, 10 fires whose picture is calculated anew for every step, light beams, and the finished picture mixed with the one before it (the console's picture capture) |
-
-The scenes take the same steps as in our [DS Benchmark](../nds/). What only the DSi can do is on the lower screen: its faster processor draws the scene from the other side as a second 3D picture, without the 3D chip.
 
 ## The result page
 
@@ -45,14 +33,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of melonDS DS (1.4.0). The older core called `melonds` gives the same number, but draws the grass brown.
 
-It has not been run on a handheld or on a real DSi, which wouldn't start it from its menu. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/dsi/build.sh "DSi Benchmark.nds"` on Ubuntu 24.04 with gcc-arm-none-eabi (13.2.1) and python3. `source/dsi/start/` makes the start files. It needs the Python package cryptography and the source of melonDS, from which it reads how the storage is scrambled. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
-
-</details>
+It has not been run on a handheld or on a real DSi, which wouldn't start it from its menu.
 
 ## License
 

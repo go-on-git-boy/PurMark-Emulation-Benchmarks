@@ -18,17 +18,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | Triangles in a picture | What it loads |
-|---|---|---|
-| FLIGHT | 3,600 to 5,100 | mountains of 64 by 64 squares with fog, see-through water over them, 30 ships, 40 clouds |
-| RACE | 5,500 to 7,300 | a bending road over hills, 167 trees with holes, 33 houses, 17 cars, see-through smoke |
-| CROWD | 21,000 to 23,500 | 64 figures with joints, their shadows, 20 crystals with glow |
-| BATTLE | 400 to 10,000 | a maze whose walls are lit by up to 10 explosions, 60 robots, 150 sparks, much overdrawing |
-
-Each scene has 300 steps, 30 a second, and lasts 10 seconds at full speed. A slower PC takes longer, no step is left out. Pictures of 256 by 256 points with all smaller copies, depth buffer, fog, smoothing, and light by the processor.
-
 ## The result page
 
 | Name | Meaning |
@@ -42,19 +31,13 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+A slower PC takes longer, no step is left out.
+
 ## Where it runs
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of DOSBox Pure (1.0-preview8), drawn by OpenGL and by the processor, and in Wine 9.0.
 
-It has not been run in a real Windows, on a real PC or on a real Voodoo card. It has not been run on a handheld, and we expect it to be too heavy for an Anbernic RG35XX SP. Nobody has listened to its
-sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh` on Ubuntu 24.04 with gcc 13, nasm, python3 and gcc-mingw-w64-i686. The result is `source/o/PC3D.EXE`, exactly the file above.
-
-</details>
+It has not been run in a real Windows, on a real PC or on a real Voodoo card. It has not been run on a handheld, and we expect it to be too heavy for an Anbernic RG35XX SP.
 
 ## License
 

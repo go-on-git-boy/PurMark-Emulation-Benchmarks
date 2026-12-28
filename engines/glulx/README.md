@@ -12,17 +12,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | a land in perspective, 80 ships that all look for hits with each other, 100 flakes |
-| RACE | a road with bends, 24 cars that overtake each other and 80 trees, sorted by distance |
-| CROWD | 90 figures that jump and push each other, 80 crystals, layers that move at different speeds, water |
-| BATTLE | a maze seen from inside, one ray for each of 160 strips of the picture, bricks, a floor with squares, 28 robots that look for the player through the maze, up to 100 sparks |
-
-The player scales all pictures while it runs, up to several hundred in a scene, and draws up to some thousand coloured boxes. Each scene has 315 steps, whatever the speed, 30 a second. There are four tunes, and noises for hits.
-
 ## The result page
 
 | Name | Meaning |
@@ -39,14 +28,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on two computers gave the right number and 30.0 pictures a second in Gargoyle 2023.1, with both of its Glulx players, Glulxe and Git.
 
-It has not been run on a handheld. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh glulx OUT.gblorb` on Ubuntu 24.04 with inform6-compiler, python3, Pillow, numpy and ffmpeg. This gives exactly the file above. Inform's library isn't used.
-
-</details>
+It has not been run on a handheld.
 
 ## License
 

@@ -10,25 +10,9 @@ On the computer it is LOAD and RUN. MAME's Commodore 65 has no disk drive yet, s
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it does |
-|---|---|
-| FLIGHT | a land of lines that is made up on the way, three craft that turn, five clouds |
-| RACE | a bending road, hills, three cars and three trees in four sizes |
-| CROWD | 24 figures that run, jump and push on three floors |
-| BATTLE | a maze, a ray for each strip of the picture, eight robots and their shots |
-
-Sound: two voices, a bass and noise, on both sound chips. It uses the picture of 320 by 200 points that the C64 has too, with colours of the 4096, because MAME doesn't draw the special pictures of the Commodore 65 yet.
-
-**The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
-
-With 50 pictures a second every fifth tick counts twice, so that a run takes the same time. That is untested.
 
 ## The result page
 
@@ -42,18 +26,13 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+**The few pictures a second are what the original computer can draw. They don't mean that the emulator is slow.**
+
 ## Where it runs
 
 Full runs in MAME 0.289 (`c65`) on a computer gave the right number.
 
-It has not been run in another emulator, or on a real computer. We haven't tried it on a handheld yet. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh "C65 Benchmark.prg"` on Ubuntu 24.04 with cc65, python3 and Pillow. A second build from the source here gave exactly the same file.
-
-</details>
+It has not been run in another emulator, or on a real computer. We haven't tried it on a handheld yet.
 
 ## License
 

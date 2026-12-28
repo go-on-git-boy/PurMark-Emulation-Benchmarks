@@ -16,23 +16,9 @@ mame cfx9850 -rompath FOLDER
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | fields in perspective, 32 trees, 8 saucers, clouds, shots and explosions |
-| RACE | a road with curves, trees and 12 cars |
-| CROWD | 30 figures that push each other, sorted by depth, and 4 fans |
-| BATTLE | a walk through a maze with brick walls and 4 robots, 32 rays for each picture |
-
-The picture has 128 by 64 points in the four colours of the display. The scenes last 11, 10, 11 and 10 seconds and always have the same steps with one picture each, 20 a second. A slow device takes longer for a run. The calculator has no sound.
-
-MAME doesn't know how fast this calculator's processor really is. A real one would be slower, probably by a lot.
 
 ## The result page
 
@@ -46,6 +32,8 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+A slow device takes longer for a run.
+
 ## Where it runs
 
 Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number, at full speed.
@@ -53,13 +41,6 @@ Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number, at fu
 Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but a little too slow:** 43.8 seconds from the first scene to the result page, full speed is 42. That is 96 % speed, with at most 24 % of one processor core, in MAME.
 
 It has not been run on a real calculator.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh cfx9850.zip` with python3. This gives exactly the file above. The assembler for the calculator's processor is our own.
-
-</details>
 
 ## License
 

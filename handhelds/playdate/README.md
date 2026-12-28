@@ -14,18 +14,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | 14 ships and saucers with light, haze and glowing engines over a land with trees and water |
-| RACE | a road between houses with lamps, 14 cars with shadows |
-| CROWD | 12 figures of 14 parts each that find their way between crates and push each other |
-| BATTLE | 18 balls that push each other, 40 sparks, 5 fires whose picture is made anew every time, 3 beams, 4 large figures |
-| Sound | music and effects of the game's own mixer in stereo, 44,100 points a second |
-
-The picture has 400 by 240 points in black and white, and the processor draws all of it. Each scene has 600 steps in real time. A slow device shows fewer pictures, but the run takes 42 seconds as long as no scene falls below 4 pictures a second.
-
 ## The result page
 
 | Name | Meaning |
@@ -47,13 +35,6 @@ Three full runs on a computer gave the right number in the RetroArch core of Cra
 - **If Cranked stops with "Unmapped memory access", start again.** Cranked can carry out some commands twice when a program works for long. The game works around that, but on a very slow device it may still happen.
 
 It has not been run on a handheld.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/playdate/build.sh playdate-benchmark.pdx.zip` on Ubuntu 24.04 with gcc-arm-none-eabi, libnewlib-arm-none-eabi and python3. This gives exactly the file above. The maker's development kit isn't needed, and nothing of it is in here.
-
-</details>
 
 ## License
 

@@ -14,17 +14,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | a land in perspective, 40 ships that all look for hits with each other, 60 flakes |
-| RACE | a road with bends, 16 cars that overtake each other and 60 trees, sorted by distance |
-| CROWD | 48 figures that jump and push each other, 40 crystals, layers that move at different speeds, water |
-| BATTLE | a maze seen from inside, one ray for each of 60 strips of the picture, bricks, a floor with squares, 12 robots that look for the player through the maze, up to 80 sparks |
-
-Everything is made of coloured letters. The game joins letters of the same colour to words, so the machine also has to make and throw away many thousand words. Each scene has 315 steps, whatever the speed, and 10 pictures a second.
-
 ## The result page
 
 | Name | Meaning |
@@ -41,14 +30,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on two computers gave the right number and 10.0 pictures a second in QTads 3.4.0. The number is the same as in our [Z-machine Benchmark](../z-machine/), because the same things move.
 
-It has not been run on a handheld. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh tads OUT.t3` on Ubuntu 24.04 with python3, numpy and ffmpeg. This gives exactly the file above. No TADS compiler is used, our own `t3.py` writes the program file.
-
-</details>
+It has not been run on a handheld.
 
 ## License
 

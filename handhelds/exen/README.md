@@ -22,20 +22,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What it loads |
-|---|---|
-| FLIGHT | a land in perspective, 32 trees, 8 saucers, clouds, shots and explosions |
-| RACE | a road with curves, trees and 12 cars |
-| CROWD | 30 figures that push each other, sorted by depth |
-| BATTLE | a walk through a maze with 4 robots |
-| Sound | one phone tune for each scene, one note at a time |
-
-The picture has 132 by 176 points in 256 colors. Each scene always has the same 168 steps, 16 a second, with one picture each. A slow device takes longer for a run.
-
-The sound was recorded and measured: it plays in all four scenes and is silent on both pages. **Nobody has listened to it yet.**
-
 ## The result page
 
 | Name | Meaning |
@@ -48,18 +34,13 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+A slow device takes longer for a run.
+
 ## Where it runs
 
 Full runs in exen-reloaded 0.2.0 (built from its source on Linux) gave the right number, in its command-line program and in its libretro core. Both share the same inside. No second emulator was found.
 
 It has not been run on a handheld or on a real phone.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/exen/build.sh exen-benchmark.exn` with python3. This gives exactly the file above. No tool of the maker was used: our own `nexe.py` translates the game into the commands of ExEn.
-
-</details>
 
 ## License
 

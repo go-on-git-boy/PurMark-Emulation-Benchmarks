@@ -4,32 +4,9 @@
 
 **[Download TurboGrafx-16 Benchmark.pce](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/turbografx-16/TurboGrafx-16%20Benchmark.pce)** (2.5 MB, for the TurboGrafx-16 / PC Engine)
 
-The same show as the [Dreamcast version](../dreamcast/) of PurMark: its scenes, figures, camera, colors, order and timing, drawn as clean pixel art, at 60 pictures a second in every scene (version 2: 20 to 60).
-
-It plays by itself, needs no button and no BIOS, and stays on its result page.
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.**
-The console has no clock that shows the real time, so the game can't know how long a run really took. At full speed it takes 42.1 seconds.
+It plays by itself, needs no button and no BIOS, and stays on its result page. **Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The console has no clock that shows the real time, so the game can't know how long a run really took. At full speed it takes 42.1 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What happens | What it loads |
-|---|---|---|
-| FLIGHT | a cat falls upward out of its own mouth | new background tiles in every step, every pair of lines moved by itself, a tower of cats from sprites with new pictures all the time |
-| RACE | every car is driven by a smaller car, on a tongue | every pair of lines moved by itself for the bumps, stacks of cars from up to 60 sprites |
-| CROWD | the microphone tells the jokes, the comedian is its stand | the audience and the light change six times a second, 26 specks of dust and eyes |
-| BATTLE | the band plays at its own funeral, cats hang on the strings | fire, light beams, musicians and cats drawn anew all the time, a camera that sways line by line |
-
-There are no words in the scenes. Each scene always has the same steps, whatever the speed.
-
-<details>
-<summary><b>What differs from the Dreamcast version</b></summary>
-
-- No smoke and no fine shading, light in three steps, light beams only behind the band.
-- The background gets a new picture 6 to 10 times a second (FLIGHT, CROWD) or 3 to 6 times (BATTLE), and moves 60 times a second in between.
-
-</details>
 
 ## The result page
 
@@ -45,18 +22,8 @@ There are no words in the scenes. Each scene always has the same steps, whatever
 
 - Full runs on computers gave the right number and 60 pictures a second in Beetle PCE Fast, Beetle PCE, Beetle SuperGrafx and Geargrafx (x86), and in Beetle PCE Fast for arm64.
 - An emulator has to know the 2.5 MB card with switched memory. It is recognised by its size.
-- By calculation an Anbernic RG35XX SP needs 13 to 14 % of one processor core for it, with Beetle PCE Fast.
-- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode: full speed, with the right check number, 60 pictures a second. Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
+- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode: full speed, with the right check number, 60 pictures a second.
 - The console shows at most 16 sprites in one line. Where many figures meet, a part of a far one can be missing.
-- Nobody has listened to it yet, and it has not been run on a real console.
-
-<details>
-<summary><b>Build</b></summary>
-
-`LLVM_MOS=/path/to/llvm-mos bash source/make.sh OUTPUT-FOLDER` on Ubuntu 24.04 with `gcc` and `g++` (with `-m32`), `python3`, `python3-numpy`, `python3-pil` and `ffmpeg`.
-`LLVM_MOS` has to be the folder of the llvm-mos compiler (clang 24.0.0git, commit 5421e27). It works in `/tmp/k` and needs a processor of the x86-64-v3 level. This gives exactly the file above.
-
-</details>
 
 ## License
 

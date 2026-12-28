@@ -16,21 +16,9 @@ mame hp48gx -rompath FOLDER
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it loads | Pictures a second |
-|---|---|---|
-| FLIGHT | a land in perspective, 16 trees, 8 saucers, clouds, shots and explosions | 16 |
-| RACE | a road with curves, trees and 12 cars | 10.7 |
-| CROWD | 16 figures that push each other, sorted by depth, and 4 fans | 10.7 |
-| BATTLE | a walk through a maze with 4 robots, 34 rays for each picture | 8 |
-
-The picture has 131 by 64 points, black or empty. MAME mixes the last few pictures, so moving things can look gray. Each scene always has the same steps with one picture each, and a slow device takes longer for a run. The music is one voice.
 
 ## The result page
 
@@ -44,20 +32,15 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+MAME mixes the last few pictures, so moving things can look gray. Each scene always has the same steps with one picture each, and a slow device takes longer for a run.
+
 ## Where it runs
 
 Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number, at full speed.
 
 Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but too slow:** 45.3 seconds from the first scene to the result page, full speed is 42. That is 93 % speed, with at most 23 % of one processor core, in MAME.
 
-It has not been run on a real calculator. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh hp48gx.zip` with python3. This gives exactly the file above. The assembler for the calculator's processor is our own.
-
-</details>
+It has not been run on a real calculator.
 
 ## License
 

@@ -8,65 +8,27 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 No system file is needed.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated console's own
-time, so it can't know how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated console's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-<details>
-<summary><b>New in version 2</b></summary>
-
-The one run is much heavier than in version 1, and there are no levels to choose. **Results of version 1 can't be compared.**
-
-The number after "at" is how many new pictures the game makes a second.
-
-| Scene | Version 1 | Version 2 |
-|---|---|---|
-| FLIGHT | 16 saucers at 30 | 48 saucers at 30 |
-| RACE | 8 cars and 8 trees at 20 | 16 cars and 16 trees at 30 |
-| CROWD | 40 figures at 20 | 80 figures at 30 |
-| BATTLE | 64 columns of wall and 6 robots at 12 | 128 columns with twice as fine stones and 12 robots at 10 |
-
-</details>
-
-## The scenes
-
-| Scene | Pictures a second | What it does |
-|---|---|---|
-| FLIGHT | 30 | a ground of stripes that comes nearer, saucers and ships |
-| RACE | 30 | a road that bends, bent line by line, cars, striped land |
-| CROWD | 30 | figures that run, jump and push each other on several floors |
-| BATTLE | 10 | a maze with walls of stones, one ray for each strip of the picture, scaled by the copying chip |
-
-Each scene lasts about 10.5 seconds at full speed and always has the same steps of the game, whatever the speed. The pictures a second are what the
-old console can do. They don't mean that the emulator is slow.
-
-The first 3 seconds are black while the game draws its walls.
 
 ## The result page
 
 - **Speed in per cent = 4200 / your measured seconds.**
 - **FPS, LOWEST:** Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above (the lowest are rounded). Less means that the emulated console itself couldn't keep up.
-- **Check number:** made from everything that moves. **Version 2 has to show `78A6F6DD`**, and "as it should be". Another number means that the emulator
-  calculated something differently.
+- **Check number:** made from everything that moves. **Version 2 has to show `78A6F6DD`**, and "as it should be". Another number means that the emulator calculated something differently.
 
 The scenes stay the same within a version. **Compare only results of the same version.**
 
 It can't show the real speed without a watch, pictures that the emulator leaves out, or faults in the picture itself.
 
+They don't mean that the emulator is slow.
+
 ## Where it runs
 
 Full runs in RetroArch's official x86 cores on a computer gave the right check number: GameTank 1.0.3.
 
-Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 41.8 seconds from the first scene to the result page, full speed is 42, with at most 28 % of one processor core, in the core GameTank. It has not been run on a real console. Nobody has listened to its sound yet.
-
-<details>
-<summary><b>Build</b></summary>
-
-`LLVM_MOS=/path/to/llvm-mos bash source/build.sh "GameTank Benchmark.gtr"` on Ubuntu 24.04 with python3. `LLVM_MOS` has to be the folder of the llvm-mos compiler, from a release
-of the llvm-mos SDK (used: clang 24.0.0git, commit a40207a). With another version of the compiler the file can come out a little different.
-
-</details>
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 41.8 seconds from the first scene to the result page, full speed is 42, with at most 28 % of one processor core, in the core GameTank. It has not been run on a real console.
 
 ## License
 

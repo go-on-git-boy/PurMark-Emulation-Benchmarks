@@ -12,23 +12,9 @@ Unpack this zip, but not the zip in it. Put `tokyowar.zip` into MAME's rom folde
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 41.8 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 41.8 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it shows |
-|---|---|
-| FLIGHT | 68 aircraft over land and water |
-| RACE | 26 cars on a road with houses and trees |
-| CROWD | 60 figures and glowing crystals |
-| BATTLE | 38 robots in a maze, explosions, moving light |
-
-The processor (68EC020) has no unit for broken numbers, so the game counts in whole ones. It only sends numbers of models and places, and the board's 3D chips turn, light and sort the models: up to about 11,000 polygons in a picture, and 237 sprites for trees, smoke, shadows, light and letters. The sound chip plays the tune and the noises, with small programs of our own.
-
-Smoke and light have edges made of points, and where things touch, a corner can show in the wrong order for a moment. Both belong to the game, not to the emulator.
 
 ## The result page
 
@@ -47,14 +33,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of MAME (0.289), and in the older core MAME 2016. MAME 2016 shows the same pictures, but plays no sound, and FLIGHT reaches only 24.6 pictures a second there.
 
-It has not been run on a handheld or on a real board. A real board would not start it, because Namco's own program sits inside its signal processors. Nobody has listened to its sound yet, only its loudness was measured.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh OUTFOLDER` on Ubuntu 24.04 with gcc, g++-m68k-linux-gnu and python3. This gives exactly the `tokyowar.zip` in the download.
-
-</details>
+It has not been run on a handheld or on a real board. A real board would not start it, because Namco's own program sits inside its signal processors.
 
 ## License
 

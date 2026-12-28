@@ -22,21 +22,6 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The scenes
-
-| Scene | What it does |
-|---|---|
-| FLIGHT | a land of lines that is made up on the way, three craft that turn, three clouds |
-| RACE | a bending road drawn line by line, hills, four cars and your own |
-| CROWD | 12 figures that run, jump and push on two floors |
-| BATTLE | a maze, a ray for each of 32 columns, five robots |
-
-The picture is upright, 606 by 808 points in black and white, and the game draws it in 64 by 96 blocks. Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed. The program sends two short tones at the beginning of each scene, but MAME doesn't play them, so nobody has heard them.
-
-**The few pictures a second are what the emulated computer can draw. They don't mean that the emulator is slow.** You may see a picture while it is being drawn.
-
-The clock of the Alto runs at three quarters of its real speed in MAME, and the game is set to that. On a real Alto the scenes would be shorter.
-
 ## The result page
 
 | Name | Meaning |
@@ -49,18 +34,13 @@ The scenes stay the same within a version. **Compare only results of the same ve
 
 It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
 
+**The few pictures a second are what the emulated computer can draw. They don't mean that the emulator is slow.**
+
 ## Where it runs
 
 Full runs in MAME 0.264 and MAME 0.289 on computers gave the right number.
 
 It has not been run on a handheld or on a real Alto.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh xerox-alto-benchmark.bin` with gcc, python3 and pycparser from PyPI. This gives exactly the program and the `alto2_cpu.zip` in the download. The small compiler, both assemblers and the control program are our own.
-
-</details>
 
 ## License
 

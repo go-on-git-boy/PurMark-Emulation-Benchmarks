@@ -16,23 +16,9 @@ mame pdp1 -ptap1 pdp1-benchmark.rim -autoboot_script "start in MAME.lua" -autobo
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 66 seconds** at full speed, from the start to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know
-how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
-
-## The scenes
-
-| Scene | What it does |
-|---|---|
-| FLIGHT | a land of lines that is made up on the way, three craft that turn, twelve stars |
-| RACE | a bending road with posts, hills, four cars and your own |
-| CROWD | 12 figures that run, jump and push on two floors, in front of houses that pass by |
-| BATTLE | a maze, a ray for each of 24 columns, four robots |
-
-Everything is made of single dim points, as on the real screen. They glow on for a while, so moving things leave a trail, and the text pages flicker a little. Each scene lasts 10.5 seconds at full speed and always has the same steps of the game, whatever the speed. The computer has no sound.
-
-The option "Hardware multiply" has to stay off, as it is from the start.
 
 ## The result page
 
@@ -51,13 +37,6 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 Full runs in MAME 0.289 on two computers gave the right number. SIMH calculates the same number, but it has no screen.
 
 It runs in MAME. We haven't tried it on a handheld yet. It has not been run on a real computer.
-
-<details>
-<summary><b>Build</b></summary>
-
-`bash source/build.sh pdp1-benchmark.rim` with gcc, python3 and pycparser from PyPI. This gives exactly the file in the download. The small compiler and the assembler in `source` are our own.
-
-</details>
 
 ## License
 
