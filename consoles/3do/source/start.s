@@ -76,22 +76,3 @@ __aeabi_idivmod:
 	tst	r4,#1
 	rsbne	r1,r1,#0
 	ldmfd	sp!,{r4,pc}
-
-@ many(points in, how many, corners out) : the matrix unit turns points; each start also gives out the answer before
-	.globl	many
-many:	stmfd	sp!,{r4-r9,lr}
-	ldr	r3,=0x03300640
-	mov	lr,#2
-	ldmia	r0!,{r4-r6}
-	stmia	r3,{r4-r6}
-	str	lr,[r3,#0x1BC]
-3:	subs	r1,r1,#1
-	ldmgtia	r0!,{r4-r6}
-	stmia	r3,{r4-r6}
-	str	lr,[r3,#0x1BC]
-	add	r12,r3,#0x20
-	ldmia	r12,{r7-r9}
-	stmia	r2!,{r7-r9}
-	bgt	3b
-	ldmfd	sp!,{r4-r9,pc}
-	.ltorg
