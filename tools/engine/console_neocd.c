@@ -136,9 +136,8 @@ static void hud(void) { u16 k=quotient((u32)step*56,STEPS); if (k==barshown) ret
 /* ---- the figures: a new picture every few steps; in between they follow their way, point by point */
 static const u16 *fhead,*fst; static const u32* fidx; static const s16* path; static u16 ways;
 static void figure(u16 i) { const u16* h=fhead+i*6; s16 s=step-h[0]; u16 k=0; if (s>0) { k=quotient((u16)s,h[1]); if (k>=h[2]) k=h[2]-1; }
-#ifdef AES	/* FLIGHT's endless chain of cats closes at step 375: every cat takes the next one's place, so a picture from before that is wrong. Take the next one at once */
+	/* FLIGHT's endless chain of cats closes at step 375: every cat takes the next one's place, so a picture from before that is wrong. Take the next one at once */
 	if (sc==0&&i<6&&step>=375&&h[0]+k*h[1]<375&&k+1<h[2]) k++;
-#endif
 	const u32* c=fidx+(h[4]+k)*2; if (!c[1]) return;
 	const s16 *a=path+MUL(step,ways)+h[3]*2,*b=path+MUL(h[0]+k*h[1],ways)+h[3]*2; s16 dx=(a[0]-b[0]+8)>>4,dy=(a[1]-b[1]+8)>>4; if (dx>90||dx<-90||dy>90||dy<-90) dx=dy=0; strips(fst+(c[0]<<2),c[1],dx,dy); }
 #define FIGURES(n) { fhead=U(f##n##_head); fidx=L(f##n##_idx); fst=U(f##n##_st); path=W(path##n); ways=PATH##n*2; }
