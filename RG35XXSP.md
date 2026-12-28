@@ -162,7 +162,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Pokemon mini](handhelds/pokemon-mini/)<br>version 2 | PokeMini<br>42.3 of 42 seconds | 22&nbsp;% |
 | [Sharp PC-1500](handhelds/sharp-pc1500/)<br>version 1 | MAME<br>right result page, the time wasn't measured. It starts only two times in three | 10&nbsp;% |
 | [Supervision](handhelds/supervision/)<br>version 2 | Potator<br>42.8 of 42.2 seconds | 11&nbsp;% |
-| [Tamagotchi (1996)](handhelds/tamagotchi/)<br>version 1 | TamaLIBretro<br>right result page, the time wasn't clear | 4&nbsp;% |
+| [Tamagotchi (1996)](handhelds/tamagotchi/version-1/)<br>version 1 | TamaLIBretro<br>right result page, the time wasn't clear | 4&nbsp;% |
 | [TI-83 Plus](handhelds/ti-83-plus/)<br>version 1 | MAME<br>42.3 of 42 seconds | 32&nbsp;% |
 | [TI-85](handhelds/ti-85/)<br>version 1 | MAME<br>42.1 of 42 seconds | 21&nbsp;% |
 | [TI-89](handhelds/ti-89/)<br>version 1 | MAME<br>42.2 of 42 seconds | 44&nbsp;% |
