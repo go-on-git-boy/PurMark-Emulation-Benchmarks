@@ -115,7 +115,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Sega CD](consoles/sega-cd/)<br>version 1 | PicoDrive<br>42.9 of 42.1 seconds | 38&nbsp;% |
 | [Sega Pico](consoles/sega-pico/)<br>version 1 | PicoDrive<br>42.2 of 42 seconds | 31&nbsp;% |
 | [SG-1000](consoles/sg1000/)<br>version 2 | PicoDrive<br>42.6 of 42.2 seconds | 13&nbsp;% |
-| [SNES](consoles/snes/)<br>version 4 | Snes9x<br>full speed, right check number, 60 pictures a second | not noted |
+| [SNES](consoles/snes/)<br>version 4 | Snes9x, not our sped-up one<br>full speed, right check number, 60 pictures a second | not noted |
 | [SNES](consoles/snes/)<br>version 2 | Snes9x<br>42.4 of 42 seconds | 72&nbsp;% |
 | [Super A'can](consoles/super-acan/)<br>version 1 | Funacan<br>42.2 of 42.2 seconds | average 47&nbsp;% |
 | [Super Cassette Vision](consoles/super-cassette-vision/)<br>version 1 | EmuSCV<br>full speed, the seconds weren't noted | 16&nbsp;% |
@@ -139,7 +139,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Dreamcast VMU](handhelds/dreamcast-vmu/)<br>version 2 | VeMUlator<br>**too slow, 92&nbsp;% speed**: 45.9 of 42 seconds | 7&nbsp;% |
 | [Game & Watch (gw-libretro)](handhelds/game-and-watch/)<br>version 2 | gw-libretro<br>42.2 of 42 seconds | 52&nbsp;% |
 | [Game Boy](handhelds/gb/)<br>version 3 | Gambatte<br>full speed, right check number, 59.7 pictures a second | 15&nbsp;% |
-| [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA<br>full speed, right check number, 60 pictures a second | 82&nbsp;% |
+| [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA, the build that comes with NextUI<br>full speed, right check number, 60 pictures a second | 82&nbsp;% |
 | [Game Boy Advance](handhelds/gba/)<br>version 2 | most likely mGBA (not noted)<br>42.6 of 42.2 seconds | 64&nbsp;% |
 | [Game Boy Color](handhelds/gbc/)<br>version 2 | Gambatte<br>full speed, right check number, 59.7 pictures a second | 28&nbsp;% |
 | [Game Gear](handhelds/gg/)<br>version 3 | PicoDrive<br>full speed, right check number, 60 pictures a second | not noted |
