@@ -36,10 +36,10 @@ def package(L,O,repo):
     os.makedirs(P,exist_ok=True); shutil.rmtree(P+'/source',ignore_errors=True); shutil.copytree(O+'/src',P+'/source')
     lic=L.get('licenses') or []; lic=[lic] if isinstance(lic,str) else lic   # one file name or several
     for f_ in lic: shutil.copy(f"{old}/{f_}",P)
-    z=f"{P}/{L['file'].rsplit('.',1)[0]}.zip"
+    z=f"{P}/{L.get('zip') or L['file'].rsplit('.',1)[0]+'.zip'}"
     with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED) as f:
         for p in [g,f'{O}/src/MUSIC-LICENSE.txt']+[f"{P}/{f_}" for f_ in lic]:
-            i=zipfile.ZipInfo(os.path.basename(p),(2026,1,1,0,0,0)); i.compress_type=zipfile.ZIP_DEFLATED; f.writestr(i,open(p,'rb').read())
+            i=zipfile.ZipInfo(L.get('inside') if p==g and L.get('inside') else os.path.basename(p),(2026,1,1,0,0,0)); i.compress_type=zipfile.ZIP_DEFLATED; f.writestr(i,open(p,'rb').read())
         for n,as_ in (('LICENSE','LICENSE.txt'),('BUNDLING.md','BUNDLING.txt')):   # the licence travels with the game
             i=zipfile.ZipInfo(as_,(2026,1,1,0,0,0)); i.compress_type=zipfile.ZIP_DEFLATED; f.writestr(i,open(f'{repo}/{n}','rb').read())
     S=[Image.open(f'{K}/still-{i}.png').convert('RGB').resize((640,480),Image.LANCZOS) for i in (0,1,2,3,4)]+[Image.open(K+'/result.png').convert('RGB').resize((640,480),Image.LANCZOS)]
@@ -53,7 +53,7 @@ def package(L,O,repo):
 
 **[Download {os.path.basename(z)}]({url})** ({os.path.getsize(z)//1024} KB, for a {n})
 
-Unpack it and start `{L['file']}`.
+Unpack it and start `{L.get('inside') or L['file']}`.
 
 It plays by itself, needs no button and stays on its result page. A run takes about 46 seconds at full speed.
 

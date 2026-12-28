@@ -7,7 +7,8 @@ IMPORTS = {                                   # library -> functions we call
  'libkernel': {
   'sceKernelAllocateDirectMemory': 'rTXw65xmLIA', 'sceKernelMapDirectMemory': 'L-Q3LEjIbgA', 'sceKernelGetDirectMemorySize': 'pO96TwzOm5E',
   'sceKernelGetProcessTime': '4J2sUJmuHZQ', 'sceKernelUsleep': '1jfXLRVzisc',
-  'scePthreadCreate': '6UgtwV+0zb4', 'scePthreadYield': 'T72hz6ffq08' },
+  'scePthreadCreate': '6UgtwV+0zb4', 'scePthreadYield': 'T72hz6ffq08',
+  'sceKernelOpen': '1G3lF1Gg1k8', 'sceKernelRead': 'Cg4srZ6TKbU', 'sceKernelWrite': '4wSze92BhLI', 'sceKernelClose': 'UK2Tl2DWUns' },
  'libSceGnmDriver': {
   'sceGnmSubmitCommandBuffers': 'zwY0YV91TTI', 'sceGnmSubmitAndFlipCommandBuffers': 'xbxNatawohc', 'sceGnmSubmitDone': 'yvZ73uQUqrk',
   'sceGnmDrawInitDefaultHardwareState350': 'yb2cRhagD1I', 'sceGnmSetVsShader': 'gAhCn6UiU4Y', 'sceGnmSetPsShader350': '5uFKckiJYRM',
