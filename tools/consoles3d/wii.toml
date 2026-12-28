@@ -1,0 +1,16 @@
+# Wii for pm3
+name = "Wii"
+version = 2
+check = "DF72F8B4"          # SAME RUN CHECK the game has to show (as on the GameCube)
+group = "consoles/wii"      # folder in the repository
+file = "Wii Benchmark.dol"
+engine = "wii"              # folder in engine3d/
+core = "dolphin"            # libretro core that checks it
+options = "dolphin_main_cpu_thread=disabled;dolphin_osd_enabled=disabled"
+licenses = "LICENSES-LIBRARIES.txt" # taken from the folder of the version before
+differs = [
+  "The processor turns and lights every point, as the Dreamcast's does; the Wii's graphics chip draws them.",
+  "The Wii's chip can't make shadows out of closed solids by itself. The same solids are counted in its see-through channel.",
+  "The Wii's chip can't sort see-through things by itself. They are drawn from far to near, a whole strip at a time.",
+  "No clock that keeps real time in an emulator and nothing kept on a memory card: the result page counts GAME FPS in the console's own time, like the arcade boards, and has no score.",
+]
