@@ -2,7 +2,7 @@
 # pm : all PurMark tools behind one word. See README.md
 D=$(cd "$(dirname "$(readlink -f "$0")")"; pwd); c=$1; shift; P="python3"
 case "$c" in
- setup) S=${1:-$(for d in /mnt/project-files/emulator-benchmark-roms/dreamcast/source "$D"/../consoles/dreamcast/source "$D"/../PurMark-Emulation-Benchmarks/consoles/dreamcast/source "$D"/repo/consoles/dreamcast/source; do [ -f "$d/scenes.h" ] && echo "$d" && break; done)}
+ setup) S=${1:-$(for d in "$D"/../consoles/dreamcast/source "$D"/../PurMark-Emulation-Benchmarks/consoles/dreamcast/source "$D"/repo/consoles/dreamcast/source; do [ -f "$d/scenes.h" ] && echo "$d" && break; done)}
   [ -n "$S" ] || { git clone -q --depth 1 https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks "$D/repo"; S=$D/repo/consoles/dreamcast/source; }; bash "$D/show/build.sh" "$S" && $P "$D/show/describe.py" "$S";;
  make) $P "$D/make.py" "$@";; tune) $P "$D/tune.py" "$@";; figures) $P "$D/figures.py" "$@";; lines) $P "$D/lines.py" "$@";;
  check) $P "$D/run/check.py" "$@";; all) $P "$D/run/all.py" "$@";; cores) $P "$D/run/cores.py" "$@";; read) $P "$D/run/read.py" "$@";;
