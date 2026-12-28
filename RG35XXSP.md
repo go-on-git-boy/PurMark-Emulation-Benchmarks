@@ -154,7 +154,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [HP 48](handhelds/hp48/)<br>version 1 | MAME<br>**too slow, 93&nbsp;% speed**: 45.3 of 42 seconds | 23&nbsp;% |
 | [Mega Duck](handhelds/mega-duck/)<br>version 1 | SameDuck<br>42.5 of 42.2 seconds | 60&nbsp;% |
 | [Milton Bradley Microvision](handhelds/microvision/)<br>version 1 | MAME<br>right result page, the time wasn't measured. It starts only one time in two | not measured |
-| [Neo Geo Pocket](handhelds/neo-geo-pocket/)<br>version 2 | RACE<br>42.5 of 42.2 seconds | 27&nbsp;% |
+| [Neo Geo Pocket](handhelds/neo-geo-pocket/version-2/)<br>version 2 | RACE<br>42.5 of 42.2 seconds | 27&nbsp;% |
 | [Neo Geo Pocket Color](handhelds/neo-geo-pocket-color/version-2/)<br>version 2 | RACE<br>42.4 of 42.2 seconds | 27&nbsp;% |
 | [Nintendo DS](handhelds/nds/)<br>version 3 | DraStic, which isn't free<br>full speed: 60 pictures a second, 42.0 seconds | 82&nbsp;% |
 | [Palm](handhelds/palm/)<br>version 2 | Mu, with our own start file<br>42.3 of 42 seconds | 20&nbsp;% |
@@ -167,7 +167,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [TI-85](handhelds/ti-85/)<br>version 1 | MAME<br>42.1 of 42 seconds | 21&nbsp;% |
 | [TI-89](handhelds/ti-89/)<br>version 1 | MAME<br>42.2 of 42 seconds | 44&nbsp;% |
 | [TimeTop GameKing](handhelds/gameking/)<br>version 1 | MAME<br>42.0 of 42 seconds | 61&nbsp;% |
-| [Virtual Boy](handhelds/virtual-boy/)<br>version 2 | Beetle VB<br>41.8 of 41.8 seconds | 49&nbsp;% |
+| [Virtual Boy](handhelds/virtual-boy/version-2/)<br>version 2 | Beetle VB<br>41.8 of 41.8 seconds | 49&nbsp;% |
 | [WonderSwan](handhelds/wonderswan/version-2/)<br>version 2 | Beetle WonderSwan<br>42.1 of 41.7 seconds | 40&nbsp;% |
 | [WonderSwan Color](handhelds/wonderswan-color/version-2/)<br>version 2 | Beetle WonderSwan<br>42.6 of 41.7 seconds | 42&nbsp;% |
 

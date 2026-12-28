@@ -16,7 +16,7 @@ A page says only what a player needs: download, how to start it, the result page
 4. `./pm tune consoles/NAME.toml made/NAME`: finds the most the console can take at full speed, and sets the loudness.
 5. `./pm game consoles/NAME.toml made/NAME`: makes, builds, runs, checks. One line when all is right, else only the faults.
 6. Look once at `made/NAME/check/side-by-side.jpg`, at the seconds the line names. Repair, go to 5.
-7. **Show Jameson `still-*.png` or `run.mp4` from the check: real pictures of the console's own game. Never `preview.png`, `figures.png` or `lines.png`.** What comes out of `make` is a start, not a finished look.
+7. **Show the person `still-*.png` or `run.mp4` from the check: real pictures of the console's own game. Never `preview.png`, `figures.png` or `lines.png`.** What comes out of `make` is a start, not a finished look.
 8. After the yes: `./pm package made/NAME made/NAME/check OUT`: game, pictures, README, source, credits.
 
 **Small cartridge, no banks (32 KB):** `./pm figures` instead of 2: every figure alone as sprite data, and where it stands. The program is yours to write.

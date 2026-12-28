@@ -12,7 +12,7 @@ fit=lambda p:p.resize((w*z,h*z),Image.NEAREST).resize((W,round(W*h*z/(w*z)) if L
 for i,p in enumerate(S): q=fit(p); im.paste(q,(6+i%3*(W+6),5+i//3*(Hh+6)+(Hh-q.height)//2))
 im.save(D+'/pictures.png',optimize=True); fit(S[4]).resize((320,240 if fit(S[4]).height==Hh else round(320*h/w)),Image.LANCZOS).save(D+'/preview.png',optimize=True)
 os.makedirs(D+'/source'); shutil.copytree(M+'/src',D+'/source',dirs_exist_ok=True); shutil.copy(M+'/limits.toml',D+'/source/'); [os.remove(D+'/source/'+n) for n in ('show.err','where.h') if os.path.exists(D+'/source/'+n)]; music=L.get('sound',{}).get('chip','none'); eng=L.get('engine','')
-TOOL={'lynx':('llvm-mos','llvm-mos (LLVM_MOS=its folder), cc65, python3',"the file's head and first small loader of the cc65 library, Copyright (C) 2011 Karri Kaksonen (zlib license), and helpers of the llvm-mos compiler (Apache License 2.0 with LLVM Exceptions)"),'ngpc':('sdcc','sdcc, python3',None),'ws':('wcc','Open Watcom 2 (WATCOM=its folder), nasm, python3','parts of the Open Watcom C library (32 bit arithmetic), under the Sybase Open Watcom Public License'),'vsmile':('gcc','gcc, python3 with pycparser',None),'sms':('sdcc','sdcc, python3','helpers of the SDCC library, under the GPL with an exception that frees programs linked with it'),'gb':('sdcc','sdcc, python3','helpers of the SDCC library, under the GPL with an exception that frees programs linked with it'),'neocd':('gcc','gcc-m68k-linux-gnu, sdcc (sdasz80), python3',None),'neogeo':('gcc','gcc-m68k-linux-gnu, sdcc (sdasz80), python3',None),'gba':('gcc','gcc-arm-none-eabi, python3','helpers of libgcc, under the GPL with the GCC Runtime Library Exception, which frees programs from it'),'pcfx':('gcc','v810-gcc (github.com/jbrandwood/v810-gcc, commit 7d37f0e), python3','helpers of libgcc, under the GPL with the GCC Runtime Library Exception, which frees programs from it. The steps for the disc drive follow liberis by Alex Marshall, MIT license')}.get(eng,('','see build_%s.sh'%eng,None))
+TOOL={'vb':('gcc','v810-gcc (github.com/jbrandwood/v810-gcc, commit 7d37f0e), python3','helpers of libgcc, under the GPL with the GCC Runtime Library Exception, which frees programs from it'),'lynx':('llvm-mos','llvm-mos (LLVM_MOS=its folder), cc65, python3',"the file's head and first small loader of the cc65 library, Copyright (C) 2011 Karri Kaksonen (zlib license), and helpers of the llvm-mos compiler (Apache License 2.0 with LLVM Exceptions)"),'ngpc':('sdcc','sdcc, python3',None),'ngp':('sdcc','sdcc, python3',None),'ws':('wcc','Open Watcom 2 (WATCOM=its folder), nasm, python3','parts of the Open Watcom C library (32 bit arithmetic), under the Sybase Open Watcom Public License'),'vsmile':('gcc','gcc, python3 with pycparser',None),'sms':('sdcc','sdcc, python3','helpers of the SDCC library, under the GPL with an exception that frees programs linked with it'),'gb':('sdcc','sdcc, python3','helpers of the SDCC library, under the GPL with an exception that frees programs linked with it'),'neocd':('gcc','gcc-m68k-linux-gnu, sdcc (sdasz80), python3',None),'neogeo':('gcc','gcc-m68k-linux-gnu, sdcc (sdasz80), python3',None),'gba':('gcc','gcc-arm-none-eabi, python3','helpers of libgcc, under the GPL with the GCC Runtime Library Exception, which frees programs from it'),'pcfx':('gcc','v810-gcc (github.com/jbrandwood/v810-gcc, commit 7d37f0e), python3','helpers of libgcc, under the GPL with the GCC Runtime Library Exception, which frees programs from it. The steps for the disc drive follow liberis by Alex Marshall, MIT license')}.get(eng,('','see build_%s.sh'%eng,None))
 open(D+'/source/build.sh','w').write(f'#!/bin/bash\n# build.sh OUT : makes the game from the files here. Needs {TOOL[1]}\nset -e; O=$(realpath -m "$1"); cd "$(dirname "$0")"; bash build_{eng}.sh "$O"\n')
 notes=music not in('none','pcm8','pcm8u','adpcm'); used=[("**Music:** \"RIFFAGE\" by go-on-git-boy (guitar recorded, drums programmed), under the same license."+(" Played as notes by the console's sound chip." if notes else '')),("**Sounds in CROWD:** [Gastric Distress](https://opengameart.org/content/gastric-distress) by LFA, public domain (CC0)."+(' Only their pitch and loudness.' if notes else '')),"**Cars:** drawn from the models of [Starter Kit Racing](https://github.com/KenneyNL/Starter-Kit-Racing) by Kenney, public domain (CC0)."]
 if music=='none': used=used[2:]
@@ -30,7 +30,7 @@ T=f"""# {J['name']} Benchmark, version {J['version']}
 
 It plays by itself, needs no button and stays on its result page.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 41.9 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes {rm.get('seconds',41.9)} seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
@@ -38,7 +38,7 @@ It plays by itself, needs no button and stays on its result page.
 
 | Name | Meaning |
 |---|---|
-| SPEED | **Speed in per cent = 4193 / your measured seconds.** |
+| SPEED | **Speed in per cent = {rm.get('speed',4193)} / your measured seconds.** |
 {PICTURES if L.get('page',{}).get('note') else GAME_ROW}
 | SAME RUN CHECK | **Version {J['version']} has to show `{J['check']}`**, and "as it should be". Another number means that the emulator calculated something differently. |
 

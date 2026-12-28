@@ -11,6 +11,9 @@ typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; ty
 #ifndef DARK_TICKS
 #define DARK_TICKS 29 /* how long a scene stays dark while its first picture is loaded */
 #endif
+#ifndef SPEED_N
+#define SPEED_N "4193" /* 100 x the seconds of the four scenes, in this console's own time */
+#endif
 #ifndef NOLOGIC
 #define NOLOGIC 0
 #endif
@@ -78,15 +81,15 @@ int main(void) { u8 k,w=TEXT_W>=22; static const char* const nm[4]={"FLIGHT","RA
 	con_text(CHECK_X,CHECK_Y,GOLD_PAL,hex(ch,ck)); con_text(VERDICT_X,VERDICT_Y,BONE_PAL,(u16)(EXPECT>>16)==ch&&(u16)EXPECT==ck?"AS IT SHOULD BE":"NOT AS IT SHOULD");
 #elif defined(NOTE1) /* a page with a clear line between all lines of text, and what this version tests */
 	page(5); text(0,0,"YOU HAVE BEEN MEASURED"); text(0,2,"SCENE  PICTURES LOWEST"); for (k=0;k<4;k++) { text(0,4+2*k,nm[k]); text(10,4+2*k,num(fps[k]/film_every[k],1)); text(17,4+2*k,num(low[k]/film_every[k],0)); /* pictures a second: none is left out, so a scene that runs late shows fewer */ put16(10+k*2,fps[k]); report[18+k]=low[k]; }
-	text(0,12,"SPEED % = 4193/SEC"); text(0,14,"SAME RUN CHECK"); text(15,14,hex(ch,ck)); text(0,16,(u16)(EXPECT>>16)==ch&&(u16)EXPECT==ck?"AS IT SHOULD BE":"NOT AS IT SHOULD"); text(0,18,NOTE1); text(0,20,NOTE2); text(0,22,NOTE3);
+	text(0,12,"SPEED % = " SPEED_N "/SEC"); text(0,14,"SAME RUN CHECK"); text(15,14,hex(ch,ck)); text(0,16,(u16)(EXPECT>>16)==ch&&(u16)EXPECT==ck?"AS IT SHOULD BE":"NOT AS IT SHOULD"); text(0,18,NOTE1); text(0,20,NOTE2); text(0,22,NOTE3);
 #elif defined(SPACED) /* small screens: a clear line between the lines of text */
 	page(5); text(0,0,w?"YOU HAVE BEEN MEASURED":"YOU WERE MEASURED"); text(0,2,w?"SCENE  GAME FPS LOWEST":"SCENE   FPS  LOWEST"); for (k=0;k<4;k++) { text(0,4+2*k,nm[k]); text(w?10:8,4+2*k,num(fps[k],1)); text(w?17:14,4+2*k,num(low[k],0)); put16(10+k*2,fps[k]); report[18+k]=low[k]; }
-	text(0,12,"SPEED % = 4193/SEC"); text(0,14,w?"SAME RUN CHECK":"CHECK"); text(w?15:8,14,hex(ch,ck)); text(0,16,(u16)(EXPECT>>16)==ch&&(u16)EXPECT==ck?"AS IT SHOULD BE":"NOT AS IT SHOULD");
+	text(0,12,"SPEED % = " SPEED_N "/SEC"); text(0,14,w?"SAME RUN CHECK":"CHECK"); text(w?15:8,14,hex(ch,ck)); text(0,16,(u16)(EXPECT>>16)==ch&&(u16)EXPECT==ck?"AS IT SHOULD BE":"NOT AS IT SHOULD");
 #ifdef SHIFT_PAGE
 	con_shift();
 #endif
 #else
 	page(5); if (w) text(0,0,"YOU HAVE BEEN MEASURED"); else text(0,0,"YOU WERE MEASURED"); text(0,2,w?"SCENE  GAME FPS LOWEST":"SCENE   FPS  LOWEST"); for (k=0;k<4;k++) { text(0,3+k,nm[k]); text(w?10:8,3+k,num(fps[k],1)); text(w?17:14,3+k,num(low[k],0)); put16(10+k*2,fps[k]); report[18+k]=low[k]; }
-	text(0,8,"SPEED % = 4193/SEC"); text(0,10,w?"SAME RUN CHECK":"CHECK"); text(w?15:8,10,hex(ch,ck)); text(0,11,(u16)(EXPECT>>16)==ch&&(u16)EXPECT==ck?"AS IT SHOULD BE":"NOT AS IT SHOULD");
+	text(0,8,"SPEED % = " SPEED_N "/SEC"); text(0,10,w?"SAME RUN CHECK":"CHECK"); text(w?15:8,10,hex(ch,ck)); text(0,11,(u16)(EXPECT>>16)==ch&&(u16)EXPECT==ck?"AS IT SHOULD BE":"NOT AS IT SHOULD");
 #endif
 	con_screen(1); state(9); for (;;) ; return 0; }

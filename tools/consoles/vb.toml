@@ -1,0 +1,58 @@
+# Nintendo Virtual Boy. 384 x 224, 4 shades of red (black and three lights), 2048 tiles of 8 x 8, no recorded sound of its own: the wave channels' volumes play it
+name = "Virtual Boy"
+file = "Virtual Boy Benchmark.vb"
+group = "handhelds/virtual-boy"
+engine = "vb"                      # engine/console_vb.c and engine/build_vb.sh
+core = "mednafen_vb"
+version = 3                        # the old, own game was version 2
+[screen]
+size = [384, 224]
+cell = [8, 8]
+fit = "stretch"
+[color]
+space = "list"                     # 4 greys of make.py are the 4 reds; which point gets which: [tones]
+list = "000000 555555 aaaaaa ffffff"
+mode = "free"
+colors = 4
+palette = [0, 1, 2, 3]             # fixed: number 0 is black
+[tones]
+# [layers, limits of light for the 2nd, 3rd and 4th shade]. Behind things darker, figures lighter
+flight = [[0, [70, 122, 232]], [4, [55, 105, 205]], [32, [35, 75, 130]], [16, [50, 100, 160]]]   # land and sky; loudspeakers; the chain of cats; strings and eye
+race = [[0, [40, 120, 236]], [4, [60, 125, 190]], [8, [62, 112, 165]], [16, [45, 90, 150]]]       # road and sky; teeth; cars; finish line and eye
+crowd = [[0, [48, 100, 180]], [16, [58, 112, 190]], [4, [30, 72, 118]], [8, [30, 72, 118]]]      # the room; the audience; the comedian; the laughter
+battle = [[0, [50, 112, 225]], [4, [62, 125, 195]], [128, [60, 115, 190]], [8, [30, 55, 160]], [16, [40, 90, 150]], [32, [35, 80, 140]], [64, [25, 70, 130]]]   # stage; loudspeakers, eyes; audience; guitar; strings; kittens; band
+title = [[0, [45, 100, 148]]]
+results = [[0, [50, 140, 238]]]
+[tiles]
+format = "right2"
+count = 2047                       # tile 2047 is the spark
+[map]
+stride = 64
+bytes = 2
+[show]
+every = [2, 2, 2, 2]
+camera = "moves"
+sparks = 10
+[budget]
+bytes_a_picture = 24000
+map_changes = 1344
+tolerance = 6
+[page]
+title_rows = [22.6, 24.6, 26.6]   # under the cat's chin, clear lines between them
+title_cat = [50, 200, 50, 118]    # the cat smaller, so no line lies on it
+title_flat = true
+width = 40
+height = 19
+indent = 8
+[sound]
+gain = [1.56, 1.56, 1.56, 1.56]
+limit = 0.98
+chip = "pcm8u"
+rate = 12500
+[rom]
+bank = 0
+most = 16777216
+[readme]
+speed = 4162                       # what the result page says: 100 x the seconds from FLIGHT to the result page
+seconds = 41.6
+differs = ["Four shades of red (black and three lights): every point gets one by what it belongs to, figures lighter than what is behind them.", "Both eyes see the same flat picture.", "The console has no channel for recorded sound: the volumes of five wave channels play it, 12500 values a second.", "The title page has no LAST and BEST scores."]
