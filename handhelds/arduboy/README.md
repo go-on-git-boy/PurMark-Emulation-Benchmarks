@@ -1,41 +1,46 @@
-# Arduboy Benchmark, version 1
+# Arduboy Benchmark, version 2
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Arduboy Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/arduboy/Arduboy%20Benchmark.zip)** (the game is 18.7 KB and fits the 28 KB that an Arduboy leaves for games)
+**[Download Arduboy Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/arduboy/Arduboy%20Benchmark.zip)** (the game is 26.7 KB and fits the 28 KB that an Arduboy leaves for games)
 
 Unpack it and copy `Arduboy Benchmark.hex` to your Arduboy games. The text files are the licenses.
 
-It starts by itself, needs no button and stays on its result screen. A run takes **46 seconds** at full speed, from the title page to the results.
+It plays by itself, needs no button and stays on its result page. A run takes **46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result screen.** The Arduboy has no clock that shows the real time, so the game can't know how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The Arduboy has no clock that shows real time, so the game can't know how long a run really took. At full speed it takes 42.0 seconds.
 
-![The title page, the four scenes and the result screen](pictures.png)
+![The title page, the four scenes and the result page](pictures.png)
 
-## The result screen
+## The result page
 
 | Name | Meaning |
 |---|---|
-| SCORE=42000/SECONDS | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
-| GAME FPS, LOW | Pictures a second in the console's own time, and the fewest in one second. They show whether the emulated console keeps up (30 is the goal), **not the speed of the emulator**. Version 1 shows 23.5, 29.5, 30.0 and 30.0. |
-| CHECK | A number made from the positions of everything that moves. **Version 1 has to show `58CD3FE7`.** Another number means that the emulator calculated something differently. |
-| RUN, THE FIRST or SAME AS LAST | How many runs there were, and whether the last one gave the same number. Kept in the console's save memory, if the emulator keeps it. |
+| (your watch) | 42.0 seconds are 100 %. The result page doesn't show this. **Speed in per cent = 4200 / your measured seconds.** |
+| FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. They should be 30 in every scene. Less means that the emulated console itself couldn't keep up. |
+| CHECK | A number made from the pictures the game calculates. **Version 2 has to show `6F7792A5`** and RIGHT. Another number means that the emulator calculated something differently. |
 
-The scenes stay the same within a version, so compare only results of the same version.
-
-It can't show the real speed without a watch, or pictures that the emulator leaves out.
+**Compare only results of the same version.** It can't show the real speed without a watch, pictures that the emulator leaves out, or faults in the picture itself.
 
 ## Where it runs
 
-- Run on computers in Arduous: RetroArch's official x86 core of 2026-12-24 with its default settings, and builds of commit 831b83e for x86. All full runs gave the right CHECK.
-- Run on one handheld, an Anbernic RG35XX SP, with a sped-up build of the emulator, which is in our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack). The check number was right.
-- It has not been run on a real Arduboy yet.
+A full run on a computer gave the right CHECK in the Arduous libretro core for x86. No other emulator was tried.
+
+**This version has not been run on a handheld yet**, nor on a real Arduboy.
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
-The program, pictures, models, tune and letters were all made for this game.
+The program, scenes, cat, pictures, letters and sounds were made for this game. No logo or program of the console's maker was copied, no
+bootloader is in the file, and the game isn't made or approved by Arduboy.
+
+- **Music:** "RIFFAGE" by go-on-git-boy, played as two voices by the console's speaker, under the same license.
 
 Two parts by others are linked into it: start code and small helpers of avr-libc ([modified BSD license](avr-libc-LICENSE.txt),
 which has to come along with the game), and arithmetic helpers from libgcc (GPL with the runtime library exception, which sets no
 conditions for the result).
+
+## Versions
+
+- **2:** the new PurMark show. Results of version 1 can't be compared.
+- **1:** [the earlier game](version-1/).

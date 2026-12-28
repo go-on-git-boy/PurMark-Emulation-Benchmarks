@@ -33,7 +33,7 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 | [PICO-8](engines/pico8/)<br>version 2 | FAKE-08 (release 2)<br>99&nbsp;% speed: 42.2 seconds instead of 42 | up to 46&nbsp;% |
 | [Quake engine](engines/quake/)<br>version 1 | TyrQuake (release 2)<br>about 98&nbsp;% speed: 42.7 seconds instead of 42 | up to 99&nbsp;% |
 | [Quake II engine](engines/quake2/)<br>version 1 | vitaQuakeII (release 3), 320 x 240<br>about 97&nbsp;% speed: 44.0 seconds instead of 42.8 | up to 83&nbsp;% |
-| [Arduboy](handhelds/arduboy/)<br>version 1 | Arduous<br>99&nbsp;% speed | at most 22&nbsp;% |
+| [Arduboy](handhelds/arduboy/version-1/)<br>version 1 | Arduous<br>99&nbsp;% speed | at most 22&nbsp;% |
 | [Commander X16](computers/x16/)<br>version 1 | x16emu (release 2)<br>98&nbsp;% speed | up to 79&nbsp;% |
 | [Apple II](computers/apple2/)<br>version 2 | AppleWin<br>98&nbsp;% speed | at most 48&nbsp;% |
 | [BBC Micro](computers/bbc/)<br>version 2 | b2<br>100&nbsp;% speed | at most 56&nbsp;% |
