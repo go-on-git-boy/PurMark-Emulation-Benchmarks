@@ -56,7 +56,7 @@ All these full runs were made on computers, gave the right SAME RUN CHECK, and s
 - FCEUmm: RetroArch's official x86 and arm64 cores
 - Nestopia, Mesen and QuickNES: RetroArch's official x86 cores
 
-By calculation an Anbernic RG35XX SP needs about 9 % of one processor core for it. **Version 5 has not been run on a handheld yet.** Version 2 ran there at full speed, with the right
+By calculation an Anbernic RG35XX SP needs about 9 % of one processor core for it. **Version 5 ran on an Anbernic RG35XX SP** on 2026-12-25: full speed, with the right check number, 60 pictures a second. Version 2 ran there at full speed, with the right
 check number. Nobody has listened to version 5 yet, and it has not been run on a real console.
 
 It is made for consoles with 60 pictures a second (America, Japan). At 50 (Europe) the seconds are wrong and lines are torn. The scenes change the picture between two

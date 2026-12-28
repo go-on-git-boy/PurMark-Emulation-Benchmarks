@@ -54,7 +54,7 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 Full runs on a computer gave the right number and 60 pictures a second in Stella 2014 (RetroArch's official x86 and arm64 cores) and in Stella 8 (official x86 core).
 
-- By calculation an Anbernic RG35XX SP needs 11 to 14 % of one processor core for it. **Version 3 has not been run on a handheld yet.** Version 2 ran there at full speed, with the right check number.
+- By calculation an Anbernic RG35XX SP needs 11 to 14 % of one processor core for it. **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-25: full speed, with the right check number, 60 pictures a second. Version 2 ran there at full speed, with the right check number.
 - It has not been run on a real console, and nobody has listened to it yet.
 - The cartridge type is 3E with 512 KB. Stella knows it, other emulators weren't tried.
 - It is made for 60 pictures a second (America, Japan).

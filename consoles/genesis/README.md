@@ -50,7 +50,7 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 - Full runs on computers gave the right number and 60 pictures a second in PicoDrive (x86 and arm64), Genesis Plus GX and BlastEm.
 - By calculation an Anbernic RG35XX SP needs 10 to 12 % of one processor core for it, with PicoDrive.
-- **Version 3 has not been run on a handheld yet.** Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
+- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-25: full speed, with the right check number, 60 pictures a second. Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
 - It is made for 60 pictures a second. At 50 (Europe) it runs slower, and the seconds are wrong.
 - Nobody has listened to it yet, and it has not been run on a real console.
 

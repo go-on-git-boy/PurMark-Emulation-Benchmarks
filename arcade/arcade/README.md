@@ -54,7 +54,7 @@ Arcade emulators have no empty board for new games. They only know a fixed list 
 
 - Full runs on a computer gave the right number and 60 pictures a second in FBNeo (x86 and arm64) and MAME 2003-Plus (x86).
 - MAME 2003 and MAME 2000 were not tried.
-- **Version 3 has not been run on a handheld or a real board.** Version 1 ran on an Anbernic RG35XX SP in FBNeo, with its right check number: 42.8 seconds instead of 42.
+- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode: full speed, with the right check number, 60 pictures a second. Version 1 ran on an Anbernic RG35XX SP in FBNeo, with its right check number: 42.8 seconds instead of 42.
 - Nobody has listened to it yet.
 
 <details>

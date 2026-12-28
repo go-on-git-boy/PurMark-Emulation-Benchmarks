@@ -39,7 +39,7 @@ There are no words in the scenes. Each scene always has the same steps, whatever
 - Full runs on computers gave the right number and 60 pictures a second in Beetle SuperGrafx, Beetle PCE and Geargrafx (x86), and in Beetle SuperGrafx for arm64.
 - In RetroArch, switch on the Beetle SuperGrafx option that forces SuperGrafx emulation (`sgx_forcesgx`). Geargrafx needs no setting. This was found with version 2.
 - By calculation an Anbernic RG35XX SP needs about 19 % of one processor core for it, with Beetle SuperGrafx.
-- **Version 3 has not been run on a handheld yet.** Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
+- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode: full speed, with the right check number, 60 pictures a second. Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
 - The console shows at most 16 sprites in one line. Where many figures meet, a part of a far one can be missing.
 - It is only for the SuperGrafx. Nobody has listened to it yet, and it has not been run on a real console.
 

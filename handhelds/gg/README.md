@@ -50,7 +50,7 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 - Full runs on computers gave the right number and 60 pictures a second in PicoDrive (x86 and arm64), Genesis Plus GX, Gearsystem and SMS Plus GX.
 - By calculation an Anbernic RG35XX SP needs 4 % of one processor core for it, with PicoDrive.
-- **Version 3 has not been run on a handheld yet.** Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
+- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-25: full speed, with the right check number, 60 pictures a second. Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
 - Gearsystem plays it much louder than PicoDrive, so turn it down there.
 - The file is larger than any cartridge of its time. An emulator with a limit of 1 MB can't start it.
 - It is made for 60 pictures a second. At 50 (Europe) the seconds and the music are wrong.

@@ -53,7 +53,7 @@ There are no words in the scenes.
 ## Where it runs
 
 - Full runs on a computer gave the right number and 60 pictures a second in Beetle Saturn 1.32.1 and Ymir (x86).
-- **Version 2 has not been run in Yabause, Kronos, YabaSanshiro, on a handheld or on a real console.**
+- **Version 2 has not been run in Yabause, Kronos or on a real console.** **Version 2 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode, in YabaSanshiro with our changes, and was too slow: about 126 seconds where full speed is 42 (timed from the progress bar; the check number was not read).
 - By calculation, Beetle Saturn needs about twice one processor core of an Anbernic RG35XX SP, so it is not meant to be playable there. Version 1 ran on that handheld in YabaSanshiro with our changes and was too slow (67 % speed).
 - Nobody has listened to its sound yet, only its loudness was measured.
 

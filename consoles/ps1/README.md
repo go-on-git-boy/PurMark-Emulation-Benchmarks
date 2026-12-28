@@ -61,7 +61,7 @@ All these full runs were made on computers and gave the right SAME RUN CHECK:
 | SwanStation, x86 | 60, 60, 60, 60 | |
 | Beetle PSX, x86, with the `.exe` | 60, 60, 60, 60 | |
 
-- By calculation an Anbernic RG35XX SP needs 20 to 25 % of one processor core for it. **Version 6 has not been run on a handheld yet.** Version 3 ran there at full speed, with the right check number. Nobody has listened to version 6 yet.
+- By calculation an Anbernic RG35XX SP needs 20 to 25 % of one processor core for it. **Version 6 ran on an Anbernic RG35XX SP** on 2026-12-25: full speed, with the right check number, 60 pictures a second. Version 3 ran there at full speed, with the right check number. Nobody has listened to version 6 yet.
 - It has not been run on a real PlayStation.
 - The disc doesn't have the license text and boot picture of the console's maker, because those are copyrighted. An unchanged console refuses such a disc,
   and so may emulators that use an original BIOS. Use the `.exe` there.

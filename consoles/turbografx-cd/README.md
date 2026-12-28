@@ -46,7 +46,7 @@ There are no words in the scenes. Each scene always has the same steps, whatever
 
 - Full runs on computers gave the right number and 60 pictures a second in Beetle PCE Fast, Beetle PCE, Beetle SuperGrafx and Geargrafx (x86), and in Beetle PCE Fast for arm64, with our start file.
 - By calculation an Anbernic RG35XX SP needs 13 to 14 % of one processor core for it, with Beetle PCE Fast.
-- **Version 2 has not been run on a handheld yet.** Version 1 ran on an Anbernic RG35XX SP with the right check number, 42.7 seconds instead of 42.2.
+- **Version 2 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode: full speed, with the right check number, 60 pictures a second. Version 1 ran on an Anbernic RG35XX SP with the right check number, 42.7 seconds instead of 42.2.
 - Geargrafx plays the disc about 6 dB louder than the Beetle emulators.
 - The console shows at most 16 sprites in one line. Where many figures meet, a part of a far one can be missing.
 - Nobody has listened to it yet, and it has not been run on a real console.

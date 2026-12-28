@@ -49,7 +49,7 @@ There are no words in the scenes. Each scene always has the same steps, whatever
 
 - Full runs on computers gave the right number and 60 pictures a second in Gearcoleco 1.8.3 (x86 and arm64) and JollyCV 2.1.0 (x86), each with our own start program.
 - By calculation an Anbernic RG35XX SP needs 13 to 14 % of one processor core for it.
-- **Version 3 has not been run on a handheld yet.** Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number, with our own start program.
+- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode: full speed, with the right check number, 60 pictures a second. Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number, with our own start program.
 - Nobody has listened to it yet, and it has not been run on a real console.
 
 <details>

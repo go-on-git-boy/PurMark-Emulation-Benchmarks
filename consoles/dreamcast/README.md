@@ -62,7 +62,7 @@ takes longer, and the music waits in silence for the next one.
 ## Where it runs
 
 - Run so far only on computers, in Flycast: RetroArch's official x86 core, and an arm64 build with "auto SH4 clock" off. Every run gave the right SAME RUN CHECK and 60.0 GAME FPS in all scenes.
-- **Version 3 has not been run on a handheld yet.** By calculation it is heavier than version 2 in three of the four scenes. Version 2 had a score of 989 on an Anbernic RG35XX SP,
+- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-25 with our faster core: score 991 of 1000, 59.1 to 59.5 pictures a second, with the right check number. By calculation it is heavier than version 2 in three of the four scenes. Version 2 had a score of 989 on an Anbernic RG35XX SP,
   with the sped-up Flycast of our [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack).
 - About one in 30 cold starts of Flycast for x86 stopped before the title page. That happens with version 2 too. Starting again helps.
 - A real console would only start it from a device that reads .gdi images. That has not been tried.

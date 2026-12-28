@@ -54,7 +54,7 @@ There are no words in the scenes, only a bar that shows how far each one is. Eac
 
 - Full runs on a computer gave the right number and 60 pictures a second in FreeIntv 1.2 (x86 and arm64). No other emulator was tried.
 - By calculation an Anbernic RG35XX SP needs 6 % of one processor core for it.
-- **Version 3 has not been run on a handheld yet.** Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number, with our own start program.
+- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode: full speed, with the right check number, 60 pictures a second. Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number, with our own start program.
 - Nobody has listened to it yet, and it has not been run on a real console.
 
 <details>

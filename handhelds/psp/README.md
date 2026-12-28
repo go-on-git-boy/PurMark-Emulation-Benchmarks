@@ -46,7 +46,7 @@ It can't show pictures that the emulator leaves out, or how much speed is to spa
 ## Where it runs
 
 - Three full runs on computers in PPSSPP (RetroArch's PSP core), two as an x86 and one as an arm64 program, gave the right number and 60.0 GAME FPS in every scene.
-- **Version 4 has not been run on a handheld yet.** By calculation the emulator needs 72 to 89 % of one processor core of an Anbernic RG35XX SP, with our [faster core](https://github.com/go-on-git-boy/h700-core-pack), and 20 to 29 % of another one. Version 3 needed 92 to 120 % by the same method. The time of the graphics chip isn't in these numbers.
+- **Version 4 ran on an Anbernic RG35XX SP** on 2026-12-25 with our faster core: score 976 of 1000, 56.1 to 59.8 pictures a second, with the right check number. By calculation the emulator needs 72 to 89 % of one processor core of an Anbernic RG35XX SP, with our [faster core](https://github.com/go-on-git-boy/h700-core-pack), and 20 to 29 % of another one. Version 3 needed 92 to 120 % by the same method. The time of the graphics chip isn't in these numbers.
 - Version 2 scored 983 on that handheld with our faster core, 98 to 99 % speed in every scene.
 - The emulated console is busy for 13 to 16 of the 16.7 milliseconds of a picture. A real PSP may be slower than that.
 - Nobody has listened to it yet, and it has not been run on a real PSP. The program isn't signed, so a real PSP would only start it with custom firmware.

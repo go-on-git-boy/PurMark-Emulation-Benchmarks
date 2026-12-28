@@ -45,7 +45,7 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 ## Where it runs
 
 - Full runs on a computer gave the right number in O2EM 1.18 (x86 and arm64), with our own start program.
-- **Version 3 has not been run in MAME or on a handheld.** Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
+- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode, with the right check number. The player reported no slowdown. Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
 - It has not been run on a real console. Nobody has listened to it yet.
 
 <details>

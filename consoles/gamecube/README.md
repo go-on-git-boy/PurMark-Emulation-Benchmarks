@@ -19,7 +19,7 @@ SAME RUN CHECK has to be **DF72F8B4**. Results of different versions can't be co
 - No clock that keeps real time in an emulator and nothing kept on a memory card: the result page counts GAME FPS in the console's own time, like the arcade boards, and has no score.
 
 ## Checked
-Dolphin as a libretro core on a computer without a graphics chip: check number DF72F8B4, 42.01 s for the four scenes, 60 new pictures a second in each, sound -20/-20/-20/-20 LUFS. **Not run on a handheld or on a real GameCube.**
+Dolphin as a libretro core on a computer without a graphics chip: check number DF72F8B4, 42.01 s for the four scenes, 60 new pictures a second in each, sound -20/-20/-20/-20 LUFS. **Version 2 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode, in a test build of Dolphin, and was too slow: about 43 % speed, about 97 seconds where full speed is 42, with the right check number DF72F8B4. It has not been run on a real GameCube.
 
 ## Build
 `bash source/build.sh "GameCube Benchmark.dol"` with devkitPro installed, or with Docker alone. It is made from the Dreamcast's files with `tools/pm3 game gamecube`.

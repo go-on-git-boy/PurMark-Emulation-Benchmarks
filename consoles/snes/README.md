@@ -51,7 +51,7 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 - Full runs on computers gave the right number and 60 pictures a second in Snes9x (x86 and arm64), Snes9x 2010, bsnes, Mesen-S and both SNES cores of Mednafen.
 - By calculation an Anbernic RG35XX SP needs 38 to 47 % of one processor core for it, with the usual Snes9x. Version 3 needed 49 to 59 % by the same method.
-- **Version 4 has not been run on a handheld yet.** Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
+- **Version 4 ran on an Anbernic RG35XX SP** on 2026-12-25: full speed, with the right check number, 60 pictures a second. Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
 - It is made for 60 pictures a second.
 - The console shows at most 32 sprites or 34 tiles in one line. Where many figures meet, a far one can be partly missing.
 - Nobody has listened to it yet, and it has not been run on a real console.

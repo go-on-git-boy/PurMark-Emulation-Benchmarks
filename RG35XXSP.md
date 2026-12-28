@@ -4,6 +4,7 @@
 
 Measured with these games on an Anbernic RG35XX SP (Allwinner H700 at 1512 MHz, our own system). "Load" is the load of one processor core.
 Compare only results of the same version.
+† = run on the evening of 2026-12-27 with performance mode on (processor fixed at 1512 MHz).
 
 - [Sped-up cores](#sped-up-cores)
 - Games with the usual cores: [consoles](#home-consoles), [handhelds and calculators](#handhelds-and-calculators), [computers](#home-computers), [arcade](#arcade), [engines](#game-engines)
@@ -17,11 +18,11 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 
 | Game | Core and result | Load |
 |---|---|---|
-| [PSP](handhelds/psp/)<br>version 2 | PPSSPP (release 3)<br>score 983: WORLD, CROWD and EFFECTS 99, LOGIC 98&nbsp;% | up to 98&nbsp;% |
-| [Nintendo 64](consoles/n64/)<br>version 3 | Mupen64Plus-Next (release 5)<br>score 994: WORLD 99, CROWD 99, EFFECTS 99, SPLIT 100&nbsp;% | up to 81&nbsp;% |
-| [SNES](consoles/snes/)<br>version 2 | Snes9x<br>full speed: 42.2 seconds instead of 42 | up to 64&nbsp;%, 48&nbsp;% on average |
-| [Game Boy Advance](handhelds/gba/)<br>version 2 | mGBA<br>full speed: 42.8 seconds instead of 42.2 | up to 55&nbsp;%, 46&nbsp;% on average |
-| [Dreamcast](consoles/dreamcast/)<br>version 2 | Flycast (update 7)<br>score 989 of 1000, 29.2 to 30 of 30 pictures a second. 982 in a later run on battery | up to 88&nbsp;% |
+| [PSP](handhelds/psp/)<br>version 4 | PPSSPP (release 3)<br>score 976 of 1000, 56.1 to 59.8 pictures a second, right check number | not noted |
+| [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next (release 5)<br>**about half speed**: score 493 of 1000, 29.1 to 30.1 pictures a second, right check number | not noted |
+| [SNES](consoles/snes/)<br>version 4 | Snes9x<br>full speed, right check number, 60 pictures a second | not noted |
+| [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA<br>full speed, right check number, 60 pictures a second | 82&nbsp;% |
+| [Dreamcast](consoles/dreamcast/)<br>version 3 | Flycast (update 7)<br>score 991 of 1000, 59.1 to 59.5 pictures a second, right check number | not noted |
 | [Neo Geo CD](consoles/neo-geo-cd/)<br>version 2 | NeoCD<br>full speed: 42.4 seconds instead of 42.3 | up to 27&nbsp;% |
 | [3DO](consoles/3do/)<br>version 1 | Opera<br>99&nbsp;% speed | up to 51&nbsp;% |
 | [Atari Jaguar](consoles/jaguar/)<br>version 2 | Virtual Jaguar (release 2)<br>99&nbsp;% speed | up to 89&nbsp;% |
@@ -40,7 +41,7 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 | [Dingoo A320](handhelds/dingoo-a320/)<br>version 2 | DingooEmu<br>99&nbsp;% speed | up to 30&nbsp;% |
 | [P/ECE](handhelds/p-ece/)<br>version 2 | piece-emu<br>99&nbsp;% speed | up to 24&nbsp;% |
 | [Cassette Vision](consoles/cassette-vision/)<br>version 1 | PD777<br>99&nbsp;% speed | up to 21&nbsp;% |
-| [Sega Saturn](consoles/saturn/)<br>version 1 | YabaSanshiro<br>**too slow, 67&nbsp;% speed**: 62.9 seconds, full speed is 42 | up to 82&nbsp;% |
+| [Sega Saturn](consoles/saturn/)<br>version 2 | YabaSanshiro<br>**too slow, about 34&nbsp;% speed**: about 126 seconds, full speed is 42. Timed from the progress bar; check number not read | 96&nbsp;% † |
 | [Philips P2000T](computers/p2000t/)<br>version 2 | M2000<br>full speed: 41.7 seconds instead of 42. The original calculates wrong, this one right | up to 12&nbsp;% |
 | [Commodore 128](computers/c64-c128/)<br>version 2 | VICE x128<br>99&nbsp;% speed | up to 53&nbsp;% |
 | [TIC-80](engines/tic80/)<br>version 2 | TIC-80, our faster one<br>42.5 of 42 seconds | average 43&nbsp;% |
@@ -88,29 +89,30 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Amiga CDTV](consoles/amiga-cdtv/)<br>version 1 | PUAE 2021, with a free start program<br>42.5 of 42 seconds | 44&nbsp;% |
 | [APF MP1000](consoles/apf-mp1000/)<br>version 1 | MAME<br>43.5 of 42 seconds | 38&nbsp;% |
 | [Arcadia 2001](consoles/arcadia2001/)<br>version 1 | AmiArcadia<br>41.4 of 42 seconds | 31&nbsp;% |
-| [Atari 2600](consoles/atari2600/)<br>version 2 | Stella 2014<br>42.4 of 42 seconds | 22&nbsp;% |
-| [Atari 5200](consoles/atari5200/)<br>version 2 | a5200<br>42.3 of 42 seconds | 14&nbsp;% |
-| [Atari 7800](consoles/atari7800/)<br>version 2 | ProSystem<br>42.6 of 42 seconds | 32&nbsp;% |
+| [Atari 2600](consoles/atari2600/)<br>version 3 | Stella 2014<br>full speed, right check number, 60 pictures a second | not noted |
+| [Atari 5200](consoles/atari5200/)<br>version 3 | a5200<br>right check number, no slowdown reported | 8&nbsp;% † |
+| [Atari 7800](consoles/atari7800/)<br>version 3 | ProSystem<br>full speed, right check number, 60 pictures a second | not noted |
 | [Bally Astrocade](consoles/astrocade/)<br>version 1 | MAME<br>42.9 of 42 seconds | 99&nbsp;% |
 | [Bandai Super Vision 8000](consoles/super-vision-8000/)<br>version 1 | MAME<br>42.8 of 42 seconds | 63&nbsp;% |
 | [Casio Loopy](consoles/casio-loopy/)<br>version 1 | Gloopy<br>42.6 of 42.2 seconds | 63&nbsp;% |
 | [Casio PV-1000](consoles/pv-1000/)<br>version 1 | MAME<br>43.1 of 42.5 seconds | 41&nbsp;% |
 | [Channel F](consoles/channelf/)<br>version 1 | FreeChaF<br>42.2 of 42 seconds | 7&nbsp;% |
-| [ColecoVision](consoles/colecovision/)<br>version 2 | not noted, with our own start program<br>42.7 of 42 seconds | 29&nbsp;% |
-| [CreatiVision](consoles/creativision/)<br>version 2 | JollyCV, with our fix and a speed repair ([its page](consoles/creativision/) says more)<br>41.8 of 42 seconds | 36&nbsp;% |
+| [ColecoVision](consoles/colecovision/)<br>version 3 | not noted, with a start file<br>full speed, right check number, 60 pictures a second | 15&nbsp;% † |
+| [CreatiVision](consoles/creativision/)<br>version 3 | JollyCV, with our fix and a speed repair ([its page](consoles/creativision/) says more)<br>right check number, no slowdown reported | 21&nbsp;% † |
 | [Entex Adventure Vision](consoles/adventure-vision/)<br>version 1 | MAME<br>42.5 of 42 seconds | 60&nbsp;% |
+| [GameCube](consoles/gamecube/)<br>version 2 | Dolphin<br>**too slow, about 43&nbsp;% speed**: about 97 seconds, full speed is 42. Right check number. Dolphin, our test build, not in the core pack | 89&nbsp;% † |
 | [GameTank](consoles/gametank/)<br>version 2 | GameTank<br>41.8 of 42 seconds | 28&nbsp;% |
-| [Genesis](consoles/genesis/)<br>version 2 | PicoDrive<br>42.4 of 42 seconds | 37&nbsp;% |
-| [Intellivision](consoles/intellivision/)<br>version 2 | FreeIntv, with our own start program<br>42.6 of 42 seconds | 13&nbsp;% |
+| [Genesis](consoles/genesis/)<br>version 3 | PicoDrive<br>full speed, right check number, 60 pictures a second | not noted |
+| [Intellivision](consoles/intellivision/)<br>version 3 | FreeIntv, with our own start program<br>full speed, right check number, 60 pictures a second | 12&nbsp;% † |
 | [Interton VC 4000](consoles/vc4000/)<br>version 1 | MAME<br>41.7 of 42 seconds | 35&nbsp;% |
 | [LJN VideoArt](consoles/videoart/)<br>version 1 | MAME<br>42.8 of 42 seconds. It starts only two times in three | 100&nbsp;% |
-| [Master System](consoles/sms/)<br>version 2 | PicoDrive<br>42.4 of 42.2 seconds | 14&nbsp;% |
+| [Master System](consoles/sms/)<br>version 3 | PicoDrive<br>full speed, right check number, 60 pictures a second | not noted |
 | [My Vision](consoles/my-vision/)<br>version 1 | JollyCV<br>43.2 of 42.2 seconds | 22&nbsp;% |
 | [Neo Geo AES](consoles/neo-geo/)<br>version 1 | Geolith, with our own start files<br>42.6 of 42.3 seconds | 77&nbsp;% |
-| [NES](consoles/nes/)<br>version 2 | FCEUmm<br>42.6 of 41.9 seconds | 22&nbsp;% |
-| [Odyssey 2](consoles/odyssey2/)<br>version 2 | O2EM, with our own start program<br>42.1 of 42 seconds | 14&nbsp;% |
+| [NES](consoles/nes/)<br>version 5 | FCEUmm<br>full speed, right check number, 60 pictures a second | not noted |
+| [Odyssey 2](consoles/odyssey2/)<br>version 3 | O2EM, with our own start program<br>right check number, no slowdown reported | 13&nbsp;% † |
 | [Playdia](consoles/playdia/)<br>version 1 | PlaydiaEmu<br>about 42 of 42 seconds | 12&nbsp;% |
-| [PlayStation](consoles/ps1/)<br>version 3 | PCSX ReARMed<br>42.6 of 42 seconds | 37&nbsp;% |
+| [PlayStation](consoles/ps1/)<br>version 6 | PCSX ReARMed<br>full speed, right check number, 60 pictures a second | 20&nbsp;% |
 | [RCA Studio II](consoles/studio2/)<br>version 1 | MAME<br>42.8 of 42.4 seconds | 37&nbsp;% |
 | [Sega CD](consoles/sega-cd/)<br>version 1 | PicoDrive<br>42.9 of 42.1 seconds | 38&nbsp;% |
 | [Sega Pico](consoles/sega-pico/)<br>version 1 | PicoDrive<br>42.2 of 42 seconds | 31&nbsp;% |
@@ -119,9 +121,9 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Super A'can](consoles/super-acan/)<br>version 1 | Funacan<br>42.2 of 42.2 seconds | average 47&nbsp;% |
 | [Super Cassette Vision](consoles/super-cassette-vision/)<br>version 1 | EmuSCV<br>full speed, the seconds weren't noted | 16&nbsp;% |
 | [Super Game Boy](consoles/sgb/)<br>version 1 | mGBA<br>44.0 of 42.8 seconds | 30&nbsp;% |
-| [SuperGrafx](consoles/supergrafx/)<br>version 2 | Beetle SuperGrafx<br>42.1 of 42.2 seconds | 24&nbsp;% |
-| [TurboGrafx-16](consoles/turbografx-16/)<br>version 2 | Beetle PCE Fast<br>42.2 of 42.2 seconds | 26&nbsp;% |
-| [TurboGrafx-CD](consoles/turbografx-cd/)<br>version 1 | Beetle PCE Fast<br>42.7 of 42.2 seconds | 41&nbsp;% |
+| [SuperGrafx](consoles/supergrafx/)<br>version 3 | Beetle SuperGrafx<br>full speed, right check number, 60 pictures a second | 22&nbsp;% † |
+| [TurboGrafx-16](consoles/turbografx-16/)<br>version 3 | Beetle PCE Fast<br>full speed, right check number, 60 pictures a second | 17&nbsp;% † |
+| [TurboGrafx-CD](consoles/turbografx-cd/)<br>version 2 | Beetle PCE Fast<br>full speed, right check number, 60 pictures a second | 19&nbsp;% † |
 | [TV Boy](consoles/tv-boy/)<br>version 1 | MAME<br>42.2 of 42 seconds | 86&nbsp;% |
 | [Vectrex](consoles/vectrex/)<br>version 2 | VecX<br>time not noted, full speed is 42 | 19&nbsp;% |
 | [VideoBrain](consoles/videobrain/)<br>version 1 | MAME<br>43.0 of 42.6 seconds | 55&nbsp;% |
@@ -137,10 +139,10 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Casio CFX-9850](handhelds/casio-cfx9850/)<br>version 1 | MAME<br>**too slow, 96&nbsp;% speed**: 43.8 of 42 seconds | 24&nbsp;% |
 | [Dreamcast VMU](handhelds/dreamcast-vmu/)<br>version 2 | VeMUlator<br>**too slow, 92&nbsp;% speed**: 45.9 of 42 seconds | 7&nbsp;% |
 | [Game & Watch (gw-libretro)](handhelds/game-and-watch/)<br>version 2 | gw-libretro<br>42.2 of 42 seconds | 52&nbsp;% |
-| [Game Boy](handhelds/gb/)<br>version 2 | Gambatte<br>42.5 of 42.2 seconds | 19&nbsp;% |
+| [Game Boy](handhelds/gb/)<br>version 3 | Gambatte<br>full speed, right check number, 59.7 pictures a second | 15&nbsp;% |
 | [Game Boy Advance](handhelds/gba/)<br>version 2 | most likely mGBA (not noted)<br>42.6 of 42.2 seconds | 64&nbsp;% |
-| [Game Boy Color](handhelds/gbc/)<br>version 1 | Gambatte<br>42.6 of 42.2 seconds | 29&nbsp;% |
-| [Game Gear](handhelds/gg/)<br>version 2 | PicoDrive<br>42.6 of 42.2 seconds | 10&nbsp;% |
+| [Game Boy Color](handhelds/gbc/)<br>version 2 | Gambatte<br>full speed, right check number, 59.7 pictures a second | 28&nbsp;% |
+| [Game Gear](handhelds/gg/)<br>version 3 | PicoDrive<br>full speed, right check number, 60 pictures a second | not noted |
 | [Game.com](handhelds/game-com/)<br>version 2 | Cub Spiele.Com, with our own start file<br>42.8 of 42 seconds | 59&nbsp;% |
 | [HP 48](handhelds/hp48/)<br>version 1 | MAME<br>**too slow, 93&nbsp;% speed**: 45.3 of 42 seconds | 23&nbsp;% |
 | [Mega Duck](handhelds/mega-duck/)<br>version 1 | SameDuck<br>42.5 of 42.2 seconds | 60&nbsp;% |
@@ -172,7 +174,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Apple I](computers/apple1/)<br>version 1 | MAME<br>**too slow, about 88&nbsp;% speed**: 47.9 of 42 seconds. The watch may have been running on the title and result pages too | 62&nbsp;% |
 | [Apple III](computers/apple3/)<br>version 1 | MAME<br>**too slow, 93&nbsp;% speed**: 45.0 of 42 seconds | 99&nbsp;% |
 | [Apple Macintosh](computers/macintosh/)<br>version 2 | Mini vMac, with our own start file<br>42.8 of 42 seconds | 33&nbsp;% |
-| [Atari 800 / XL / XE](computers/atari800/)<br>version 2 | Atari800<br>42.2 of 42 seconds | 11&nbsp;% |
+| [Atari 800 / XL / XE](computers/atari800/)<br>version 3 | Atari800<br>right check number, no slowdown reported | 12&nbsp;% † |
 | [Atari ST](computers/atarist/)<br>version 2 | hatariB, with the free EmuTOS<br>43.4 of 42 seconds. It needs "Core Sync" on Native in NextUI's player, else it runs too fast | 57&nbsp;% |
 | [Bandai RX-78](computers/rx78/)<br>version 1 | MAME<br>43.5 of 42 seconds | average 98&nbsp;% |
 | [Camputers Lynx](computers/camplynx/)<br>version 1 | MAME<br>42.9 of 42 seconds. An earlier run took 71.6 | average 93&nbsp;% |
@@ -253,9 +255,9 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 
 | Game | Core and result | Load |
 |---|---|---|
-| [Arcade](arcade/arcade/)<br>version 1 | FBNeo<br>42.8 of 42 seconds | 51&nbsp;% |
-| [Atomiswave](arcade/atomiswave/)<br>version 1 | Flycast (update 7), with our own start file<br>43.4 of 42.8 seconds | 86&nbsp;% |
-| [Naomi](arcade/naomi/)<br>version 1 | Flycast (update 7), with our own start file<br>43.6 of 42.8 seconds | 87&nbsp;% |
+| [Arcade](arcade/arcade/)<br>version 3 | FBNeo<br>full speed, right check number, 60 pictures a second | 35&nbsp;% † |
+| [Atomiswave](arcade/atomiswave/)<br>version 3 | Flycast (update 7), with our own start file<br>full speed, right check number, 59.7 to 60 pictures a second | not noted |
+| [Naomi](arcade/naomi/)<br>version 3 | Flycast (update 7), with our own start file<br>full speed, right check number, 59.7 to 60 pictures a second | not noted |
 
 ### Game engines
 
@@ -279,6 +281,10 @@ These aren't counted as run.
 
 | Game | Core and result | Load |
 |---|---|---|
+| [Super Nintendo](consoles/snes/)<br>version 4 | Snes9x, original<br>full speed, 60 pictures a second, right check number | not noted † |
+| [PSP](handhelds/psp/)<br>version 4 | PPSSPP, original<br>score 843 of 1000, right check number. Ours: 976 | not noted † |
+| [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next, original<br>about 32&nbsp;% speed; not run to the end. Ours: score 493 of 1000 | not noted † |
+| [Sega Saturn](consoles/saturn/)<br>version 2 | YabaSanshiro, original<br>about 150 seconds, full speed is 42 (28&nbsp;% speed). Ours: about 126 | 99&nbsp;% and 96&nbsp;% † |
 | [PSP](handhelds/psp/)<br>version 1 | PPSSPP, original<br>score 995, 59.2 to 60 of 60 pictures a second | 57 to 72&nbsp;% of one, 36 to 46&nbsp;% of another |
 | [PSP](handhelds/psp/)<br>version 2 | PPSSPP, before our work, with our own player<br>score 755: 30.0, 51.0, 53.8 and 51.0 of 60 pictures a second | up to 100&nbsp;% |
 | [Nintendo 64](consoles/n64/)<br>version 1 | Mupen64Plus-Next, original<br>score 639, 18 to 20 of 30 pictures a second | 41 to 53&nbsp;% |

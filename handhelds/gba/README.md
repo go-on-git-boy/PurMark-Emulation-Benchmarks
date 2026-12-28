@@ -60,7 +60,7 @@ All these full runs were made on computers, without a BIOS file, gave the right 
 
 By calculation an Anbernic RG35XX SP needs up to 46 % of one processor core for it with mGBA, and up to 9 % with gpSP.
 
-- **Version 4 has not been run on a handheld yet.** Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
+- **Version 4 ran on an Anbernic RG35XX SP** on 2026-12-25: full speed, with the right check number, 60 pictures a second. Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
 - It has not been run on a real Game Boy Advance, and nobody has listened to version 4 yet.
 - The place for the maker's logo in the head of the cartridge is empty, because that logo is copyrighted. A real console refuses to start such a
   cartridge, and so may an emulator that starts with the original BIOS. Emulators without a BIOS file start it.

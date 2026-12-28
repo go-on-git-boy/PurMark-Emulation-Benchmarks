@@ -42,7 +42,7 @@ New pictures of the game a second: 20, 20, 10 and 7.5 (Dreamcast: 60).
 ## Where it runs
 
 - Full runs on a computer gave the right number in a5200 (x86 and arm64) and in Atari800 (x86, 5200 mode, which has a much darker palette).
-- **Version 3 has not been run on a handheld.** Version 2 ran on an Anbernic RG35XX SP, with the right check number: 42.3 seconds instead of 42.
+- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode, with the right check number. The player reported no slowdown. Version 2 ran on an Anbernic RG35XX SP, with the right check number: 42.3 seconds instead of 42.
 - It has not been run on real hardware. Nobody has listened to it yet.
 
 <details>

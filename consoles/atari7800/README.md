@@ -51,7 +51,7 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 
 - Full runs on a computer gave the right number and 60 pictures a second in ProSystem (x86 and arm64). No other emulator was tried.
 - By calculation an Anbernic RG35XX SP needs 26 to 33 % of one processor core for it.
-- **Version 3 has not been run on a handheld yet.** Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
+- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-25: full speed, with the right check number, 60 pictures a second. Version 2 ran on an Anbernic RG35XX SP at full speed, with the right check number.
 - The cartridge has 32 KB of RAM and a POKEY sound chip at $0450. The head of the file says so.
 - The file has no signature of the console's maker. An unchanged American console refuses it or runs it as a 2600 game.
 - Nobody has listened to it yet, and it has not been run on a real console.

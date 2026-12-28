@@ -38,7 +38,7 @@ New pictures of the game a second: 25, 10, 50 and 16.6 (the console has 50 pictu
 ## Where it runs
 
 - Full runs on a computer gave the right number in JollyCV 2.1.0 with our fix (x86 and arm64), with our own start program.
-- **Version 3 has not been run on a handheld.** Version 2 ran on an Anbernic RG35XX SP, at full speed, with the right check number.
+- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode, with the right check number. The player reported no slowdown. Version 2 ran on an Anbernic RG35XX SP, at full speed, with the right check number.
 - It has not been run on a real console. Nobody has listened to it yet.
 
 ## The fix for JollyCV
