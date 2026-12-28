@@ -262,7 +262,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 
 | Game | Core and result | Load |
 |---|---|---|
-| [Arcade](arcade/arcade/)<br>version 3 | FBNeo<br>full speed, right check number, 60 pictures a second | 35&nbsp;% † |
+| [Arcade](arcade/arcade/version-3/)<br>version 3 | FBNeo<br>full speed, right check number, 60 pictures a second | 35&nbsp;% † |
 | [Atomiswave](arcade/atomiswave/)<br>version 3 | Flycast (update 7), with our own start file<br>full speed, right check number, 59.7 to 60 pictures a second | not noted |
 | [Naomi](arcade/naomi/)<br>version 3 | Flycast (update 7), with our own start file<br>full speed, right check number, 59.7 to 60 pictures a second | not noted |
 

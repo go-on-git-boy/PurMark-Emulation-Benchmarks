@@ -1,4 +1,4 @@
-# PurMark CPS-1, version 3: source
+# PurMark CPS-1, version 4: source
 
     bash cutter/cut.sh dreamcast/source cuts     # the Dreamcast version draws every picture (2.5 minutes, 1.5 GB)
     ALL=1 bash cps/build.sh out                  # out/megaman.zip
