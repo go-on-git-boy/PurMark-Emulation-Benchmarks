@@ -1,0 +1,48 @@
+# WonderSwan (the first one, grey). 224 x 144, 16 lists of 4 greys out of the screen's 8, 511 tiles of 8 x 8, recorded sound handed over by the processor
+name = "WonderSwan"
+file = "WonderSwan Benchmark.ws"
+group = "handhelds/wonderswan"
+engine = "ws"                      # engine/console_ws.c and engine/build_ws.sh
+core = "mednafen_wswan"
+version = 3                        # the old look was version 2
+[screen]
+size = [224, 144]
+cell = [8, 8]
+fit = "stretch"
+[color]
+space = "grey"
+greys = 8
+mode = "sets"                      # a list of greys for every tile
+sets = 16
+colors = 4
+shared = 1
+[tiles]
+format = "rows2"
+count = 511
+[map]
+stride = 32
+bytes = 2
+palette_shift = 9
+[show]
+every = [4, 4, 4, 4]
+camera = "moves"
+sparks = 10
+[budget]
+bytes_a_picture = 2400
+map_changes = 504
+tolerance = 6
+[page]
+title_rows = [13.8, 15.35, 16.9]
+title_cat = [34, 130, 35, 72]
+title_flat = true
+width = 26
+height = 18
+indent = 2
+[sound]
+gain = [8.6, 7.0, 6.4, 8.6]
+limit = 0.98
+chip = "pcm8u"
+rate = 12000
+[rom]
+bank = 65536
+most = 16777216

@@ -168,8 +168,8 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [TI-89](handhelds/ti-89/)<br>version 1 | MAME<br>42.2 of 42 seconds | 44&nbsp;% |
 | [TimeTop GameKing](handhelds/gameking/)<br>version 1 | MAME<br>42.0 of 42 seconds | 61&nbsp;% |
 | [Virtual Boy](handhelds/virtual-boy/)<br>version 2 | Beetle VB<br>41.8 of 41.8 seconds | 49&nbsp;% |
-| [WonderSwan](handhelds/wonderswan/)<br>version 2 | Beetle WonderSwan<br>42.1 of 41.7 seconds | 40&nbsp;% |
-| [WonderSwan Color](handhelds/wonderswan-color/)<br>version 2 | Beetle WonderSwan<br>42.6 of 41.7 seconds | 42&nbsp;% |
+| [WonderSwan](handhelds/wonderswan/version-2/)<br>version 2 | Beetle WonderSwan<br>42.1 of 41.7 seconds | 40&nbsp;% |
+| [WonderSwan Color](handhelds/wonderswan-color/version-2/)<br>version 2 | Beetle WonderSwan<br>42.6 of 41.7 seconds | 42&nbsp;% |
 
 ### Home computers
 
