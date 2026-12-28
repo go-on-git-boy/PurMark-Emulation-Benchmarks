@@ -1,0 +1,52 @@
+# Neo Geo Pocket (the first one, grey). The Color's machine with 8 greys: 160 x 152, two planes of 8 x 8 tiles with 3 greys and "see through", only TWO lists of greys for each plane,
+# one grey behind both, 512 tiles, 64 sprites with two lists, two 8 bit sound converters, a cartridge of up to 4 MB
+name = "Neo Geo Pocket"
+file = "Neo Geo Pocket Benchmark.ngp"
+group = "handhelds/neo-geo-pocket"
+engine = "ngp"                     # engine/make_ngp.py and build_ngp.sh; the console part is the Color's (console_ngpc.c with MONO)
+core = "mednafen_ngp"              # it takes the grey model from the game's head
+version = 3                        # the old look was version 2
+[screen]
+size = [160, 152]
+cell = [8, 8]
+fit = "crop"
+point_width = 1.12                 # a little of the sides is cut off (6 % each), the rest is pressed together
+[color]
+space = "grey"
+greys = 8
+[tone]                             # brightness of the Dreamcast picture: [what becomes black, what becomes white, bend (under 1: the dark parts get lighter), and if given how much red, green and blue count]
+flight = [5, 215, 0.9]
+race = [5, 235, 0.95, 0.2, 0.75, 0.05]   # green counts for more: cars and road would be one grey
+crowd = [9, 230, 1.0, 0.45, 0.45, 0.1]    # red counts for more: curtain and brick wall would be one grey
+battle = [4, 225, 0.9, 0.5, 0.4, 0.1]    # red counts for more: the red guitars would sink into the dark
+title = [5, 200, 0.9]
+results = [5, 215, 0.9]
+[wall]                             # the brick wall of CROWD: drawn alone (layer), its grain under "size" points taken off where the picture is within "near" of it
+crowd = { layer = 2, size = 9, near = 50, not_red = 3 }
+[tiles]
+format = "left2"
+count = 512
+[map]
+bytes = 2
+[show]
+every = [3, 3, 3, 3]
+camera = "moves"
+sparks = 10
+[budget]
+bytes_a_picture = [1200, 1150, 1200, 1450, 1150, 1150]   # tile bytes a step, for each scene: what fits into the cartridge
+tolerance = [12, 12, 12, 12, 0, 0]
+calm = [3, 3, 3, 3, 0, 0]                              # a dot of one grey with fewer like it around goes over to its neighbours' grey
+median = [24, 24, 30, 30, 0, 0]                        # grain under this difference is taken out first
+front_gain = [300, 300, 90, 250, 0, 0]
+at_the_change = [120, 120, 60, 90, 120, 120]   # late tiles a picture: more, and CROWD and BATTLE miss a step
+[page]
+title_cat = [40, 135, 35, 79]      # the cat: rows of the drawing, then where and how tall
+title_rows = [25, 118, 130, 141]
+[sound]
+gain = [2.9, 2.7, 2.4, 2.9]
+limit = 0.98
+chip = "pcm8u"
+rate = 12000
+[rom]
+bank = 65536
+most = 4194304
