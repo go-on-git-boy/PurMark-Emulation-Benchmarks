@@ -1,19 +1,19 @@
 #!/bin/bash
-# build.sh OUTDIR [-DPART=n] : needs gcc-m68k-linux-gnu, sdcc, python3 with numpy and pillow. Makes the three files of the game in OUTDIR
+# build.sh OUTDIR [-DPART=n] : needs gcc-m68k-linux-gnu, python3 with numpy and pillow, ffmpeg and gcc. Makes the three files of the game in OUTDIR
+# FAST=1: takes the pictures as they lie here (assets.bin) and draws nothing. That gives the published files to the byte; drawing anew can differ in single points on another processor
 set -e; O=$(realpath -m "$1"); shift; cd "$(dirname "$0")"; mkdir -p build "$O"; P=m68k-linux-gnu-
-if [ -z "$KEEP" ]; then
-sdasz80 -o build/zstart.rel zstart.s; sdcc -mz80 --opt-code-speed -c sound.c -o build/sound.rel; sdcc -mz80 --no-std-crt0 --code-loc 0x40 --data-loc 0x1C00 -o build/z80.ihx build/zstart.rel build/sound.rel; ${P}objcopy -I ihex -O binary build/z80.ihx build/z80.bin; [ "$(stat -c %s build/z80.bin)" -le 7168 ]
-python3 gen.py build
-fi
-F="-m68000 -O2 -ffreestanding -fno-pic -fno-strict-aliasing -fomit-frame-pointer -fno-tree-loop-distribute-patterns -fwrapv -Wall -Wno-parentheses -Wno-misleading-indentation -Wno-unused"
-${P}gcc -m68000 -c lib.s -o build/lib.o; ${P}gcc -m68000 -c substart.s -o build/substart.o; ${P}gcc $F "$@" -c sub.c -o build/sub.o; ${P}ld -T sub.ld build/substart.o build/sub.o build/lib.o -o build/sub.elf 2>&1 | grep -v "RWX\|^$" || true; ${P}size build/sub.elf | tail -1; ${P}objcopy -O binary build/sub.elf build/sub.bin
-${P}gcc -m68000 -Wa,--defsym,DEBUG=${DEBUG:-0} -c start.s -o build/start.o; ${P}gcc $F "$@" -c main.c -o build/main.o; ${P}ld -T main.ld build/start.o build/main.o build/lib.o -o build/game.elf 2>&1 | grep -v "RWX\|^$" || true; ${P}size build/game.elf | tail -1; ${P}objcopy -O binary build/game.elf build/game.bin
-python3 -I - "$O" <<'P'
+if [ -z "$FAST" ]; then [ -x render/cut ] || (cd render && gcc -O3 -march=native -ffast-math -w -fno-strict-aliasing cut.c -o cut -lm); python3 gen.py; fi
+[ strings.s -nt strings.py -a strings.s -nt load.h ] || python3 strings.py
+W="-Wall -Wno-parentheses -Wno-misleading-indentation -Wno-unused -Wno-overflow -Wno-array-bounds"
+B="-m68000 -ffreestanding -fno-pic -fno-strict-aliasing -fomit-frame-pointer -fno-tree-loop-distribute-patterns -fwrapv"
+# the CD unit's program
+python3 gensub.py build/gensub.h
+${P}gcc -m68000 -c substart.s -o build/substart.o; ${P}gcc -m68000 -c lib.s -o build/lib.o; ${P}gcc $B -O2 $W "$@" -c sub.c -o build/sub.o; (cd build && ${P}ld -T ../sub.ld substart.o sub.o lib.o -o sub.elf 2>&1 | grep -v "RWX\|^$" || true); ${P}objcopy -O binary build/sub.elf build/sub.bin
+# the cartridge
+F="$B -O3 -fno-tree-pre $W"
+T=build/c; mkdir -p $T; ${P}gcc -m68000 -c start.s -o $T/start.o; ${P}gcc -m68000 -c strings.s -o build/strings.o; ${P}gcc $F "$@" -c main.c -o $T/main.o; sed "s#build/start.o#$T/start.o#" md.ld > $T/md.ld
+${P}ld -T $T/md.ld $T/start.o $T/main.o build/strings.o -o $T/game.elf 2>&1 | grep -v "GNU-stack\|deprecated" || true; ${P}size $T/game.elf | tail -1; ${P}objcopy -O binary $T/game.elf $T/game.bin
+python3 -I -c "
 import sys
-o=sys.argv[1]+"/Sega CD Benchmark"; b=bytearray(open("build/game.bin","rb").read()); assert len(b)<=1<<19,len(b); b+=bytes((1<<19)-len(b)); s=sum(b[i]<<8|b[i+1] for i in range(512,len(b),2))&65535; b[0x18E]=s>>8; b[0x18F]=s&255; open(o+".gen","wb").write(b)
-# the disc: only so that emulators switch the CD unit on. 300 blocks of 2352 bytes with a line of text, nothing of the system's
-t=b"SEGA CD BENCHMARK: THE GAME IS IN THE .GEN FILE, KEEP THE THREE FILES TOGETHER. ".ljust(2048,b" ")
-bcd=lambda v:v//10<<4|v%10
-d=b"".join(b"\0"+b"\xff"*10+b"\0"+bytes([bcd((i+150)//4500),bcd((i+150)//75%60),bcd((i+150)%75),1])+t+bytes(288) for i in range(300)); open(o+".bin","wb").write(d)
-open(o+".cue","w",newline="").write('FILE "Sega CD Benchmark.bin" BINARY\r\n  TRACK 01 MODE1/2352\r\n    INDEX 01 00:00:00\r\n'); print("cartridge",len(b),"disc",len(d))
-P
+N=8<<19; b=bytearray(open('$T/game.bin','rb').read()); assert len(b)<=N,len(b); print(len(b),'of',N); b+=bytes(N-len(b)); s=sum(b[i]<<8|b[i+1] for i in range(512,N,2))&65535; b[0x18E]=s>>8; b[0x18F]=s&255; open(sys.argv[1],'wb').write(b)" "$O/Sega CD Benchmark.gen"
+python3 disc.py "$O/Sega CD Benchmark"
