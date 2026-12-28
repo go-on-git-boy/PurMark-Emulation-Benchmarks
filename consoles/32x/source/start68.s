@@ -9,8 +9,8 @@ _start:	.long 0x00FFFE00,begin-LOW
 	| the head: the console and the programs that play it read the first words to know what kind of game it is
 	.ascii "SEGA 32X        "
 	.ascii "FREE    2026.DEC"
-	.ascii "32X BENCHMARK                                   "
-	.ascii "32X BENCHMARK                                   "
+	.ascii "PURMARK EMULATION BENCHMARKS                    "
+	.ascii "PURMARK EMULATION BENCHMARKS                    "
 	.ascii "GM 00000000-01"
 	.word 0
 	.ascii "J               "
@@ -34,7 +34,7 @@ _start:	.long 0x00FFFE00,begin-LOW
 	.endr
 	.org 0x3C0
 	| what the SH2s get: name, version, where their program lies, where it goes, length, starts, interrupt tables
-	.ascii "32X BENCHMARK   "
+	.ascii "PURMARK 32X     "
 	.long 0,SHAT,0,SHLEN,0x06000200,0x06000204,0x06000000,0x06000000
 begin:	move.w #0x2700,%sr
 	lea 0xC00004,%a5
@@ -67,20 +67,3 @@ vint:	movem.l %d0-%d1/%a0-%a1,-(%sp)
 	jsr each_picture
 	movem.l (%sp)+,%d0-%d1/%a0-%a1
 	rte
-	.globl copyw
-copyw:	| from, words: to the picture chip, 16 at a time
-	move.l 4(%sp),%a0
-	move.l 8(%sp),%d0
-	lea 0xC00000,%a1
-	lsr.l #4,%d0
-	subq.w #1,%d0
-4:	move.l (%a0)+,(%a1)
-	move.l (%a0)+,(%a1)
-	move.l (%a0)+,(%a1)
-	move.l (%a0)+,(%a1)
-	move.l (%a0)+,(%a1)
-	move.l (%a0)+,(%a1)
-	move.l (%a0)+,(%a1)
-	move.l (%a0)+,(%a1)
-	dbra %d0,4b
-	rts

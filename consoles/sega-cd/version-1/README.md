@@ -1,8 +1,8 @@
 # Sega CD Benchmark, version 1
 
-[All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
+[All games of this group](../../README.md) · [How to run a benchmark](../../../README.md#how-to-run-a-benchmark)
 
-**[Download Sega CD Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/sega-cd/Sega%20CD%20Benchmark.zip)** (unpacked 1.2 MB, for the Sega CD / Mega CD)
+**[Download Sega CD Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/sega-cd/version-1/Sega%20CD%20Benchmark.zip)** (unpacked 1.2 MB, for the Sega CD / Mega CD)
 
 Unpack it and copy the folder `Sega CD Benchmark` to your Sega CD games. **Its three files `.cue`, `.bin` and `.gen` have to stay together.**
 
@@ -46,7 +46,7 @@ PicoDrive draws small notches at the edges of strongly enlarged things in CROWD.
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
+[PolyForm Noncommercial 1.0.0](../../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../../BUNDLING.md) with consoles and games is allowed.
 The program, pictures, letters, tables, sounds and tune were all made for this game.
 
 One part by others is linked into it: the multiply and divide helpers of the SDCC compiler, under the GPL with a linking exception, which allows
