@@ -32,5 +32,7 @@ land = 10
 ground = 7
 [sound]
 rate = 5494                         # the recording, 4 bits a sample (tables of 16 steps)
-gain = [3.5, 3.5, 3.5, 3.5]         # loudness of each scene
+gain = [3.5, 3.5, 2.6, 3.5]         # loudness of each scene
+# The published game was built with MUSIC= a copy of the recording with the farts 3 dB lower (without-farts + 0.68 * (with - without), from cut.py):
+# the console packs sound so coarsely that they would come out louder than 8 dB under the music otherwise (template/farts.sh)
 [rom]
