@@ -1,0 +1,8 @@
+#!/bin/bash
+# cut.sh DREAMCAST_SOURCE OUTDIR : all pictures the Game Boy Advance needs, cut out of the Dreamcast benchmark (needs gcc, python3)
+set -e; O=$(realpath -m "$2"); D=$(realpath "$1"); cd "$(dirname "$0")"; bash prep.sh "$D"; python3 marks.py "$D"; gcc -O3 -w -fno-strict-aliasing host.c -o cutter -lm; mkdir -p "$O"/{0,1,2,3}
+{ for i in 0 1 2 3 4 5; do printf 'h%d %x 2 10 %d 599 -1 -1\n' $i $((1<<(20+i))) $i; done; echo "screen 4000400 0 12 3 599 -1 -1"; echo "far 18 2 1000 300 599 -1 -1"; echo "sky 2 0 1000 40 599 -1 -1"; for p in $(seq 0 29); do echo "land$p 20000 0 1000 40 599 $(python3 -c "print($p*4/30)") -1"; done; } > "$O/0/list"
+{ for i in 0 1 2 3 4 5; do printf 't%d %x 2 8 %d 599 -1 -1\n' $i $((1<<(20+i))) $((i%3)); done; echo "screen 4000400 0 12 5 599 -1 -1"; echo "gate 10 0 12 11 599 -1 -1"; echo "sky 2 0 1000 40 599 -1 -1"; for p in $(seq 0 14); do echo "ground$p 20004 0 1000 40 599 $(python3 -c "print(300+$p*.5)") -1"; done; } > "$O/1/list"
+{ echo "room 2002 0 24 0 599 -1 -1"; echo "com 2004 80000000 8 1 599 -1 -1"; echo "laugh 2008 80000000 5 180 599 -1 -1"; echo "cats 810 0 20 2 599 -1 -1"; } > "$O/2/list"
+{ echo "pit 80 0 12 1 599 -1 -1"; echo "back 6c4e 0 50 0 599 -1 -1"; echo "fire 1000 464e 4 100 192 -1 -1"; for i in 0 1 2 3 4 5 6; do printf 'k%d %x 80000000 12 %d 599 -1 -1\n' $i $(((1<<(20+i))|0x4000)) $((i%6)); done; for i in 0 1 2 3; do printf 'p%d %x 80000000 10 %d 599 -1 -1\n' $i $(((1<<(27+i))|0x4000)) $i; done; } > "$O/3/list"
+for p in 0 1 2 3; do ./cutter $p "$O/$p" "$O/$p/list" & done; wait; ./cutter 4 "$O" x; ./cutter 5 "$O" x; ./cutter -1 "$O" x

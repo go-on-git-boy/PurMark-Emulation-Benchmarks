@@ -1,12 +1,9 @@
 #!/bin/bash
-# build.sh 800|5200 OUT [-DPART=n] [-DTIME] : needs llvm-mos (LLVM_MOS=its folder), python3
-set -e; M=$1; O=$(realpath -m "$2"); shift 2; cd "$(dirname "$0")"; B=$(mktemp -d); cp *.* $B/; cd $B
-cp names_$M.h names.h; cp m$M.inc machine.inc; python3 gen.py tables.c
-"$LLVM_MOS/bin/clang" --config "$LLVM_MOS/bin/mos-common.cfg" -nostartfiles -w ${OPT:--O2 -fno-unroll-loops -Wl,-mllvm,-disable-lsr} "$@" -T a8.ld fast.s game.c tables.c -Wl,-Map=map.txt -o rom.bin
-grep -E "__end|^ *[0-9a-f]+ +[0-9a-f]+ .* \.(zp|bss|text)$" map.txt
-if [ $M = 5200 ]; then cp rom.bin "$O"; else python3 - "$O" <<'P'
-import sys,re
-r=open('rom.bin','rb').read(); assert len(r)==32768,len(r); s=r[0x7FFE:0x8000]; n=len(r[:0x7FE8].rstrip(b'\0')); e=0x4000+n-1
-assert e<0xBC00; open(sys.argv[1],'wb').write(b'\xff\xff\x00\x40'+bytes([e&255,e>>8])+r[:n]+b'\xe0\x02\xe1\x02'+s)
-P
-fi; [ -z "$KEEP" ] || cp map.txt rom.bin tables.c $KEEP/; cd /; rm -r $B
+# build.sh OUT [-DVOL=n] : LLVM_MOS = llvm-mos folder
+O=$(realpath -m "$1"); shift; cd "$(dirname "$0")"; L=${LLVM_MOS:-$HOME/dl/llvm-mos}; C="$L/bin/clang --config $L/bin/mos-common.cfg -w -fnonreentrant -DVOL=10"; T=$(mktemp -d)
+set -e
+$C ${SIMO:--Os} -fno-unroll-loops -fno-lto -mllvm -disable-lsr "$@" -c sim.c -o $T/sim.o
+for f in game data; do $C -Oz -flto "$@" -c $f.c -o $T/$f.o; done
+$C ${ASF:-} -c sys.s -o $T/sys.o
+$C -nostartfiles -Oz -flto -T a8.ld $T/sys.o $T/game.o $T/sim.o $T/data.o -Wl,-Map=map.txt -o $O; rm -r $T
+grep -E "__end|\.(zp|bss|text|rodata)$" map.txt | head

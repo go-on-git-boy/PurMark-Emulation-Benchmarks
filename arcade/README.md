@@ -13,7 +13,7 @@
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Game |
 |---|---|
-| [<img src="arcade/preview.png" width="110" alt="A scene of the game for: Arcade (CPS-1)">](arcade/) | **Arcade (CPS-1)**<br>[Arcade Benchmark](arcade/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/arcade/Arcade%20Benchmark.zip)<br>land tilted line by line with many ships, bending road, crowd of figures, a robot as large as the screen with up to 160 shots, 8 voices of FM sound and drums<br>Tested on: PC, RG35XX SP |
+| [<img src="arcade/preview.png" width="110" alt="A scene of the game for: Arcade (CPS-1)">](arcade/) | **Arcade (CPS-1)**<br>[Arcade Benchmark](arcade/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/arcade/arcade/Arcade%20Benchmark.zip)<br>a chain of cats over a land of loudspeakers, stacked cars on a tongue, a comedy club, a band with cats on its strings, 60 pictures a second<br>Tested on: PC, RG35XX SP (version 1) |
 
 ## Sega
 

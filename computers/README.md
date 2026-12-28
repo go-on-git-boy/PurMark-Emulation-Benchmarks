@@ -57,7 +57,7 @@
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Game |
 |---|---|
-| [<img src="atari800/preview.png" width="110" alt="A scene of the game for: Atari 800 / XL / XE">](atari800/) | **Atari 800 / XL / XE**<br>[Atari 800 Benchmark](atari800/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/atari800/Atari%20800%20Benchmark.xex)<br>striped ground with ships, bending road, crowd of figures, a maze drawn ray by ray<br>Tested on: PC, RG35XX SP |
+| [<img src="atari800/preview.png" width="110" alt="A scene of the game for: Atari 800 / XL / XE">](atari800/) | **Atari 800 / XL / XE**<br>[Atari 800 Benchmark](atari800/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/atari800/Atari%20800%20Benchmark.xex)<br>a chain of cats over a land of loudspeakers, stacked cars on a tongue, a comedy club, a band with cats on its strings, in flat colors<br>Tested on: PC, RG35XX SP (version 2) |
 | [<img src="atarist/preview.png" width="110" alt="A scene of the game for: Atari ST">](atarist/) | **Atari ST**<br>[Atari ST Benchmark](atarist/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/computers/atarist/Atari%20ST%20Benchmark.st)<br>filled hills, bending road, crowd of figures, a maze drawn ray by ray, three voices<br>Tested on: PC, RG35XX SP |
 
 ## Sinclair and relatives

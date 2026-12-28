@@ -1,0 +1,366 @@
+     VMA      LMA     Size Align Out     In      Symbol
+       0        0        0     1 __rc0 = 0x80
+       0        0        0     1 __rc1 = __rc0 + 1
+       0        0        0     1 PROVIDE(__rc2 = __rc1 + 1)
+       0        0        0     1 __rc3 = __rc2 + 1
+       0        0        0     1 PROVIDE(__rc4 = __rc3 + 1)
+       0        0        0     1 __rc5 = __rc4 + 1
+       0        0        0     1 PROVIDE(__rc6 = __rc5 + 1)
+       0        0        0     1 __rc7 = __rc6 + 1
+       0        0        0     1 PROVIDE(__rc8 = __rc7 + 1)
+       0        0        0     1 __rc9 = __rc8 + 1
+       0        0        0     1 PROVIDE(__rc10 = __rc9 + 1)
+       0        0        0     1 __rc11 = __rc10 + 1
+       0        0        0     1 PROVIDE(__rc12 = __rc11 + 1)
+       0        0        0     1 __rc13 = __rc12 + 1
+       0        0        0     1 PROVIDE(__rc14 = __rc13 + 1)
+       0        0        0     1 __rc15 = __rc14 + 1
+       0        0        0     1 PROVIDE(__rc16 = __rc15 + 1)
+       0        0        0     1 __rc17 = __rc16 + 1
+       0        0        0     1 PROVIDE(__rc18 = __rc17 + 1)
+       0        0        0     1 __rc19 = __rc18 + 1
+       0        0        0     1 PROVIDE(__rc20 = __rc19 + 1)
+       0        0        0     1 __rc21 = __rc20 + 1
+       0        0        0     1 PROVIDE(__rc22 = __rc21 + 1)
+       0        0        0     1 __rc23 = __rc22 + 1
+       0        0        0     1 PROVIDE(__rc24 = __rc23 + 1)
+       0        0        0     1 __rc25 = __rc24 + 1
+       0        0        0     1 PROVIDE(__rc26 = __rc25 + 1)
+       0        0        0     1 __rc27 = __rc26 + 1
+       0        0        0     1 PROVIDE(__rc28 = __rc27 + 1)
+       0        0        0     1 __rc29 = __rc28 + 1
+       0        0        0     1 PROVIDE(__rc30 = __rc29 + 1)
+       0        0        0     1 __rc31 = __rc30 + 1
+       0        0        0     1 __stack = 0xB00
+      80       80       20     1 .regs
+      80       80       20     1         . += 32
+      a0       a0       50     1 .zp
+      a0       a0       3a     1         /tmp/tmp.lJfzbN0vX0/sys.o:(.zp.bss)
+      a0       a0        0     1                 ticks
+      a2       a2        0     1                 dx
+      a4       a4        0     1                 dy
+      a6       a6        0     1                 rx
+      a8       a8        0     1                 ry
+      aa       aa        0     1                 rdep
+      ab       ab        0     1                 rside
+      ac       ac        0     1                 ru
+      ad       ad        0     1                 cell
+      ae       ae        0     1                 stage
+      af       af        0     1                 bank
+      b0       b0        0     1                 cp_src
+      b2       b2        0     1                 cp_bg
+      b4       b4        0     1                 cp_dst
+      b6       b6        0     1                 cp_n
+      b7       b7        0     1                 cp_row
+      b8       b8        0     1                 cp_lo
+      b9       b9        0     1                 cp_old
+      bb       bb        0     1                 cp_full
+      bc       bc        0     1                 ps_n
+      bd       bd        0     1                 ps_o
+      be       be        0     1                 ps_y
+      bf       bf        0     1                 zs
+      c1       c1        0     1                 zd
+      c3       c3        0     1                 zm
+      c5       c5        0     1                 zacc
+      c6       c6        0     1                 zv
+      c8       c8        0     1                 zoff
+      ca       ca        0     1                 zlen
+      cc       cc        0     1                 snd_on
+      cd       cd        0     1                 msc
+      cf       cf        0     1                 mlen
+      d1       d1        0     1                 mbase
+      d2       d2        0     1                 mfart
+      d3       d3        0     1                 mnote
+      d4       d4        0     1                 msub
+      d5       d5        0     1                 mvol
+      d6       d6        0     1                 dlptr
+      da       da       16     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.zp.bss)
+      da       da        2     1                 rs
+      dc       dc        1     1                 nact
+      dd       dd        2     1                 pos
+      df       df        2     1                 step
+      e1       e1        2     1                 bend
+      e3       e3        1     1                 yaw
+      e4       e4        1     1                 turn
+      e5       e5        2     1                 px
+      e7       e7        2     1                 pz
+      e9       e9        2     1                 ch
+      eb       eb        2     1                 ck
+      ed       ed        1     1                 scn
+      ee       ee        2     1                 begin
+    4000     4000     7e10     1 .text
+    4000     4000      3ae     1         /tmp/tmp.lJfzbN0vX0/sys.o:(.text)
+    4000     4000        0     1                 start
+    4032     4032        0     1                 start_chips
+    4073     4073        0     1                 show
+    407a     407a        0     1                 wait
+    4081     4081        0     1                 vbi
+    40d8     40d8        0     1                 sound
+    41c2     41c2        0     1                 unzx
+    421c     421c        0     1                 zcopy
+    4241     4241        0     1                 zdec
+    424e     424e        0     1                 zgetb
+    4259     4259        0     1                 zbit
+    4265     4265        0     1                 zgamma
+    427d     427d        0     1                 dli
+    42b9     42b9        0     1                 compose
+    4327     4327        0     1                 pscroll
+    4344     4344        0     1                 quiet
+    434f     434f        0     1                 ray
+    43ae     43ae      1be     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.text.flight_start)
+    43ae     43ae      1be     1                 flight_start
+    456c     456c      209     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.text.flight_step)
+    456c     456c      209     1                 flight_step
+    4775     4775      16d     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.text.race_start)
+    4775     4775      16d     1                 race_start
+    48e2     48e2      3a9     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.text.race_step)
+    48e2     48e2      3a9     1                 race_step
+    4c8b     4c8b      189     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.text.crowd_start)
+    4c8b     4c8b      189     1                 crowd_start
+    4e14     4e14      22a     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.text.crowd_step)
+    4e14     4e14      22a     1                 crowd_step
+    503e     503e      158     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.text.go)
+    503e     503e      158     1                 go
+    5196     5196      14f     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.text.battle_start)
+    5196     5196      14f     1                 battle_start
+    52e5     52e5      29c     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.text.battle_step)
+    52e5     52e5      29c     1                 battle_step
+    5581     5581       b2     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.text.sum)
+    5581     5581       b2     1                 sum
+    5633     5633      3b6     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.text.scene)
+    5633     5633      3b6     1                 scene
+    59e9     59e9       55     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.text.run)
+    59e9     59e9       55     1                 run
+    5a3e     5a3e      b8e     1         /tmp/v3/a5.a52.lto.o:(.text.scene_out)
+    5a3e     5a3e      b8e     1                 scene_out
+    65cc     65cc       6a     1         /tmp/v3/a5.a52.lto.o:(.text.part)
+    65cc     65cc       6a     1                 part
+    6636     6636       28     1         /tmp/v3/a5.a52.lto.o:(.text.set_)
+    6636     6636       28     1                 set_
+    665e     665e       9f     1         /tmp/v3/a5.a52.lto.o:(.text.dot)
+    665e     665e       9f     1                 dot
+    66fd     66fd       35     1         /tmp/v3/a5.a52.lto.o:(.text.fig)
+    66fd     66fd       35     1                 fig
+    6732     6732      201     1         /tmp/v3/a5.a52.lto.o:(.text.scene_in)
+    6732     6732      201     1                 scene_in
+    6933     6933        7     1         /tmp/v3/a5.a52.lto.o:(.text.hush)
+    6933     6933        7     1                 hush
+    693a     693a       7b     1         /tmp/v3/a5.a52.lto.o:(.text.load)
+    693a     693a       7b     1                 load
+    69b5     69b5      22e     1         /tmp/v3/a5.a52.lto.o:(.text.chain_in)
+    69b5     69b5      22e     1                 chain_in
+    6be3     6be3       d3     1         /tmp/v3/a5.a52.lto.o:(.text.fl_events)
+    6be3     6be3       d3     1                 fl_events
+    6cb6     6cb6      1f6     1         /tmp/v3/a5.a52.lto.o:(.text.events)
+    6cb6     6cb6      1f6     1                 events
+    6eac     6eac       4f     1         /tmp/v3/a5.a52.lto.o:(.text.tune)
+    6eac     6eac       4f     1                 tune
+    6efb     6efb        e     1         /tmp/v3/a5.a52.lto.o:(.text.on)
+    6efb     6efb        e     1                 on
+    6f09     6f09       13     1         /tmp/v3/a5.a52.lto.o:(.text.unpack)
+    6f09     6f09       13     1                 unpack
+    6f1c     6f1c       86     1         /tmp/v3/a5.a52.lto.o:(.text.makedl)
+    6f1c     6f1c       86     1                 makedl
+    6fa2     6fa2      151     1         /tmp/v3/a5.a52.lto.o:(.text.event)
+    6fa2     6fa2      151     1                 event
+    70f3     70f3       14     1         /tmp/v3/a5.a52.lto.o:(.text.pair)
+    70f3     70f3       14     1                 pair
+    7107     7107       4d     1         /tmp/v3/a5.a52.lto.o:(.text.slots)
+    7107     7107       4d     1                 slots
+    7154     7154       1d     1         /tmp/v3/a5.a52.lto.o:(.text.fcol)
+    7154     7154       1d     1                 fcol
+    7171     7171       89     1         /tmp/v3/a5.a52.lto.o:(.text.off)
+    7171     7171       89     1                 off
+    71fa     71fa       d6     1         /tmp/v3/a5.a52.lto.o:(.text.title)
+    71fa     71fa       d6     1                 title
+    72d0     72d0      107     1         /tmp/v3/a5.a52.lto.o:(.text.result)
+    72d0     72d0      107     1                 result
+    73d7     73d7      160     1         /tmp/v3/a5.a52.lto.o:(.text.number)
+    73d7     73d7      160     1                 number
+    7537     7537       96     1         /tmp/v3/a5.a52.lto.o:(.text.hex)
+    7537     7537       96     1                 hex
+    75cd     75cd       5c     1         /tmp/v3/a5.a52.lto.o:(.text.say)
+    75cd     75cd       5c     1                 say
+    7629     7629      121     1         /tmp/v3/a5.a52.lto.o:(.text.letter)
+    7629     7629      121     1                 letter
+    774a     774a        3     1         /tmp/v3/a5.a52.lto.o:(.text.main)
+    774a     774a        3     1                 main
+    774d     774d       c4     1         /tmp/v3/a5.a52.lto.o:(.text.__udivhi3)
+    774d     774d       c4     1                 __udivhi3
+    7811     7811       40     1         /tmp/v3/a5.a52.lto.o:(.text.__umodqi3)
+    7811     7811       40     1                 __umodqi3
+    7851     7851       ae     1         /tmp/v3/a5.a52.lto.o:(.text.__umodhi3)
+    7851     7851       ae     1                 __umodhi3
+    78ff     78ff       f8     1         /tmp/v3/a5.a52.lto.o:(.text.__udivmodhi4)
+    78ff     78ff       f8     1                 __udivmodhi4
+    79f7     79f7       91     1         /tmp/v3/a5.a52.lto.o:(.text.__divhi3)
+    79f7     79f7       91     1                 __divhi3
+    7a88     7a88       34     1         /tmp/v3/a5.a52.lto.o:(.text.__mulhi3)
+    7a88     7a88       34     1                 __mulhi3
+    7abc     7abc        b     1         /tmp/v3/a5.a52.lto.o:(.text.__ashlqi3)
+    7abc     7abc        b     1                 __ashlqi3
+    7ac7     7ac7        b     1         /tmp/v3/a5.a52.lto.o:(.text.__lshrqi3)
+    7ac7     7ac7        b     1                 __lshrqi3
+    7ad2     7ad2       13     1         /tmp/v3/a5.a52.lto.o:(.text.__lshrhi3)
+    7ad2     7ad2       13     1                 __lshrhi3
+    7ae5     7ae5       22     1         /tmp/v3/a5.a52.lto.o:(.text.__memset)
+    7ae5     7ae5       22     1                 __memset
+    7b07     7b07      214     1         /tmp/tmp.lJfzbN0vX0/sys.o:(.rodata)
+    7b07     7b07        0     1                 farts
+    7b1b     7b1b        0     1                 masktab
+    7c1b     7c1b        0     1                 outtab
+    7d1b     7d1b        8     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.rodata.go)
+    7d23     7d23        8     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.rodata.battle_step)
+    7d2b     7d2b        8     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.rodata.STEPS)
+    7d2b     7d2b        8     1                 STEPS
+    7d33     7d33        4     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.rodata.TICKS)
+    7d33     7d33        4     1                 TICKS
+    7d37     7d37        4     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.rodata.SECOND)
+    7d37     7d37        4     1                 SECOND
+    7d3b     7d3b       10     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.rodata.JUMP)
+    7d3b     7d3b       10     1                 JUMP
+    7d4b     7d4b        3     1         /tmp/v3/a5.a52.lto.o:(.rodata.BL)
+    7d4b     7d4b        3     1                 BL
+    7d4e     7d4e        1     1         /tmp/v3/a5.a52.lto.o:(.rodata.BK)
+    7d4e     7d4e        1     1                 BK
+    7d4f     7d4f       1c     1         <internal>:(.rodata.cst4)
+    7d6b     7d6b       34     1         <internal>:(.rodata.str1.1)
+    7d9f     7d9f      afb     1         /tmp/v3/a5.a52.lto.o:(.rodata.pic_flight)
+    7d9f     7d9f      afb     1                 pic_flight
+    889a     889a       79     1         /tmp/v3/a5.a52.lto.o:(.rodata.z_flight)
+    889a     889a       79     1                 z_flight
+    8913     8913      486     1         /tmp/v3/a5.a52.lto.o:(.rodata.pic_race)
+    8913     8913      486     1                 pic_race
+    8d99     8d99       79     1         /tmp/v3/a5.a52.lto.o:(.rodata.z_race)
+    8d99     8d99       79     1                 z_race
+    8e12     8e12      b14     1         /tmp/v3/a5.a52.lto.o:(.rodata.pic_crowd)
+    8e12     8e12      b14     1                 pic_crowd
+    9926     9926       79     1         /tmp/v3/a5.a52.lto.o:(.rodata.z_crowd)
+    9926     9926       79     1                 z_crowd
+    999f     999f      cf5     1         /tmp/v3/a5.a52.lto.o:(.rodata.pic_battle)
+    999f     999f      cf5     1                 pic_battle
+    a694     a694       79     1         /tmp/v3/a5.a52.lto.o:(.rodata.z_battle)
+    a694     a694       79     1                 z_battle
+    a70d     a70d      68b     1         /tmp/v3/a5.a52.lto.o:(.rodata.pic_title)
+    a70d     a70d      68b     1                 pic_title
+    ad98     ad98       79     1         /tmp/v3/a5.a52.lto.o:(.rodata.z_title)
+    ad98     ad98       79     1                 z_title
+    ae11     ae11      54c     1         /tmp/v3/a5.a52.lto.o:(.rodata.pic_result)
+    ae11     ae11      54c     1                 pic_result
+    b35d     b35d       6f     1         /tmp/v3/a5.a52.lto.o:(.rodata.z_result)
+    b35d     b35d       6f     1                 z_result
+    b3cc     b3cc       5a     1         /tmp/v3/a5.a52.lto.o:(.rodata.eye_t)
+    b3cc     b3cc       5a     1                 eye_t
+    b426     b426       5a     1         /tmp/v3/a5.a52.lto.o:(.rodata.eye_y)
+    b426     b426       5a     1                 eye_y
+    b480     b480       5a     1         /tmp/v3/a5.a52.lto.o:(.rodata.eye_x)
+    b480     b480       5a     1                 eye_x
+    b4da     b4da      10a     1         /tmp/v3/a5.a52.lto.o:(.rodata.font)
+    b4da     b4da      10a     1                 font
+    b5e4     b5e4      177     1         /tmp/v3/a5.a52.lto.o:(.rodata.strip)
+    b5e4     b5e4      177     1                 strip
+    b75b     b75b       54     1         /tmp/v3/a5.a52.lto.o:(.rodata.strip_p)
+    b75b     b75b       54     1                 strip_p
+    b7af     b7af       50     1         /tmp/v3/a5.a52.lto.o:(.rodata.car)
+    b7af     b7af       50     1                 car
+    b7ff     b7ff       10     1         /tmp/v3/a5.a52.lto.o:(.rodata.kit)
+    b7ff     b7ff       10     1                 kit
+    b80f     b80f       10     1         <internal>:(.rodata.cst16)
+    b81f     b81f       c0     1         /tmp/v3/a5.a52.lto.o:(.rodata.road_cx)
+    b81f     b81f       c0     1                 road_cx
+    b8df     b8df       c0     1         /tmp/v3/a5.a52.lto.o:(.rodata.road_hw)
+    b8df     b8df       c0     1                 road_hw
+    b99f     b99f       a3     1         /tmp/v3/a5.a52.lto.o:(.rodata.mus0)
+    b99f     b99f       a3     1                 mus0
+    ba42     ba42       9c     1         /tmp/v3/a5.a52.lto.o:(.rodata.mus1)
+    ba42     ba42       9c     1                 mus1
+    bade     bade       1f     1         /tmp/v3/a5.a52.lto.o:(.rodata.mus2)
+    bade     bade       1f     1                 mus2
+    bafd     bafd       6a     1         /tmp/v3/a5.a52.lto.o:(.rodata.mus3)
+    bafd     bafd       6a     1                 mus3
+    bb67     bb67       a9     1         /tmp/v3/a5.a52.lto.o:(.rodata.mus4)
+    bb67     bb67       a9     1                 mus4
+    bc10     bc10      100     1         /tmp/v3/a5.a52.lto.o:(.rodata.sine)
+    bc10     bc10      100     1                 sine
+    bd10     bd10      100     1         /tmp/v3/a5.a52.lto.o:(.rodata.maze)
+    bd10     bd10      100     1                 maze
+    be10     be10        0     1         __end = .
+     500      500      2ce     1 .bss
+     500      500       60     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.bss.ax)
+     500      500       60     1                 ax
+     560      560       60     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.bss.ay)
+     560      560       60     1                 ay
+     5c0      5c0       30     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.bss.timer)
+     5c0      5c0       30     1                 timer
+     5f0      5f0       30     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.bss.hit)
+     5f0      5f0       30     1                 hit
+     620      620        8     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.bss.fps)
+     620      620        8     1                 fps
+     628      628        4     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.bss.low)
+     628      628        4     1                 low
+     62c      62c       12     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.noinit..Lstatic_stack)
+     63e      63e        1     1         /tmp/v3/a5.a52.lto.o:(.bss.barn)
+     63e      63e        1     1                 barn
+     63f      63f        1     1         /tmp/v3/a5.a52.lto.o:(.bss.eyes_open)
+     63f      63f        1     1                 eyes_open
+     640      640       10     1         /tmp/v3/a5.a52.lto.o:(.bss.oy)
+     640      640       10     1                 oy
+     650      650        8     1         /tmp/v3/a5.a52.lto.o:(.bss.ky)
+     650      650        8     1                 ky
+     658      658        4     1         /tmp/v3/a5.a52.lto.o:(.bss.slot)
+     658      658        4     1                 slot
+     65c      65c        1     1         /tmp/v3/a5.a52.lto.o:(.bss.off_)
+     65c      65c        1     1                 off_
+     65d      65d        1     1         /tmp/v3/a5.a52.lto.o:(.bss.nev)
+     65d      65d        1     1                 nev
+     65e      65e       20     1         /tmp/v3/a5.a52.lto.o:(.bss.fl)
+     65e      65e       20     1                 fl
+     67e      67e       20     1         /tmp/v3/a5.a52.lto.o:(.bss.fz)
+     67e      67e       20     1                 fz
+     69e      69e        c     1         /tmp/v3/a5.a52.lto.o:(.bss.race_out.cb)
+     69e      69e        c     1                 race_out.cb
+     6aa      6aa        c     1         /tmp/v3/a5.a52.lto.o:(.bss.race_out.cq)
+     6aa      6aa        c     1                 race_out.cq
+     6b6      6b6        c     1         /tmp/v3/a5.a52.lto.o:(.bss.race_out.ct)
+     6b6      6b6        c     1                 race_out.ct
+     6c2      6c2        c     1         /tmp/v3/a5.a52.lto.o:(.bss.ord)
+     6c2      6c2        c     1                 ord
+     6ce      6ce       40     1         /tmp/v3/a5.a52.lto.o:(.bss.rowy)
+     6ce      6ce       40     1                 rowy
+     70e      70e        c     1         /tmp/v3/a5.a52.lto.o:(.bss.race_out.cx)
+     70e      70e        c     1                 race_out.cx
+     71a      71a        c     1         /tmp/v3/a5.a52.lto.o:(.bss.race_out.cc)
+     71a      71a        c     1                 race_out.cc
+     726      726       10     1         /tmp/v3/a5.a52.lto.o:(.bss.race_out.nw)
+     726      726       10     1                 race_out.nw
+     736      736        2     1         /tmp/v3/a5.a52.lto.o:(.bss.zone)
+     736      736        2     1                 zone
+     738      738        1     1         /tmp/v3/a5.a52.lto.o:(.bss.nz)
+     738      738        1     1                 nz
+     739      739        1     1         /tmp/v3/a5.a52.lto.o:(.bss.np)
+     739      739        1     1                 np
+     73a      73a        1     1         /tmp/v3/a5.a52.lto.o:(.bss.event.zi)
+     73a      73a        1     1                 event.zi
+     73b      73b        4     1         /tmp/v3/a5.a52.lto.o:(.bss.event.zc)
+     73b      73b        4     1                 event.zc
+     73f      73f       8f     1         /tmp/v3/a5.a52.lto.o:(.noinit..Lstatic_stack)
+     300      300       60     1 .more
+     300      300       60     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.more)
+     300      300       30     1                 vx
+     330      330       30     1                 vy
+     800      800       30     1 .spare
+     800      800       30     1         /tmp/tmp.lJfzbN0vX0/sim.o:(.spare)
+     800      800       30     1                 near
+    bfe8     bfe8       18     1 .vec
+    bfe8     bfe8       18     1         /tmp/tmp.lJfzbN0vX0/sys.o:(.vec)
+       0        0       cc     1 .comment
+       0        0       cc     1         <internal>:(.comment)
+       0        0       1e     1 .llvm_sympart
+       0        0        f     1         /tmp/v3/a5.a52.lto.o:(.llvm_sympart)
+       f        f        f     1         /tmp/v3/a5.a52.lto.o:(.llvm_sympart)
+       0        0     1090     4 .symtab
+       0        0     1090     4         <internal>:(.symtab)
+       0        0       59     1 .shstrtab
+       0        0       59     1         <internal>:(.shstrtab)
+       0        0      68e     1 .strtab
+       0        0      68e     1         <internal>:(.strtab)
