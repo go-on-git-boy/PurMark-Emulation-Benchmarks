@@ -31,7 +31,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 A full run on a computer gave the right number in RetroArch's official x86 core of Vircon32 (October 2026).
 
-It has not been run on a handheld. The check number counts places, not colours.
+**It ran on an Anbernic RG35XX SP** on 2026-12-28 at full speed, with the right check number, with a core of our own that isn't in the core pack yet. The check number counts places, not colours.
 
 ## License
 

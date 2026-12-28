@@ -36,7 +36,7 @@ mame vsmile -cart "V.Smile Benchmark.bin"
 
 **Repaired on 2026-12-25.** The file before used a setting of the picture chip that only MAME knows. In emulators made for the V.Smile alone most cars, robots and letters were missing.
 
-MAME counts the processor's time only roughly, so a real console may be slower. It has not been run on a handheld or on a real console. MAME is too heavy for most handhelds.
+MAME counts the processor's time only roughly, so a real console may be slower. MAME is too heavy for most handhelds. **It ran on an Anbernic RG35XX SP** on 2026-12-28 at full speed, with the right check number, with [our core](https://github.com/go-on-git-boy/h700-core-pack). It has not been run on a real console.
 
 ## License
 

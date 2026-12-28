@@ -34,7 +34,7 @@ It can't show pictures that the emulator leaves out, or how much speed is to spa
 ## Where it runs
 
 - Three full runs on computers in PPSSPP (RetroArch's PSP core), two as an x86 and one as an arm64 program, gave the right number and 60.0 GAME FPS in every scene.
-- **Version 4 ran on an Anbernic RG35XX SP** on 2026-12-25 with our faster core: score 976 of 1000, 56.1 to 59.8 pictures a second, with the right check number.
+- **Version 4 ran on an Anbernic RG35XX SP** on 2026-12-28 with our faster core: score 978 of 1000 (mean of three runs), 56.5 to 60 pictures a second, with the right check number. The original core scored 880.
 - The emulated console is busy for 13 to 16 of the 16.7 milliseconds of a picture. A real PSP may be slower than that.
 - The program isn't signed, so a real PSP would only start it with custom firmware.
 - Use the .iso. PPSSPP treats a bare .elf or .pbp as home-made software and then also imitates the console's second processor.

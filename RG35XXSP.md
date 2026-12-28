@@ -5,6 +5,7 @@
 Measured with these games on an Anbernic RG35XX SP (Allwinner H700 at 1512 MHz, our own system). "Load" is the load of one processor core.
 Compare only results of the same version.
 † = run on the evening of 2026-12-27 with performance mode on (processor fixed at 1512 MHz).
+‡ = run in the night of 2026-12-27 to 28.
 
 - [Sped-up cores](#sped-up-cores)
 - Games with the usual cores: [consoles](#home-consoles), [handhelds and calculators](#handhelds-and-calculators), [computers](#home-computers), [arcade](#arcade), [engines](#game-engines)
@@ -20,9 +21,9 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 |---|---|---|
 | [SNES](consoles/snes/)<br>version 4 | Snes9x<br>full speed, right check number, 60 pictures a second | 46&nbsp;% † |
 | [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA<br>full speed, right check number, 60 pictures a second | 48&nbsp;% † |
-| [PSP](handhelds/psp/)<br>version 4 | PPSSPP (release 3)<br>score 976 of 1000, 56.1 to 59.8 pictures a second, right check number | not noted |
-| [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next (release 6)<br>**a bit over half speed**: score 536 of 1000, 30.0 to 33.9 pictures a second, right check number | 76&nbsp;% † |
-| [Dreamcast](consoles/dreamcast/)<br>version 3 | Flycast (update 7)<br>score 991 of 1000, 59.1 to 59.5 pictures a second, right check number | not noted |
+| [PSP](handhelds/psp/)<br>version 4 | PPSSPP (release 3)<br>score 978 of 1000, 56.5 to 60 pictures a second, right check number | not noted ‡ |
+| [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next (release 7, Run Ahead on)<br>**about two thirds speed**: score 661 of 1000, right check number. Controls one picture later | not noted ‡ |
+| [Dreamcast](consoles/dreamcast/)<br>version 3 | Flycast<br>score 993 of 1000, 59 to 60 pictures a second, right check number | not noted ‡ |
 | [Neo Geo CD](consoles/neo-geo-cd/)<br>version 2 | NeoCD<br>full speed: 42.4 seconds instead of 42.3 | up to 27&nbsp;% |
 | [3DO](consoles/3do/)<br>version 1 | Opera<br>99&nbsp;% speed | up to 51&nbsp;% |
 | [Atari Jaguar](consoles/jaguar/)<br>version 2 | Virtual Jaguar (release 2)<br>99&nbsp;% speed | up to 89&nbsp;% |
@@ -46,6 +47,10 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 | [Commodore 128](computers/c64-c128/)<br>version 2 | VICE x128<br>99&nbsp;% speed | up to 53&nbsp;% |
 | [TIC-80](engines/tic80/)<br>version 2 | TIC-80, our faster one<br>42.5 of 42 seconds | average 43&nbsp;% |
 | [WASM-4](engines/wasm4/)<br>version 2 | WASM-4, our faster one<br>42.3 of 42 seconds | average 14&nbsp;% |
+| [LaserActive](consoles/laseractive/)<br>version 1 | Geargrafx<br>full speed, right check number | not noted ‡ |
+| [V.Smile](consoles/v-smile/)<br>version 1 | veesem<br>full speed, right check number | not noted ‡ |
+| [HyperScan](consoles/hyperscan/)<br>version 1 | our faster core (not in the pack yet)<br>full speed, right check number | not noted ‡ |
+| [Vircon32](engines/vircon32/)<br>version 1 | our core (not in the pack yet)<br>full speed, right check number | not noted ‡ |
 
 <details>
 <summary><b>Older versions of cores and games</b></summary>
@@ -283,14 +288,14 @@ These aren't counted as run.
 
 | Game | Core and result | Load |
 |---|---|---|
-| [Dreamcast](consoles/dreamcast/)<br>version 3 | Flycast, original<br>score 794 of 1000, 47 to 48.5 pictures a second, right check number. Ours: 991 | not noted † |
+| [Dreamcast](consoles/dreamcast/)<br>version 3 | Flycast, original<br>score 806 of 1000, 47.5 to 49.5 pictures a second, right check number. Ours: 993 | not noted ‡ |
 | [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA, original (0756cfb, the libretro build)<br>full speed, right check number, 60 pictures a second | 61&nbsp;% † |
 | [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA, the build that comes with NextUI (32de792)<br>full speed, right check number, 60 pictures a second | 77&nbsp;% † |
 | [Game Boy Advance](handhelds/gba/)<br>version 4 | gpSP, the build that comes with NextUI<br>full speed, right check number, 60 pictures a second | 12&nbsp;% † |
 | [Super Nintendo](consoles/snes/)<br>version 4 | Snes9x, original<br>full speed, 60 pictures a second, right check number | not noted † |
 | [Super Nintendo](consoles/snes/)<br>version 4 | Snes9x, the build that comes with NextUI<br>full speed, right check number, 60 pictures a second | 56&nbsp;% † |
-| [PSP](handhelds/psp/)<br>version 4 | PPSSPP, original<br>score 843 of 1000, right check number. Ours: 976 | not noted † |
-| [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next, original<br>about 32&nbsp;% speed; not run to the end. Ours: 536 | not noted † |
+| [PSP](handhelds/psp/)<br>version 4 | PPSSPP, original<br>score 880 of 1000, right check number. Ours: 978 | not noted ‡ |
+| [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next, original<br>about 32&nbsp;% speed; not run to the end. Ours: 661 | not noted † |
 | [Sega Saturn](consoles/saturn/)<br>version 2 | YabaSanshiro, original<br>about 150 seconds, full speed is 42 (28&nbsp;% speed). Ours: about 126 | 99&nbsp;% and 96&nbsp;% † |
 | [PSP](handhelds/psp/)<br>version 1 | PPSSPP, original<br>score 995, 59.2 to 60 of 60 pictures a second | 57 to 72&nbsp;% of one, 36 to 46&nbsp;% of another |
 | [PSP](handhelds/psp/)<br>version 2 | PPSSPP, before our work, with our own player<br>score 755: 30.0, 51.0, 53.8 and 51.0 of 60 pictures a second | up to 100&nbsp;% |

@@ -32,7 +32,7 @@ If GAME FPS is below 60, look at Flycast's option "auto SH4 clock". It is on by 
 ## Where it runs
 
 - Run so far only on computers, in Flycast: RetroArch's official x86 core, and an arm64 build with "auto SH4 clock" off. Every run gave the right SAME RUN CHECK and 60.0 GAME FPS in all scenes.
-- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-25 with our faster core: score 991 of 1000, 59.1 to 59.5 pictures a second, with the right check number.
+- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-28 with our faster core: score 993 of 1000 (mean of three runs), 59 to 60 pictures a second, with the right check number. The original core scored 806.
 - About one in 30 cold starts of Flycast for x86 stopped before the title page. Starting again helps.
 - A real console would only start it from a device that reads .gdi images. That has not been tried.
 - A program compared the sound with the recording.

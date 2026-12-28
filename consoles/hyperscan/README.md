@@ -28,7 +28,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of HyperScanEmu (0.2.0). It is a very slow emulator: even a fast computer reaches only about half of full speed.
 
-It is far too heavy for an Anbernic RG35XX SP. It has not been run on a handheld or on a real console.
+**It ran on an Anbernic RG35XX SP** on 2026-12-28 at full speed, with the right check number, with a faster core of our own that isn't in the core pack yet. The usual core is too slow there. It has not been run on a real console.
 
 ## License
 

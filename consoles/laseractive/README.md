@@ -30,7 +30,7 @@ It can't show pictures that the emulator leaves out, or wrong pictures of a righ
 
 Full runs on a computer gave the right number in RetroArch's official x86 core of Geargrafx (1.8.11), and the disc was seen in every scene. We know of no other emulator that plays discs of the NEC pack.
 
-**It will be too slow on an Anbernic RG35XX SP.** It has not been run there.
+**It ran on an Anbernic RG35XX SP** on 2026-12-28 at full speed, with the right check number, with [our faster core](https://github.com/go-on-git-boy/h700-core-pack). The original core is too slow there.
 
 ## License
 
