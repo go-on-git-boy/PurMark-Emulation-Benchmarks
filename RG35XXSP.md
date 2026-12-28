@@ -28,7 +28,7 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 | [3DO](consoles/3do/)<br>version 1 | Opera<br>99&nbsp;% speed | up to 51&nbsp;% |
 | [Atari Jaguar](consoles/jaguar/)<br>version 2 | Virtual Jaguar (release 2)<br>99&nbsp;% speed | up to 89&nbsp;% |
 | [PC-FX](consoles/pcfx/)<br>version 2 | Beetle PC-FX (release 2)<br>98&nbsp;% speed | up to 89&nbsp;% |
-| [CD-i](consoles/cdi/)<br>version 1 | CDi 2015<br>98&nbsp;% speed | up to 61&nbsp;% |
+| [CD-i](consoles/cdi/version-1/)<br>version 1 | CDi 2015<br>98&nbsp;% speed | up to 61&nbsp;% |
 | [Doom engine](engines/doom/)<br>version 2 | PrBoom (release 2)<br>94&nbsp;% speed: 48.1 seconds instead of 45.3 | up to 89&nbsp;% |
 | [PICO-8](engines/pico8/)<br>version 2 | FAKE-08 (release 2)<br>99&nbsp;% speed: 42.2 seconds instead of 42 | up to 46&nbsp;% |
 | [Quake engine](engines/quake/)<br>version 1 | TyrQuake (release 2)<br>about 98&nbsp;% speed: 42.7 seconds instead of 42 | up to 99&nbsp;% |
