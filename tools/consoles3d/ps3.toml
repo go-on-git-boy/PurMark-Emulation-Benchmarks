@@ -16,3 +16,11 @@ differs = [
   "The Dreamcast's mist, smoke and drool get their ripples from what its processor happens to have left over. The same is worked out here.",
   "The sound is made at 48000 samples a second, the only rate the PlayStation 3 plays.",
 ]
+start = """
+Unpack it.
+
+- **RPCS3 with the console's system software installed:** just open `PS3 Benchmark.elf`. This way is untested. **Don't copy our file over the real `liblv2.sprx`.**
+- **RetroArch with the core RPCS3, without that software:** make the folder `rpcs3/dev_flash/sys/external` in RetroArch's system folder, copy our `start-files/liblv2.sprx` into it, and open the game. Our computer check used the core's OpenGL renderer option. The file is one line of text. RPCS3 only looks if a file with this name is there. Delete it before you install the real software.
+"""
+[extra]
+"start-files/liblv2.sprx" = "This is not a file of the console. It only lets the emulator start our benchmark without the system software.\n"

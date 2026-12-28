@@ -43,6 +43,8 @@ def package(L,O,repo):
             i=zipfile.ZipInfo(L.get('inside') if p==g and L.get('inside') else os.path.basename(p),(2026,1,1,0,0,0)); i.compress_type=zipfile.ZIP_DEFLATED; f.writestr(i,open(p,'rb').read())
         for n,as_ in (('LICENSE','LICENSE.txt'),('BUNDLING.md','BUNDLING.txt')):   # the licence travels with the game
             i=zipfile.ZipInfo(as_,(2026,1,1,0,0,0)); i.compress_type=zipfile.ZIP_DEFLATED; f.writestr(i,open(f'{repo}/{n}','rb').read())
+        for n,t in (L.get('extra') or {}).items():   # small files a game needs beside it
+            i=zipfile.ZipInfo(n,(2026,1,1,0,0,0)); i.compress_type=zipfile.ZIP_DEFLATED; f.writestr(i,t)
     S=[Image.open(f'{K}/still-{i}.png').convert('RGB').resize((640,480),Image.LANCZOS) for i in (0,1,2,3,4)]+[Image.open(K+'/result.png').convert('RGB').resize((640,480),Image.LANCZOS)]
     im=Image.new('RGB',(3*640+24,2*480+16),(255,255,255))
     for i,p in enumerate(S): im.paste(p,(6+i%3*646,5+i//3*486))
@@ -75,6 +77,8 @@ The licenses of the music and the libraries are in the zip.
 ## Build
 `bash source/build.sh "{L['file']}"` {L.get('needs','with devkitPro installed, or with Docker alone')}. It is made from the Dreamcast's files with `tools/pm3 game {L['id']}`.
 """)
+    if L.get('start'):   # how to start it, where "open the file" is not enough
+        t=open(P+'/README.md').read(); a_=t.index('Unpack it'); b_=t.index('It plays by itself'); open(P+'/README.md','w').write(t[:a_]+L['start'].strip()+'\n\n'+t[b_:])
     import userpage; userpage.clean(P+'/README.md')
     print('packed into',P)
 def main():

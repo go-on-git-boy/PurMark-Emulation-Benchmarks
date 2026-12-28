@@ -1,4 +1,4 @@
-# progs.py > progs.h : the little programs of the picture chip, written here in its own steps and turned into its numbers
+# progs.py > progs.h : the graphics chip's two little programs (one for points, one for dots), written here in its own steps and turned into its numbers
 import re,struct
 VEC=dict(MOV=1,MUL=2,ADD=3,MAD=4,DP3=5,DPH=6,DP4=7,MIN=9,MAX=10,SLT=11,SGE=12,FRC=14); SCA=dict(RCP=2,RSQ=4)
 FOP=dict(MOV=1,MUL=2,ADD=3,MAD=4,DP3=5,DP4=6,MIN=8,MAX=9,TEX=0x17,RCP=0x1A,RSQ=0x1B,POW=0x26,DIV=0x3A,DIVSQ=0x3B)
@@ -52,158 +52,30 @@ def fragment(text):
         out+=[turn(w),turn(f[0]),turn(f[1]|(o>>6)<<31),turn(f[2])]
         if k: out+=[turn(struct.unpack('>I',struct.pack('>f',x))[0]) for x in (k*4)[:4]]
     return out,max(top,2)
-# c0-3 the place, c4-6 the lamps (w: a side to turn from), c7-9 their colours, c10 the light everywhere (w: 1 when the brightness says how solid it is), c11-12 look up by the normal, c13 how solid, fog, fog, kind 1, c14 eye, c15 colour of the fog, c16: 1/4096, 255/127, 128/127, 0.5
-solid_v='''
-DP4 r0.x, v0, c0
-DP4 r0.y, v0, c1
-DP4 r0.z, v0, c2
-DP4 r0.w, v0, c3
-MOV o0, r0
-MAD r1.xyz, v1, c16.y, -c16.z      ; the normal
-MAX r1.w, v1.w, c10.w              ; brightness
-MUL r2.xy, v2, c16.x
-DP3 r3.x, r1, c11
-DP3 r3.y, r1, c12
-ADD r3.xy, r3, c16.w
-ADD r3.xy, r3, -r2
-MAD r2.xy, r3, c13.w, r2
-MAD r2.z, r0.w, c13.y, c13.z       ; fog
-MOV r2.w, c17.y                    ; how much the surface itself shines
-MOV o7, r2
-MOV r4.x, c4.w                     ; a direction along the surface, and one across
-MOV r4.y, c5.w
-MOV r4.z, c6.w
-MUL r5.xyz, r1.yzx, r4.zxy
-MAD r5.xyz, r1.zxy, -r4.yzx, r5
-MOV r5.xyz, -r5
-DP3 r5.w, r5, r5
-RSQ r5.w, r5.w
-MUL r5.xyz, r5, r5.w
-MUL r6.xyz, r1.yzx, r5.zxy
-MAD r6.xyz, r1.zxy, -r5.yzx, r6
-MOV r6.xyz, -r6
-DP3 o8.x, r5, c4
-DP3 o8.y, r6, c4
-DP3 o8.z, r1, c4
-DP3 o9.x, r5, c5
-DP3 o9.y, r6, c5
-DP3 o9.z, r1, c5
-DP3 o10.x, r5, c6
-DP3 o10.y, r6, c6
-DP3 o10.z, r1, c6
-ADD r7.xyz, c14, -v0
-DP3 r7.w, r7, r7
-RSQ r7.w, r7.w
-MUL r7.xyz, r7, r7.w
-DP3 o11.x, r5, r7
-DP3 o11.y, r6, r7
-DP3 o11.z, r1, r7
-MUL o12.xyz, c7, r1.w
-MUL o13.xyz, c8, r1.w
-MUL o14.xyz, c9, r1.w
-MUL o1.xyz, c10, r1.w
-MOV r8.x, c16.y                    ; how solid: the brightness of the point if c10.w is 1
-ADD r8.y, v1.w, -c16.y
-ADD r8.y, r8.y, r8.x
-MOV o1.w, c13.x
-MOV o2, c15
-'''
-solid_v=solid_v.replace('''MOV r8.x, c16.y                    ; how solid: the brightness of the point if c10.w is 1
-ADD r8.y, v1.w, -c16.y
-ADD r8.y, r8.y, r8.x
-MOV o1.w, c13.x
-''','''MAX r8.x, v1.w, c17.x              ; how solid: c17.x is 1 unless the brightness says it
-MUL o1.w, r8.x, c13.x
-''')
-solid_f='''
-TEX r1, tex0, t0
-TEX r2, tex0, t1
-MAD r2.xyz, r2, {2}, {-1}
-'''
-solid_f='''
-TEX r1, tex0, t0
-TEX r2, tex0, t1
-ADD r2.xyz, r2, {-0.50196}
-ADD r2.xyz, r2, r2                 ; the rough surface
-DP3 r3.w, tex1, tex1
-DIVSQ r3.xyz, tex1, r3.w           ; the first lamp
-DP3 r4.w, tex4, tex4
-DIVSQ r4.xyz, tex4, r4.w           ; the eye
-ADD r4.xyz, r4, r3
-DP3 r4.w, r4, r4
-DIVSQ r4.xyz, r4, r4.w             ; halfway between
-DP3_sat r3.w, r2, r3
-DP3_sat r4.w, r2, r4
-MUL r4.w, r4.w, r4.w
-MUL r4.w, r4.w, r4.w
-MUL r4.w, r4.w, r4.w
-MUL r4.w, r4.w, r4.w
-MUL r4.w, r4.w, r4.w
-MUL r4.w, r4.w, r3.w
-MUL r4.w, r4.w, r1.y               ; bright places shine more
-MUL r4.w, r4.w, tex0.w
-MUL r4.xyz, tex5, r4.w
-MAD r5.xyz, tex5, r3.w, col0       
-DP3_sat r3.w, tex2, r2
-MAD r5.xyz, tex6, r3.w, r5
-DP3_sat r3.w, tex3, r2
-MAD_sat r5.xyz, tex7, r3.w, r5
-MUL r5.xyz, r5, r1
-MAD_sat r5.xyz, r5, {2}, r4
-MOV_sat r3.w, tex0.z               ; fog: 1 is clear
-ADD r5.xyz, r5, -col1
-MAD r0.xyz, r5, r3.w, col1
-MUL r0.w, r1.w, col0.w
-ADD_sat r0.w, r0.w, r0.w
-'''.replace('MAD r5.xyz, tex5, r3.w, col0       ','MUL r5.xyz, tex5, r3.w\nADD r5.xyz, r5, col0')
-flat_v='''
-MOV o0, v0
-MOV o1, v1
-MOV r0.xy, v2
-MOV o7.xy, r0
-ADD o8.xy, r0, c20
-ADD o9.xy, r0, c21
-ADD o10.xy, r0, c22
-ADD o11.xy, r0, c23
-ADD o12.xy, r0, c24
-ADD o13.xy, r0, c25
-'''
-flat_f='''
+# c0: 1/320, -1/240, -1, 1    c1: 1/128, a smallest 1/depth    c2: haze (no haze: 1, 0)    c3: color of the haze
+# The points arrive already turned and lit, on a screen of 640 by 480 with 1/depth; here they only get their real depth back, so that pictures on them lie right
+points_v="""
+MUL r0.xy, v0, c0
+ADD r0.xy, r0, c0.zwzw
+MAX r0.z, v0.z, c1.y
+RCP r1.w, r0.z
+MUL o0.xy, r0, r1.w
+MOV o0.z, c1.x
+MOV o0.w, r1.w
+MOV o1, v2
+MOV o7.xy, v1
+MAD r2.x, r1.w, -c2.y, c2.x
+MOV o8.x, r2.x
+MOV o9, c3
+"""
+points_f="""
 TEX r1, tex0, t0
 MUL r1, r1, col0
-ADD_sat r0, r1, r1
-'''
-bright_f='''
-TEX r1, tex1, t0
-TEX r2, tex2, t0
-ADD r1, r1, r2
-TEX r2, tex3, t0
-ADD r1, r1, r2
-TEX r2, tex4, t0
-ADD r1, r1, r2
-MUL r1, r1, {0.25}
-ADD r1.xyz, r1, -col0
-ADD_sat r0.xyz, r1, r1
-MOV r0.w, {1}
-'''
-blur_f='''
-TEX r1, tex0, t0
-MUL r1, r1, {0.1964}
-TEX r2, tex1, t0
-MAD r1, r2, {0.2969}, r1
-TEX r2, tex2, t0
-MAD r1, r2, {0.2969}, r1
-TEX r2, tex3, t0
-MAD r1, r2, {0.0945}, r1
-TEX r2, tex4, t0
-MAD r1, r2, {0.0945}, r1
-TEX r2, tex5, t0
-MAD r1, r2, {0.0104}, r1
-TEX r2, tex6, t0
-MAD r0, r2, {0.0104}, r1
-'''
+MOV_sat r2.x, tex1.x
+ADD r3.xyz, r1, -tex2
+MAD r0.xyz, r3, r2.x, tex2
+MOV r0.w, r1.w
+"""
 print('/* made by progs.py */')
 def show(n,v): print(f'static const U32 {n}[]={{'+','.join(hex(x) for x in v)+'};')
-show('solidvp',vertex(solid_v)); show('flatvp',vertex(flat_v))
-for n in ('solid','flat','bright','blur'):
-    v,t=fragment(globals()[n+'_f']); show(n+'fp',v); print(f'enum {{ {n}regs={t} }};')
+show('pointvp',vertex(points_v)); v,t=fragment(points_f); show('pointfp',v); print(f'enum {{ pointregs={t} }};')
