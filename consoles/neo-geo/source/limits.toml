@@ -1,0 +1,37 @@
+# SNK Neo Geo (AES). The Neo Geo CD's console without the disc: 320 x 224, 381 sprites a picture, 96 in a line. A cartridge of our own with our own start files
+name = "Neo Geo"
+file = "Neo Geo Benchmark.neo"      # with it aes.zip, our own start files
+group = "consoles/neo-geo"
+engine = "neogeo"                   # the Neo Geo CD's data and program (make_neocd.py, console_neocd.c), built as a cartridge by engine/build_neogeo.sh
+core = "geolith"
+version = 2                         # the old look was version 1
+[screen]
+size = [320, 224]
+cell = [8, 8]
+[tiles]
+format = "neocd"                    # only make_neocd.py knows it
+[show]
+every = [1, 1, 2, 1]                # the game runs at 60 steps a second. In CROWD the camera hardly moves and the haze is left out: there the picture itself changes about 33 times a second
+camera = "moves"
+[every_figure]                      # a new picture of a figure or a layer every so many steps; in between the program moves it. The cartridge holds more of them than the CD console's memory
+cats = 8
+screen = 8
+cars = 6
+mike = 5
+crowd = 14
+room = 32
+kittens = 8
+players = 6
+pit = 8
+fire = 4
+[alike]                             # how alike two tiles of a moving picture have to be to be kept once (bigger: fewer tiles)
+crowd = 60
+land = 30
+ground = 30
+[sound]
+chip = "adpcm"                      # the recording itself, on the YM2610
+gain = [0.79, 0.71, 0.69, 0.78]     # loudness of each scene, set from what run/check.py measures (the recording plays on three voices of the chip)
+[rom]
+bank = 0
+most = 8388608
+tiles = 65536                       # sprite tiles of 16 x 16 the cartridge holds
