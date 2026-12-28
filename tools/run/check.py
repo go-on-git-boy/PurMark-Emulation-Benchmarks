@@ -20,6 +20,8 @@ def run(c,rom,out,secs=54,sysd=None,opt=None,novideo=False):
     own=os.path.dirname(os.path.abspath(rom))
     if not sysd and any(os.path.isfile(own+'/'+n) for n in ('pcfx.rom','aes.zip')): sysd=own # a game with its own start ROM beside it (PC-FX, Neo Geo)
     if opt: e['OPT']=opt
+    if os.path.basename(c).startswith('play_'):   # Play! loses blocks of sound in this core and names no usable rate: play_sound.c keeps them, and a picture is a picture change, 60 a second
+        k=out+'.keep.so'; subprocess.run(['gcc','-O2','-shared','-fPIC',H+'/play_sound.c','-o',k,'-ldl'],check=True); e['LD_PRELOAD']=k; e['FPS']='60'
     if novideo: e['NOVIDEO']='1'
     p=subprocess.run([tool(),c,rom,out,str(secs)]+([sysd] if sysd else []),env=e,capture_output=True,text=True,errors='replace',cwd=os.path.dirname(out))
     m=re.search(r'core=(.*?);fps=([\d.]+);rate=([\d.]+);w=(\d+);h=(\d+);pictures=(\d+);us=([\d.]+)',p.stdout)
