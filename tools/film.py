@@ -119,5 +119,9 @@ def together(free,m):
         if len(o)>=m: break
         o+=list(x[:m-len(o)])
     return np.sort(np.array(o,int))
-def entry(M,slot,pal): return int((slot+M.get('first',0))|(pal<<M.get('palette_shift',0) if M.get('palette_shift') else 0)).to_bytes(M['bytes'],M.get('order','little'))
+def entry(M,slot,pal):
+    t=slot+M.get('first',0)
+    if M.get('skip') and t>=M['skip']: t+=1 # a tile the console's part keeps for itself
+    if M.get('high_bit'): t=(t&511)|(t>>9)<<M['high_bit'] # tile numbers over 511 have their top bit elsewhere (WonderSwan Color)
+    return int(t|(pal<<M.get('palette_shift',0) if M.get('palette_shift') else 0)).to_bytes(M['bytes'],M.get('order','little'))
 def picture(q,f,h,w,cw,ch): i,p=f; P=np.array(q['palettes']); return uncells(q['S'][P[p[:,None],i]].astype(np.uint8),h,w,cw,ch)

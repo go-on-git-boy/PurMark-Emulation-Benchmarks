@@ -5,7 +5,7 @@ def make(L,H):
     s=L.get('sound',{}); chip=s.get('chip','none'); G=s.get('gain',[1.]*4); G=G if isinstance(G,list) else [G]*4; part=lambda sec:G[min(3,max(0,int((sec-4)//10.5)))] # gain: one number for each scene, set by tune.py
     if chip.startswith('pcm8'):
         w=os.environ.get('MUSIC') or next((p for p in (H+'/show/out/music.wav',) if os.path.exists(p)),None); assert w,'the recording is missing: show/build.sh puts it at show/out/music.wav'
-        r=subprocess.run(['ffmpeg','-v','error','-i',w,'-t','46','-ac','1','-ar',str(s['rate']),'-af','volume='+'+'.join(f"{G[k]}*between(t\\,{a}\\,{b})" for k,(a,b) in enumerate(((0,14.5),(14.5001,25),(25.0001,35.5),(35.5001,60))))+':eval=frame,alimiter=limit=0.6:level=false','-f','s16le','-'],capture_output=True,check=True).stdout; x=np.frombuffer(r,'<i2').astype(int); x=np.clip(np.round(x/256),-128,127); return (x+(128 if chip=='pcm8u' else 0)).astype(np.uint8 if chip=='pcm8u' else np.int8).tobytes()
+        r=subprocess.run(['ffmpeg','-v','error','-i',w,'-t','46','-ac','1','-ar',str(s['rate']),'-af','volume='+'+'.join(f"{G[k]}*between(t\\,{a}\\,{b})" for k,(a,b) in enumerate(((0,14.5),(14.5001,25),(25.0001,35.5),(35.5001,60))))+f":eval=frame,alimiter=limit={s.get('limit',0.6)}:level=false",'-f','s16le','-'],capture_output=True,check=True).stdout; x=np.frombuffer(r,'<i2').astype(int); x=np.clip(np.round(x/256),-128,127); return (x+(128 if chip=='pcm8u' else 0)).astype(np.uint8 if chip=='pcm8u' else np.int8).tobytes()
     if chip=='none': return b''
     z=np.load(H+'/show/notes.npz'); N=2760; f=z['f']; a=z['a'].copy(); no=z['noise']; vf,va=z['vf'],z['va']; out=[]; last={}
     def tone(k,t):

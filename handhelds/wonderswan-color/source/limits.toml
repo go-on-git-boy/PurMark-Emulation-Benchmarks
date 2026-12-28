@@ -1,0 +1,48 @@
+# WonderSwan Color. 224 x 144, 16 lists of 16 colours out of 4096, tiles of 8 x 8, a copy chip for tiles and one for recorded sound, a cartridge of up to 16 MB
+name = "WonderSwan Color"
+file = "WonderSwan Color Benchmark.wsc"
+group = "handhelds/wonderswan-color"
+engine = "ws"                      # engine/console_ws.c and engine/build_ws.sh
+core = "mednafen_wswan"
+version = 3                        # the old look was version 2
+[screen]
+size = [224, 144]
+cell = [8, 8]
+fit = "stretch"
+[color]
+space = "rgb444"
+mode = "sets"                      # a list of colours for every tile
+sets = 16
+colors = 16
+shared = 1
+[tiles]
+format = "rows4"
+count = 1023
+[map]
+stride = 32
+bytes = 2
+palette_shift = 9
+high_bit = 13
+skip = 511
+[show]
+every = [3, 3, 3, 3]
+camera = "moves"
+sparks = 10
+[budget]
+bytes_a_picture = 7000
+map_changes = 504
+tolerance = 6
+[page]
+title_rows = [13.8, 15.35, 16.9]   # under the cat's chin, a clear line between them
+title_cat = [34, 130, 35, 72]      # the cat a little smaller, so the lines don't lie on it
+width = 26
+height = 18
+indent = 2
+[sound]
+gain = [8.6, 7.0, 6.4, 8.6]
+limit = 0.98                     # the emulator plays the recording channel quietly: use all of its 8 bits
+chip = "pcm8u"
+rate = 12000
+[rom]
+bank = 65536
+most = 16777216
