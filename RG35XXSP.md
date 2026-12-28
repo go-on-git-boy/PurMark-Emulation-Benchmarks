@@ -281,6 +281,9 @@ These aren't counted as run.
 
 | Game | Core and result | Load |
 |---|---|---|
+| [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA, original (0756cfb, the libretro build)<br>full speed, right check number, 60 pictures a second | 61&nbsp;% † |
+| [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA, the build that comes with NextUI (32de792)<br>full speed, right check number, 60 pictures a second | 77&nbsp;% † |
+| [Game Boy Advance](handhelds/gba/)<br>version 4 | gpSP, the build that comes with NextUI<br>full speed, right check number, 60 pictures a second | 12&nbsp;% † |
 | [Super Nintendo](consoles/snes/)<br>version 4 | Snes9x, original<br>full speed, 60 pictures a second, right check number | not noted † |
 | [PSP](handhelds/psp/)<br>version 4 | PPSSPP, original<br>score 843 of 1000, right check number. Ours: 976 | not noted † |
 | [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next, original<br>about 32&nbsp;% speed; not run to the end. Ours: score 493 of 1000 | not noted † |
