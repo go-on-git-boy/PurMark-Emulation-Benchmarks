@@ -102,8 +102,9 @@ static void page(u32 at,u16 n){ u16 y; black(); colours(pals+(SCENES+n)*1024L); 
 static void putg(u16 g,s16 col,s16 row){ draw(film+GLYPH_AT[g],col*10-8,row*8); }
 static void number(s16 right,s16 row,u16 v,u16 dot,u16 c){ u16 n=0; for(;;){ putg(c*17+v%10,right--,row); v/=10; n++; if(dot&&n==dot){putg(c*17+16,right--,row);} if(!v&&n>dot)break; } }
 static void hex(s16 col,s16 row,u16 v,u16 c){ s16 i; for(i=3;i>=0;i--){ putg(c*17+(v&15),col+i,row); v>>=4; } }
-static void result(u16 took){ u16 p; u16 good=ch==EXPECT_HI&&ck==EXPECT_LO;
+static void result(void){ u16 p; u16 took; u16 good=ch==EXPECT_HI&&ck==EXPECT_LO;
   while(sec<RESULT_SECTOR);
+  took=(u16)((sec-SCENE_AT[0])*2/15);   /* tenths of a second */
   page(RESULT_AT,1);
   for(p=0;p<4;p++){ number(24,9+2*p,shown[p],1,1); number(32,9+2*p,low[p],0,0); }
   number(22,19,took,1,0); number(23,21,took*10,0,1);
@@ -142,6 +143,6 @@ int main(void){
   while(sec<110);                        /* the title page is on the disc before this */
   page(TITLE_AT,0); show();
   for(sc=0;sc<SCENES;sc++){ while(sec<SCENE_AT[sc]); scene(sc); }
-  result((u16)((sec-SCENE_AT[0])*2/15));   /* tenths of a second */
+  result();
   for(;;);
 }
