@@ -18,6 +18,8 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 
 | Game | Core and result | Load |
 |---|---|---|
+| [SNES](consoles/snes/)<br>version 4 | Snes9x<br>full speed, right check number, 60 pictures a second | 46&nbsp;% † |
+| [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA<br>full speed, right check number, 60 pictures a second | 48&nbsp;% † |
 | [PSP](handhelds/psp/)<br>version 4 | PPSSPP (release 3)<br>score 976 of 1000, 56.1 to 59.8 pictures a second, right check number | not noted |
 | [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next (release 6)<br>**a bit over half speed**: score 550 of 1000, 30.6 to 34.5 pictures a second, right check number | 80&nbsp;% † |
 | [Dreamcast](consoles/dreamcast/)<br>version 3 | Flycast (update 7)<br>score 991 of 1000, 59.1 to 59.5 pictures a second, right check number | not noted |
