@@ -10,6 +10,7 @@ PW,PH=512,224      # one cut picture; the screen (320 points) is its columns 96 
 LEFT=96
 FARTHEST=27        # loudspeakers up to this many units away are sprites, the rest are painted into the ground
 SPRITES=32768      # places for 16x16 tiles in the 4 MB of sprite memory
+BASE=0x120000      # where the program finds its tables (make_neogeo.py puts them in the cartridge)
 
 def say(*a): print(*a,flush=True)
 
@@ -98,7 +99,7 @@ class Data:
         s.fix+=[(start+8*i+4,q[3]) for i,q in enumerate(v)]
     def finish(s,pool):
         s.words('POOL',pool); at=len(s.b)-2*len(pool)
-        for where,col in s.fix: s.b[where:where+4]=(0x120000+at+col*4).to_bytes(4,'big')
+        for where,col in s.fix: s.b[where:where+4]=(BASE+at+col*4).to_bytes(4,'big')
 D=Data()
 POOL=[]; poolat={}   # tile columns of strips: (tile, attribute) pairs, each column stored once
 def column(pairs):
