@@ -53,7 +53,7 @@ It has not been run in Dolphin's own program, or on a real console. Nobody has l
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
+[PolyForm Noncommercial 1.0.0](../../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../../BUNDLING.md) with consoles and games is allowed.
 The program, pictures, models, music, sounds and letters were all made for our benchmark games. It isn't made or approved by Nintendo.
 
 Parts by others that are linked into it:
