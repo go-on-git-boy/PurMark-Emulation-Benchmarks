@@ -18,3 +18,5 @@ Look at `made/NAME/check/side-by-side.jpg` before anything is shown. `run/host.c
 3. `./pm3 game NAME` until it says `ok`.
 
 The Switch has no libretro core: `run/check_switch.py` runs it in Ryubing (`RYUBING=` path of the program; nix: `ryubing`).
+
+The PlayStation 4 has a libretro core (shadPS4), but it draws too slowly without a graphics card to be filmed as it runs: `run/check_ps4.py` films picture by picture.

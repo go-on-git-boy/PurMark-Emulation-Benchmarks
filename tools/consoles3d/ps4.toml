@@ -1,0 +1,17 @@
+# PlayStation 4 for pm3
+name = "PlayStation 4"
+version = 2
+check = "DF72F8B4"          # SAME RUN CHECK the game has to show (as on the GameCube; the Dreamcast rounds differently)
+group = "consoles/ps4"      # folder in the repository
+file = "eboot.bin"
+engine = "ps4"              # folder in engine3d/
+core = "shadps4"            # libretro core that checks it
+options = ""
+emulator = "shadPS4 (as a RetroArch core) on a computer"
+needs = "with clang, lld, llvm 18 and python3"
+differs = [
+  "The processor turns and lights every point, as the Dreamcast's does; the PlayStation 4's graphics chip draws them.",
+  "The picture has the Dreamcast's shape, 1440 by 1080 points in the middle of 1920 by 1080, with black at both sides.",
+  "The Dreamcast's mist, smoke and drool get their ripples from what its processor happens to have left over. The same is worked out here.",
+  "The sound is made at 48000 samples a second, the only rate the PlayStation 4 plays.",
+]
