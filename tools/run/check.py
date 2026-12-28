@@ -80,7 +80,7 @@ def check(A,T):
         if v[0]!=9: bad.append(f'the game stopped in part {v[0]} (9 is the end)')
         if A.fps:
             for k,f in enumerate(A.fps.split(',')):
-                if R['game_fps'][k]<59.4: bad.append(f'{NAMES[k]}: the console itself is too slow, {R["game_fps"][k]} of 60 steps a second')
+                if R['game_fps'][k]<float(f)*.99: bad.append(f'{NAMES[k]}: the console itself is too slow, {R["game_fps"][k]} pictures a second, should be {f}')
     import read
     try: words=[s for s in read.lines(V[n-2]) if len(re.findall('[A-Za-z0-9]',s))>=4]
     except Exception: words=[]
