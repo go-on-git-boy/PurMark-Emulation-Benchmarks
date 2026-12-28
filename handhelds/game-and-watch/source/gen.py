@@ -1,136 +1,111 @@
-# gen.py OUT.mgw [CHECK] [ONLY] : draws all pictures, makes the tune and packs them with main.lua the way the gw-libretro emulator wants it
-import sys,os,struct,bz2,math,random
+# gen.py OUT.mgw [CHECK] : draws every picture with the Dreamcast game's own drawing code, cuts the song and packs both with main.lua the way the emulator gw-libretro wants it
+import sys,os,struct,subprocess,tempfile,shutil
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
-from PIL import Image,ImageDraw
-import art
-OUT=sys.argv[1]; CHECK=sys.argv[2] if len(sys.argv)>2 else "7DD9A47B"; ONLY=sys.argv[3] if len(sys.argv)>3 else "9"
-W,H=480,360; BW=800; files={}
-def pic(name,im,soft=None):
-    """one picture in the emulator's own form: runs of points that are see-through, partly see-through or solid"""
-    a=np.array(im.convert("RGBA")).astype(int); h,w=a.shape[:2]
-    c=(a[...,0]*31//255)<<11|(a[...,1]*63//255)<<5|a[...,2]*31//255; k=np.where(a[...,3]<32,0,np.where(a[...,3]<96,1,np.where(a[...,3]<160,2,np.where(a[...,3]<224,3,4))))
-    if soft: k=np.where(k>=2,soft,0)
-    rows=[]; used=0
+import re
+H=os.path.dirname(os.path.abspath(__file__))
+OUT=os.path.abspath(sys.argv[1]); CHECK=(sys.argv[2] if len(sys.argv)>2 else "22DCF01F").upper()
+W,HH=320,240; GROUP=8; STRIP=150; files={}
+T=tempfile.mkdtemp(prefix="gw-"); subprocess.run(["bash",H+"/render/build.sh",T+"/draw"],check=True)
+# ---- the pictures of the Dreamcast version, 320 by 240: the screen is 640 by 480 there, so every point is four of its points
+def draw(part,first,last,every):
+    r=subprocess.run([T+"/draw",str(part),str(first),str(last),str(every)],env={**os.environ,"W":str(W),"H":str(HH),"OVER":"4",**({"NOWORDS":"1"} if part==4 else {})},capture_output=True,check=True).stdout
+    return np.frombuffer(r,"u1").reshape(-1,HH,W,4)[...,:3].copy()
+with ThreadPoolExecutor(os.cpu_count() or 2) as X:
+    jobs=[X.submit(draw,k,0,598,2) for k in range(4)]+[X.submit(draw,4,0,238,2),X.submit(draw,5,0,180,2)]; film=[j.result() for j in jobs]
+shutil.rmtree(T)
+# ---- letters: the Dreamcast game's own (font.h: 96 signs, 12 rows, lowest bit on the left)
+FONT=[[int(v) for v in m.split(",")] for m in re.findall(r"\{([\d,]+)\}",open(H+"/dreamcast/font.h").read()) if m.count(",")==11][:96]
+assert len(FONT)==96
+def rgb(h): return np.array([int(h[i:i+2],16) for i in (0,2,4)],np.uint8)
+GREY,BONE,GOLD,ROSE,DARK=map(rgb,("b8a8b0","f0e4c8","ffd040","e0708c","1a0a12"))
+def mask(s,k=1): # the dots of a line of text, 7 points from sign to sign
+    m=np.zeros((12,len(s)*7+1),bool)
+    for i,ch in enumerate(s):
+        for y,v in enumerate(FONT[ord(ch)-32]):
+            for x in range(8):
+                if v>>x&1: m[y,i*7+x]=True
+    return m.repeat(k,0).repeat(k,1)
+def write(a,x,y,s,c,k=1,shadow=False):
+    m=mask(s,k); h,w=m.shape
+    if shadow: a[...,y+1:y+1+h,x+1:x+1+w,:][...,m,:]=(a[...,y+1:y+1+h,x+1:x+1+w,:][...,m,:]*.37).astype(np.uint8)
+    a[...,y:y+h,x:x+w,:][...,m,:]=c
+def middle(a,y,s,c,k=1): write(a,(W-len(s)*7*k)//2+1,y,s,c,k,True)
+# the thin bar at the top right of a scene (500,26,116,10 of 640 by 480)
+for k in range(4):
+    for i,f in enumerate(film[k]):
+        f[13:18,250:308]=(f[13:18,250:308]*.25+rgb("140810")*.75).astype(np.uint8); f[14:17,251:251+round(56*i*2/600)]=GOLD
+# the title: the big name and the cat are the Dreamcast's; the small words are written here, sharp, and the two lines under the cat stand a clear gap below its chin
+for f in film[4]:
+    middle(f,37,"EMULATION BENCHMARKS",BONE); middle(f,212,"GAME & WATCH",BONE); middle(f,224,"YOU ARE BEING MEASURED",ROSE); write(f,8,228,"VERSION 3",GREY)
+# the result page: the panel and every word that is always the same stand in the picture; the numbers are written by the game
+res=film[5]
+res[:,31:229,18:302]=ROSE; res[:,33:227,18:302]=DARK
+middle(res,38,"YOU HAVE BEEN MEASURED",GOLD)
+for x,s in ((28,"SCENE"),(84,"REAL FPS"),(148,"LOWEST"),(198,"SPEED"),(240,"GAME FPS")): write(res,x,57,s,GREY)
+for i,n in enumerate(("FLIGHT","RACE","CROWD","BATTLE")): write(res,28,70+i*12,n,BONE)
+write(res,68,152,"LAST TIME",GREY); write(res,68,164,"BEST SCORE",GREY); write(res,68,178,"SAME RUN CHECK",GREY)
+middle(res,203,"PurMark Emulation Benchmarks",GREY); middle(res,214,"GAME & WATCH, VERSION 3",GREY)
+# ---- the emulator's own form of a picture: in every row, runs of points that are there or see-through
+def pic(name,c,there=None):
+    """c: h by w numbers of 565 colours; there: which points are drawn (all, if not said)"""
+    h,w=c.shape; assert h<65536; rows=[]; used=0; big=c.astype(">u2")
     for y in range(h):
-        r=[1,0]; x=0
-        while x<w:
-            e=x
-            while e<w and k[y,e]==k[y,x]: e+=1
-            r.append(int(k[y,x])<<13|(e-x)); r[1]+=1
-            if k[y,x]: r+=c[y,x:e].tolist(); used+=e-x
-            x=e
-        rows.append(np.array(r,">u2").tobytes())
-    o=0; idx=b""
-    for r in rows: idx+=struct.pack(">I",o); o+=len(r)
-    files[name]=struct.pack(">HHI",w,h,used)+idx+b"".join(rows)
-def img(a): return Image.fromarray(np.clip(a,0,255).astype("uint8"),"RGB")
-rng=np.random.default_rng(7)
-# ---- land and road: 40 strips of 5 lines, near ones with larger fields
-HZ=150; N=42; K=2100.0
-def noise(n): # smooth and without a seam
-    v=np.zeros((n,n))
-    for f in(2,4,8,16,32):
-        g=rng.random((f,f)); i=np.arange(n)*f/n; a=i.astype(int); t=(i-a); t=t*t*(3-2*t); g=np.pad(g,((0,1),(0,1)),"wrap")
-        u=g[a][:,a]*(1-t)[None]+g[a][:,a+1]*t[None]; d=g[a+1][:,a]*(1-t)[None]+g[a+1][:,a+1]*t[None]; v+=(u*(1-t)[:,None]+d*t[:,None]-.5)/f**.5
-    return v
-NZ=noise(256)
-SW=640 # as wide as a strip is; it may stand up to 160 points to the right
-for d in range(N):
-    z=K/(d*5+9); per=max(4,round(80*(d*5+9)/(N*5+4)*1.9)); per=min(per,150)
-    x=np.arange(SW)
-    for v in(0,1):
-        a=np.zeros((5,SW,3)); 
-        for y in range(5):
-            zz=K/(d*5+y+9); u=((x%per)/per*256).astype(int); n=NZ[int(zz*6)%256][u]
-            f=(u//128)^v; base=np.where(f[:,None]==1,(74,150,62),(110,186,78)); fade=min(1,(d*5+y)/70); a[y]=base+n[:,None]*(70,60,40); a[y]=a[y]*fade+np.array((150,200,190))*(1-fade)*.8+a[y]*(1-fade)*.2
-            if (rng.random()<.5) and per>30:
-                for q in range(0,SW,per): a[y,min(SW-1,q+per//3)]=(250,240,120) if v else (250,150,180)
-        pic(f"land{d*2+v}",img(a))
-        b=a.copy(); w=10+(d*5)*1.12; xx=x-SW/2+.5
-        for y in range(5):
-            ww=10+(d*5+y)*1.12; road=np.abs(xx)<ww; kerb=(np.abs(xx)<ww*1.13)&~road; line=(np.abs(xx)<ww*.035+.4)&(v==0); tone=(100 if v else 112)+NZ[int(K/(d*5+y+9)*8)%256][((xx/ww*90).astype(int))%256]*46
-            b[y][road]=np.stack([tone,tone,tone+8],1)[road]; b[y][kerb]=(225,50,50) if v else (240,240,240); b[y][line]=(250,250,230)
-        pic(f"road{d*2+v}",img(b))
-# ---- sky and hills
-sky=np.zeros((HZ,W,3)); 
-for y in range(HZ): sky[y]=np.array((60,120,215))*(1-y/HZ)+np.array((200,228,240))*(y/HZ)
-pic("sky",img(sky))
-hill=np.zeros((56,SW,4)); x=np.arange(SW)
-for k,(c,hh) in enumerate((((120,150,185),38),((92,136,120),24))):
-    t=56-hh*(.62+.24*np.sin(x*2*math.pi/160*(1+k)+k)+.14*np.sin(x*2*math.pi/160*(3+k)))
-    for y in range(56): m=y>=t; hill[y][m]=(*[q+min(24,0) for q in c],255); s=(y>=t)&(y<t+3); hill[y][s]=(*[min(255,q+45) for q in c],255)
-pic("hills",Image.fromarray(hill.astype("uint8"),"RGBA"))
-cl=Image.new("RGBA",(128*4,48*4)); d=ImageDraw.Draw(cl)
-for a,b,r in((30,30,16),(50,22,20),(74,20,18),(96,30,15),(64,34,14)): d.ellipse(((a-r)*4,(b-r)*4,(a+r)*4,(b+r)*4),fill=(255,255,255,255))
-d.rectangle((0,40*4,512,192),fill=(0,0,0,0)); pic("cloud",cl.resize((128,48),Image.BOX),3); pic("cloud2",cl.resize((80,30),Image.BOX),2)
-# ---- floor of the crowd: 24 lines each, drawn 80 points wider than needed
-for r in range(4):
-    a=np.zeros((24,560,3)); x=np.arange(560)
-    for y in range(24):
-        yy=r*24+y; t=((x//40+yy//48)&1); a[y]=np.where(t[:,None],(196,186,168),(150,160,176))+NZ[(yy*3)%256][(x*2)%160][:,None]*40; e=((x%40)<2)|(yy%48<2); a[y][e]*=.72
-    pic(f"floor{r}",img(a))
-# ---- the maze: what is behind, and the walls, 4 points wide, 45 heights, two sides, two tones
-a=np.zeros((H,W,3))
-for y in range(H): a[y]=(np.array((44,48,78))*(1-y/180)+np.array((16,16,26))*(y/180)) if y<180 else np.array((26,22,20))*(1-(y-180)/180)+np.array((116,94,74))*((y-180)/180); a[y]+=(NZ[(y*5)%256][np.arange(W)%256]*18)[:,None]
-pic("hall",img(a))
-for h in range(45):
-    n=(h+1)*8; f=min(1,.28+n/230)
-    for s in(0,1):
-        for t in(0,1):
-            a=np.zeros((n,4,3)); 
-            for y in range(n):
-                q=y/n*8; r=int(q); c=np.array((186,96,70) if s else (128,72,92))*(1+NZ[(r*31+y*2*8//max(8,n//8))%256][(np.arange(4)*8+t*32)%256]*.7)[:,None]
-                c=c*(1.12 if (r+t)&1 else .88); a[y]=(c*.45+30 if q%1<.12 else c)*f
-            pic(f"wall{h*4+s*2+t}",img(a))
-# ---- things, each with its shadow in the picture
-def thing(name,im,n,shade=True):
-    o=Image.new("RGBA",(n+n//4,n+max(2,n//8))); s=im.resize((n,n),Image.LANCZOS if n>=48 else Image.BOX)
-    if shade: e=Image.new("RGBA",o.size); ImageDraw.Draw(e).ellipse((n//8,o.size[1]-max(3,n//5),n+n//8,o.size[1]-1),fill=(20,30,20,128)); o=e
-    k=np.array(s); k[...,3]=np.where(k[...,3]>127,255,0); s=Image.fromarray(k); o.paste(s,(n//8,0),s); pic(name,o)
-SZ=(8,12,16,22,30,42,58,80,108)
-for i,n in enumerate(SZ): thing(f"tree{i}",art.tree(),n); thing(f"car{i}",art.car(),max(8,n*3//4)); thing(f"robot{i}",art.robot(),n); thing(f"ufo{i}",art.ufo() if i&1 else art.foe(),max(8,n*3//4),False)
-for i,b in enumerate((24,12,0,-12,-24)): thing(f"ship{i}",art.ship(b),72,False)
-thing("me",art.car(),88)
-for k in range(4): thing(f"crit{k}",art.critter(k),48); thing(f"crys{k}",art.crystal(k),24)
-thing("flake0",art.flake(),10,False); thing("flake1",art.flake(),16,False); pic("glow",art.spark().resize((40,40),Image.BOX),2); thing("spark",art.spark(),16,False); thing("boom",art.spark(),56,False)
-# ---- letters of our own, twice as large, with a dark edge
-for c in range(64):
-    b=np.array(art.glyph(chr(c+32))).reshape(8,8) if c else np.zeros((8,8),int)
-    im=np.zeros((20,18,4),"uint8"); big=b.repeat(2,0).repeat(2,1)
-    for dy in(0,2,1):
-        for dx in(0,2,1): m=np.zeros((20,18),bool); m[dy:dy+16,dx:dx+16]=big>0; im[m]=(16,20,40,255)
-    m=np.zeros((20,18),bool); m[1:17,1:17]=big>0; im[m]=(255,255,255,255); pic(f"l{c}",Image.fromarray(im,"RGBA"))
-pic("bar0",Image.new("RGBA",(12,10),(30,40,70,255))); pic("bar1",Image.new("RGBA",(12,10),(255,210,70,255))); pic("back",Image.new("RGB",(BW,H),(24,40,84)))
-# ---- the tune, eight bars as one sound that repeats, and two noises
-R=44100; B=R*60//150//2; note=lambda k: 440*2**((k-9)/12); mel=[0,4,7,12,11,7,4,7, 2,5,9,14,12,9,5,9, 4,7,11,16,14,11,7,11, 5,9,12,17,16,12,9,5]; bass=[-24,-24,-22,-22,-20,-20,-19,-17]
-s=np.zeros(B*32)
-def tone(f,n,vol,h): t=np.arange(n)/R; return sum(np.sin(2*math.pi*f*k*t)/k for k in h)*vol*np.minimum(1,t*200)*np.exp(-t*5)*np.minimum(1,(n-np.arange(n))/300)
-for i,k in enumerate(mel): s[i*B:(i+1)*B]+=tone(note(k),B,2600,(1,2,3,5))
-for i in range(16): s[i*2*B:(i*2+2)*B]+=tone(note(bass[i//2]),2*B,4200,(1,2,3))
-def sound(name,a): files[name]=np.clip(a,-32000,32000).astype(">i2").tobytes()
-sound("tune.pcm",s); t=np.arange(R//4)/R; sound("zap.pcm",3500*np.sign(np.sin(2*math.pi*(900*t-1500*t*t)))*np.exp(-t*12)); sound("boom.pcm",6000*np.repeat(rng.standard_normal(R//4//6+1),6)[:R//4]*np.exp(-t*14))
+        if there is None: rows.append(struct.pack(">HHH",1,1,4<<13|w)+big[y].tobytes()); used+=w; continue
+        t=there[y]; edge=np.flatnonzero(t[1:]!=t[:-1])+1; at=[0,*edge.tolist(),w]; r=[]; n=0
+        for a,b in zip(at,at[1:]):
+            n+=1
+            if t[a]: r.append(struct.pack(">H",4<<13|(b-a))+big[y,a:b].tobytes()); used+=b-a
+            else: r.append(struct.pack(">H",b-a))
+        rows.append(struct.pack(">HH",1,n)+b"".join(r))
+    off=np.cumsum([0]+[len(r) for r in rows[:-1]]).astype(">u4").tobytes()
+    files[name]=struct.pack(">HHI",w,h,used)+off+b"".join(rows)
+def c565(a): a=a.astype(np.uint32); return ((a[...,0]*31+127)//255<<11|(a[...,1]*63+127)//255<<5|(a[...,2]*31+127)//255).astype(np.uint16)
+def channels(c): c=c.astype(np.int32); return c>>11,c>>5&63,c&31
+def closed(m,gap=2): # a gap of one or two points costs more than the points themselves
+    for g in range(1,gap+1):
+        inside=m[:,:-g-1]&m[:,g+1:]
+        for j in range(1,g+1): m[:,j:j+inside.shape[1]]|=inside
+    return m
+# a film: one whole picture for every group of 8 (the one in its middle), and for each picture only the points that differ from it by more than one step of colour
+info={}
+for n,a in zip(("flight","race","crowd","battle","title","results"),film):
+    c=c565(a); keys=[]; deltas=[]; there=[]
+    for g in range(0,len(c),GROUP):
+        key=c[min(g+GROUP//2,len(c)-1)]; keys.append(key); k3=channels(key)
+        for f in c[g:g+GROUP]:
+            r,gg,b=channels(f); m=closed((np.abs(r-k3[0])>1)|(np.abs(gg-k3[1])>2)|(np.abs(b-k3[2])>1)); deltas.append(np.where(m,f,0)); there.append(m)
+    pic(n+"_k",np.concatenate(keys))
+    for i in range(0,len(c),STRIP): pic(f"{n}_d{i//STRIP}",np.concatenate(deltas[i:i+STRIP]),np.concatenate(there[i:i+STRIP]))
+    info[n]=len(c)
+    print(n,len(c),"pictures,",sum(len(v) for x,v in files.items() if x.startswith(n+"_"))//1024,"KB unpacked",flush=True)
+pic("back",np.zeros((HH,W),np.uint16))
+# ---- the pictures of words the game writes: every line twice as dots with a soft dark edge below
+def words(name,s,c,k=1):
+    m=mask(s,k); h,w=m.shape; there=np.zeros((h+1,w+1),bool); there[1:,1:]=m; col=np.where(there,c565(DARK),0); col[:h,:w][m]=c565(c); there[:h,:w]|=m
+    pic(name,col,there)
+for cn,c in (("g",GOLD),("b",BONE),("y",GREY),("r",ROSE)):
+    for ch in "0123456789ABCDEF.%-":
+        words(f"{cn}{ord(ch)}",ch,c)
+for ch in "0123456789": words(f"G{ord(ch)}",ch,GOLD,2)
+words("of","OF 1000",GOLD,2); words("nobody","NOBODY IS LEFT TO FORGIVE YOU.",ROSE); words("other","THE OTHER",ROSE); words("forgive","FORGIVE YOU.",ROSE)
+words("right","AS IT SHOULD BE",GREY); words("wrong","NOT AS IT SHOULD BE",ROSE); words("last","LAST",GREY); words("best","BEST",GREY)
+# ---- the song, one piece for the title, each scene and the result page, so that each begins with its picture
+R=44100
+pcm=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",os.environ.get("MUSIC",H+"/music.wav"),"-ac","1","-ar",str(R),"-f","s16le","-"],capture_output=True,check=True).stdout,"<i2")
+pcm=np.pad(pcm,(0,max(0,50*R-len(pcm))))[:50*R]
+for i,(a,b) in enumerate(((0,4),(4,14.5),(14.5,25),(25,35.5),(35.5,46),(46,50))): files[f"song{i}.pcm"]=pcm[int(a*R):int(b*R)].astype(">i2").tobytes()
 # ---- the program: the emulator reads it bit by bit; all of ours is plain text (sign 111), then the end sign
-src=open("main.lua").read().replace("@CHECK@",CHECK.upper()).replace("@ONLY@",ONLY)
-T=[[round(v*4096) for v in(math.sin(i*math.pi/128),)][0] for i in range(256)]; src=src.replace("@SIN@",",".join(map(str,T)))
-r=random.Random(5); m=[[1]*16 for _ in range(16)]
-def dig(x,y):
-    m[y][x]=0; d=[(2,0),(-2,0),(0,2),(0,-2)]; r.shuffle(d)
-    for a,b in d:
-        if 0<x+a<15 and 0<y+b<15 and m[y+b][x+a]: m[y+b//2][x+a//2]=0; dig(x+a,y+b)
-dig(1,1)
-for y in range(1,14):
-    for x in range(1,14):
-        if (x%4 in(1,2) and y%4 in(1,2)) or r.random()<.3: m[y][x]=0
-src=src.replace("@MAZE@",",".join(str(v) for q in m for v in q))
-bits=[]
-data=src.encode(); assert 0 not in data
+src=open(H+"/main.lua").read().replace("@CHECK@",CHECK)
+for n,v in info.items(): src=src.replace(f"@{n.upper()}@",str(v))
+data=src.encode(); assert 0 not in data; bits=[]
 for i in range(0,len(data),500):
     bits+=[1,1,1]
     if len(bits)%8==0: bits.append(0)
     for v in data[i:i+500]+b"\0": bits+=[v>>k&1 for k in range(7,-1,-1)]
 bits+=[int(c) for c in "11011111111111001001011"]; bits+=[0]*(-len(bits)%8+16); files["main.bs"]=np.packbits(np.array(bits,"uint8")).tobytes()
-# ---- everything in one archive (tar, old form), then made smaller
-tar=b""
+# ---- everything in one archive (tar, old form). It is not made smaller: the emulator takes bzip2, but then unpacks it twice at every start, and a handheld shows black for long
+tar=[]
 for n,d in files.items():
-    h=bytearray(512); h[:len(n)]=n.encode(); h[100:107]=b"0000644"; h[108:115]=b"0000000"; h[116:123]=b"0000000"; h[124:135]=b"%011o"%len(d); h[136:147]=b"00000000000"; h[148:156]=b" "*8; h[156]=48; h[148:155]=b"%06o\0"%sum(h); tar+=bytes(h)+d+bytes(-len(d)%512)
-tar+=bytes(1024); open(OUT,"wb").write(bz2.compress(tar,9)); print("pictures",sum(n[-4:] not in(".pcm","n.bs") for n in files),"unpacked",len(tar),"packed",os.path.getsize(OUT))
+    h=bytearray(512); h[:len(n)]=n.encode(); h[100:107]=b"0000644"; h[108:115]=b"0000000"; h[116:123]=b"0000000"; h[124:135]=b"%011o"%len(d); h[136:147]=b"00000000000"; h[148:156]=b" "*8; h[156]=48; h[148:155]=b"%06o\0"%sum(h); tar+=[bytes(h),d,bytes(-len(d)%512)]
+tar=b"".join(tar)+bytes(1024); open(OUT,"wb").write(tar); print("files",len(files),"bytes",len(tar))

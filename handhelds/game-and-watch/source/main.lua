@@ -1,30 +1,41 @@
--- main.lua: a benchmark game for the emulator gw-libretro. Same run every time; no button does anything
-local S, CHECK, ONLY = system, "@CHECK@", @ONLY@
-local SIN, MAZE = {[0]=@SIN@}, {[0]=@MAZE@}
-local W, H, X0, BW = 480, 360, 160, 800      -- the window, where it begins, and the whole width
-local STEPS, NAMES = 630, { "FLIGHT", "RACE", "CROWD", "BATTLE" }
+-- main.lua: PurMark for the emulator gw-libretro. Same run every time; no button does anything.
+-- The pictures are the Dreamcast version's own, drawn when the game was built; here they are played back, the game's rules are calculated and the time is taken.
+local S, CHECK = system, "@CHECK@"
+local COUNT = { flight = @FLIGHT@, race = @RACE@, crowd = @CROWD@, battle = @BATTLE@, title = @TITLE@, results = @RESULTS@ }
+local SCENES, NAMES = { "flight", "race", "crowd", "battle" }, { "FLIGHT", "RACE", "CROWD", "BATTLE" }
+local STEPS, SLOT, INTRO = 600, 630, 240
 
--- pictures: every one belongs to a hidden sprite of its own, as in the games for this emulator
-local keep, P, PW = {}, {}, {}
-local function load_picture( name )
+-- pictures: every one belongs to a hidden sprite of its own
+local keep = {}
+local function picture( name )
   local s = S.newimage(); s.visible = false; s.picture.data = S.loadbin( name )
-  keep[ #keep + 1 ] = s; P[ name ] = s.picture; PW[ name ] = s.width
+  keep[ #keep + 1 ] = s; return s.picture, s.width
 end
-local function several( name, last ) for i = 0, last do load_picture( name .. i ) end end
-several( "land", 83 ); several( "road", 83 ); several( "floor", 3 ); several( "wall", 179 ); several( "l", 63 )
-several( "tree", 8 ); several( "car", 8 ); several( "robot", 8 ); several( "ufo", 8 ); several( "ship", 4 ); several( "crit", 3 ); several( "crys", 3 ); several( "flake", 1 ); several( "bar", 1 )
-for _, n in ipairs{ "sky", "hills", "cloud", "cloud2", "hall", "me", "glow", "spark", "boom", "back" } do load_picture( n ) end
-local LAND, ROAD, WALL, TREE, CAR, ROBOT, UFO, SHIP, CRIT, CRYS, FLAKE, FLOOR, LETTER, BAR = {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
-for name, t in pairs{ land = LAND, road = ROAD, wall = WALL, tree = TREE, car = CAR, robot = ROBOT, ufo = UFO, ship = SHIP, crit = CRIT, crys = CRYS, flake = FLAKE, floor = FLOOR, l = LETTER, bar = BAR } do
-  local i = 0
-  while P[ name .. i ] do t[ i ] = name .. i; i = i + 1 end
+local FILM = {}
+for name, n in pairs( COUNT ) do
+  local f = { key = picture( name .. "_k" ), d = {}, n = n }
+  for i = 0, ( n - 1 ) // 150 do f.d[ i ] = picture( name .. "_d" .. i ) end
+  FILM[ name ] = f
 end
+local P, PW = {}, {}
+local function word( name ) P[ name ], PW[ name ] = picture( name ) end
+for _, c in ipairs{ "g", "b", "y", "r" } do for ch in ( "0123456789ABCDEF.%-" ):gmatch( "." ) do word( c .. ch:byte() ) end end
+for ch in ( "0123456789" ):gmatch( "." ) do word( "G" .. ch:byte() ) end
+for _, n in ipairs{ "of", "nobody", "other", "forgive", "right", "wrong", "last", "best" } do word( n ) end
 
--- sprites that are shown: taken one after another in every picture, the later ones lie in front
+-- what is shown: the whole picture of the group, the points that differ, and above them the words
+local back = picture( "back" ); S.setbackground( back )
+local key, delta = S.newimage(), S.newimage()
+key.layer, delta.layer = 1, 2
+key.visible, delta.visible = false, false
+local function show( name, i )
+  local f = FILM[ name ]; if i >= f.n then i = f.n - 1 end
+  key.picture = f.key; key.left = 0; key.top = -240 * ( i // 8 ); key.visible = true
+  delta.picture = f.d[ i // 150 ]; delta.left = 0; delta.top = -240 * ( i % 150 ); delta.visible = true
+end
 local pool, used, before = {}, 0, 0
-for i = 1, 300 do local s = S.newimage(); s.visible = false; s.layer = i; pool[ i ] = s end
+for i = 1, 160 do local s = S.newimage(); s.visible = false; s.layer = 2 + i; pool[ i ] = s end
 local function put( name, x, y )
-  if x < 0 or x + PW[ name ] > BW or used >= 300 then return end
   used = used + 1
   local s = pool[ used ]
   s.picture = P[ name ]; s.left = x; s.top = y; s.visible = true
@@ -33,230 +44,206 @@ local function finish()
   for i = used + 1, before do pool[ i ].visible = false end
   before = used; used = 0
 end
-
--- a picture's text; the size of a letter is 14 by 20
-local function text( x, y, t )
+local function text( c, x, y, t ) -- from x to the right, 7 points a sign; gives the x behind it
   for i = 1, #t do
-    local c = t:byte( i ) - 32
-    if c > 0 then put( LETTER[ c ], X0 + x + i * 14 - 14, y ) end
+    local b = t:byte( i ); if b ~= 32 then put( c .. b, x, y ) end
+    x = x + 7
   end
+  return x
 end
+local function big( x, y, t ) for i = 1, #t do put( "G" .. t:byte( i ), x, y ); x = x + 14 end return x end
 
-local sounds = {}
-for _, n in ipairs{ "tune", "zap", "boom" } do local s = S.newsound(); s.data = S.loadbin( n .. ".pcm" ); s.loop = n == "tune"; sounds[ n ] = s end
-
-local seed, check, score, step, part, state, clock, ticks
-local count = {}
-local function rnd( n ) seed = ( seed * 1103515245 + 12345 ) & 0x7fffffff; return ( seed >> 8 ) % n end
-local function add( v ) check = ( check * 31 + v ) & 0xffffffff end
-local function sin( a ) return SIN[ a & 255 ] end
-
--- ground and things on it: z is how far away, 10 (near) to 460
-local K = 2100
-local function line( z ) return K // z - 9 end
-local function size( z ) local n = 1080 // z; if n > 95 then return 8 elseif n > 69 then return 7 elseif n > 50 then return 6 elseif n > 36 then return 5 elseif n > 26 then return 4 elseif n > 19 then return 3 elseif n > 14 then return 2 elseif n > 8 then return 1 end return 0 end
-local function stand( list, x, y, k ) -- on the middle of its lower edge
-  local n = list[ k ]; put( n, x - PW[ n ] // 2, y - ( PW[ n ] * 9 // 10 ) )
+-- ---- the game's rules: the same as on every console of this group (tools/engine/logic.h), and the check number comes from them. Whole numbers only
+local NB = 10
+local function u8( v ) return v & 255 end
+local function u16( v ) return v & 0xffff end
+local function s8( v ) v = v & 255; if v > 127 then v = v - 256 end return v end
+local function s16( v ) v = v & 0xffff; if v > 32767 then v = v - 65536 end return v end
+local rs, step, ck, ch, part, shake, cnt, turn, beat = 0, 0, 0, 0, 0, 0, 0, 0, 0
+local x, y, vx, vy, life, sp, sv = {}, {}, {}, {}, {}, {}, {} -- places and speeds: 16 bits, the high byte is the point on the screen
+local SEED, FALL, EVERY = { [0] = 0x1D35, 0x7A4B, 0xC0D7, 0x5E19 }, { [0] = -1, 9, 0, 14 }, { [0] = 10, 6, 10, 9 }
+local function rnd()
+  rs = u16( rs ~ ( rs << 7 ) ); rs = rs ~ ( rs >> 9 ); rs = u16( rs ~ ( rs << 8 ) ); return rs & 255
 end
-local things, others, dots, figs, robots = {}, {}, {}, {}, {}
-local cam, pos, turn, px, py, look, shot, sx, noise
-
-local function begin()
-  seed, score, cam, pos, turn, shot, sx, noise = 77 + part, 0, 0, 0, 0, 0, 0, 0
-  for i = 1, 44 do things[ i ] = { z = i * 10 + 6, x = ( rnd( 900 ) - 450 ), side = i & 1 } end
-  for i = 1, 12 do others[ i ] = { z = i * 34, x = rnd( 300 ) - 150, a = rnd( 256 ), hit = 0 } end
-  for i = 1, 120 do dots[ i ] = { x = rnd( 560 ), y = rnd( 340 ), v = 1 + rnd( 3 ) } end
-  for i = 1, 68 do figs[ i ] = { x = 20 + rnd( 430 ), y = 70 + rnd( 260 ), dx = rnd( 2 ) * 2 - 1, dy = rnd( 2 ) * 2 - 1, hop = 0 } end
-  px, py, look = 24 * 256, 24 * 256, 40
-  for i = 1, 32 do
-    local r = { hit = 0 }
-    repeat r.x = ( rnd( 14 ) + 1 ) * 4096 + 2048; r.y = ( rnd( 14 ) + 1 ) * 4096 + 2048 until MAZE[ ( r.y >> 12 ) * 16 + ( r.x >> 12 ) ] == 0
-    robots[ i ] = r
-  end
+local function logic_start( k )
+  part, step, shake = k, 0, 0; rs = SEED[ k ]
+  for i = 0, NB - 1 do life[ i ], x[ i ], y[ i ], vx[ i ], vy[ i ] = 0, 0, 0, 0, 0 end
+  for i = 0, 23 do sp[ i ], sv[ i ] = s16( ( i - 12 ) * 200 ), 0 end
 end
-
-local function play( name ) S.playsound( sounds[ name ], name == "zap" and 1 or 2 ) end
-
-local function behind( shift )
-  put( "sky", X0, 0 ); put( "hills", shift % 80, 97 )
-  put( "cloud", 100 + ( step // 3 ) % 560, 12 ); put( "cloud2", 90 + ( step // 5 + 260 ) % 600, 52 ); put( "cloud", 100 + ( step // 4 + 330 ) % 560, 40 )
+local function born( i )
+  local a = rnd(); local b = rnd()
+  life[ i ] = part == 3 and 70 or 120
+  vx[ i ] = u16( ( ( b & 63 ) - 32 ) * 4 )
+  local px, py, v
+  if part == 0 then px = a < 160 and a or a - 128; py = 20 + ( b >> 1 ); v = -20
+  elseif part == 1 then px = ( ( a & 1 ) ~= 0 and 40 or 100 ) + ( b & 31 ); py = 120 + ( a >> 2 ); v = -200 - a
+  elseif part == 2 then px = 30 + ( a >> 1 ); py = 50 + ( b >> 1 ); v = 0
+  else px = 24 + ( a & 3 ) * 36 + ( b & 7 ); py = 176; v = -500 - ( b << 1 ) end
+  x[ i ], y[ i ], vy[ i ] = u8( px ) << 8, u8( py ) << 8, u16( v )
 end
-local function far( a, b ) return a.z > b.z end
-
-local function flight()
-  cam = cam + sin( step ) // 700; pos = pos + 3
-  behind( cam // 8 )
-  for d = 0, 41 do
-    local h = d * 5 + 9; local z = K / h
-    local per = math.max( 4, 80 * h * 19 // ( 214 * 10 ) ); if per > 150 then per = 150 end
-    put( LAND[ d * 2 + ( ( ( K * 4 // h + pos * 2 ) >> 5 ) & 1 ) ], ( cam * h // 60 ) % per, 150 + d * 5 )
-  end
-  for i = 1, #things do
-    local t = things[ i ]; t.z = t.z - 1
-    if t.z < 10 then t.z = t.z + 440; t.x = rnd( 2400 ) - 1200; score = score + 1 end
-  end
-  table.sort( things, far )
-  for i = 1, #things do
-    local t = things[ i ]; local x = X0 + 240 + ( t.x * 12 + cam * 4 ) * 10 // ( t.z * 6 ) ; add( x )
-    if x > 60 and x < 740 then stand( TREE, x, 152 + line( t.z ), size( t.z ) ) end
-  end
-  for i = 1, #others do
-    local o = others[ i ]; o.z = o.z - ( step & 1 )
-    if o.z < 12 then o.z = 400; o.x = rnd( 300 ) - 150; o.hit = 0 end
-    local x = X0 + 240 + ( o.x + sin( o.a + step * 2 ) // 60 ) * 40 // ( o.z + 10 ) * 2; local y = 120 + sin( o.a + step * 3 ) // 200 - 400 // o.z; add( x + y )
-    if o.hit > 0 then o.hit = o.hit - 1; stand( { [ 0 ] = "boom" }, x, y + 30, 0 ); if o.hit == 0 then o.z = 400 end
-    else
-      put( UFO[ size( o.z ) ], x - 20, y )
-      if shot > 0 and o.z < 90 and math.abs( x - sx ) < 30 then o.hit = 14; shot = 0; score = score + 5; play( "boom" ) end
+local function sparks_move( fall, bounce )
+  for i = NB - 1, 0, -1 do
+    if life[ i ] ~= 0 then
+      life[ i ] = life[ i ] - 1
+      x[ i ] = u16( x[ i ] + vx[ i ] )
+      y[ i ] = u16( y[ i ] + vy[ i ] )
+      local a = u16( vy[ i ] + u16( fall ) )
+      if ( y[ i ] >> 8 ) >= 215 then
+        if bounce and ( a & 0x8000 ) == 0 then a = u16( -( a >> 1 ) ) else life[ i ] = 0 end
+      end
+      vy[ i ] = a
+      if ( x[ i ] >> 8 ) >= 159 then life[ i ] = 0 end
     end
   end
-  local shx = X0 + 240 + sin( step * 2 ) // 34; local shy = 250 + sin( step * 3 ) // 260
-  if shot > 0 then shot = shot - 1; put( "glow", sx - 20, shy - ( 24 - shot ) * 9 - 12 ); put( "spark", sx - 9, shy - ( 24 - shot ) * 9 )
-  elseif step % 40 == 0 then shot = 24; sx = shx; play( "zap" ) end
-  local tilt = ( sin( step * 2 + 64 ) + 4096 ) * 5 // 8193; put( SHIP[ 4 - tilt ], shx - 45, shy ); add( shx )
-  for i = 1, #dots do local f = dots[ i ]; f.y = f.y + f.v; f.x = f.x + sin( step + i * 9 ) // 2500; if f.y > 340 then f.y = 0; f.x = rnd( 560 ) end; put( FLAKE[ f.v == 3 and 1 or 0 ], 120 + f.x % 560, f.y ) end
 end
-
-local function race()
-  pos = pos + 4; turn = sin( step ) + sin( step * 2 + 40 ) // 2
-  behind( pos // 40 + turn // 100 )
-  local at = {}
-  for d = 0, 41 do
-    local h = d * 5 + 9; local e = 41 - d
-    local x = 80 + ( turn * e * e ) // 86000; if x < 0 then x = 0 elseif x > 160 then x = 160 end
-    at[ d ] = x; put( ROAD[ d * 2 + ( ( ( K * 6 // h + pos * 3 ) >> 5 ) & 1 ) ], x, 150 + d * 5 ); add( x )
+local function logic()
+  cnt = u8( cnt + 1 )
+  if cnt >= EVERY[ part ] or step == 0 then
+    cnt = 0
+    for i = 0, NB - 1 do if life[ i ] == 0 then born( i ); break end end
   end
-  for i = 1, #things do local t = things[ i ]; t.z = t.z - 2; if t.z < 10 then t.z = t.z + 440; t.x = rnd( 200 ) end end
-  for i = 1, #others do
-    local o = others[ i ]; o.z = o.z - ( ( step + i ) % 3 == 0 and 1 or 0 ) * ( i % 3 + 1 )
-    if o.z < 12 then o.z = 420; o.x = rnd( 3 ) - 1; score = score + 1 end
-  end
-  table.sort( things, far ); table.sort( others, far )
-  local i, j = 1, 1
-  while i <= #things or j <= #others do -- the farthest first
-    local t, o = things[ i ], others[ j ]
-    if o and ( not t or o.z >= t.z ) then
-      local d = line( o.z ); local x = at[ math.min( 41, math.max( 0, d // 5 ) ) ] + 320 + ( o.x % 3 - 1 ) * ( d + 9 ) * 6 // 10; add( x ); stand( CAR, x, 154 + d, size( o.z ) ); j = j + 1
-    else
-      local d = line( t.z ); local w = ( d + 9 ) * ( 150 + t.x ) // 100; local x = at[ math.min( 41, math.max( 0, d // 5 ) ) ] + 320 + ( t.side == 1 and w or -w ); add( x )
-      if x > 60 and x < 740 then stand( TREE, x, 152 + d, size( t.z ) ) end; i = i + 1
-    end
-  end
-  put( "me", X0 + 240 - 55 + turn // 300, 256 + ( step >> 2 & 1 ) )
-end
-
-local function low( a, b ) return a.y < b.y or ( a.y == b.y and a.x < b.x ) end
-local function crowd()
-  pos = pos + 1
-  local y = -( pos // 2 % 96 )
-  for r = 0, 19 do local t = y + r * 24; if t > -24 and t < H then put( FLOOR[ r & 3 ], 80 + ( pos % 80 ), t ) end end
-  for i = 1, #figs do
-    local f = figs[ i ]; f.x = f.x + f.dx * 2; f.y = f.y + f.dy
-    if f.x < 0 then f.dx = 1 elseif f.x > 430 then f.dx = -1 end
-    if f.y < 60 then f.dy = 1 elseif f.y > 345 then f.dy = -1 end
-    if f.hop > 0 then f.hop = f.hop - 1 elseif rnd( 50 ) == 0 then f.hop = 31; f.dx = rnd( 2 ) * 2 - 1; f.dy = rnd( 2 ) * 2 - 1 end
-  end
-  local n = 0
-  for i = 2, #figs do -- who meets jumps apart
-    local a = figs[ i ]
-    for j = 1, i - 1 do
-      local b = figs[ j ]
-      if math.abs( a.x - b.x ) < 22 and math.abs( a.y - b.y ) < 12 then
-        if a.x >= b.x then a.dx, b.dx = 1, -1 else a.dx, b.dx = -1, 1 end
-        if a.y >= b.y then a.dy, b.dy = 1, -1 else a.dy, b.dy = -1, 1 end
-        if a.hop == 0 then a.hop = 31; n = n + 1 end
+  sparks_move( FALL[ part ], ( part & 1 ) ~= 0 )
+  if step == 0 then turn = 0 else turn = turn + 1; if turn >= NB then turn = 0 end end
+  local i = turn
+  if life[ i ] ~= 0 then
+    local ax, ay, wx, wy = x[ i ] >> 8, y[ i ] >> 8, 0, 0
+    for j = 0, NB - 1 do
+      if j ~= i and life[ j ] ~= 0 then
+        local d = u8( ( x[ j ] >> 8 ) - ax )
+        if u8( d + 20 ) <= 40 then
+          wx = s16( wx - s8( d ) )
+          d = u8( ( y[ j ] >> 8 ) - ay )
+          if u8( d + 40 ) <= 80 then wy = s16( wy - s8( d ) ) end
+        end
       end
     end
+    vx[ i ] = u16( vx[ i ] + wx ); vy[ i ] = u16( vy[ i ] + wy )
   end
-  score = score + n; if n > 0 and step % 8 == 0 then play( "zap" ) end
-  table.sort( figs, low )
-  for i = 1, 16 do put( CRYS[ ( step // 6 + i ) & 3 ], X0 + ( i * 71 - pos % 71 * 1 + 30 ) % 440, 40 + i * 37 % 300 ) end
-  for i = 1, #figs do local f = figs[ i ]; add( f.x * 7 + f.y ); put( CRIT[ ( step // 5 + i ) & 3 ], X0 + f.x - 10, f.y - 48 - ( f.hop * ( 31 - f.hop ) >> 3 ) ) end
+  local every = part == 3 and 15 or part == 1 and 20 or 40
+  if step == 0 then beat = 0 end
+  if beat == 0 then shake = 255; beat = every end
+  beat = beat - 1
+  shake = shake - ( shake >> 3 )
+  local j = ( step & 3 ) * 6 -- 6 of the 24 springs move on
+  for _ = 1, 6 do
+    local e, v = sp[ j ], sv[ j ]
+    v = s16( v - v // 16 ); v = s16( v - e // 64 )
+    e = s16( e - sp[ j ~= 0 and j - 1 or 23 ] )
+    if e < 128 and e > -128 then v = s16( v + ( e < 0 and -24 or 24 ) ) end
+    v = s16( v + ( rnd() & 15 ) - 8 )
+    sv[ j ] = v; sp[ j ] = s16( sp[ j ] + v ); j = j + 1
+  end
+  ck = u16( u16( ( ck << 1 ) | ( ck >> 15 ) ) + x[ i ] + u16( sp[ j - 1 ] ) )
+  ch = u16( ( ch << 1 ) | ( ch >> 15 ) ) ~ y[ i ] ~ u16( sv[ j - 1 ] ) ~ shake
+  step = step + 1
 end
 
-local function wall( x, y ) return MAZE[ ( y >> 12 & 15 ) * 16 + ( x >> 12 & 15 ) ] == 1 end
-local depth = {}
-local function ray( a ) -- how far it is to the wall, which side of the stone, which half
-  local dx, dy = sin( a + 64 ) >> 4, sin( a ) >> 4; local x, y = px * 1, py * 1
-  for n = 1, 160 do
-    local ox = x; x = x + dx; y = y + dy
-    if wall( x, y ) then local s = ( ( ox ~ x ) >> 12 ~= 0 ) and 1 or 0; return n, s, ( ( s == 1 and y or x ) >> 10 ) & 1 end
+-- ---- the song
+local sounds = {}
+for i = 0, 5 do local s = S.newsound(); s.data = S.loadbin( "song" .. i .. ".pcm" ); s.loop = false; sounds[ i ] = s end
+local function song( i ) S.stopsounds( -1 ); S.playsound( sounds[ i ], 0 ) end
+
+-- ---- the time, by the real clock in whole seconds (the emulator has no finer one): pictures and steps are counted between the moments a second begins
+local res = {}
+local sec, mark, at, ticks_, secs_, low
+local function time_start() sec, mark, at, ticks_, secs_, low = S.now(), false, 0, 0, 0, 999 end
+local function time_step( t ) -- t: steps done in this scene
+  local now = S.now()
+  if now ~= sec then
+    local d = now - sec; sec = now
+    if mark and d > 0 then
+      ticks_, secs_ = ticks_ + t - at, secs_ + d
+      local n = ( ( t - at ) + d ) // ( 2 * d ) -- new pictures in a second: one for every 2 steps
+      if n < low then low = n end
+    end
+    mark, at = true, t
   end
-  return 160, 0, 0
 end
-local function battle()
-  local a = look
-  if wall( px + sin( a + 64 ), py + sin( a ) ) or wall( px + ( sin( a + 80 ) >> 2 ), py + ( sin( a + 16 ) >> 2 ) ) or wall( px + ( sin( a + 48 ) >> 2 ), py + ( sin( a - 16 ) >> 2 ) ) then look = look + 2; turn = turn + 1
-  else px = px + ( sin( a + 64 ) >> 6 ); py = py + ( sin( a ) >> 6 ); if step % 90 > 70 then look = look - 1 end end
-  look = look & 255; add( px ); add( py ); add( look )
-  put( "hall", X0, 0 )
-  for c = 0, 119 do
-    local n, s, t = ray( look + ( c * 32 - 1904 ) // 100 )
-    local f = n * ( sin( ( c * 32 - 1904 ) // 100 + 64 ) ); add( n ); depth[ c ] = f // 4096
-    local h = 2600 // math.max( 1, f // 4096 ) // 8; if h > 44 then h = 44 end
-    put( WALL[ h * 4 + s * 2 + t ], X0 + c * 4, 180 - ( h + 1 ) * 4 )
+
+-- ---- the score, as the Dreamcast version counts it: the mean of the four scenes (every one as a part of full speed), of 1000
+local function saved( name ) local v = S.loadvalue( name ); return math.tointeger( tonumber( v ) or 0 ) or 0 end
+local last, best, lastbefore, runs = 0, 0, 0, 0
+local function finish_run()
+  local p, ok = 1.0, true
+  for k = 1, 4 do local r = res[ k ]; if r.secs > 0 then p = p * ( r.ticks / r.secs / 60 ) else ok = false end end
+  local score = ok and math.floor( p ^ 0.25 * 1000 + 0.5 ) or 0
+  if score > 1000 then score = 1000 end
+  lastbefore = last
+  if score > 0 then
+    if score > best then best = score end
+    S.savevalue( "last", tostring( score ) ); S.savevalue( "best", tostring( best ) )
   end
-  if step % 12 == 10 then -- one comes into view, in the middle of the free way ahead
-    local v = look + rnd( 25 ) - 12; local n = ray( v ); local r = robots[ step // 12 % #robots + 1 ]
-    if n > 24 and r.hit == 0 then r.x = px + ( sin( v + 64 ) >> 4 ) * ( n * 3 // 4 ); r.y = py + ( sin( v ) >> 4 ) * ( n * 3 // 4 ) end
-  end
-  local seen = {}
-  for i = 1, #robots do
-    local r = robots[ i ]
-    -- turned into the direction of view
-    local dx, dy = r.x - px, r.y - py; local cx, cy = sin( look + 64 ), sin( look )
-    local z = ( dx * cx + dy * cy ) >> 20; local q = ( dy * cx - dx * cy ) >> 12
-    if z > 6 and z < 150 then seen[ #seen + 1 ] = { z = z, x = 240 + q * 2 // z , r = r } end
-    if r.hit > 0 then r.hit = r.hit - 1; if r.hit == 0 then repeat r.x = ( rnd( 14 ) + 1 ) * 4096 + 2048; r.y = ( rnd( 14 ) + 1 ) * 4096 + 2048 until not wall( r.x, r.y ) end
+  return score
+end
+
+-- ---- the result page's numbers
+local function tenth( n ) return string.format( "%d.%d", n // 10, n % 10 ) end
+local function right( c, x1, y, t ) text( c, x1 - #t * 7, y, t ) end
+local score = 0
+local function numbers()
+  for k = 1, 4 do
+    local r, y_ = res[ k ], 70 + ( k - 1 ) * 12
+    if r.secs > 0 then
+      right( "g", 139, y_, tenth( ( r.ticks * 5 + r.secs // 2 ) // r.secs ) ) -- pictures a second, a picture for every 2 steps
+      right( "b", 189, y_, tostring( r.low ) )
+      right( "b", 232, y_, string.format( "%d%%", ( r.ticks * 100 + r.secs * 30 ) // ( r.secs * 60 ) ) )
     else
-      local nx, ny = r.x + ( ( step // 64 + i ) % 2 * 2 - 1 ) * 24, r.y + ( ( step // 128 + i ) % 2 * 2 - 1 ) * 24
-      if not wall( nx, r.y ) then r.x = nx end; if not wall( r.x, ny ) then r.y = ny end
+      right( "b", 139, y_, "--" )
     end
-    add( r.x + r.y )
+    right( "b", 295, y_, "60.0" )
   end
-  table.sort( seen, function( u, v ) return u.z > v.z or ( u.z == v.z and u.x < v.x ) end )
-  for i = math.max( 1, #seen - 9 ), #seen do -- no more than ten, the emulator keeps only so many points
-    local v = seen[ i ]
-    if v.x > 20 and v.x < 460 and depth[ v.x // 4 ] > v.z then
-      local y = 180 + 1150 // v.z; if y > 356 then y = 356 end
-      add( v.x )
-      if v.r.hit > 0 then put( "boom", X0 + v.x - 35, y - 70 ); put( "glow", X0 + v.x - 20, y - 60 ) else stand( ROBOT, X0 + v.x, y, size( v.z * 10 // 14 + 1 ) ) end
-      if v.r.hit == 0 and math.abs( v.x - 240 ) < 40 and shot == 0 and step % 60 > 52 then shot = 16; v.r.hit = 24; score = score + 10; play( "boom" ) end
+  if score > 0 then
+    local t = tostring( score )
+    local x_ = ( 320 - #t * 14 - 14 - 100 ) // 2
+    x_ = big( x_, 119, t ); put( "of", x_ + 10, 119 )
+    if score >= 1000 then put( "nobody", ( 320 - PW.nobody ) // 2, 139 )
+    else
+      local d = tostring( 1000 - score )
+      local w = PW.other + 7 + #d * 7 + 7 + PW.forgive
+      local x2 = ( 320 - w ) // 2
+      put( "other", x2, 139 ); x2 = text( "r", x2 + PW.other + 6, 139, d ); put( "forgive", x2 + 7, 139 )
     end
   end
-  if shot > 0 then shot = shot - 1; put( "glow", X0 + 220, 190 + shot * 6 ); put( "spark", X0 + 231, 200 + shot * 6 ) end
+  text( "b", 190, 152, lastbefore > 0 and tostring( lastbefore ) or "--" )
+  text( "b", 190, 164, best > 0 and tostring( best ) or "--" )
+  local c = string.format( "%04X%04X", ch, ck )
+  text( "b", 182, 178, c )
+  local v = c == CHECK and "right" or "wrong"
+  put( v, ( 320 - PW[ v ] ) // 2, 190 )
 end
 
-local SCENES = { [ 0 ] = flight, race, crowd, battle }
-local function title()
-  put( "back", 0, 0 ); text( 60, 60, "GAME & WATCH CORE BENCHMARK" ); text( 60, 100, "VERSION 2" )
-  text( 60, 160, "FOUR SCENES, 42 SECONDS" ); text( 60, 190, "IT PLAYS BY ITSELF" ); text( 60, 220, "THE RESULTS STAY AT THE END" )
-end
-local function result()
-  put( "back", 0, 0 ); text( 40, 30, "RESULTS, VERSION 2" )
-  text( 40, 74, "SCENE      PICTURES MADE" )
-  for i = 1, 4 do text( 40, 74 + i * 26, string.format( "%-14s%d", NAMES[ i ], count[ i ] ) ) end
-  text( 40, 220, string.format( "REAL TIME  %d SECONDS", clock ) ); text( 40, 246, string.format( "SPEED      %d %%", clock > 0 and ( 4200 + clock // 2 ) // clock or 0 ) )
-  text( 40, 286, "CHECK      " .. string.format( "%08X", check ) ); text( 40, 312, string.format( "%08X", check ) == CHECK and "AS IT SHOULD BE" or "NOT AS IT SHOULD BE" )
-end
-
-check, state, ticks, step, part = 0, "first", 0, 0, 0
-S.setbackground( P.back ); if not S.issoundactive() then S.resumesounds() end
+-- ---- what happens in every picture of the screen
+local state, tick, k = "first", 0, 1
 return function()
-  if state == "first" then S.setzoom{ X0, 0, W, H }; title(); finish(); state = "title"
-  elseif state == "title" then
-    ticks = ticks + 1
-    if ticks == 240 then state = "play"; if ONLY < 4 then part = ONLY end; begin(); clock = S.now(); S.playsound( sounds.tune, 0 ) end
-  elseif state == "play" then
-    SCENES[ part ](); add( score )
-    if step < 90 then text( 12, 330, NAMES[ part + 1 ] ) end
-    for i = 0, 9 do put( BAR[ step * 10 // STEPS > i and 1 or 0 ], X0 + 340 + i * 13, 342 ) end
-    finish(); step = step + 1; count[ part + 1 ] = step
-    if step == STEPS then
-      step = 0
-      if ONLY > 3 then part = part + 1 end
-      if part == 4 then state = "end"; clock = S.now() - clock; S.stopsounds( -1 ) else begin() end
+  if state == "first" then
+    S.setzoom{ 80, 0, 320, 240 } -- the picture behind is 480 wide, ours stands in its middle
+    last, best = saved( "last" ), saved( "best" )
+    if not S.issoundactive() then S.resumesounds() end
+    ck, ch, cnt = 0, 0, 0
+    state, tick = "title", 0; song( 0 )
+  end
+  if state == "title" and tick >= INTRO then state, tick, k = "play", 0, 1 end
+  if state == "play" and tick >= SLOT then
+    if k < 4 then k, tick = k + 1, 0 else state, tick = "end", 0; score = finish_run(); song( 5 ) end
+  end
+  if state == "title" then
+    show( "title", tick // 2 )
+    if last > 0 then
+      put( "last", 246, 218 ); right( "y", 309, 218, tostring( last ) )
+      put( "best", 246, 228 ); right( "y", 309, 228, tostring( best ) )
     end
-  elseif state == "end" then result(); finish(); state = "still" end
+  elseif state == "play" then
+    if tick == 0 then logic_start( k - 1 ); song( k ); time_start() end
+    if tick < STEPS then
+      logic()
+      time_step( tick + 1 )
+      if tick == STEPS - 1 then res[ k ] = { ticks = ticks_, secs = secs_, low = low == 999 and 0 or low } end
+    end
+    show( SCENES[ k ], tick // 2 )
+  else
+    show( "results", tick // 2 )
+    numbers()
+  end
+  finish(); tick = tick + 1
   return true
 end

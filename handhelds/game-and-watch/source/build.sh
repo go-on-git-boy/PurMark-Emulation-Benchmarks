@@ -1,3 +1,3 @@
 #!/bin/bash
-# build.sh OUT.mgw [CHECK] [ONLY] : needs python3 with numpy and Pillow 13.0.0. ONLY 0 to 3 repeats one scene without an end, for measuring
+# build.sh OUT.mgw [CHECK] : needs gcc, ffmpeg and python3 with numpy. About 2 GB of memory
 cd "$(dirname "$0")" && python3 gen.py "$(cd "$OLDPWD"; realpath -m "$1")" "${@:2}"

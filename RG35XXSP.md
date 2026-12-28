@@ -143,8 +143,8 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Atari Lynx](handhelds/atari-lynx/version-2/)<br>version 2 | Handy<br>42.4 of 42.2 seconds | 26&nbsp;% |
 | [Bit Corporation Gamate](handhelds/gamate/)<br>version 1 | MAME<br>43.1 of 42.2 seconds | 52&nbsp;% |
 | [Casio CFX-9850](handhelds/casio-cfx9850/)<br>version 1 | MAME<br>**too slow, 96&nbsp;% speed**: 43.8 of 42 seconds | 24&nbsp;% |
-| [Dreamcast VMU](handhelds/dreamcast-vmu/)<br>version 2 | VeMUlator<br>**too slow, 92&nbsp;% speed**: 45.9 of 42 seconds | 7&nbsp;% |
-| [Game & Watch (gw-libretro)](handhelds/game-and-watch/)<br>version 2 | gw-libretro<br>42.2 of 42 seconds | 52&nbsp;% |
+| [Dreamcast VMU](handhelds/dreamcast-vmu/version-2/)<br>version 2 | VeMUlator<br>45.9 of 45.4 seconds | 7&nbsp;% |
+| [Game & Watch (gw-libretro)](handhelds/game-and-watch/version-2/)<br>version 2 | gw-libretro<br>42.2 of 42 seconds | 52&nbsp;% |
 | [Game Boy](handhelds/gb/)<br>version 3 | Gambatte<br>full speed, right check number, 59.7 pictures a second | 15&nbsp;% |
 | [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA, the build that comes with NextUI<br>full speed, right check number, 60 pictures a second | 82&nbsp;% |
 | [Game Boy Advance](handhelds/gba/)<br>version 2 | most likely mGBA (not noted)<br>42.6 of 42.2 seconds | 64&nbsp;% |

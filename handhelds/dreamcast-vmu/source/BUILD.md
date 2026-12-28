@@ -1,4 +1,7 @@
 # Build
 
-`bash source/build.sh "VMU Benchmark.vms"` on any computer with `python3`, nothing else is needed. This gives exactly the file above.
-A second value after the file's name sets the expected check number, a third (0 to 3) repeats one scene without an end, for measuring.
+`bash source/build.sh "VMU Benchmark.vms"` with python3 and numpy. It reads the show from `tools/show` of this repository.
+
+To check it, `host.c` runs the game in VeMUlator ([source](https://github.com/libretro/vemulator-libretro), commit 27a062f) and writes every picture and the sound to files.
+`SYM=name bash source/build.sh ...` also writes the pictures that should appear (name.shown.npy). All 2760 have to be exact, 3 pictures after the start;
+if not, change DELAY in build.py.
