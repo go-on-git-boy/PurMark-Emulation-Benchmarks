@@ -24,10 +24,10 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 | [PSP](handhelds/psp/)<br>version 4 | PPSSPP (release 3)<br>score 978 of 1000, 56.5 to 60 pictures a second, right check number | not noted ‡ |
 | [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next (release 6)<br>**a bit over half speed**: score 556 of 1000, right check number | not noted ‡ |
 | [Dreamcast](consoles/dreamcast/)<br>version 3 | Flycast<br>score 993 of 1000, 59 to 60 pictures a second, right check number | not noted ‡ |
-| [Neo Geo CD](consoles/neo-geo-cd/)<br>version 2 | NeoCD<br>full speed: 42.4 seconds instead of 42.3 | up to 27&nbsp;% |
+| [Neo Geo CD](consoles/neo-geo-cd/version-2/)<br>version 2 | NeoCD<br>full speed: 42.4 seconds instead of 42.3 | up to 27&nbsp;% |
 | [3DO](consoles/3do/)<br>version 1 | Opera<br>99&nbsp;% speed | up to 51&nbsp;% |
 | [Atari Jaguar](consoles/jaguar/)<br>version 2 | Virtual Jaguar (release 2)<br>99&nbsp;% speed | up to 89&nbsp;% |
-| [PC-FX](consoles/pcfx/)<br>version 2 | Beetle PC-FX (release 2)<br>98&nbsp;% speed | up to 89&nbsp;% |
+| [PC-FX](consoles/pcfx/version-2/)<br>version 2 | Beetle PC-FX (release 2)<br>98&nbsp;% speed | up to 89&nbsp;% |
 | [CD-i](consoles/cdi/version-1/)<br>version 1 | CDi 2015<br>98&nbsp;% speed | up to 61&nbsp;% |
 | [Doom engine](engines/doom/)<br>version 2 | PrBoom (release 2)<br>94&nbsp;% speed: 48.1 seconds instead of 45.3 | up to 89&nbsp;% |
 | [PICO-8](engines/pico8/)<br>version 2 | FAKE-08 (release 2)<br>99&nbsp;% speed: 42.2 seconds instead of 42 | up to 46&nbsp;% |
