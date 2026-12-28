@@ -1,7 +1,7 @@
 /* show.c : the PurMark show for any console: four scenes of 600 steps, 60 a second wanted, each in a slot of 10.5 seconds, then the result page. Made for small 8 bit consoles too: no division in the scenes, no large numbers.
    The console's own part (console_NAME.c) shows tiles, map and colours; the pictures come from film.bin, made by make.py. Everything that moves by the game's rules is in logic.h, and the check number comes from it. */
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16; typedef unsigned long u32_;
-#ifdef __SDCC
+#if defined(__SDCC)||defined(__WATCOMC__)
 #define __attribute__(x)
 #endif
 #define ZP
@@ -73,6 +73,12 @@ int main(void) { u8 k,w=TEXT_W>=22; static const char* const nm[4]={"FLIGHT","RA
 #ifdef NOTE1 /* a page with a clear line between all lines of text, and what this version tests */
 	page(5); text(0,0,"YOU HAVE BEEN MEASURED"); text(0,2,"SCENE  PICTURES LOWEST"); for (k=0;k<4;k++) { text(0,4+2*k,nm[k]); text(10,4+2*k,num(fps[k]/film_every[k],1)); text(17,4+2*k,num(low[k]/film_every[k],0)); /* pictures a second: none is left out, so a scene that runs late shows fewer */ put16(10+k*2,fps[k]); report[18+k]=low[k]; }
 	text(0,12,"SPEED % = 4193/SEC"); text(0,14,"SAME RUN CHECK"); text(15,14,hex(ch,ck)); text(0,16,(u16)(EXPECT>>16)==ch&&(u16)EXPECT==ck?"AS IT SHOULD BE":"NOT AS IT SHOULD"); text(0,18,NOTE1); text(0,20,NOTE2); text(0,22,NOTE3);
+#elif defined(SPACED) /* small screens: a clear line between the lines of text */
+	page(5); text(0,0,w?"YOU HAVE BEEN MEASURED":"YOU WERE MEASURED"); text(0,2,w?"SCENE  GAME FPS LOWEST":"SCENE   FPS  LOWEST"); for (k=0;k<4;k++) { text(0,4+2*k,nm[k]); text(w?10:8,4+2*k,num(fps[k],1)); text(w?17:14,4+2*k,num(low[k],0)); put16(10+k*2,fps[k]); report[18+k]=low[k]; }
+	text(0,12,"SPEED % = 4193/SEC"); text(0,14,w?"SAME RUN CHECK":"CHECK"); text(w?15:8,14,hex(ch,ck)); text(0,16,(u16)(EXPECT>>16)==ch&&(u16)EXPECT==ck?"AS IT SHOULD BE":"NOT AS IT SHOULD");
+#ifdef SHIFT_PAGE
+	con_shift();
+#endif
 #else
 	page(5); if (w) text(0,0,"YOU HAVE BEEN MEASURED"); else text(0,0,"YOU WERE MEASURED"); text(0,2,w?"SCENE  GAME FPS LOWEST":"SCENE   FPS  LOWEST"); for (k=0;k<4;k++) { text(0,3+k,nm[k]); text(w?10:8,3+k,num(fps[k],1)); text(w?17:14,3+k,num(low[k],0)); put16(10+k*2,fps[k]); report[18+k]=low[k]; }
 	text(0,8,"SPEED % = 4193/SEC"); text(0,10,w?"SAME RUN CHECK":"CHECK"); text(w?15:8,10,hex(ch,ck)); text(0,11,(u16)(EXPECT>>16)==ch&&(u16)EXPECT==ck?"AS IT SHOULD BE":"NOT AS IT SHOULD");

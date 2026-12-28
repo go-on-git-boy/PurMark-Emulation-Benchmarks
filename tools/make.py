@@ -32,7 +32,7 @@ def render(L,k,steps):
     return np.load(f).copy()
 def write(im,col,row,s,c): # words in the picture, on places of tiles
     for i,ch in enumerate(s):
-        g=FONT[ord(ch)-32]; y,x=row*8,(col+i)*8
+        g=FONT[ord(ch)-32]; y,x=int(row*8),(col+i)*8
         if 0<=x<=im.shape[1]-8 and y+8<=im.shape[0]: im[y:y+8,x:x+8][g]=c
 def bar(a,steps,w,h):
     b=SHOW['bar']; x0,x1=round(b['x']*w/640),round((b['x']+b['w'])*w/640); y0=round(b['y']*h/480); hh=max(4,round(b['h']*h/480)); 
@@ -41,6 +41,11 @@ def pages(L,k,a):
     w,h=L['screen']['size']; W=w//8; Hh=h//8; C={n:hexrgb(c) for n,c in SHOW['word_colors'].items()}; mid=lambda s:(W-len(s))//2
     if k==4:
         used=set()
+        tc=L.get('page',{}).get('title_cat'); from PIL import Image # very low screens: rows y0..y1 (the cat) drawn smaller at y..y+n, to make room for the lines under it
+        if tc:
+            y0,y1,y,n=tc; part=a[0][y0:y1].copy(); cw=round(w*n/(y1-y0)); x=(w-cw)//2; bg=part[:,:1].copy(); a[0][y0:]=a[0][y0:][:,:1] # the ground behind is bands from side to side
+            small=np.asarray(Image.fromarray(part).resize((cw,n),Image.BOX)); b=np.asarray(Image.fromarray(np.broadcast_to(bg,part.shape).copy()).resize((cw,n),Image.BOX)); d=np.abs(small.astype(int)-b.astype(int)).sum(2)>24; a[0][y:y+n,x:x+cw][d]=small[d]
+            if L['page'].get('title_flat'): a[0][y+n:]=a[0][y+n:y+n+1,:1] # one ground under the lines: an edge between two bands would strike a line through
         for y,s,c in ((78,'EMULATION BENCHMARKS','BONE_'),(404,L.get('title',L['name']).upper(),'BONE_'),(434,'YOU ARE BEING MEASURED','ROSE'),(462,'VERSION %d'%L.get('version',1),'GREY')):
             r=min(Hh-1,round(y*h/480/8))
             pr=L.get('page',{}).get('title_rows') # own rows for the name, the line under it and the version, where the usual ones touch the cat
@@ -59,7 +64,10 @@ def scene(job):
     if k<4: bar(a,steps,w,h)
     pages(L,k,a); fixed=L['color'].get('palette'); fixed=[fixed] if fixed and not isinstance(fixed[0],list) else fixed; q=F.quantize(a,L['color'],cw,ch,fixed); out=F.Out(L['rom']['bank']); l=L; t={}
     if k==5: # room for the letters
-        S=q['S']; P=q['palettes']; d=lambda p,c:[((S[x]-hexrgb(c))**2).sum() for x in p]; pn=int(np.argmin([min(d(p,'f0e4c8'))+min(d(p,'1a0a12')) for p in P])); fg,bg=int(np.argmin(d(P[pn],'f0e4c8'))),int(np.argmin(d(P[pn],'1a0a12'))); t=dict(text=L.pop('_text'),letter_pal=pn)
+        S=q['S']; P=q['palettes']; d=lambda p,c:[((S[x]-hexrgb(c))**2).sum() for x in p]; pn=int(np.argmin([min(d(p,'f0e4c8'))+min(d(p,'1a0a12')) for p in P])); fg,bg=int(np.argmin(d(P[pn],'f0e4c8'))),int(np.argmin(d(P[pn],'1a0a12')))
+        if L['color']['space']=='grey' and L['color']['mode']=='sets': # the greys are spread out: the ground of a letter is the grey the empty panel really became
+            c0=L['_text'][1]*(w//cw)+L['_text'][0]; g0=P[q['pal'][0,c0]][int(np.bincount(q['idx'][0,c0].ravel()).argmax())]; pn=max((n for n,p in enumerate(P) if g0 in p),key=lambda n:max(P[n])); bg=P[pn].index(g0); fg=int(np.argmax(P[pn]))
+        t=dict(text=L.pop('_text'),letter_pal=pn)
         g=[F.tilebytes(np.where(x,fg,bg),L['tiles']['format'],8,8) for x in FONT[:64]] if cw==8 and ch==8 else []
         if not L['tiles'].get('bitmap'): l={**L,'tiles':{**L['tiles'],'count':L['tiles']['count']-64}}; first=l['tiles']['count']; t['font']=first; [out.put(bytes([1,8])+int(first+i).to_bytes(2,'little')+b''.join(g[i:i+8])) for i in range(0,64,8)]
         else: t['glyphs']=b''.join(g)
