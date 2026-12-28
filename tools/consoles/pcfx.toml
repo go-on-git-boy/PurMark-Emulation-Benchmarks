@@ -1,0 +1,45 @@
+# NEC PC-FX. A bitmap of 256 colours (8 bits of light, 4 and 4 of colour) from the KING chip, the film streamed from the disc, the recording as ADPCM
+name = "PC-FX"
+file = "PC-FX Benchmark.cue"      # with it: the .bin beside it and pcfx.rom, our own start ROM
+group = "consoles/pcfx"
+engine = "pcfx"                   # engine/console_pcfx.c, start_pcfx.s, build_pcfx.sh; the film is made by engine/make_pcfx.py
+core = "mednafen_pcfx"
+version = 3                       # the old look was version 2
+[screen]
+size = [256, 240]
+cell = [8, 8]                     # only for the letters of the result page
+fit = "stretch"
+[color]
+space = "yuv844"                  # only make_pcfx.py knows it
+mode = "free"
+colors = 254                      # a palette for every scene; number 0 is see-through
+[tiles]
+format = "bytes"
+bitmap = true
+[map]
+bytes = 0
+[show]
+every = [2, 2, 2, 2]              # 30 new pictures a second: what the disc drive (307 KB a second) can bring
+camera = "moves"
+sparks = 0
+[budget]
+bytes_a_picture = 12000           # not used by make_pcfx.py
+cycles_a_byte = [25, 25, 25, 25]                # pack_pcfx.c, for each scene: how much processor time a byte less on the disc is worth ...
+cycles_a_run = [110, 110, 110, 60] # ... and what one more piece to copy costs. BATTLE has to be small for the disc
+[sound]
+gain = [2.55, 2.3, 2.05, 2.55]   # for each scene, set by hand from what run/check.py measures
+chip = "adpcm"
+rate = 15734
+[rom]
+bank = 0
+most = 681574400
+[readme]
+differs = ["The picture is 256 by 240 points with 254 colors for each scene, each the console's nearest (8 bits of brightness, 4 and 4 of color).", "The film is read from the disc while it plays.", "The recording is played as 4 bit ADPCM at 15.7 kHz, mono.", "The top and bottom 4 of the 240 lines are left black.", "Nothing is saved: the title shows no last or best score."]
+notes = ["**It needs our own start ROM** `pcfx.rom` from the download (it has nothing of the console's makers in it): copy it to the place where the emulator looks for the system ROM. It works only for this game."]
+[page]                            # the title and result pages
+title_rows = [25, 27, 25]         # the name below the cat's chin, the line under it, the version
+version_col = 22                  # to the right of the name: the whiskers reach further down on the left
+width = 28                        # the result box, in letters
+height = 25
+indent = 2
+note = ["PREPARED PICTURES PLAY", "FROM DISC. MOSTLY TESTS", "DISC AND PICTURE OUTPUT"]

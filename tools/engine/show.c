@@ -70,5 +70,11 @@ int main(void) { u8 k,w=TEXT_W>=22; static const char* const nm[4]={"FLIGHT","RA
 	page(4); con_music(); { u16 t=now(); con_screen(1); while ((u16)(now()-t)<240) ; }
 	for (k=0;k<4;k++) scene(k);
 	{ u8 i; for (i=0;i<NB;i++) life[i]=0; } if (SPARKS) { con_wait(); con_sparks(); }
+#ifdef NOTE1 /* a page with a clear line between all lines of text, and what this version tests */
+	page(5); text(0,0,"YOU HAVE BEEN MEASURED"); text(0,2,"SCENE  PICTURES LOWEST"); for (k=0;k<4;k++) { text(0,4+2*k,nm[k]); text(10,4+2*k,num(fps[k]/film_every[k],1)); text(17,4+2*k,num(low[k]/film_every[k],0)); /* pictures a second: none is left out, so a scene that runs late shows fewer */ put16(10+k*2,fps[k]); report[18+k]=low[k]; }
+	text(0,12,"SPEED % = 4193/SEC"); text(0,14,"SAME RUN CHECK"); text(15,14,hex(ch,ck)); text(0,16,(u16)(EXPECT>>16)==ch&&(u16)EXPECT==ck?"AS IT SHOULD BE":"NOT AS IT SHOULD"); text(0,18,NOTE1); text(0,20,NOTE2); text(0,22,NOTE3);
+#else
 	page(5); if (w) text(0,0,"YOU HAVE BEEN MEASURED"); else text(0,0,"YOU WERE MEASURED"); text(0,2,w?"SCENE  GAME FPS LOWEST":"SCENE   FPS  LOWEST"); for (k=0;k<4;k++) { text(0,3+k,nm[k]); text(w?10:8,3+k,num(fps[k],1)); text(w?17:14,3+k,num(low[k],0)); put16(10+k*2,fps[k]); report[18+k]=low[k]; }
-	text(0,8,"SPEED % = 4193/SEC"); text(0,10,w?"SAME RUN CHECK":"CHECK"); text(w?15:8,10,hex(ch,ck)); text(0,11,(u16)(EXPECT>>16)==ch&&(u16)EXPECT==ck?"AS IT SHOULD BE":"NOT AS IT SHOULD"); con_screen(1); state(9); for (;;) ; return 0; }
+	text(0,8,"SPEED % = 4193/SEC"); text(0,10,w?"SAME RUN CHECK":"CHECK"); text(w?15:8,10,hex(ch,ck)); text(0,11,(u16)(EXPECT>>16)==ch&&(u16)EXPECT==ck?"AS IT SHOULD BE":"NOT AS IT SHOULD");
+#endif
+	con_screen(1); state(9); for (;;) ; return 0; }

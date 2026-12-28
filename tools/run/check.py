@@ -17,6 +17,8 @@ def tool():
     return t
 def run(c,rom,out,secs=54,sysd=None,opt=None,novideo=False):
     e=dict(os.environ); e.pop('NOVIDEO',None)
+    own=os.path.dirname(os.path.abspath(rom))
+    if not sysd and os.path.isfile(own+'/pcfx.rom'): sysd=own # a game with its own start ROM beside it (PC-FX)
     if opt: e['OPT']=opt
     if novideo: e['NOVIDEO']='1'
     p=subprocess.run([tool(),c,rom,out,str(secs)]+([sysd] if sysd else []),env=e,capture_output=True,text=True,errors='replace',cwd=os.path.dirname(out))

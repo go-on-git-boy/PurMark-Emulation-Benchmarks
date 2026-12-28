@@ -1,0 +1,37 @@
+# SNK Neo Geo CD. 320 x 224 (emulators show the middle 304), sprites of 16 x 16 tiles: 381 a picture, 96 in a line, 4 MB of them in memory loaded from the disc before the show.
+# Too little for a film of whole pictures, so engine/make_neocd.py cuts the Dreamcast's own drawing into layers and figures
+name = "Neo Geo CD"
+file = "Neo Geo CD Benchmark.cue"   # with it the .iso beside it
+group = "consoles/neo-geo-cd"
+engine = "neocd"                    # engine/make_neocd.py makes the data, engine/console_neocd.c plays it, engine/build_neocd.sh builds the disc
+core = "neocd"
+version = 3                         # the old look was version 2
+[screen]
+size = [320, 224]
+cell = [8, 8]
+[tiles]
+format = "neocd"                    # only make_neocd.py knows it
+[show]
+every = [1, 1, 2, 1]                # the game runs at 60 steps a second. In CROWD the camera hardly moves and the haze is left out: there the picture itself changes about 33 times a second
+camera = "moves"
+[every_figure]                      # a new picture of a figure or a layer every so many steps; in between the program moves it. Raise when the sprite memory is full
+cats = 12
+screen = 12
+cars = 10
+mike = 8
+crowd = 24
+room = 48
+kittens = 12
+players = 10
+pit = 12
+fire = 4
+[alike]                             # how alike two tiles of a moving picture have to be to be kept once (bigger: fewer tiles)
+crowd = 90
+land = 45
+ground = 45
+[sound]
+chip = "adpcm"                      # the recording itself, on the YM2610
+gain = [0.79, 0.71, 0.69, 0.78]     # loudness of each scene, set from what run/check.py measures (the recording plays on three voices of the chip)
+[rom]
+bank = 0
+most = 4194304

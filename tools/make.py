@@ -42,15 +42,17 @@ def pages(L,k,a):
     if k==4:
         used=set()
         for y,s,c in ((78,'EMULATION BENCHMARKS','BONE_'),(404,L.get('title',L['name']).upper(),'BONE_'),(434,'YOU ARE BEING MEASURED','ROSE'),(462,'VERSION %d'%L.get('version',1),'GREY')):
-            r=min(Hh-1,round(y*h/480/8)); 
+            r=min(Hh-1,round(y*h/480/8))
+            pr=L.get('page',{}).get('title_rows') # own rows for the name, the line under it and the version, where the usual ones touch the cat
+            if pr and y>=404: r=pr[(404,434,462).index(y)]; write(a[0],mid(s) if c!='GREY' else L['page'].get('version_col',1),r,s,C[c]); continue
             while r in used: r+=1
             used.add(r)
             if len(s)>W: s=s.replace('YOU ARE BEING ','')
             write(a[0],mid(s) if c!='GREY' else 1,r,s,C[c])
     if k==5:
-        cw=min(W,24); x=(W-cw)//2; y0=max(0,(Hh-14)//2); a[0][y0*8:(y0+14)*8,x*8:(x+cw)*8]=hexrgb('1a0a12')
-        if y0: a[0][y0*8:y0*8+2,x*8:(x+cw)*8]=C['ROSE']; a[0][(y0+14)*8-2:(y0+14)*8,x*8:(x+cw)*8]=C['ROSE']
-        L['_text']=(x+(1 if cw>=24 else 0),y0+1,cw)
+        pg=L.get('page',{}); cw=min(W,pg.get('width',24)); n=pg.get('height',14); x=(W-cw)//2; y0=max(0,(Hh-n)//2); a[0][y0*8:(y0+n)*8,x*8:(x+cw)*8]=hexrgb('1a0a12')
+        if y0: a[0][y0*8:y0*8+2,x*8:(x+cw)*8]=C['ROSE']; a[0][(y0+n)*8-2:(y0+n)*8,x*8:(x+cw)*8]=C['ROSE']
+        L['_text']=(x+pg.get('indent',1 if cw>=24 else 0),y0+1,cw)
 def scene(job):
     L,k,draft=job; w,h=L['screen']['size']; cw,ch=L['screen']['cell']
     ev=L['show']['every'][k]*(8 if draft else 1) if k<4 else 1; steps=list(range(0,600,ev)) if k<4 else [120] if k==4 else [190]; a=render(L,k,steps)
@@ -81,6 +83,7 @@ def main():
     from PIL import Image; A=[a for a in sys.argv[1:] if not a.startswith('--')]; draft='--draft' in sys.argv; L=tomllib.load(open(A[0],'rb')); slug=os.path.basename(A[0])[:-5]; O=os.path.abspath(A[1] if len(A)>1 else 'made/'+slug); w,h=L['screen']['size']
     if not os.path.exists(H+'/show/out/hostp'): sys.exit('first: show/build.sh DREAMCAST_SOURCE')
     if not L.get('tiles'): sys.exit('no [tiles] in '+A[0]+': use figures.py (sprites, small cartridges) or lines.py (consoles that draw lines)')
+    if os.path.exists(H+f"/engine/make_{L.get('engine')}.py"): sys.path.insert(0,H+'/engine'); return __import__('make_'+L['engine']).main(L,A[0],O,draft) # a console that can't do with tiles has its own maker
     with ProcessPoolExecutor(min(4,os.cpu_count())) as X: R=list(X.map(scene,[(L,k,draft) for k in range(6)]))
     W_=max(320,w)*0+w; sheet=np.zeros((5*h+12,4*w,3),np.uint8)
     for r in R[:4]: sheet[r['k']*h:(r['k']+1)*h]=np.hstack(r['see'])
