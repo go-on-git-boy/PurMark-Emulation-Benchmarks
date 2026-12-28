@@ -1,0 +1,18 @@
+# Nintendo Switch for pm3
+name = "Nintendo Switch"
+version = 2
+check = "DF72F8B4"          # SAME RUN CHECK the game has to show (as on the GameCube; the Dreamcast rounds differently)
+group = "consoles/switch"   # folder in the repository
+file = "Switch Benchmark.nro"
+engine = "switch"           # folder in engine3d/
+core = "ryubing"            # no libretro core: run/check_switch.py runs it in Ryubing
+options = ""
+emulator = "Ryubing on a computer"
+needs = "with devkitPro installed, or with Docker alone"
+licenses = "LICENSES-LIBRARIES.txt"
+differs = [
+  "The processor turns and lights every point, as the Dreamcast's does; OpenGL draws them.",
+  "The picture has the Dreamcast's shape, 960 by 720 points in the middle of the Switch's 1280 by 720, with black at both sides.",
+  "The Dreamcast's mist, smoke and drool get their ripples from what its processor happens to have left over. The same is worked out here.",
+  "The sound is made at 48000 samples a second, the only rate the Switch plays.",
+]
