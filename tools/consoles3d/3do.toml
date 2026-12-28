@@ -1,0 +1,23 @@
+# 3DO for pm3
+name = "3DO"
+version = 2
+check = "DF0A76C1"          # SAME RUN CHECK the game has to show (the PlayStation's: the same sums)
+group = "consoles/3do"      # folder in the repository
+file = "3DO Benchmark.iso"
+engine = "3do"              # folder in engine3d/
+core = "opera"              # libretro core that checks it
+options = ""
+fps = "10,10,15,8.57"         # the fixed rates of the four scenes (PACE0..3 in main.c)
+picture = "320 by 240"
+rates = "10/10/15/8.6 pictures a second"
+emulator = "a current Opera libretro core on a computer (commit ad9d717, December 2026; Opera starts the disc itself, so no BIOS file is needed; older Opera versions are untested)"
+needs = "with python3, numpy and Pillow installed (tools.sh fetches the compiler)"
+differs = [
+  "The 3DO has no floating point and a 12.5 MHz ARM60: the staging is the whole-number one of the PlayStation version, with its counts (14 rows of loudspeakers, 8 clouds).",
+  "A picture is drawn every 6, 6, 4 and 7 steps of the game in the four scenes, always the same steps; the game's rules run every step and end with the same check number.",
+  "Simpler models: coarser round shapes on every figure but the head of the title page, only the chain head nearest the eye has all its corners, the band and the seven small cats are coarser still.",
+  "Small pictures on the faces (8 to 32 points), one light for a face. Fur only on the heads of the title, the comedian and the nearest head of the chain.",
+  "The backs of the cats' heads in the room and in the pit are one flat picture each; their eyes are part of that picture and open in two steps.",
+  "No fading at the edges of smoke and light beyond what the cel's additive mixing gives; the sound is one channel, 22050 a second.",
+  "The result page has no score, last time or best score.",
+]
