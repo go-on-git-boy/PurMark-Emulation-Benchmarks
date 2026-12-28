@@ -1,44 +1,25 @@
-# PlayStation 3 Benchmark, version 1
+# PlayStation 3 Benchmark, version 2
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PS3 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/ps3/PS3%20Benchmark.zip)** (70 KB, for a PlayStation 3)
+**[Download PS3 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/ps3/PS3%20Benchmark.zip)** (1677 KB, for a PlayStation 3)
 
 Unpack it.
 
 - **RPCS3 with the console's system software installed:** just open `PS3 Benchmark.elf`. This way is untested. **Don't copy our file over the real `liblv2.sprx`.**
-- **RetroArch with the core RPCS3, without that software:** make the folder `rpcs3/dev_flash/sys/external` in RetroArch's system folder, copy our `start-files/liblv2.sprx` into it, and open the game. The file is one line of text. RPCS3 only looks if a file with this name is there. Delete it before you install the real software.
+- **RetroArch with the core RPCS3, without that software:** make the folder `rpcs3/dev_flash/sys/external` in RetroArch's system folder, copy our `start-files/liblv2.sprx` into it, and open the game. Our computer check used the core's OpenGL renderer option. The file is one line of text. RPCS3 only looks if a file with this name is there. Delete it before you install the real software.
 
-The first start takes a while, because the emulator translates the program.
+It plays by itself, needs no button and stays on its result page. A run takes about 46 seconds at full speed.
 
-**This is far too heavy for an Anbernic RG35XX SP.** The game is meant for a computer.
-
-It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
-
-**No watch is needed:** the emulator gives the game the real time.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42 seconds. SAME RUN CHECK has to be **DF72F8B4**. Results of different versions can't be compared.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The result page
-
-| Name | Meaning |
-|---|---|
-| REAL FPS, LOWEST | Pictures a second by the console's clock, which RPCS3 lets run in real time, and the fewest in one second. Full speed shows 60, 60, 30 and 30. |
-| SAME RUN CHECK | A number made from everything that moves. **Version 1 has to show `69A4623E`** and RIGHT. Another number means that the emulator calculated something differently. |
-
-The scenes stay the same within a version. **Compare only results of the same version.**
-
-It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
-
 ## Where it runs
 
-Full runs on a computer gave the right number in RetroArch's official x86 core of RPCS3 (0.0.44), with its option for OpenGL. That computer had no graphics chip and reached only about 6 pictures a second, so **full speed hasn't been seen yet**.
-
-It has not been run on a real console, in RPCS3 as a program of its own, or with Vulkan.
+A full run in RPCS3 (as a RetroArch core) on a computer gave the right number. **Not run on a handheld or on a real PlayStation 3.**
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
-The program, pictures, models, music, sounds and letters were all made for our benchmark games. It isn't made or approved by Sony.
-
-No library is linked in.
+The licenses of the music and the libraries are in the zip.

@@ -1,0 +1,26 @@
+# PlayStation 3 for pm3
+name = "PlayStation 3"
+version = 2
+check = "DF72F8B4"          # SAME RUN CHECK the game has to show (as on the GameCube; the Dreamcast rounds differently)
+group = "consoles/ps3"      # folder in the repository
+file = "PS3 Benchmark.elf"
+zip = "PS3 Benchmark.zip"
+engine = "ps3"              # folder in engine3d/
+core = "rpcs3"              # libretro core that checks it
+options = "rpcs3_renderer=opengl;rpcs3_frame_limit=Off"
+emulator = "RPCS3 (as a RetroArch core) on a computer"
+needs = "with gcc-powerpc64-linux-gnu and python3"
+differs = [
+  "The processor turns and lights every point, as the Dreamcast's does; the PlayStation 3's graphics chip draws them.",
+  "The picture has the Dreamcast's shape, 960 by 720 points in the middle of 1280 by 720, with black at both sides.",
+  "The Dreamcast's mist, smoke and drool get their ripples from what its processor happens to have left over. The same is worked out here.",
+  "The sound is made at 48000 samples a second, the only rate the PlayStation 3 plays.",
+]
+start = """
+Unpack it.
+
+- **RPCS3 with the console's system software installed:** just open `PS3 Benchmark.elf`. This way is untested. **Don't copy our file over the real `liblv2.sprx`.**
+- **RetroArch with the core RPCS3, without that software:** make the folder `rpcs3/dev_flash/sys/external` in RetroArch's system folder, copy our `start-files/liblv2.sprx` into it, and open the game. Our computer check used the core's OpenGL renderer option. The file is one line of text. RPCS3 only looks if a file with this name is there. Delete it before you install the real software.
+"""
+[extra]
+"start-files/liblv2.sprx" = "This is not a file of the console. It only lets the emulator start our benchmark without the system software.\n"
