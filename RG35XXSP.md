@@ -158,8 +158,8 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Neo Geo Pocket Color](handhelds/neo-geo-pocket-color/version-2/)<br>version 2 | RACE<br>42.4 of 42.2 seconds | 27&nbsp;% |
 | [Nintendo DS](handhelds/nds/)<br>version 3 | DraStic, which isn't free<br>full speed: 60 pictures a second, 42.0 seconds | 82&nbsp;% |
 | [Palm](handhelds/palm/)<br>version 2 | Mu, with our own start file<br>42.3 of 42 seconds | 20&nbsp;% |
-| [PocketStation](handhelds/pocketstation/)<br>version 2 | Pokket, with our own start file<br>42.2 of 42 seconds | 34&nbsp;% |
-| [Pokemon mini](handhelds/pokemon-mini/)<br>version 2 | PokeMini<br>42.3 of 42 seconds | 22&nbsp;% |
+| [PocketStation](handhelds/pocketstation/version-2/)<br>version 2 | Pokket, with our own start file<br>42.2 of 42 seconds | 34&nbsp;% |
+| [Pokemon mini](handhelds/pokemon-mini/version-2/)<br>version 2 | PokeMini<br>42.3 of 42 seconds | 22&nbsp;% |
 | [Sharp PC-1500](handhelds/sharp-pc1500/)<br>version 1 | MAME<br>right result page, the time wasn't measured. It starts only two times in three | 10&nbsp;% |
 | [Supervision](handhelds/supervision/)<br>version 2 | Potator<br>42.8 of 42.2 seconds | 11&nbsp;% |
 | [Tamagotchi (1996)](handhelds/tamagotchi/version-1/)<br>version 1 | TamaLIBretro<br>right result page, the time wasn't clear | 4&nbsp;% |

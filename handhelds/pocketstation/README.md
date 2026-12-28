@@ -1,39 +1,48 @@
-# PocketStation Benchmark, version 2
+# PocketStation Benchmark, version 3
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download PocketStation Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/pocketstation/PocketStation%20Benchmark.zip)** (13 KB, for the PocketStation, the PlayStation's memory card with a display)
+**[Download PocketStation Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/pocketstation/PocketStation%20Benchmark.zip)** (16 KB, for the PocketStation, the PlayStation's memory card with a display)
 
 1. Unpack it and copy `PocketStation Benchmark.mcr` to your PocketStation games. It is a memory card with only this game on it.
 2. The emulators ask for the console's BIOS under the name `pocketstation.bin` in their system folder. **Our `pocketstation.bin` can take its place for this game.** It is a small start program of our own, without any part of the maker's. It can't replace the real one for other games.
 
 **If you already have a `pocketstation.bin` there, keep a copy of it first.** The game is untested with the console's own BIOS.
 
-It plays by itself, needs no button, and stays on its result page. At full speed it takes about **47 seconds** from the title page to the results.
+It plays by itself, needs no button, and stays on its result pages.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game can't see the real time, so it can't know how long a run really took. At full speed it is 42.0 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42 seconds.
 
-![The title page, the four scenes and the result page](pictures.png)
+![The title page, the four scenes and a result page](pictures.png)
 
-## The result page
+## The result pages
 
-- **Speed in per cent = 4200 / your measured seconds.**
-- **The four numbers above:** the fewest pictures a second in each scene, in the console's own time, **not the speed of the emulator**. They should all be 32.
-- **The long number:** made from everything that moves and from every ray of the maze. **Version 2 has to show `11A880AC`**, and RIGHT below it. Another number means that the emulator calculated something differently.
+The display is small, so three pages take turns.
 
-The scenes stay the same within a version. **Compare only results of the same version**, and with the same settings of the emulator.
+| Name | Meaning |
+|---|---|
+| Speed in per cent | **4200 / your measured seconds.** |
+| 32 beside each scene | The fewest pictures a second in that scene, in the console's own time, **not the speed of the emulator**. Every scene should show 32. |
+| RIGHT and a number | A number made from every picture, as the display's memory gave it back. **Version 3 has to show `343AC4DB`** and RIGHT. Another number means that the emulator calculated something differently. |
 
-It can't show the real speed without a watch, or pictures that the emulator leaves out.
+**Compare only results of the same version**, and with the same settings of the emulator. It can't show pictures that the emulator leaves out.
 
 ## Where it runs
 
-Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.2 seconds from the first scene to the result page, full speed is 42, with at most 34 % of one processor core, in the core Pokket, with our own start file.
-
-A full run in RetroArch's official x86 cores of Pokket and PokketStation on a computer gave the right number, with our start program. It has not been run on a real console.
+- A full run on a computer gave the right number in RetroArch's x86 cores Pokket and PokketStation, with our start program, in a small test frontend. RetroArch itself wasn't used for this version.
+- **Version 3 has not been run on a handheld yet**, nor on a real console.
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
-The program, pictures, letters, tables, sounds and tune were all made for this game. The game isn't made or approved by Sony.
+The program and pictures were made for this game. No logo or program of the console's maker is in it, and the game isn't made or approved by Sony.
 
-No library is linked in.
+- **Music:** "RIFFAGE" by go-on-git-boy (guitar recorded, drums programmed), under the same license, played as notes with three voices and drum noise, two octaves up.
+- **The farts** in CROWD are made by the game, quieter than the music, and follow the loudness of the microphone's voice on the Dreamcast.
+
+No library is linked in except GCC's division routine.
+
+## Versions
+
+- **3:** the PurMark show of the Dreamcast. Results of version 2 can't be compared.
+- **2:** [the earlier game](version-2/).

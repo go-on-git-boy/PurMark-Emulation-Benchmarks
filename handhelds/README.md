@@ -24,7 +24,7 @@
 | [<img src="3ds/preview.png" width="110" alt="A scene of the game for: Nintendo 3DS">](3ds/) | **Nintendo 3DS**<br>[3DS Benchmark](3ds/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/3ds/3DS%20Benchmark.3dsx)<br>Tested on: PC |
 | [<img src="new-3ds/preview.png" width="110" alt="A scene of the game for: New Nintendo 3DS">](new-3ds/) | **New Nintendo 3DS**<br>[New 3DS Benchmark](new-3ds/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/new-3ds/New%203DS%20Benchmark.3dsx)<br>Tested on: PC |
 | [<img src="virtual-boy/preview.png" width="110" alt="A scene of the game for: Virtual Boy">](virtual-boy/) | **Virtual Boy**<br>[Virtual Boy Benchmark](virtual-boy/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/virtual-boy/Virtual%20Boy%20Benchmark.vb)<br>Tested on: PC, RG35XX SP (version 2) |
-| [<img src="pokemon-mini/preview.png" width="110" alt="A scene of the game for: Pokemon mini">](pokemon-mini/) | **Pokemon mini**<br>[Pokemon mini Benchmark](pokemon-mini/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/pokemon-mini/Pokemon%20mini%20Benchmark.min)<br>Tested on: PC, RG35XX SP |
+| [<img src="pokemon-mini/preview.png" width="110" alt="A scene of the game for: Pokemon mini">](pokemon-mini/) | **Pokemon mini**<br>[Pokemon mini Benchmark](pokemon-mini/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/pokemon-mini/Pokemon%20mini%20Benchmark.min)<br>Tested on: PC, RG35XX SP (version 2) |
 
 ## Sony
 
@@ -32,7 +32,7 @@
 |---|---|
 | [<img src="psp/preview.png" width="110" alt="A scene of the game for: PSP">](psp/) | **PSP**<br>[PSP Benchmark](psp/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/psp/PSP%20Benchmark.iso)<br>Tested on: PC, RG35XX SP (version 4) |
 | [<img src="vita/preview.png" width="110" alt="A scene of the game for: PS Vita">](vita/) | **PS Vita**<br>[PS Vita Benchmark](vita/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/vita/PS%20Vita%20Benchmark.vpk)<br>Tested on: PC |
-| [<img src="pocketstation/preview.png" width="110" alt="A scene of the game for: PocketStation">](pocketstation/) | **PocketStation**<br>[PocketStation Benchmark](pocketstation/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/pocketstation/PocketStation%20Benchmark.zip)<br>Tested on: PC, RG35XX SP |
+| [<img src="pocketstation/preview.png" width="110" alt="A scene of the game for: PocketStation">](pocketstation/) | **PocketStation**<br>[PocketStation Benchmark](pocketstation/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/pocketstation/PocketStation%20Benchmark.zip)<br>Tested on: PC, RG35XX SP (version 2) |
 
 ## Sega, SNK, Bandai and Atari
 
