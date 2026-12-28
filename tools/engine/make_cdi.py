@@ -49,7 +49,7 @@ def enc(ix,m):
 
 class Scene:
     """one scene: its background, its colours, its figures, and for every picture what stands where"""
-    def __init__(s): s.things={}; s.pics=[]; s.bg=b''; s.palA=None; s.palB=None; s.raw={}; s.last={}; s.cache={}
+    def __init__(s): s.things={}; s.pics=[]; s.bg=b''; s.palA=None; s.palB=None; s.raw={}; s.last={}; s.cache={}; s.extra={}
     def picture(s,key,owner,rgb,m,x,y,same=250):
         """a figure's picture, its left upper corner at x,y on the CD-i's screen; one that looks like the one before is that one again"""
         p=s.last.get(owner)
@@ -207,6 +207,48 @@ def race():
         sc.pics.append((bands,o))
     bar(0,sc); return sc
 
+# ---------------------------------------------------------------- CROWD
+def crowd():
+    say('CROWD'); sc=Scene(); c=V.Cut('2')
+    mike=N.frames('2/com'); laugh=N.frames('2/laugh'); room=N.frames('2/room'); cats=N.frames('2/cats')
+    k0=len(room)//2; ref=k0*P['room'] if k0 else 1; rm=np.array(N.mirror(room[max(k0,1)]))[:,:,:3]
+    ca=np.array(cats[10])[...,3]>127; top=int(np.argmax(ca.mean(1)>.05)); y0=max(0,top-8); ry0=y0-12
+    def padded(a,u,d): return np.concatenate([np.repeat(a[:1],u,0),a,np.repeat(a[-1:],d,0)])
+    aud={}
+    for kk in range(0,len(cats),2):
+        aud[kk]=wide(padded(over(rm,np.array(cats[kk])),0,24)[ry0:ry0+(PH-y0)+24])
+    room_=wide(padded(rm,8,8)[:y0+16])
+    sc.palB=quant(np.concatenate([room_.reshape(-1,3)]+[a.reshape(-1,3) for a in list(aud.values())[::3]]),128)
+    sc.bg=near(room_,sc.palB,6).tobytes()
+    for kk,a in aud.items(): sc.extra[('audience',kk)]=near(a,sc.palB,6).tobytes()
+    sc.wd=[0 if y<top else 256+round((y-top)*512/max(1,PH-top)) for y in range(PH)]
+    D=V.dust_run()
+    for r,(rx,ry,ri) in enumerate(((2.1,1.4,.75),(3.1,2.0,1.15),(4.2,2.6,1.6),(4.6,2.9,1.7))):
+        gy,gx=np.mgrid[0:6,0:12]; gx=(gx-5.5)/K; gy=gy-2.5; rgb=np.zeros((6,12,3),np.uint8); rgb[:]=(160,130,140); rgb[np.hypot(gx,gy)<ri]=(60,34,40); sc.raw[('eye',r)]=(rgb,np.hypot(gx/rx,gy/ry)<1)
+    F=[mike,laugh]; who=[(0,P['mike'],0,24),(180,5,1,10)]
+    for s in range(0,600,STEP):
+        o=dust(sc,c,D,2,s,(255,224,192),(90,35,40))
+        for i,(first,every,anchor,ev) in enumerate(who):
+            if i==1 and s<first: continue
+            n=len(F[i]); k=min(n-1,((s-first)//ev*ev)//every) if s>first else 0
+            g=sc.cut((i,k),i,F[i][k],same=200)
+            if not g: continue
+            a=c.path[s,anchor]; b=c.path[first+k*every,anchor]; dx=int(a[0]-b[0]+8)>>4; dy=int(a[1]-b[1]+8)>>4
+            if abs(dx)>90 or abs(dy)>90: dx=dy=0
+            o.append((g[0],g[1]+round(dx*K),g[2]+dy))
+        if 198<s<300 or s>552:
+            for i in range(14):
+                t=(s*32//60+i*64//14)&63
+                if t<58:
+                    p=c.project(s,(487-9*t+V.wave_(i*379,192))/64,(295+5*t+V.wave_(i*717+s*3,64))/64,(320-4*t)/64)
+                    if p and 4<p[0]<316 and 4<p[1]<236: o.append((('eye',0 if t<16 else 1 if t<32 else 2 if t<46 else 3),round(p[0]*K-6)&~1,int(p[1])-3))
+        rdx=max(-24,min(24,int(c.path[s,2,0]-c.path[ref,2,0])>>4)); rdy=max(-8,min(8,int(c.path[s,2,1]-c.path[ref,2,1])>>4))
+        kk=0 if s<2 else min((s-2)//P['crowd'],len(cats)-1); r2=min(599,2+kk*P['crowd']); dx=max(-4,min(4,int(c.path[s,2,0]-c.path[r2,2,0])>>4)); up=int(c.path[s,2,1]-c.path[r2,2,1])>>4
+        if 192<s<234 or s>552: up+=abs(int(16384*math.sin((s*2253//60)*2*math.pi/1024))>>12)
+        up=max(-12,min(12,up)); kk&=~1
+        sc.pics.append(([(y0,BW,(8-rdy)*BW-round(rdx*K),0),(PH-y0,BW,(12-up)*BW,round(dx*K),('audience',kk))],o))
+    bar(0,sc); return sc
+
 # ---------------------------------------------------------------- the disc's plan
 class Ring:
     """places in a part of the memory, each taken from a sector until another"""
@@ -240,11 +282,11 @@ def plan(chunks,sectors):
     say(f'    disc: the closest thing arrives {worst} sectors before it is needed')
     return [b''.join(s)+BE('I',0) for s in segs]
 
-def main(O,names=('flight','race')):
+def main(O,names=('flight','race','crowd')):
     P_=V.P if hasattr(V,'P') else None
     CUT=N.cut(P); N.CUT=V.CUT=CUT; os.makedirs(O,exist_ok=True)
     start={'title':0,'flight':4.0,'race':14.5,'crowd':25.0,'battle':35.5,'result':46.0}
-    MAKE={'flight':flight,'race':race}; scenes=[]; t=4.0
+    MAKE={'crowd':crowd,'flight':flight,'race':race}; scenes=[]; t=4.0
     for name in names:
         sc=MAKE[name](); sc.encode(); sc.name=name; sc.start=int(t*RATE)+16; scenes.append(sc); t+=10.5
     END=int((t+4)*RATE)+16; chunks=[]; ringA=Ring(*A_RING); ringB=Ring(*B_RING)
@@ -258,6 +300,14 @@ def main(O,names=('flight','race')):
             if key not in sc.things:
                 rgb,m=sc.raw[key]; sc.things[key]=[(enc(near(rgb,sc.palA[1:])+1,m),0,0)]
             data=b''.join(p[0] for p in sc.things[key]); c=dict(name=(sc.name,key),data=data,need=when(sc,a)-2 if not isinstance(key[0],str) or key[0]=='bar' else sc.start-2,free=when(sc,b)+8 if not isinstance(key[0],str) or key[0]=='bar' else when(sc,PICS)+4,ring=ringA); sc.chunk[key]=c; chunks.append(c)
+        use={}
+        for n,(bands,o) in enumerate(sc.pics):
+            for b in bands:
+                if len(b)>4: use.setdefault(b[4],[n,n])[1]=n
+        sc.extrac={}
+        for key,(a,b) in use.items():
+            d=sc.extra[key]; e=dict(name=(sc.name,key),data=d+b'\0'*(-len(d)%4),need=when(sc,a)-2,free=when(sc,b)+8,ring=ringB); sc.extrac[key]=e; chunks.append(e)
+        say(f'  {sc.name}: {len(sc.extrac)} more background pictures, {sum(len(e["data"]) for e in sc.extrac.values())//1024} KB')
         sc.bgc=dict(name=(sc.name,'background'),data=sc.bg+b'\0'*(-len(sc.bg)%4),need=sc.start-2,free=when(sc,PICS)+8,ring=ringB); chunks.append(sc.bgc)
         assert len(sc.bg)<=(B_RING[1]-B_RING[0])//2,len(sc.bg)
         say(f'  {sc.name}: background {len(sc.bg)//1024} KB, figures {sum(len(c["data"]) for c in sc.chunk.values())//1024} KB in {len(sc.chunk)} pictures')
@@ -271,7 +321,7 @@ def main(O,names=('flight','race')):
             for key,x,y in o:
                 at=sc.chunk[key]['at']
                 for d,dx,dy in sc.things[key]: items.append(BE('Ihh',at,(x+dx)&~1,y+dy)); at+=len(d)
-            film+=BE('HH',len(bands),len(items))+b''.join(BE('HHIhh',l,pitch,sc.bgc['at']+X0*0+off,bend,0) for l,pitch,off,bend in bands)+b''.join(items)
+            film+=BE('HH',len(bands),len(items))+b''.join(BE('HHIhh',b[0],b[1],(sc.extrac[b[4]] if len(b)>4 else sc.bgc)['at']+b[2],b[3],0) for b in bands)+b''.join(items)
         head.append((sc,offs))
     pals=b''.join(words(sc.palA)+words(sc.palB) for sc,_ in head)
     open(O+'/film.bin','wb').write(film); open(O+'/pals.bin','wb').write(pals)
@@ -289,4 +339,4 @@ def main(O,names=('flight','race')):
     for f in ('console_cdi.c','start_cdi.s','link_cdi.ld','build_cdi.sh','cdi_disc.py','logic.h'): shutil.copy(E+'/'+f,O)
     say(f'  film {len(film)//1024} KB, disc {END} sectors')
 
-if __name__=='__main__': main(os.path.abspath(sys.argv[1]),sys.argv[2:] or ('flight','race'))
+if __name__=='__main__': main(os.path.abspath(sys.argv[1]),sys.argv[2:] or ('flight','race','crowd'))
