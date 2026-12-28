@@ -31,7 +31,7 @@ def song():
     for part,(start,n) in enumerate(zip(starts,lens)):
         seq=[]
         fart=set()
-        if part==3: fart={int(round(s/30*256/HALF)) for s in JOKE}
+        # no farts: the buzzer has no volume, so they could not be quiet
         for i in range(n):
             f=voice(start+i*HALF/256)
             x=REST if f is None else buzzer(f,lo,hi)
