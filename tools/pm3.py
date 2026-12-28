@@ -18,7 +18,7 @@ def make(L,O):
 def build(L,O):
     make(L,O); g=f"{O}/{L['file']}"; subprocess.run(['bash',O+'/src/build.sh',g],check=True); return g
 def check(L,O,g):
-    a=[sys.executable,D+'/run/check.py',L['core'],g,'--expect',L['check'],'--opt',L['options'],'--fps','60,60,60,60','--out',O+'/check','--title',L['file'].rsplit('.',1)[0]]
+    a=[sys.executable,D+'/run/check.py',L['core'],g,'--expect',L['check'],'--opt',L['options'],'--fps',L.get('fps','60,60,60,60'),'--out',O+'/check','--title',L['file'].rsplit('.',1)[0]]
     if os.environ.get('SYSTEM'): a+=['--sys',os.environ['SYSTEM']]
     return subprocess.run(a).returncode
 def package(L,O,repo):
@@ -48,7 +48,7 @@ def package(L,O,repo):
 
 **[Download {os.path.basename(z)}]({url})** ({os.path.getsize(z)//1024} KB, for a {n})
 
-The [Dreamcast version](../dreamcast/) of PurMark on this console: its scenes, figures, camera, colors, order, timing and music, 640 by 480, 60 pictures a second in every scene.
+The [Dreamcast version](../dreamcast/) of PurMark on this console: its scenes, figures, camera, colors, order, timing and music, {L.get('picture','640 by 480, 60 pictures a second in every scene')}.
 It plays by itself, needs no button and stays on its result page. A run takes about 46 seconds at full speed.
 
 **Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42 seconds.
@@ -59,10 +59,10 @@ SAME RUN CHECK has to be **{L['check']}**. Results of different versions can't b
 ## What is different from the Dreamcast, because this console can't do it
 """+''.join(f'- {d}\n' for d in L['differs'])+f"""
 ## Checked
-Dolphin as a libretro core on a computer without a graphics chip: check number {J['check']}, {J['run_seconds']} s for the four scenes, 60 new pictures a second in each, sound {'/'.join('%.0f'%l[0] for l in J['loudness'])} LUFS. **Not run on a handheld or on a real GameCube.**
+{L.get('emulator','Dolphin as a libretro core on a computer without a graphics chip')}: check number {J['check']}, {J['run_seconds']} s for the four scenes, {L.get('rates','60 new pictures a second in each')}, sound {'/'.join('%.0f'%l[0] for l in J['loudness'])} LUFS. **Not run on a handheld or on a real {n}.**
 
 ## Build
-`bash source/build.sh "{L['file']}"` with devkitPro installed, or with Docker alone. It is made from the Dreamcast's files with `tools/pm3 game {L['id']}`.
+`bash source/build.sh "{L['file']}"` {L.get('needs','with devkitPro installed, or with Docker alone')}. It is made from the Dreamcast's files with `tools/pm3 game {L['id']}`.
 """)
     print('packed into',P)
 def main():
