@@ -1,0 +1,4 @@
+RIFFAGE. Music by go-on-git-boy (guitar recorded, drums programmed).
+License: PolyForm Noncommercial 1.0.0, the same as the benchmarks: free to share, change and reuse, never for money.
+benchmark-cut-*.wav: 50 seconds of it, cut by cut.py.
+The voice of the microphone in CROWD: "Gastric Distress" by LFA, https://opengameart.org/content/gastric-distress, CC0 1.0 (public domain).

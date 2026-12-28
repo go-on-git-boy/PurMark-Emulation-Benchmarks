@@ -1,3 +1,3 @@
 # Build
 
-`bash source/build.sh` on Ubuntu 24.04 with gcc-powerpc64-linux-gnu and python3. A second build from the source here gave exactly the same file.
+`bash source/build.sh "Xbox 360 Benchmark.xex"` with gcc-powerpc64-linux-gnu and python3. It is made from the Dreamcast's files with `tools/pm3 game xbox360`.

@@ -20,6 +20,7 @@ def build(L,O):
 def check(L,O,g):
     if L['core']=='ryubing': return subprocess.run([sys.executable,D+'/run/check_switch.py',O+'/src',g,L['check'],O+'/check']).returncode
     if L['core']=='rpcs3': return subprocess.run([sys.executable,D+'/run/check_ps3.py',O+'/src',g,L['core'],L['check'],O+'/check']).returncode
+    if L['core']=='xenia_edge': return subprocess.run([sys.executable,D+'/run/check_x360.py',O+'/src',g,L['core'],L['check'],O+'/check']).returncode
     if L['core']=='shadps4': return subprocess.run([sys.executable,D+'/run/check_ps4.py',O+'/src',g,L['core'],L['check'],O+'/check']).returncode
     a=[sys.executable,D+'/run/check.py',L['core'],g,'--expect',L['check'],'--opt',L['options'],'--fps',L.get('fps','60,60,60,60'),'--out',O+'/check','--title',L['file'].rsplit('.',1)[0]]
     if os.environ.get('SYSTEM'): a+=['--sys',os.environ['SYSTEM']]
