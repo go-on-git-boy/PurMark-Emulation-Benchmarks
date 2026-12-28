@@ -8,6 +8,9 @@ typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; ty
 #define NB 10
 #include "data.h"
 #include "logic.h"
+#ifndef DARK_TICKS
+#define DARK_TICKS 29 /* how long a scene stays dark while its first picture is loaded */
+#endif
 #ifndef NOLOGIC
 #define NOLOGIC 0
 #endif
@@ -50,7 +53,7 @@ static u16 now(void) { u16 a; do a=ticks; while (a!=ticks); return a; }
 static u16 fps[4],all; static u8 low[4];
 static void put16(u8 i,u16 v) { report[i]=v>>8; report[i+1]=(u8)v; }
 static void state(u8 s) { report[5]=s; put16(6,ch); put16(8,ck); }
-static void scene(u8 k) { u16 start=now(),last,from,t; u8 i=0,each=film_every[k],left=each,worst=255; page(k); logic_start(k); while ((u16)(now()-start)<29) ; con_wait(); con_screen(1); from=last=now(); state(k+1);
+static void scene(u8 k) { u16 start=now(),last,from,t; u8 i=0,each=film_every[k],left=each,worst=255; page(k); logic_start(k); while ((u16)(now()-start)<DARK_TICKS) ; con_wait(); con_screen(1); from=last=now(); state(k+1);
 	while (step<600||PART>=0) { if (step==600) { page(k); logic_start(k); con_screen(1); } if (!NOLOGIC) logic(); else step++; if (--left==0) { left=each; if (step<600) { film_tiles(0); con_wait(); film_map(); } else con_wait(); } else { if (left!=each-1||each<3) film_tiles(TILES_A_TICK+(each>2?TILES_A_TICK/(each-1):0)); /* the step after a new map has enough to do */ con_wait(); }
 		if (SPARKS) con_sparks();
 		if (++i==60) { u8 f; t=now(); last=t-last; f=last==60?60:last>255?(u8)(3600/last):(u8)((3600+(last>>1))/last); if (f<worst) worst=f; last=t; i=0; } }
@@ -70,7 +73,10 @@ int main(void) { u8 k,w=TEXT_W>=22; static const char* const nm[4]={"FLIGHT","RA
 	page(4); con_music(); { u16 t=now(); con_screen(1); while ((u16)(now()-t)<240) ; }
 	for (k=0;k<4;k++) scene(k);
 	{ u8 i; for (i=0;i<NB;i++) life[i]=0; } if (SPARKS) { con_wait(); con_sparks(); }
-#ifdef NOTE1 /* a page with a clear line between all lines of text, and what this version tests */
+#ifdef OWN_RESULTS /* all words are in the picture, the console's part writes only the numbers, at any place */
+	page(5); for (k=0;k<4;k++) { con_text(R_FPS_X,con_row(k),GOLD_PAL,num(fps[k],1)); con_text(R_LOW_X,con_row(k),BONE_PAL,num(low[k],0)); put16(10+k*2,fps[k]); report[18+k]=low[k]; }
+	con_text(CHECK_X,CHECK_Y,GOLD_PAL,hex(ch,ck)); con_text(VERDICT_X,VERDICT_Y,BONE_PAL,(u16)(EXPECT>>16)==ch&&(u16)EXPECT==ck?"AS IT SHOULD BE":"NOT AS IT SHOULD");
+#elif defined(NOTE1) /* a page with a clear line between all lines of text, and what this version tests */
 	page(5); text(0,0,"YOU HAVE BEEN MEASURED"); text(0,2,"SCENE  PICTURES LOWEST"); for (k=0;k<4;k++) { text(0,4+2*k,nm[k]); text(10,4+2*k,num(fps[k]/film_every[k],1)); text(17,4+2*k,num(low[k]/film_every[k],0)); /* pictures a second: none is left out, so a scene that runs late shows fewer */ put16(10+k*2,fps[k]); report[18+k]=low[k]; }
 	text(0,12,"SPEED % = 4193/SEC"); text(0,14,"SAME RUN CHECK"); text(15,14,hex(ch,ck)); text(0,16,(u16)(EXPECT>>16)==ch&&(u16)EXPECT==ck?"AS IT SHOULD BE":"NOT AS IT SHOULD"); text(0,18,NOTE1); text(0,20,NOTE2); text(0,22,NOTE3);
 #elif defined(SPACED) /* small screens: a clear line between the lines of text */
