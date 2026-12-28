@@ -1,3 +1,3 @@
 # Build
 
-`bash source/build.sh` with devkitPro (devkitPPC r51, libogc 3.2.1), or with Docker alone. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+`bash source/build.sh "Wii Benchmark.dol"` with devkitPro installed, or with Docker alone. It is made from the Dreamcast's files with `tools/pm3 game wii`.
