@@ -152,7 +152,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Game Gear](handhelds/gg/)<br>version 3 | PicoDrive<br>full speed, right check number, 60 pictures a second | not noted |
 | [Game.com](handhelds/game-com/version-2/)<br>version 2 | Cub Spiele.Com, with our own start file<br>42.8 of 42 seconds | 59&nbsp;% |
 | [HP 48](handhelds/hp48/)<br>version 1 | MAME<br>**too slow, 93&nbsp;% speed**: 45.3 of 42 seconds | 23&nbsp;% |
-| [Mega Duck](handhelds/mega-duck/)<br>version 1 | SameDuck<br>42.5 of 42.2 seconds | 60&nbsp;% |
+| [Mega Duck](handhelds/mega-duck/version-1/)<br>version 1 | SameDuck<br>42.5 of 42.2 seconds | 60&nbsp;% |
 | [Milton Bradley Microvision](handhelds/microvision/)<br>version 1 | MAME<br>right result page, the time wasn't measured. It starts only one time in two | not measured |
 | [Neo Geo Pocket](handhelds/neo-geo-pocket/version-2/)<br>version 2 | RACE<br>42.5 of 42.2 seconds | 27&nbsp;% |
 | [Neo Geo Pocket Color](handhelds/neo-geo-pocket-color/version-2/)<br>version 2 | RACE<br>42.4 of 42.2 seconds | 27&nbsp;% |
