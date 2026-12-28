@@ -229,7 +229,7 @@ def film(q,out,L,every,first):
             out.put([6,0])
             for pl,a,n in runs:
                 ent=b''
-                for c in range(a,a+n): ent+=int(slot[pl,c]|cpal[pl,c]<<9|((flp[pl,c]>>1)&1)<<14|(flp[pl,c]&1)<<15).to_bytes(2,'little')
+                for c in range(a,a+n): ent+=int(slot[pl,c]|cpal[pl,c]<<q.get('shift',9)|((flp[pl,c]>>1)&1)<<14|(flp[pl,c]&1)<<15).to_bytes(2,'little')
                 out.put(int((pl*1024+a//CW*32+a%CW)|n<<11).to_bytes(2,'little')+ent)
             out.put([9,0])
         out.put([6,0])
