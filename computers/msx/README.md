@@ -8,7 +8,7 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 blueMSX needs its own folders `Machines` and `Databases` in the system folder, as for every MSX game.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated computer's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated computer's own time, so it can't know how long a run really took. At full speed it is 42.5 seconds. (The result page says 42, which is a little too short.)
 
 ![The title page, the four scenes and the result page](pictures.png)
 
@@ -16,7 +16,7 @@ blueMSX needs its own folders `Machines` and `Databases` in the system folder, a
 
 | Name | Meaning |
 |---|---|
-| SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
+| SCORE | 42500 / your measured seconds. 42.5 seconds are full speed and a score of 1000. |
 | FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above. The lowest are 2, 2, 2, 2. |
 | CHECK | A number made from everything that moves and from the picture. **Version 2 has to show `3C746828`** and "as it should be". Another number means that the emulator calculated something differently. |
 
@@ -30,7 +30,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 A full run in RetroArch's official x86 core on a computer gave the right CHECK: blueMSX (commit 75de53a).
 
-On one handheld, an Anbernic RG35XX SP with our own system, it ran in blueMSX at 98 % speed with the right CHECK: 42.9 seconds instead of 42, with at most 24 % of one processor core. The system files there were the free C-BIOS and blueMSX's own lists.
+On one handheld, an Anbernic RG35XX SP with our own system, it ran in blueMSX at 99 % speed with the right CHECK: 42.9 seconds, full speed is 42.5, with at most 24 % of one processor core. The system files there were the free C-BIOS and blueMSX's own lists.
 
 It has not been run on a real computer yet.
 

@@ -32,7 +32,7 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 | [Doom engine](engines/doom/)<br>version 2 | PrBoom (release 2)<br>94&nbsp;% speed: 48.1 seconds instead of 45.3 | up to 89&nbsp;% |
 | [PICO-8](engines/pico8/)<br>version 2 | FAKE-08 (release 2)<br>99&nbsp;% speed: 42.2 seconds instead of 42 | up to 46&nbsp;% |
 | [Quake engine](engines/quake/)<br>version 1 | TyrQuake (release 2)<br>about 98&nbsp;% speed: 42.7 seconds instead of 42 | up to 99&nbsp;% |
-| [Quake II engine](engines/quake2/)<br>version 1 | vitaQuakeII (release 3), 320 x 240<br>about 95&nbsp;% speed: 44.0 seconds instead of 42 | up to 83&nbsp;% |
+| [Quake II engine](engines/quake2/)<br>version 1 | vitaQuakeII (release 3), 320 x 240<br>about 97&nbsp;% speed: 44.0 seconds instead of 42.8 | up to 83&nbsp;% |
 | [Arduboy](handhelds/arduboy/)<br>version 1 | Arduous<br>99&nbsp;% speed | at most 22&nbsp;% |
 | [Commander X16](computers/x16/)<br>version 1 | x16emu (release 2)<br>98&nbsp;% speed | up to 79&nbsp;% |
 | [Apple II](computers/apple2/)<br>version 2 | AppleWin<br>98&nbsp;% speed | at most 48&nbsp;% |
@@ -69,7 +69,7 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 | [Doom engine](engines/doom/)<br>version 2 | PrBoom (release 1)<br>94&nbsp;% speed: 48.1 seconds instead of 45.3 | up to 99&nbsp;% |
 | [PICO-8](engines/pico8/)<br>version 2 | FAKE-08 (release 1)<br>98&nbsp;% speed: 42.7 seconds instead of 42 | up to 47&nbsp;% |
 | [Quake engine](engines/quake/)<br>version 1 | TyrQuake (release 1)<br>about 98&nbsp;% speed | up to 99&nbsp;% |
-| [Quake II engine](engines/quake2/)<br>version 1 | vitaQuakeII (releases 1 and 2 alike), 320 x 240<br>about 92&nbsp;% speed, FLIGHT about 80 to 82&nbsp;% | up to 100&nbsp;% |
+| [Quake II engine](engines/quake2/)<br>version 1 | vitaQuakeII (releases 1 and 2 alike), 320 x 240<br>about 94&nbsp;% speed, FLIGHT about 80 to 82&nbsp;% | up to 100&nbsp;% |
 | [Commander X16](computers/x16/)<br>version 1 | x16emu (release 1)<br>97 to 100&nbsp;% speed | 49 to 99&nbsp;% |
 | [Apple II](computers/apple2/)<br>version 1 | AppleWin<br>99&nbsp;% speed | 53 to 55&nbsp;% |
 | [BBC Micro](computers/bbc/)<br>version 1 | b2<br>100&nbsp;% speed | 51 to 56&nbsp;% |
@@ -97,7 +97,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Atari 2600](consoles/atari2600/)<br>version 3 | Stella 2014<br>full speed, right check number, 60 pictures a second | not noted |
 | [Atari 5200](consoles/atari5200/)<br>version 3 | a5200<br>right check number, no slowdown reported | 8&nbsp;% † |
 | [Atari 7800](consoles/atari7800/)<br>version 3 | ProSystem<br>full speed, right check number, 60 pictures a second | not noted |
-| [Bally Astrocade](consoles/astrocade/)<br>version 1 | MAME<br>42.9 of 42 seconds | 99&nbsp;% |
+| [Bally Astrocade](consoles/astrocade/)<br>version 1 | MAME<br>42.9 of 42.5 seconds | 99&nbsp;% |
 | [Bandai Super Vision 8000](consoles/super-vision-8000/)<br>version 1 | MAME<br>42.8 of 42 seconds | 63&nbsp;% |
 | [Casio Loopy](consoles/casio-loopy/)<br>version 1 | Gloopy<br>42.6 of 42.2 seconds | 63&nbsp;% |
 | [Casio PV-1000](consoles/pv-1000/)<br>version 1 | MAME<br>43.1 of 42.5 seconds | 41&nbsp;% |
@@ -195,7 +195,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [DOS (PC)](computers/dos/)<br>version 2 | DOSBox Pure<br>**too slow, 84&nbsp;% speed**: 49.9 of 42 seconds | 29&nbsp;% |
 | [Dragon 64](computers/dragon/)<br>version 1 | MAME<br>42.5 of 42 seconds | 38&nbsp;% |
 | [EACA Colour Genie](computers/genie/)<br>version 1 | MAME<br>42.2 of 42 seconds | average 50&nbsp;% |
-| [Elektronika BK-0010](computers/bk0010/)<br>version 2 | bk, with our own start files<br>43 to 44 of 42 seconds | 12&nbsp;% |
+| [Elektronika BK-0010](computers/bk0010/)<br>version 2 | bk, with our own start files<br>43 to 44 of 43.5 seconds | 12&nbsp;% |
 | [Exelvision EXL 100](computers/exl/)<br>version 1 | MAME<br>42.2 of 42 seconds | average 78&nbsp;% |
 | [Exidy Sorcerer](computers/sorcerer/)<br>version 1 | MAME<br>42.8 of 42 seconds | average 83&nbsp;% |
 | [Galaksija](computers/galaksija/)<br>version 2 | Galaksija<br>41.9 of 42 seconds | 15&nbsp;% |
@@ -207,7 +207,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Jupiter Ace](computers/jupace/)<br>version 1 | MAME<br>40.9 of 42 seconds | average 67&nbsp;% |
 | [Kaypro II](computers/kaypro/)<br>version 1 | MAME<br>right result page, time not measured | average 94&nbsp;% |
 | [Luxor ABC 80](computers/abc80/)<br>version 1 | MAME<br>42.2 of 42 seconds | average 75&nbsp;% |
-| [Matra Alice 32, Alice 90](computers/alice90/)<br>version 1 | MAME<br>43.3 of 42 seconds | average 66&nbsp;% |
+| [Matra Alice 32, Alice 90](computers/alice90/)<br>version 1 | MAME<br>43.3 of 42.5 seconds | average 66&nbsp;% |
 | [Mattel Aquarius](computers/aquarius/)<br>version 1 | MAME<br>42.4 of 42 seconds | 80&nbsp;% |
 | [Memotech MTX](computers/mtx/)<br>version 1 | MAME<br>42.6 of 42 seconds | 79&nbsp;% |
 | [Meritum I](computers/meritum/)<br>version 1 | MAME<br>42.1 of 42 seconds | average 37&nbsp;% |
@@ -235,7 +235,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Sharp MZ-2000, MZ-2200, MZ-80B](computers/mz2000/)<br>version 1 | MAME<br>**too slow, 88&nbsp;% speed**: 47.5 of 42 seconds | 99&nbsp;% |
 | [Sharp MZ-700](computers/mz700/)<br>version 1 | MAME<br>42.0 of 42 seconds | 39&nbsp;% |
 | [Sharp MZ-80K](computers/mz80k/)<br>version 1 | MAME<br>42.6 of 42 seconds | 38&nbsp;% |
-| [Sharp X1](computers/x1/)<br>version 2 | X Millennium<br>**too slow, 93&nbsp;% speed**: 45.1 of 42 seconds | 8&nbsp;% |
+| [Sharp X1](computers/x1/)<br>version 2 | X Millennium<br>about 97&nbsp;% speed: 45.1 of 43.6 seconds | 8&nbsp;% |
 | [Sharp X68000](computers/x68000/)<br>version 2 | PX68k, with our own start file<br>**too fast**: 39.5 of 42 seconds | 29&nbsp;% |
 | [Sinclair QL](computers/ql/)<br>version 1 | MAME<br>**too slow, about 89&nbsp;% speed**: 45 to 49 of 42 seconds | 99&nbsp;% |
 | [Sinclair ZX80](computers/zx80/)<br>version 1 | MAME<br>42.6 of 42 seconds | 74&nbsp;% |

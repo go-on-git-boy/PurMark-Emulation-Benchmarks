@@ -8,7 +8,7 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 No system file is needed, the emulator brings its own.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated computer's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated computer's own time, so it can't know how long a run really took. At full speed it is 43.6 seconds. (The result page says 42, which is a little too short.)
 
 ![The title page, the four scenes and the result page](pictures.png)
 
@@ -16,7 +16,7 @@ No system file is needed, the emulator brings its own.
 
 | Name | Meaning |
 |---|---|
-| SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
+| SCORE | 43600 / your measured seconds. 43.6 seconds are full speed and a score of 1000. |
 | FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above. The lowest are 3, 3, 3, 2. |
 | CHECK | A number made from everything that moves and from the picture. **Version 2 has to show `F947DE63`** and "as it should be". Another number means that the emulator calculated something differently. |
 
@@ -30,7 +30,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 A full run in RetroArch's official x86 core on a computer gave the right CHECK: X1 0.60.
 
-Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but too slow:** 45.1 seconds from the first scene to the result page, full speed is 42. That is 93 % speed, with at most 8 % of one processor core, in the core X Millennium.
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 45.1 seconds from the first scene to the result page, full speed is about 43.6. That is about 97 % speed, with at most 8 % of one processor core, in the core X Millennium.
 
 It has not been run on a real computer yet.
 

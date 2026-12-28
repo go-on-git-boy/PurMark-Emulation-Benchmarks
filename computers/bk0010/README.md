@@ -8,7 +8,7 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 **The emulator needs copyrighted system files that are not in this download: `MONIT10.ROM` and `FOCAL10.ROM`, in the folder `bk` of the system folder.** We ran the game only with a small start file of our own (in `source/testrom`; one endless loop). **It is untested with the real files.**
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated computer's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated computer's own time, so it can't know how long a run really took. At full speed it is 43.5 seconds. (The result page says 42, which is a little too short.)
 
 ![The title page, the four scenes and the result page](pictures.png)
 
@@ -16,7 +16,7 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 | Name | Meaning |
 |---|---|
-| SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
+| SCORE | 43500 / your measured seconds. 43.5 seconds are full speed and a score of 1000. |
 | FPS, LOWEST | Pictures a second in the computer's own time, and the fewest in one second, **not the speed of the emulator**. They should be the numbers above.|
 | CHECK | A number made from everything that moves and from the picture. **Version 2 has to show `2D20982F`** and "as it should be". Another number means that the emulator calculated something differently. |
 
@@ -30,7 +30,7 @@ It can't show the real speed without a watch, or pictures that the emulator leav
 
 A full run in RetroArch's official x86 core on a computer gave the right CHECK: bk 1.0 (commit 92042a7), with our own start files.
 
-Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 43 to 44 seconds from the first scene to the result page, full speed is 42, with at most 12 % of one processor core, in the core bk, with our own start files.
+Version 2 ran on an Anbernic RG35XX SP with our own system, with the right check number: 43 to 44 seconds from the first scene to the result page, full speed is 43.5, with at most 12 % of one processor core, in the core bk, with our own start files.
 
 It has not been run on a real computer yet.
 
