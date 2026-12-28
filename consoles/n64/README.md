@@ -34,7 +34,7 @@ It can't show pictures that the emulator leaves out.
 - Full runs on computers gave the right number and 60.0 GAME FPS in Mupen64Plus-Next: the official x86 build, and our faster arm64 build from the [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack).
 - **It doesn't start in ParaLLEl N64**, which doesn't accept our own start program.
 - How long the graphics chip takes isn't in this number.
-- **Version 5 ran on an Anbernic RG35XX SP** on 2026-12-25 with our faster core, at about half speed: score 493 of 1000, 29.1 to 30.1 pictures a second, with the right check number.
+- **Version 5 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode, with release 6 of our faster core, at a bit over half speed: score 536 of 1000, 30.0 to 33.9 pictures a second, with the right check number.
 
 ## License
 

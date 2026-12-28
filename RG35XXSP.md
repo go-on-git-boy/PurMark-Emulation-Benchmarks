@@ -18,10 +18,10 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 
 | Game | Core and result | Load |
 |---|---|---|
+| [SNES](consoles/snes/)<br>version 4 | Snes9x<br>full speed, right check number, 60 pictures a second | 46&nbsp;% † |
+| [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA<br>full speed, right check number, 60 pictures a second | 48&nbsp;% † |
 | [PSP](handhelds/psp/)<br>version 4 | PPSSPP (release 3)<br>score 976 of 1000, 56.1 to 59.8 pictures a second, right check number | not noted |
-| [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next (release 5)<br>**about half speed**: score 493 of 1000, 29.1 to 30.1 pictures a second, right check number | not noted |
-| [SNES](consoles/snes/)<br>version 4 | Snes9x<br>full speed, right check number, 60 pictures a second | not noted |
-| [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA<br>full speed, right check number, 60 pictures a second | 82&nbsp;% |
+| [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next (release 6)<br>**a bit over half speed**: score 536 of 1000, 30.0 to 33.9 pictures a second, right check number | 76&nbsp;% † |
 | [Dreamcast](consoles/dreamcast/)<br>version 3 | Flycast (update 7)<br>score 991 of 1000, 59.1 to 59.5 pictures a second, right check number | not noted |
 | [Neo Geo CD](consoles/neo-geo-cd/)<br>version 2 | NeoCD<br>full speed: 42.4 seconds instead of 42.3 | up to 27&nbsp;% |
 | [3DO](consoles/3do/)<br>version 1 | Opera<br>99&nbsp;% speed | up to 51&nbsp;% |
@@ -117,6 +117,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Sega CD](consoles/sega-cd/)<br>version 1 | PicoDrive<br>42.9 of 42.1 seconds | 38&nbsp;% |
 | [Sega Pico](consoles/sega-pico/)<br>version 1 | PicoDrive<br>42.2 of 42 seconds | 31&nbsp;% |
 | [SG-1000](consoles/sg1000/)<br>version 2 | PicoDrive<br>42.6 of 42.2 seconds | 13&nbsp;% |
+| [SNES](consoles/snes/)<br>version 4 | Snes9x, not our sped-up one<br>full speed, right check number, 60 pictures a second | not noted |
 | [SNES](consoles/snes/)<br>version 2 | Snes9x<br>42.4 of 42 seconds | 72&nbsp;% |
 | [Super A'can](consoles/super-acan/)<br>version 1 | Funacan<br>42.2 of 42.2 seconds | average 47&nbsp;% |
 | [Super Cassette Vision](consoles/super-cassette-vision/)<br>version 1 | EmuSCV<br>full speed, the seconds weren't noted | 16&nbsp;% |
@@ -140,6 +141,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Dreamcast VMU](handhelds/dreamcast-vmu/)<br>version 2 | VeMUlator<br>**too slow, 92&nbsp;% speed**: 45.9 of 42 seconds | 7&nbsp;% |
 | [Game & Watch (gw-libretro)](handhelds/game-and-watch/)<br>version 2 | gw-libretro<br>42.2 of 42 seconds | 52&nbsp;% |
 | [Game Boy](handhelds/gb/)<br>version 3 | Gambatte<br>full speed, right check number, 59.7 pictures a second | 15&nbsp;% |
+| [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA, the build that comes with NextUI<br>full speed, right check number, 60 pictures a second | 82&nbsp;% |
 | [Game Boy Advance](handhelds/gba/)<br>version 2 | most likely mGBA (not noted)<br>42.6 of 42.2 seconds | 64&nbsp;% |
 | [Game Boy Color](handhelds/gbc/)<br>version 2 | Gambatte<br>full speed, right check number, 59.7 pictures a second | 28&nbsp;% |
 | [Game Gear](handhelds/gg/)<br>version 3 | PicoDrive<br>full speed, right check number, 60 pictures a second | not noted |
@@ -281,12 +283,14 @@ These aren't counted as run.
 
 | Game | Core and result | Load |
 |---|---|---|
+| [Dreamcast](consoles/dreamcast/)<br>version 3 | Flycast, original<br>score 794 of 1000, 47 to 48.5 pictures a second, right check number. Ours: 991 | not noted † |
 | [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA, original (0756cfb, the libretro build)<br>full speed, right check number, 60 pictures a second | 61&nbsp;% † |
 | [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA, the build that comes with NextUI (32de792)<br>full speed, right check number, 60 pictures a second | 77&nbsp;% † |
 | [Game Boy Advance](handhelds/gba/)<br>version 4 | gpSP, the build that comes with NextUI<br>full speed, right check number, 60 pictures a second | 12&nbsp;% † |
 | [Super Nintendo](consoles/snes/)<br>version 4 | Snes9x, original<br>full speed, 60 pictures a second, right check number | not noted † |
+| [Super Nintendo](consoles/snes/)<br>version 4 | Snes9x, the build that comes with NextUI<br>full speed, right check number, 60 pictures a second | 56&nbsp;% † |
 | [PSP](handhelds/psp/)<br>version 4 | PPSSPP, original<br>score 843 of 1000, right check number. Ours: 976 | not noted † |
-| [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next, original<br>about 32&nbsp;% speed; not run to the end. Ours: score 493 of 1000 | not noted † |
+| [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next, original<br>about 32&nbsp;% speed; not run to the end. Ours: 536 | not noted † |
 | [Sega Saturn](consoles/saturn/)<br>version 2 | YabaSanshiro, original<br>about 150 seconds, full speed is 42 (28&nbsp;% speed). Ours: about 126 | 99&nbsp;% and 96&nbsp;% † |
 | [PSP](handhelds/psp/)<br>version 1 | PPSSPP, original<br>score 995, 59.2 to 60 of 60 pictures a second | 57 to 72&nbsp;% of one, 36 to 46&nbsp;% of another |
 | [PSP](handhelds/psp/)<br>version 2 | PPSSPP, before our work, with our own player<br>score 755: 30.0, 51.0, 53.8 and 51.0 of 60 pictures a second | up to 100&nbsp;% |
