@@ -1,4 +1,4 @@
-# Arcade Benchmark, version 3
+# Arcade Benchmark, version 4
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
@@ -25,7 +25,7 @@ Arcade emulators have no empty board for new games. They only know a fixed list 
 |---|---|
 | GAME FPS, LOWEST | Pictures a second in the board's own time, **not the speed of the emulator**. They should be 60. |
 | YOUR SPEED 4200 / SECONDS | Divide 4200 by your measured seconds: that is the speed in per cent. |
-| SAME RUN CHECK | A number made from everything that moves. **Version 3 has to show `D1C8591D`**, in white. Red means another number. |
+| SAME RUN CHECK | A number made from everything that moves. **Version 4 has to show `58CC7A0E`**, in white. Red means another number. |
 
 **Compare only results of the same version.** It can't show pictures that the emulator leaves out.
 
@@ -33,7 +33,7 @@ Arcade emulators have no empty board for new games. They only know a fixed list 
 
 - Full runs on a computer gave the right number and 60 pictures a second in FBNeo (x86 and arm64) and MAME 2003-Plus (x86).
 - MAME 2003 and MAME 2000 were not tried.
-- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode: full speed, with the right check number, 60 pictures a second.
+- **Version 4 has only been tested on a computer.** [Version 3](version-3/) ran on an Anbernic RG35XX SP on 2026-12-27, in performance mode: full speed, with its right check number, 60 pictures a second.
 
 ## License
 
@@ -46,3 +46,8 @@ The program, scenes, cats, band, pictures and letters were made for this game.
 
 One part by others is linked into its sound program: helpers of the SDCC compiler, under the GPL with a linking exception, which allows
 using them in programs with any license ([SDCC](https://sdcc.sourceforge.net/)).
+
+## Versions
+
+- **4:** fixes a split second of wrong cats in FLIGHT. Its check number is new, so don't compare it with version 3.
+- **3:** [the version before](version-3/).

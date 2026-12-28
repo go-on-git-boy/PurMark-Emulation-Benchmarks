@@ -67,7 +67,10 @@ static void hex(char* s,u32 v) { for (s16 i=7;i>=0;i--) { s[i]="0123456789ABCDEF
 /* ---- the figures: pictures cut out of the Dreamcast version, a new one every few steps; in between they follow their way, point by point */
 static const u16 *fhead,*fidx,*fpiece; static const s16* path; static u16 ways;
 static inline void pieces(const u16* p,u16 n,s16 dx,s16 dy) { for (;n;--n,p+=4) { s16 x=(s16)p[0]+dx,y=(s16)p[1]+dy,w=((p[3]>>8&15)+1)<<4,h=((p[3]>>12)+1)<<4; if (x<384&&y<224&&x+w>0&&y+h>0) put(x,y,p[2],p[3]); } }
-static void figure(u16 i) { const u16* h=fhead+i*6; s16 s=step-h[0]; u16 k=0; if (s>0) { k=quotient((u16)s,h[1]); if (k>=h[2]) k=h[2]-1; } const u16* c=fidx+(h[4]+k)*2; if (!c[1]) return;
+static void figure(u16 i) { const u16* h=fhead+i*6; s16 s=step-h[0]; u16 k=0; if (s>0) { k=quotient((u16)s,h[1]); if (k>=h[2]) k=h[2]-1; }
+	/* FLIGHT's endless chain of cats closes at step 375: every cat takes the next one's place, so a picture from before that is wrong. Take the next one at once */
+	if (sc==0&&i<6&&step>=375&&h[0]+k*h[1]<375&&k+1<h[2]) k++;
+	const u16* c=fidx+(h[4]+k)*2; if (!c[1]) return;
 	const s16 *a=path+MUL(step,ways)+h[3]*2,*b=path+MUL(h[0]+k*h[1],ways)+h[3]*2; s16 dx=(a[0]-b[0]+8)>>4,dy=(a[1]-b[1]+8)>>4; if (dx>90||dx<-90||dy>90||dy<-90) dx=dy=0; pieces(fpiece+c[0]*4,c[1],dx,dy); }
 #define FIGURES(n) { fhead=U(f##n##_head); fidx=U(f##n##_idx); fpiece=U(f##n##_pieces); path=W(path##n); ways=PATH##n*2; }
 static inline s16 way(u16 s,u16 anchor,u16 axis) { return path[MUL(s,ways)+anchor*2+axis]; }
