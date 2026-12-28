@@ -1,3 +1,3 @@
 # Build
 
-`bash source/build.sh` with devkitPro (devkitA64 r29.2, libnx 4.12.0), or with Docker alone. Two builds on the computer where it was made gave the same file. We haven't built it on a second one.
+`bash source/build.sh "Switch Benchmark.nro"` with devkitPro installed, or with Docker alone. It is made from the Dreamcast's files with `tools/pm3 game switch`.

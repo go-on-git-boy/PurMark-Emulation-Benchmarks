@@ -16,3 +16,7 @@ Look at `made/NAME/check/side-by-side.jpg` before anything is shown. `run/host.c
 1. `consoles3d/NAME.toml`: name, check number, file, emulator core and its options, what differs.
 2. `engine3d/NAME/`: a drawing and sound layer (GameCube: `gc.h`, `gcsound.h`), a `derive.py` that takes the chip parts out of the Dreamcast's `shapes.h`, `art.h` and `benchmark.c`, and a `build.sh`. This part is written by hand for every console; `gamecube/` is the pattern.
 3. `./pm3 game NAME` until it says `ok`.
+
+The Switch has no libretro core: `run/check_switch.py` runs it in Ryubing (`RYUBING=` path of the program; nix: `ryubing`).
+
+The PlayStation 4 has a libretro core (shadPS4), but it draws too slowly without a graphics card to be filmed as it runs: `run/check_ps4.py` films picture by picture.
