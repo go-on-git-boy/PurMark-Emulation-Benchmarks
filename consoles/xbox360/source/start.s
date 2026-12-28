@@ -18,3 +18,14 @@ swap_:	mflr 0
 	mtlr 0
 	addi 1,1,160
 	blr
+	.globl create_
+create_:	mflr 0
+	stwu 1,-160(1)
+	stw 0,164(1)
+	lwz 11,168(1)
+	stw 11,84(1)
+	bl NtCreateFile
+	lwz 0,164(1)
+	mtlr 0
+	addi 1,1,160
+	blr
