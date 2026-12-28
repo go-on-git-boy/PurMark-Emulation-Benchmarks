@@ -1,6 +1,9 @@
 /* console_cdi.c : PurMark for the Philips CD-i. Our own start program: it sets up the picture chip, reads the disc (each sector says where its bytes go; sound sectors play by themselves),
    and shows the scenes: the lines of plane B point into the background, the figures are drawn into plane A. The screen set-up and the drawing loops are those of the CD-i engine benchmark. */
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned long u32; typedef short s16; typedef long s32; typedef signed char s8;
+#define ZP
+#define NB 10
+#include "logic.h"
 #include "data.h"
 void draw_rows(const u8*,u8*,s32,s32); void clear_rect(u8*,s32,s32,s32); void vbl_entry(void); void cd_entry(void);
 extern const u8 film[],pals[];
@@ -91,8 +94,39 @@ static void picture(u16 sc,u16 n){
 }
 static void show(void){ u32 v=vcount+1; point(back); *wA=0xDB000000|weight; *wB=0xDC000000|weight; while((s32)(vcount-v)<0); back^=1; cur=BUF(back)+64; }
 static void black(void){ u32 v=vcount+2; *wA=0xDB000000; *wB=0xDC000000; while((s32)(vcount-v)<0); }
+/* ---- the game */
+static u16 shown[4],low[4];
+static void steps(long t){ u16 want=t<=0?0:t>=750?600:(u16)((u16)t*4/5); while(step<want)logic(); }      /* 60 a second, by the disc */
+static void page(u32 at,u16 n){ u16 y; black(); colours(pals+(SCENES+n)*1024L); lists(); clearA(); back=0; cur=BUF(0)+64; for(y=0;y<240;y++)lineB(0,y,at+(u32)y*384,0); }
+/* one of our letter pictures: colour c (0 white, 1 yellow, 2 green, 3 pink) of character g of "0123456789ABCDEF." */
+static void putg(u16 g,s16 col,s16 row){ draw(film+GLYPH_AT[g],col*10-8,row*8); }
+static void number(s16 right,s16 row,u16 v,u16 dot,u16 c){ u16 n=0; for(;;){ putg(c*17+v%10,right--,row); v/=10; n++; if(dot&&n==dot){putg(c*17+16,right--,row);} if(!v&&n>dot)break; } }
+static void hex(s16 col,s16 row,u16 v,u16 c){ s16 i; for(i=3;i>=0;i--){ putg(c*17+(v&15),col+i,row); v>>=4; } }
+static void result(u16 took){ u16 p; u16 good=ch==EXPECT_HI&&ck==EXPECT_LO;
+  while(sec<RESULT_SECTOR);
+  page(RESULT_AT,1);
+  for(p=0;p<4;p++){ number(24,9+2*p,shown[p],1,1); number(32,9+2*p,low[p],0,0); }
+  number(22,19,took,1,0); number(23,21,took*10,0,1);
+  hex(24,23,ch,good?2:3); hex(28,23,ck,good?2:3);
+  draw(film+GLYPH_AT[68+(good?0:1)],good?118&~1:98,200);
+  show();
+}
+static void scene(u16 sc){
+  u16 n=0,second=0,in=0; long t;
+  black(); colours(pals+sc*1024L); lists(); clearA(); back=0; cur=BUF(0)+64; logic_start(sc); low[sc]=999;
+  for(;;){
+    u16 due; t=sec-SCENE_AT[sc]; if(t<0)continue;
+    steps(t);
+    while(t>=(long)(second+1)*75&&second<10){ if(in<low[sc])low[sc]=in; in=0; second++; }
+    if(t>=750)break;
+    due=(u16)t*4/15;                     /* 20 pictures a second, by the disc: 3.75 sectors a picture */
+    if(due<n)continue;
+    picture(sc,due); show(); n=due+1; shown[sc]++; in++;
+  }
+  steps(750);
+}
 int main(void){
-  u16 i,sc,n;
+  u16 i,sc;
   { u32* q=(u32*)0x1100; while(q<(u32*)0x5000)*q++=0; }
   for(i=57;i<64;i++)W32(i*4)=(u32)vbl_entry;
   for(i=26;i<31;i++)W32(i*4)=(u32)vbl_entry;
@@ -104,17 +138,10 @@ int main(void){
   W16(0x4FFFF0)=0; W16(0x4FFFE0)=0; W16(0x4FFFF8)=0; W16(0x4FFFE8)=0; W16(0x4FFFE2)=0x0300; W16(0x4FFFF2)=0xE300;
   __asm__ volatile("move.w #0x2300,%sr");
   while(vcount<3); *(u32*)(dcaB(0)+250L*64)=0; off=tall?20:0;
-  cd_start(16);
-  for(sc=0;sc<SCENES;sc++){
-    black(); colours(pals+sc*1024L); lists(); clearA(); back=0; cur=BUF(0)+64;
-    for(n=0;n<PICS;){
-      long t=sec-SCENE_AT[sc]; u16 due;
-      if(t<0)continue;
-      due=(u16)t*4/15;                     /* 20 pictures a second, by the disc: 3.75 sectors a picture */
-      if(due<n)continue;
-      if(due>=PICS)break;
-      picture(sc,due); show(); n=due+1;
-    }
-  }
-  black(); for(;;);
+  cd_start(16); ck=0; ch=0;
+  while(sec<110);                        /* the title page is on the disc before this */
+  page(TITLE_AT,0); show();
+  for(sc=0;sc<SCENES;sc++){ while(sec<SCENE_AT[sc]); scene(sc); }
+  result((u16)((sec-SCENE_AT[0])*2/15));   /* tenths of a second */
+  for(;;);
 }

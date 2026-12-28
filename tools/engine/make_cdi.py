@@ -319,13 +319,56 @@ def battle():
         sc.pics.append(([(Y0,0,-48,0),(Y1-Y0,BP,(8-cl(by,8))*BP-16-round(cl(bx,24)*K),0,('back',k)),(PH-Y1,BP,(8-min(8,hop))*BP-16-round(cl(dx,24)*K),0,('pit',kk))],o))
     bar(0,sc); return sc
 
+# ---------------------------------------------------------------- the title and result pages, and the letters for the result's numbers
+NAME='PHILIPS CD-I'; VERSION='2'
+INK=[(240,232,224),(255,208,56),(232,112,144),(148,136,152),(96,224,144)]; WHITE,YELLOW,PINK,GREY,GREEN=range(5)
+def letters(text):
+    """text in the console's letters, 10 points wide and 8 lines: where it is inked"""
+    o=np.zeros((8,8*len(text)),bool)
+    for n,ch in enumerate(text):
+        if ch!=' ': o[:,n*8:n*8+8]=V.M.FONT[ord(ch)-32]
+    return o[:,(np.arange(10*len(text))*8)//10]
+def shaded(m):
+    """the letters with their dark edge below to the right -> (ink, edge)"""
+    ink=np.zeros((m.shape[0]+1,m.shape[1]+2),bool); ink[:-1,:-2]=m; edge=np.zeros_like(ink); edge[1:,2:]=m; return ink,edge&~ink
+def write(a,col,row,text,c):
+    ink,edge=shaded(letters(text)); x=col*10-8; y=row*8; h,w=ink.shape; q=a[y:y+h,x:x+w]; q[edge]=(16,8,16); q[ink]=INK[c]
+def page(n):
+    f=np.array(np.fromfile(f'{N.CUT}/page{n+4}.rgba','u1').reshape(PH,PW,4))[:,:,:3]
+    f[:,:LEFT+8]=f[:,LEFT+8:LEFT+9]; f[:,LEFT+312:]=f[:,LEFT+311:LEFT+312]
+    a=np.array(Image.fromarray(f[:,LEFT:LEFT+320]).resize((384,PH),Image.BICUBIC))
+    mid=lambda row,text,c:write(a,(40-len(text))//2,row,text,c)
+    if n==0:
+        mid(5,'EMULATION BENCHMARKS',WHITE); mid(24,NAME,WHITE); mid(26,'YOU ARE BEING MEASURED',PINK); write(a,2,28,'VERSION '+VERSION,GREY)
+    else:
+        a[26:232,46:338]=(224,112,140); a[28:230,48:336]=(26,10,18)
+        mid(5,'YOU HAVE BEEN MEASURED',YELLOW); write(a,9,7,'SCENE',GREY); write(a,17,7,'GAME FPS',GREY); write(a,27,7,'LOWEST',GREY)
+        for p,nm in enumerate(('FLIGHT','RACE','CROWD','BATTLE')): write(a,9,9+2*p,nm,WHITE)
+        mid(17,'THAT IS ALL OF YOU.',YELLOW); write(a,6,19,'FULL SPEED',GREY); write(a,25,19,'SECONDS',GREY)
+        write(a,6,21,'YOUR SPEED',GREY); write(a,25,21,'/ SECONDS',YELLOW); write(a,8,23,'SAME RUN CHECK',GREY); mid(27,NAME+', VERSION '+VERSION,GREY)
+    sc=Scene(); sc.pal=quant(np.concatenate([a.reshape(-1,3)]+[np.tile(np.array(INK,np.uint8),(400,1))]),128)
+    sc.data=near(a,sc.pal,4 if n==0 else 0).tobytes()
+    sc.palA=np.zeros((128,3),int); sc.palA[0]=(252,0,252); sc.palA[1:6]=INK; sc.palA[6]=(16,8,16)
+    return sc
+def glyph(text,c):
+    ink,edge=shaded(letters(text)); ix=np.where(ink,c+1,6).astype(np.uint8); return enc(ix,ink|edge)
+GLYPHS='0123456789ABCDEF.'
+def glyphs():
+    return [glyph(ch,c) for c in (WHITE,YELLOW,GREEN,PINK) for ch in GLYPHS]+[glyph('AS IT SHOULD BE',GREEN),glyph('NOT AS IT SHOULD BE',PINK)]
+
 # ---------------------------------------------------------------- the disc's plan
 class Ring:
     """places in a part of the memory, each taken from a sector until another"""
     def __init__(s,lo,hi): s.lo,s.hi=lo,hi; s.live=[]
-    def take(s,n,now):
-        """the first free place of n bytes at sector now; None: nothing free"""
+    def take(s,n,now,high=False):
+        """the first free place of n bytes at sector now (high: the last one); None: nothing free"""
         s.live=[v for v in s.live if v[2]>now]; at=s.lo
+        if high:
+            at=s.hi-n
+            for a,e,_ in sorted(s.live,reverse=True):
+                if e<=at: break
+                at=min(at,a-n)
+            return at if at>=s.lo else None
         for a,e,_ in sorted(s.live):
             if at+n<=a: break
             at=max(at,e)
@@ -340,7 +383,7 @@ def plan(chunks,sectors):
     for c in sorted(chunks,key=lambda c:(c['need'],c['free'])):
         n=len(c['data']); ring=c['ring']
         while True:
-            at=ring.take(n,cur)
+            at=ring.take(n,cur,c.get('high',False))
             if at is not None: break
             cur=max(cur+1,ring.next_free(cur))
         ring.mark(at,n,c['free']); c['at']=at; done=0
@@ -381,6 +424,9 @@ def main(O,names=('flight','race','crowd','battle')):
         sc.bgc=dict(name=(sc.name,'background'),data=sc.bg+b'\0'*(-len(sc.bg)%4),need=sc.start-2,free=when(sc,PICS)+8,ring=ringB); chunks.append(sc.bgc)
         assert len(sc.bg)<=(B_RING[1]-B_RING[0])//2,len(sc.bg)
         say(f'  {sc.name}: background {len(sc.bg)//1024} KB, figures {sum(len(c["data"]) for c in sc.chunk.values())//1024} KB (strings {sum(len(c["data"]) for k,c in sc.chunk.items() if k[0]=='string')//1024}) in {len(sc.chunk)} pictures')
+    say('  pages'); title,result=page(0),page(1)
+    for sc,need,free,nm in ((title,100,scenes[0].start+8,'title'),(result,scenes[0].start+42*RATE,END+RATE*600,'result')):
+        sc.bgc=dict(high=nm=='title',name=(nm,'page'),data=sc.data,need=need,free=free,ring=ringB); chunks.append(sc.bgc)
     data=plan(chunks,END)
     # ---- the film: in the start program. For each picture: its lines and its sprites
     film=b''; head=[]
@@ -393,9 +439,13 @@ def main(O,names=('flight','race','crowd','battle')):
                 for d,dx,dy in sc.things[key]: items.append(BE('Ihh',at,(x+dx)&~1,y+dy)); at+=len(d)
             film+=BE('HH',len(bands),len(items))+b''.join(BE('HHIhh',b[0],b[1],(sc.extrac[b[4]] if len(b)>4 else sc.bgc)['at']+48+b[2],b[3],0) for b in bands)+b''.join(items)
         head.append((sc,offs))
-    pals=b''.join(words(sc.palA)+words(sc.palB) for sc,_ in head)
+    gat=[]
+    for g in glyphs(): gat.append(len(film)); film+=g
+    pals=b''.join(words(sc.palA)+words(sc.palB) for sc,_ in head)+b''.join(words(sc.palA)+words(sc.pal) for sc in (title,result))
+    num=V.check_number(); say('  check number will be',num)
     open(O+'/film.bin','wb').write(film); open(O+'/pals.bin','wb').write(pals)
-    open(O+'/data.h','w').write('/* made by make_cdi.py */\n'+f'#define SCENES {len(head)}\n#define PICS {PICS}\n#define END_SECTOR {END}\n'+
+    open(O+'/data.h','w').write('/* made by make_cdi.py */\n'+f'#define SCENES {len(head)}\n#define PICS {PICS}\n#define END_SECTOR {END}\n'+f'#define TITLE_AT {title.bgc["at"]}\n#define RESULT_AT {result.bgc["at"]}\n#define RESULT_SECTOR {result.bgc["need"]}\n#define EXPECT_HI 0x{num[:4]}\n#define EXPECT_LO 0x{num[4:]}\n'+
+      'static const long GLYPH_AT['+str(len(gat))+']={'+','.join(map(str,gat))+'};\n'+
       'static const long SCENE_AT[SCENES]={'+','.join(str(sc.start) for sc,_ in head)+'};\n'+
       'static const long FILM_AT[SCENES][PICS]={'+','.join('{'+','.join(map(str,offs))+'}' for _,offs in head)+'};\n'+
       'static const short WD[SCENES][240]={'+','.join('{'+','.join(map(str,sc.wd))+'}' for sc,_ in head)+'};\n')
