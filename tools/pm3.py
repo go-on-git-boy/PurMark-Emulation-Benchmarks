@@ -18,7 +18,7 @@ def make(L,O):
 def build(L,O):
     make(L,O); g=f"{O}/{L['file']}"; subprocess.run(['bash',O+'/src/build.sh',g],check=True); return g
 def check(L,O,g):
-    a=[sys.executable,D+'/run/check.py',L['core'],g,'--expect',L['check'],'--opt',L['options'],'--fps','60,60,60,60','--out',O+'/check','--title',L['file'].rsplit('.',1)[0]]
+    a=[sys.executable,D+'/run/check.py',L['core'],g,'--expect',L['check'],'--opt',L['options'],'--fps',L.get('fps','60,60,60,60'),'--out',O+'/check','--title',L['file'].rsplit('.',1)[0]]
     if os.environ.get('SYSTEM'): a+=['--sys',os.environ['SYSTEM']]
     return subprocess.run(a).returncode
 def package(L,O,repo):
@@ -59,7 +59,7 @@ SAME RUN CHECK has to be **{L['check']}**. Results of different versions can't b
 
 ## Where it runs
 
-A full run in Dolphin (as a RetroArch core) on a computer gave the right number. **Not run on a handheld or on a real GameCube.**
+A full run in {L.get('emulator','Dolphin (as a RetroArch core) on a computer')} gave the right number. **Not run on a handheld or on a real {n}.**
 
 ## License
 
@@ -67,7 +67,7 @@ A full run in Dolphin (as a RetroArch core) on a computer gave the right number.
 The licenses of the music and the libraries are in the zip.
 
 ## Build
-`bash source/build.sh "{L['file']}"` with devkitPro installed, or with Docker alone. It is made from the Dreamcast's files with `tools/pm3 game {L['id']}`.
+`bash source/build.sh "{L['file']}"` {L.get('needs','with devkitPro installed, or with Docker alone')}. It is made from the Dreamcast's files with `tools/pm3 game {L['id']}`.
 """)
     import userpage; userpage.clean(P+'/README.md')
     print('packed into',P)

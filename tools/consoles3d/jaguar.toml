@@ -1,0 +1,22 @@
+# Atari Jaguar for pm3
+name = "Jaguar"
+version = 3
+check = "DF0A76C1"          # SAME RUN CHECK the game has to show (the PlayStation's: the same sums)
+group = "consoles/jaguar"   # folder in the repository
+file = "Jaguar Benchmark.j64"
+engine = "jaguar"           # folder in engine3d/
+core = "virtualjaguar"      # libretro core that checks it
+options = ""
+fps = "8.57,10,10,8.57"    # the fixed rates of the four scenes (PACE0..3 in main.c)
+picture = "320 by 240, about 9, 10, 9 and 9 pictures a second in the four scenes"
+rates = "8.6/10/8.6/8.6 pictures a second"
+emulator = "Virtual Jaguar as a libretro core (its blitter takes no time, so the real console is likely slower)"
+needs = "with gcc-m68k-linux-gnu, python3, numpy and Pillow installed"
+differs = [
+  "The Jaguar has no floating point and a 13.3 MHz 68000: the staging is the whole-number one of the PlayStation version, with its counts (14 rows of loudspeakers, 8 clouds).",
+  "A picture is drawn every 7, 6, 7 and 7 steps of the game in the four scenes, always the same steps; the game's rules run every step (on the sound processor) and end with the same check number.",
+  "No textures: every surface has its color, lit at the corners.",
+  "Light and smoke are added to the picture and shadows are taken from it, one strength for a whole piece; the colored beams of the last scene are a fine checkerboard.",
+  "320 by 240 pictures, which leave a narrow black edge left and right.",
+  "The result page has no score, last time or best score.",
+]
