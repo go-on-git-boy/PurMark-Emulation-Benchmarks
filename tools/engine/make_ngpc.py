@@ -218,15 +218,21 @@ def film(q,out,L,every,first):
         if p:   # an entry that would look worse than what is there stays
             e_new=((view(ns,nf,npal)-tar)**2).sum((1,2)); changed&=~((e_new>e_now+tol*.25)&~gone.any(0))
             ns=np.where(changed,ns,slot); nf=np.where(changed,nf,flp); npal=np.where(changed,npal,cpal)
-        out.put([4,0]); send(late); out.put([6,0])
+        out.put([4,0])
         slot,flp,cpal=ns,nf,npal
-        for pl in (0,1):
-            idx=np.nonzero(changed[pl])[0]; rows=idx//CW
-            for y in np.unique(rows):
-                for a,n in F.runs(idx[rows==y],20,1):
-                    ent=b''
-                    for c in range(a,a+n): ent+=int(slot[pl,c]|cpal[pl,c]<<9|((flp[pl,c]>>1)&1)<<14|(flp[pl,c]&1)<<15).to_bytes(2,'little')
-                    out.put(int((pl*1024+a//CW*32+a%CW)|n<<11).to_bytes(2,'little')+ent)
+        # row by row from the top, so that the writing stays ahead of the picture being drawn: the waiting tiles a row needs first, then the row's map places
+        top={int(x):min([int(c)//CW for pl in (0,1) for c in np.nonzero(changed[pl]&(slot[pl]==x))[0]] or [0]) for x in late}
+        for y in range(CH):
+            send(np.array([x for x in late if top[int(x)]==y],int))
+            runs=[(pl,a,n) for pl in (1,0) for a,n in F.runs(np.nonzero(changed[pl][y*CW:(y+1)*CW])[0]+y*CW,20,int(B_.get('map_gap',1)))]
+            if not runs: continue
+            out.put([6,0])
+            for pl,a,n in runs:
+                ent=b''
+                for c in range(a,a+n): ent+=int(slot[pl,c]|cpal[pl,c]<<9|((flp[pl,c]>>1)&1)<<14|(flp[pl,c]&1)<<15).to_bytes(2,'little')
+                out.put(int((pl*1024+a//CW*32+a%CW)|n<<11).to_bytes(2,'little')+ent)
+            out.put([9,0])
+        out.put([6,0])
         out.put([0,0]); used[np.unique(slot)]=p; up+=len(chosen); wr+=int(changed.sum()); sizes.append(len(out.d)-start)
         now=view(slot,flp,cpal); er.append(((now-tar)**2).mean()*3)
         frames.append((var[slot[0],flp[0]].copy(),cpal[0].copy(),var[slot[1],flp[1]].copy(),cpal[1].copy()))
@@ -238,7 +244,7 @@ def words12(S,cols): return b''.join((int(round(S[c][0]/17))|int(round(S[c][1]/1
 def w12(h): r,g,b=C(h); return (round(r/17)|round(g/17)<<4|round(b/17)<<8).to_bytes(2,'little')
 def of(v,k): return v[k] if isinstance(v,list) else v   # a limit: one number, or one for each scene, title and result page
 # the film: every piece begins with a word of 16 bits. In the tile parts: place | how many << 9, then the tiles. In the map part: place | how many << 11, then the entries.
-# A word with "how many" 0 is a sign: 4 the picture may change now, 6 the map begins, 3 go on in the next 64 KB, 0 end of the picture
+# A word with "how many" 0 is a sign: 4 the picture may change now, 6 the map begins, 9 tiles again, 3 go on in the next 64 KB, 0 end of the picture
 class Pieces:
     """the film of one scene as its pieces; main puts all of them one after the other, none over the end of a 64 KB bank, no room left between scenes"""
     def __init__(s): s.p=[]; s.d=b''
@@ -257,6 +263,7 @@ def scene(job):
     S=q['S']; bright=int(np.argmax(S[q['bpal'].ravel()]@[.3,.59,.11]));
     pals=words12(S,q['fpal'].ravel())+words12(S,q['bpal'].ravel())+words12(S,[q['back']])
     pals+=b'\0\0'+words12(S,[q['bpal'].ravel()[bright]])*3+b'\0\0'+w12('ffd040')+w12('140810')+w12('000000')+b'\0\0'+w12('f0e4c8')*3+b'\0\0'+w12('ffd040')*3
+    if k<4: out.put([4,0])   # behind the last picture: the console asks for more tiles in the last steps of a scene, there are none
     shots=[see(q,r['frames'][i]) for i in ([len(steps)*j//8 for j in (1,3,5,7)] if k<4 else [0])]
     return dict(k=k,data=out.p,pals=pals,facts={n:v for n,v in r.items() if n!='frames'},see=shots,src=[a[len(a)*j//8] for j in (1,3,5,7)] if k<4 else [a[0]],every=ev,pictures=len(steps),front=q['gain'])
 def main(L,cfg,O,draft):

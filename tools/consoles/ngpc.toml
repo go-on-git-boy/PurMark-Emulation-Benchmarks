@@ -24,11 +24,11 @@ every = [3, 3, 3, 3]
 camera = "moves"
 sparks = 10
 [budget]
-bytes_a_picture = [1250, 1150, 1250, 1550, 1150, 1150]   # tile bytes a step, for each scene: what fits into the cartridge
+bytes_a_picture = [1200, 1150, 1200, 1450, 1150, 1150]   # tile bytes a step, for each scene: what fits into the cartridge
 tolerance = [12, 12, 12, 12, 0, 0]
 calm = [10, 10, 14, 10, 0, 0]                          # near shades go over to what their neighbours have
 front_gain = [300, 300, 90, 250, 0, 0]
-at_the_change = 120
+at_the_change = [120, 120, 60, 90, 120, 120]   # late tiles a picture: more, and CROWD and BATTLE miss a step
 [page]
 title_cat = [40, 135, 35, 79]      # the cat: rows of the drawing, then where and how tall
 title_rows = [25, 118, 130, 141]

@@ -152,9 +152,11 @@ _g_map::
 	jr 2$
 3$:	ld a,e
 	cp a,#3
-	jr nz,4$
+	jr nz,6$
 	call next_bank
 	jr 2$
+6$:	cp a,#9
+	jr z,1$
 4$:	ld xde,#0
 	ret
 ; the next word of the film into DE
