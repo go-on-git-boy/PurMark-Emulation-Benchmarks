@@ -44,7 +44,8 @@ void con_screen(u8 on) { on_=on; OUT(0x00,on?0x05:0); }
 void con_wait(void) { static u16 seen; u16 f; while (ticks==seen) idle(); seen++; if ((u16)(ticks-seen)>1) seen=ticks; f=frames; while (frames==f) idle(); }
 void con_colors(const u8* p) { u16 i;
 #ifdef COLOR
-	u16 __far* d=(u16 __far*)MK_FP(0,0xFE00); u8 best=0; u16 top=0; for (i=0;i<256;i++) { u16 v=p[i*2]|(u16)p[i*2+1]<<8, r=v&15, g=v>>4&15, b=v>>8&15; d[i]=r<<8|g<<4|b; if (i>=128&&i<144&&i&15&&r+g+g+b>top) { top=r+g+g+b; best=i&15; } }
+	u16 __far* d=(u16 __far*)MK_FP(0,0xFE00); u8 best=0; u16 top=0; spark_=1; /* tile 511, colours of list 8 */
+	for (i=0;i<256;i++) { u16 v=p[i*2]|(u16)p[i*2+1]<<8, r=v&15, g=v>>4&15, b=v>>8&15; d[i]=r<<8|g<<4|b; if (i>=128&&i<144&&i&15&&r+g+g+b>top) { top=r+g+g+b; best=i&15; } }
 	{ u16 __far* t=(u16 __far*)MK_FP(0,TILE_AT(SPARK_TILE)); for (i=0;i<16;i++) t[i]=0; for (i=3;i<5;i++) { u8 k; for (k=0;k<4;k++) ((u8 __far*)t)[i*4+k]=best>>k&1?0x18:0; } }
 #else
 	/* the grey chip: 8 greys out of 16 (ports 0x1C on), then each of the 16 lists takes 4 of them (ports 0x20 on). Number 0 of a byte is white */
