@@ -141,7 +141,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | Game | Core and result | Load |
 |---|---|---|
 | [Atari Lynx](handhelds/atari-lynx/version-2/)<br>version 2 | Handy<br>42.4 of 42.2 seconds | 26&nbsp;% |
-| [Bit Corporation Gamate](handhelds/gamate/)<br>version 1 | MAME<br>43.1 of 42.2 seconds | 52&nbsp;% |
+| [Bit Corporation Gamate](handhelds/gamate/version-1/)<br>version 1 | MAME<br>43.1 of 42.2 seconds | 52&nbsp;% |
 | [Casio CFX-9850](handhelds/casio-cfx9850/)<br>version 1 | MAME<br>**too slow, 96&nbsp;% speed**: 43.8 of 42 seconds | 24&nbsp;% |
 | [Dreamcast VMU](handhelds/dreamcast-vmu/version-2/)<br>version 2 | VeMUlator<br>45.9 of 45.4 seconds | 7&nbsp;% |
 | [Game & Watch (gw-libretro)](handhelds/game-and-watch/version-2/)<br>version 2 | gw-libretro<br>42.2 of 42 seconds | 52&nbsp;% |
