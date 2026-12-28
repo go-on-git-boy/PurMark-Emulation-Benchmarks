@@ -32,10 +32,11 @@ def package(L,O,repo):
         for f in os.listdir(P):
             if not f.startswith('version-'): shutil.move(f'{P}/{f}',old)
     os.makedirs(P,exist_ok=True); shutil.rmtree(P+'/source',ignore_errors=True); shutil.copytree(O+'/src',P+'/source')
-    if L.get('licenses'): shutil.copy(f"{old}/{L['licenses']}",P)
+    lic=L.get('licenses') or []; lic=[lic] if isinstance(lic,str) else lic   # one file name or several
+    for f_ in lic: shutil.copy(f"{old}/{f_}",P)
     z=f"{P}/{L['file'].rsplit('.',1)[0]}.zip"
     with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED) as f:
-        for p in [g,f'{O}/src/MUSIC-LICENSE.txt']+([f"{P}/{L['licenses']}"] if L.get('licenses') else []):
+        for p in [g,f'{O}/src/MUSIC-LICENSE.txt']+[f"{P}/{f_}" for f_ in lic]:
             i=zipfile.ZipInfo(os.path.basename(p),(2026,1,1,0,0,0)); i.compress_type=zipfile.ZIP_DEFLATED; f.writestr(i,open(p,'rb').read())
         for n,as_ in (('LICENSE','LICENSE.txt'),('BUNDLING.md','BUNDLING.txt')):   # the licence travels with the game
             i=zipfile.ZipInfo(as_,(2026,1,1,0,0,0)); i.compress_type=zipfile.ZIP_DEFLATED; f.writestr(i,open(f'{repo}/{n}','rb').read())

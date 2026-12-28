@@ -1,0 +1,21 @@
+# PlayStation 2 for pm3
+name = "PlayStation 2"
+version = 2
+check = "504377F3"          # SAME RUN CHECK the game has to show (the PS2 rounds differently from the Dreamcast)
+group = "consoles/ps2"      # folder in the repository
+file = "PlayStation 2 Benchmark.elf"
+engine = "ps2"              # folder in engine3d/
+core = "play"               # libretro core that checks it
+options = ""
+fps = "20,20,30,30"
+rates = "20/20/30/30 pictures a second"
+licenses = ["ps2sdk-LICENSE.txt", "newlib-LICENSE.txt"]
+emulator = "Play! (as a RetroArch core) on a computer"
+needs = "with Docker and python3 with numpy"
+differs = [
+  "The processor turns and lights every point, as the Dreamcast's does; the PlayStation 2's Graphics Synthesizer draws them, 512 by 448 points.",
+  "The chip can't make shadows out of closed solids by itself. The same solids are counted in a second picture.",
+  "The chip can't sort see-through things by itself. They are drawn from far to near, a whole strip at a time.",
+  "20 pictures a second in FLIGHT and RACE and 30 in CROWD and BATTLE, instead of 60: three or two of the scene's steps are computed for every picture, so scenes and timing are the same.",
+  "The result page counts GAME FPS in the console's own time and has no score.",
+]
