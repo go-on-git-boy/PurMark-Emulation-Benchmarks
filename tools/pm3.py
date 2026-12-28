@@ -37,6 +37,8 @@ def package(L,O,repo):
     with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED) as f:
         for p in [g,f'{O}/src/MUSIC-LICENSE.txt']+([f"{P}/{L['licenses']}"] if L.get('licenses') else []):
             i=zipfile.ZipInfo(os.path.basename(p),(2026,1,1,0,0,0)); i.compress_type=zipfile.ZIP_DEFLATED; f.writestr(i,open(p,'rb').read())
+        for n,as_ in (('LICENSE','LICENSE.txt'),('BUNDLING.md','BUNDLING.txt')):   # the licence travels with the game
+            i=zipfile.ZipInfo(as_,(2026,1,1,0,0,0)); i.compress_type=zipfile.ZIP_DEFLATED; f.writestr(i,open(f'{repo}/{n}','rb').read())
     S=[Image.open(f'{K}/still-{i}.png').convert('RGB').resize((640,480),Image.LANCZOS) for i in (0,1,2,3,4)]+[Image.open(K+'/result.png').convert('RGB').resize((640,480),Image.LANCZOS)]
     im=Image.new('RGB',(3*640+24,2*480+16),(255,255,255))
     for i,p in enumerate(S): im.paste(p,(6+i%3*646,5+i//3*486))

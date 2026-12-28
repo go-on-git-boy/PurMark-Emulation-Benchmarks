@@ -1,0 +1,33 @@
+# VTech V.Smile. 320 x 240, two layers of tiles and 256 sprites of up to 64 points, 256 colours; a cartridge of up to 8 MB.
+# Too little for a film of whole pictures, so engine/make_vsmile.py puts the Dreamcast's own layers and figures together for every picture
+name = "V.Smile"
+file = "V.Smile Benchmark.bin"
+group = "consoles/v-smile"
+engine = "vsmile"                   # engine/make_vsmile.py, console_vsmile.c, build_vsmile.sh, unspcc.py (our translator from C to the unSP processor)
+core = "veesem"
+version = 2                         # the old look was version 1
+[screen]
+size = [320, 240]
+cell = [8, 8]
+[tiles]
+format = "vsmile"                   # only make_vsmile.py knows it
+[show]
+every = [2, 2, 2, 2]                # 30 new pictures a second
+camera = "moves"
+[every_figure]                      # a new picture of a figure or a layer every so many steps (as the Neo Geo CD)
+cats = 12
+screen = 12
+cars = 10
+mike = 8
+crowd = 24
+room = 48
+kittens = 12
+players = 10
+pit = 12
+fire = 4
+[sound]
+chip = "pcm8"
+gain = [1.25, 1.25, 1.25, 1.25]
+[rom]
+bank = 0
+most = 8388608
