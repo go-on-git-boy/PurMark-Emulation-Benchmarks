@@ -281,6 +281,7 @@ These aren't counted as run.
 
 | Game | Core and result | Load |
 |---|---|---|
+| [Dreamcast](consoles/dreamcast/)<br>version 3 | Flycast, original<br>score 794 of 1000, 47 to 48.5 pictures a second, right check number. Ours: 991 | not noted † |
 | [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA, original (0756cfb, the libretro build)<br>full speed, right check number, 60 pictures a second | 61&nbsp;% † |
 | [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA, the build that comes with NextUI (32de792)<br>full speed, right check number, 60 pictures a second | 77&nbsp;% † |
 | [Game Boy Advance](handhelds/gba/)<br>version 4 | gpSP, the build that comes with NextUI<br>full speed, right check number, 60 pictures a second | 12&nbsp;% † |
