@@ -1,0 +1,18 @@
+# Xbox 360 for pm3
+name = "Xbox 360"
+version = 2
+check = "DF72F8B4"          # SAME RUN CHECK the game has to show (as on the GameCube; the Dreamcast rounds differently)
+group = "consoles/xbox360"  # folder in the repository
+file = "Xbox 360 Benchmark.xex"
+zip = "Xbox 360 Benchmark.zip"
+engine = "x360"             # folder in engine3d/
+core = "xenia_edge"         # libretro core that checks it
+options = ""
+emulator = "Xenia Edge (as a RetroArch core) on a computer"
+needs = "with gcc-powerpc64-linux-gnu and python3"
+differs = [
+  "The processor turns and lights every point, as the Dreamcast's does; the Xbox 360's graphics chip draws them.",
+  "The picture has the Dreamcast's shape, 960 by 720 points in the middle of 1280 by 720, with black at both sides.",
+  "The Dreamcast's mist, smoke and drool get their ripples from what its processor happens to have left over. The same is worked out here.",
+  "The sound is made at 48000 samples a second, the only rate the Xbox 360 plays.",
+]
