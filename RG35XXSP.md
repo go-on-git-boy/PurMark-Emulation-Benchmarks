@@ -65,7 +65,7 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 | [Sega Saturn](consoles/saturn/)<br>version 1 | YabaSanshiro (first trial)<br>too slow, 57&nbsp;% speed: 73.3 seconds, full speed is 42 | up to 87&nbsp;% |
 | [Dreamcast](consoles/dreamcast/)<br>version 1 | Flycast<br>score 993 of 1000, 59.5 of 60 pictures a second | 41&nbsp;% of one, 38&nbsp;% of another |
 | [Atari Jaguar](consoles/jaguar/)<br>version 2 | Virtual Jaguar (release 1)<br>about 91&nbsp;% speed: FLIGHT 80, RACE and CROWD 99, BATTLE 84 to 86&nbsp;% | 68 to 99&nbsp;% |
-| [PC-FX](consoles/pcfx/)<br>version 2 | Beetle PC-FX (release 1)<br>97 to 99&nbsp;% speed | 57 to 95&nbsp;% |
+| [PC-FX](consoles/pcfx/version-2/)<br>version 2 | Beetle PC-FX (release 1)<br>97 to 99&nbsp;% speed | 57 to 95&nbsp;% |
 | [Doom engine](engines/doom/)<br>version 2 | PrBoom (release 1)<br>94&nbsp;% speed: 48.1 seconds instead of 45.3 | up to 99&nbsp;% |
 | [PICO-8](engines/pico8/)<br>version 2 | FAKE-08 (release 1)<br>98&nbsp;% speed: 42.7 seconds instead of 42 | up to 47&nbsp;% |
 | [Quake engine](engines/quake/)<br>version 1 | TyrQuake (release 1)<br>about 98&nbsp;% speed | up to 99&nbsp;% |
