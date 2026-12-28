@@ -1,38 +1,30 @@
-# Sega Pico Benchmark, version 1
+# Sega Pico Benchmark, version 2
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Sega Pico Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/sega-pico/Sega%20Pico%20Benchmark.bin)** (1.0 MB, a cartridge for the Sega Pico)
+**[Download Sega Pico Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/sega-pico/Sega%20Pico%20Benchmark.zip)** (for the Sega Pico)
 
-No BIOS is needed. The pen isn't used.
+Unpack it and start `Sega Pico Benchmark.bin`. No BIOS is needed. The pen isn't used.
 
-It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
+It plays by itself, needs no button and stays on its result page. A run takes about 46 seconds at full speed.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42 seconds. Speed in per cent = 4207 / your measured seconds. SAME RUN CHECK has to be **C4B9B7E0**. Results of different versions can't be compared.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
-## The result page
-
-| Name | Meaning |
-|---|---|
-| SPEED | 4208 / your measured seconds, in per cent. |
-| GAME FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. Full speed shows 60, 30, 60 (59.9 is right too) and 12. |
-| SAME RUN CHECK | A number made from everything that moves. **Version 1 has to show `83A7C35A`** and "as it should be". Another number means that the emulator calculated something differently. |
-
-The scenes stay the same within a version. **Compare only results of the same version.**
-
-It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
-
 ## Where it runs
 
-Full runs on a computer gave the right number in RetroArch's official x86 core of PicoDrive, and in the official cores of Genesis Plus GX and BlastEm. Genesis Plus GX leaves out the drums and chords.
+- A full run in PicoDrive (as a RetroArch core) on a computer gave the right number, with sound.
+- **Genesis Plus GX plays it without any sound.** All its sound goes through the speech chip of the Pico, which that emulator doesn't copy. Compare results of emulators with sound only.
+- **Version 2 has not been run on a handheld or on a real Sega Pico.**
 
-On one handheld, an Anbernic RG35XX SP with our own system, it ran with the right check number: 42.2 seconds from the first scene to the result page instead of 42, with at most 31 % of one processor core, in the core PicoDrive. In CROWD the name of the scene showed only its last letter. It has not been run on a real Sega Pico.
+Version 1 is in [version-1](version-1/).
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
-The program, pictures, letters, sounds and tune were all made for our benchmark games. The cartridge begins with the words "SEGA PICO", because emulators know the console by them. No logo or program was copied, and the game isn't made or approved by Sega.
+The license of the music and sounds is in the zip. The cartridge begins with the words "SEGA PICO", because emulators know the console by them. No logo or program was copied, and the game isn't made or approved by Sega.
+
+- **Cars:** drawn from the models of [Starter Kit Racing](https://github.com/KenneyNL/Starter-Kit-Racing) by Kenney, public domain (CC0).
 
 No library is linked in.

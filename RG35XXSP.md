@@ -120,7 +120,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [PlayStation](consoles/ps1/)<br>version 6 | PCSX ReARMed<br>full speed, right check number, 60 pictures a second | 20&nbsp;% |
 | [RCA Studio II](consoles/studio2/)<br>version 1 | MAME<br>42.8 of 42.4 seconds | 37&nbsp;% |
 | [Sega CD](consoles/sega-cd/)<br>version 1 | PicoDrive<br>42.9 of 42.1 seconds | 38&nbsp;% |
-| [Sega Pico](consoles/sega-pico/)<br>version 1 | PicoDrive<br>42.2 of 42 seconds | 31&nbsp;% |
+| [Sega Pico](consoles/sega-pico/version-1/)<br>version 1 | PicoDrive<br>42.2 of 42 seconds | 31&nbsp;% |
 | [SG-1000](consoles/sg1000/)<br>version 2 | PicoDrive<br>42.6 of 42.2 seconds | 13&nbsp;% |
 | [SNES](consoles/snes/)<br>version 4 | Snes9x, not our sped-up one<br>full speed, right check number, 60 pictures a second | not noted |
 | [SNES](consoles/snes/)<br>version 2 | Snes9x<br>42.4 of 42 seconds | 72&nbsp;% |
