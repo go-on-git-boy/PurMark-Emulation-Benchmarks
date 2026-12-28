@@ -24,9 +24,12 @@ static void mvec(const M* a,s32 x,s32 y,s32 z,s32* o) { last_m=a; mvec_again(x,y
 static void setrot(const M* a) { last_m=a; }
 static void eye(void) { last_m=&cam; }
 static void place(M* m,s32 x,s32 y,s32 z) { m->t[0]=x; m->t[1]=y; m->t[2]=z; }
-static void look(s32 x,s32 y,s32 z,int yaw,int pitch,int roll) { M t; turn(&t,-pitch,yaw,roll); for (int i=0;i<3;i++) for (int j=0;j<3;j++) cam.m[i*3+j]=t.m[j*3+i]; cx=x; cy=y; cz=z; last_m=&cam; }
+static void eye_job(void);
+static void look(s32 x,s32 y,s32 z,int yaw,int pitch,int roll) { M t; turn(&t,-pitch,yaw,roll); for (int i=0;i<3;i++) for (int j=0;j<3;j++) cam.m[i*3+j]=t.m[j*3+i]; cx=x; cy=y; cz=z; last_m=&cam; eye_job(); }
 /* a place in the world as the eye sees it */
-static void seen_(s32 x,s32 y,s32 z,s32* o) { const s16* p=cam.m; x-=cx; y-=cy; z-=cz; x=cut(x,-32000,32000); y=cut(y,-32000,32000); z=cut(z,-32000,32000); o[0]=(ms(p[0],x)+ms(p[1],y)+ms(p[2],z))>>12; o[1]=(ms(p[3],x)+ms(p[4],y)+ms(p[5],z))>>12; o[2]=(ms(p[6],x)+ms(p[7],y)+ms(p[8],z))>>12; }
+static __attribute__((noinline)) void seen_(s32 x,s32 y,s32 z,s32* o) { x-=cx; y-=cy; z-=cz; x=cut(x,-32000,32000); y=cut(y,-32000,32000); z=cut(z,-32000,32000); const s16* p=cam.m; s32 a,b;
+	#define ROW_(i) __asm__ volatile("move.w (%1)+,%0\n\tmuls.w %3,%0\n\tmove.w (%1)+,%2\n\tmuls.w %4,%2\n\tadd.l %2,%0\n\tmove.w (%1)+,%2\n\tmuls.w %5,%2\n\tadd.l %2,%0\n\tasr.l #8,%0\n\tasr.l #4,%0":"=&d"(a),"+a"(p),"=&d"(b):"d"((s16)x),"d"((s16)y),"d"((s16)z)); o[i]=a;
+	ROW_(0) ROW_(1) ROW_(2) }
 
 /* ---- the color table and the light of a scene ---- */
 extern const u16 cry_t[];
@@ -51,7 +54,11 @@ static void* alloc_(int longs) { if (jtop-longs<=jp+64) { overflow++; return 0; 
 #define HOW_BOTH 1ul
 #define HOW_HALF (1ul<<8)
 #define HOW_QUARTER (3ul<<8)
-static void mesh_job(const V3* v,int nv,const u32* f,int nf,const s16* m,const s32* t,u32 how,int bias,u16 color) { if (jp+24>=jtop||!nf) { if (nf) overflow++; return; } u32* j=jp; *j++=1; *j++=nv; *j++=nf; *j++=(u32)v; *j++=(u32)f; for (int i=0;i<9;i++) *j++=m[i]; *j++=t[0]; *j++=t[1]; *j++=t[2]; *j++=(u32)zm<<13; *j++=how; *j++=bias; *j++=color; jp=j; njob++; ntri+=nf; }
+#define HOW_ADD (2ul<<8)
+/* job 2 is a row of things given by their places in the world (gpu.s turns them itself); any other job ends it */
+static int popen_;
+static inline void prim_end(void) { if (popen_) { *jp++=0; popen_=0; } }
+static void mesh_job(const V3* v,int nv,const u32* f,int nf,const s16* m,const s32* t,u32 how,int bias,u16 color) { prim_end(); if (jp+24>=jtop||!nf) { if (nf) overflow++; return; } u32* j=jp; *j++=1; *j++=nv; *j++=nf; *j++=(u32)v; *j++=(u32)f; for (int i=0;i<9;i++) *j++=m[i]; *j++=t[0]; *j++=t[1]; *j++=t[2]; *j++=(u32)zm<<13; *j++=how; *j++=bias; *j++=color; jp=j; njob++; ntri+=nf; }
 static const s16 ONE[9]={4096,0,0,0,4096,0,0,0,4096}; static const s32 ZERO[3];
 /* a mesh whose corners stand in the world */
 static void world_job(const V3* v,int nv,const u32* f,int nf,u32 how,int bias) { s32 t[3]; seen_(0,0,0,t); mesh_job(v,nv,f,nf,cam.m,t,how,bias,0); }
@@ -62,13 +69,28 @@ static inline void flat_(u32* f,int a,int b,int c,u16 x) { u32 l=x&255; f[0]=(u3
 static inline void face3_(u32* f,int a,int b,int c,u16 x,u16 y,u16 z) { f[0]=(u32)a<<24|(u32)b<<16|(u32)c<<8|(x&255); f[1]=(u32)(x&0xFF00)<<16|(u32)(y&255)<<16|(u32)(z&255)<<8; }
 /* a quad in the order of the PlayStation (two of one side, then two of the other) */
 static inline void quad_(u32* f,int a,int b,int c,int d,u16 x) { flat_(f,a,b,c,x); flat_(f+2,c,b,d,x); }
+/* the corners of a round, a diamond and a flame, in 64ths of half the width and height: x << 16 | y */
+static const u32 corners_[17]={0,0x00400000,0x002D002D,0x00000040,0xFFD3002D,0xFFC00000,0xFFD3FFD3,0x0000FFC0,0x002DFFD3, 0xFFC00000,0x0000FFC0,0x00000040,0x00400000, 0x0000FFC0,0xFFC00010,0x00400010,0x00000040};
+static void eye_job(void) { prim_end(); if (jp+20>=jtop) return; *jp++=3; for (int i=0;i<9;i++) *jp++=cam.m[i]; *jp++=cx; *jp++=cy; *jp++=cz; *jp++=(u32)zm<<13; *jp++=zm<<1; *jp++=(u32)corners_; }
 /* ---- loose pieces in the eye's own space: they are gathered and go out together ---- */
-#define DN 120
-static V3 dv_[DN]; static u32 df_[DN*2]; static int dnv,dnf; static u32 dhow; static int dbias;
-/* gathered in one place, then as much of the list's memory is taken as is needed */
-static void dyn_flush(void) { if (dnf) { u32* v=alloc_(dnv*2); u32* f=alloc_(dnf*2); if (v&&f) { const u32* a=(const u32*)dv_; u32* d=v; for (int i=dnv;i;i--) { *d++=*a++; *d++=*a++; } a=df_; d=f; for (int i=dnf;i;i--) { *d++=*a++; *d++=*a++; } mesh_job((V3*)v,dnv,f,dnf,ONE,ZERO,dhow,dbias,0); } } dnf=dnv=0; }
-static V3* dyn(int nv,int nf,u32 how,int bias,u32** f) { if (dnv&&(how!=dhow||bias!=dbias||dnv+nv>DN||dnf+nf>DN)) dyn_flush(); dhow=how; dbias=bias; V3* v=dv_+dnv; *f=df_+dnf*2; dnf+=nf; dnv+=nv; return v; }
-static inline void vset(V3* v,s32 x,s32 y,s32 z) { v->x=cut(x,-32000,32000); v->y=cut(y,-32000,32000); v->z=cut(z,-32000,32000); }
+#define DN 64
+#define DVS 5000
+static V3 dv_[2][DVS]; static u32 df_[2][DVS*3]; static V3 *dvr,*dvend; static u32 *dfr,*dfend; static int dnv,dnf; static u32 dhow; static int dbias;
+static void dyn_flush(void) { if (dnf) { mesh_job(dvr,dnv,dfr,dnf,ONE,ZERO,dhow,dbias,0); dvr+=dnv; dfr+=dnf*2; } dnf=dnv=0; }
+static inline __attribute__((always_inline)) V3* dyn(int nv,int nf,u32 how,int bias,u32** f) { if (dnv&&(how!=dhow||bias!=dbias||dnv+nv>DN||dnf+nf>DN)) dyn_flush(); if (dvr>=dvend||dfr>=dfend) { overflow++; return 0; } dhow=how; dbias=bias; V3* v=dvr+dnv; *f=dfr+dnf*2; dnf+=nf; dnv+=nv; return v; }
+static inline s16 s16_(s32 a) { if (__builtin_expect(a!=(s16)a,0)) return a<0?-32000:32000; return a; }
+/* one record of the row, longs long */
+static inline __attribute__((always_inline)) u32* rec_(int longs) { if (dnf) dyn_flush(); if (jp+longs+3>=jtop) { overflow++; return 0; } if (!popen_) { *jp++=2; popen_=1; } u32* r=jp; jp+=longs; return r; }
+#define HEAD_(kind,how,bias) ((u32)(kind)<<28|(u32)((bias)+512)<<16|(how))
+/* a round that looks at the eye: w, h half of the size, mid and rim its colors, far_ further away by so much */
+static void round_(s32 x,s32 y,s32 z,int w,int h,u16 mid,u16 rim,u32 how,int bias,int far_) { if (w<1) return; u32* r=rec_(7); if (!r) return; *r++=HEAD_(2,how|HOW_BOTH,bias); *r++=x; *r++=y; *r++=z; *r++=(u32)w<<16|(u16)h; *r++=(u32)mid<<16|rim; *r=far_; }
+/* a line between two places of the world, half widths ra and rb */
+static void line2(const s32* a,const s32* b,int ra,int rb,u16 c0,u16 c1,u32 how,int bias) { u32* r=rec_(9); if (!r) return; *r++=HEAD_(1,how|HOW_BOTH,bias); *r++=a[0]; *r++=a[1]; *r++=a[2]; *r++=b[0]; *r++=b[1]; *r++=b[2]; *r++=(u32)ra<<16|(u16)rb; *r=(u32)c0<<16|c1; }
+/* a matrix for the things that follow, and one of them: at x y z */
+static void shared_(int k) { u32* r=rec_(10); if (!r) return; *r++=HEAD_(5,0,0); for (int i=0;i<9;i++) *r++=(i&3)?0:k; }
+static inline void thing_at(s32 x,s32 y,s32 z,const V3* v,int nv,const u32* f,int nf) { u32* r=rec_(7); if (!r) return; *r++=HEAD_(6,HOW_BOTH,0); *r++=x; *r++=y; *r++=z; *r++=(u32)v; *r++=(u32)f; *r=(u32)nv<<16|nf; }
+static inline u32* thing_own(s32 x,s32 y,s32 z,const V3* v,int nv,const u32* f,int nf,u32 how) { u32* r=rec_(16); if (!r) return 0; *r++=HEAD_(7,how,0); *r++=x; *r++=y; *r++=z; *r++=(u32)v; *r++=(u32)f; *r++=(u32)nv<<16|nf; return r; }
+static inline void vset(V3* v,s32 x,s32 y,s32 z) { v->x=s16_(x); v->y=s16_(y); v->z=s16_(z); v->pad=0; }
 /* four places in the eye's space, PlayStation order */
 static void vquad(const s32 (*p)[3],u32 color,u32 how,int bias) { if (p[0][2]<200&&p[1][2]<200&&p[2][2]<200&&p[3][2]<200) return; u32* f; V3* v=dyn(4,2,how,bias,&f); if (!v) return; int o=dnv-4; for (int i=0;i<4;i++) vset(v+i,p[i][0],p[i][1],p[i][2]); quad_(f,o,o+1,o+2,o+3,cry(color)); }
 static void vshade(const s32 (*p)[3],const u32* c,u32 how,int bias) { u32* f; V3* v=dyn(4,2,how,bias,&f); if (!v) return; int o=dnv-4; for (int i=0;i<4;i++) vset(v+i,p[i][0],p[i][1],p[i][2]); face_(f,o,o+1,o+2,c[0],c[1],c[2]); face_(f+2,o+2,o+1,o+3,c[2],c[1],c[3]); }
@@ -79,24 +101,29 @@ static void diamond(const s32* c,int w,int h,u32 color,u32 how,int bias) { if (c
 static inline int thin(s32 z) { return dv(z,zm<<1)+1; }
 /* a line between two places of the eye's space, half widths ra and rb */
 static void vline(const s32* a,const s32* b,int ra,int rb,u32 c0,u32 c1,u32 how,int bias) { if (a[2]<250||b[2]<250) return; s32 dx=b[0]-a[0],dy=b[1]-a[1]; s32 u=ab(dx),w=ab(dy),l=u>w?u+(w>>1):w+(u>>1); if (!l) return; while (l>255) { l>>=1; dx>>=1; dy>>=1; } int nx=dv(-dy<<8,l),ny=dv(dx<<8,l); ra=cut(ra,thin(a[2]),4000); rb=cut(rb,thin(b[2]),4000);
-	s32 p[4][3]={{a[0]+(ms(nx,ra)>>8),a[1]+(ms(ny,ra)>>8),a[2]},{b[0]+(ms(nx,rb)>>8),b[1]+(ms(ny,rb)>>8),b[2]},{a[0]-(ms(nx,ra)>>8),a[1]-(ms(ny,ra)>>8),a[2]},{b[0]-(ms(nx,rb)>>8),b[1]-(ms(ny,rb)>>8),b[2]}}; if (c0==c1) vquad((const s32(*)[3])p,c0,how|HOW_BOTH,bias); else { u32 c[4]={c0,c1,c0,c1}; vshade((const s32(*)[3])p,c,how|HOW_BOTH,bias); } }
-static void line(const s32* a,const s32* b,int thick,u32 c) { s32 p[3],q[3]; seen_(a[0],a[1],a[2],p); seen_(b[0],b[1],b[2],q); vline(p,q,thick,thick,c,c,0,0); }
+	u32* f; V3* v=dyn(4,2,how|HOW_BOTH,bias,&f); if (!v) return; int o=dnv-4; { s32 px=ms(nx,ra)>>8,py=ms(ny,ra)>>8,qx=ms(nx,rb)>>8,qy=ms(ny,rb)>>8;
+	vset(v,a[0]+px,a[1]+py,a[2]); vset(v+1,b[0]+qx,b[1]+qy,b[2]); vset(v+2,a[0]-px,a[1]-py,a[2]); vset(v+3,b[0]-qx,b[1]-qy,b[2]); }
+	if (c0==c1) quad_(f,o,o+1,o+2,o+3,cry(c0)); else { u16 x=cry(c0),y=cry(c1); face3_(f,o,o+1,o+2,x,y,x); face3_(f+2,o+2,o+1,o+3,x,y,y); } }
+static void line(const s32* a,const s32* b,int thick,u32 c) { u16 x=cry(c); line2(a,b,thick,thick,x,x,0,0); }
 static void wire(const s32* a,const s32* b,u32 c) { line(a,b,1,c); }
 static void ribbon(const s32* a,const s32* b,int thick,u32 c,int half_) { (void)half_; line(a,b,thick,c); }
 static void curve(const s32* a,const s32* b,const s32* c,u32 k) { s32 p[3],q[3]; for (int i=0;i<=4;i++) { int t=i<<10,u=4096-t; int A_=ms(u,u)>>12,B_=ms(u,t)>>11,C_=ms(t,t)>>12; for (int j=0;j<3;j++) q[j]=(ms(a[j],A_)+ms(b[j],B_)+ms(c[j],C_))>>12; if (i) line(p,q,1,k); memcpy(p,q,sizeof p); } }
-/* a ray of light: every fourth line of it, so that what is behind shows through */
-static void ray(const s32* a,const s32* b,int ra,int rb,u32 c0,u32 c1) { s32 p[3],q[3]; seen_(a[0],a[1],a[2],p); seen_(b[0],b[1],b[2],q); c0=rgb((c0&255)*3,(c0>>8&255)*3,(c0>>16&255)*3); c1=rgb((c1&255)*3,(c1>>8&255)*3,(c1>>16&255)*3); vline(p,q,ra,rb,c0,c1,HOW_QUARTER,0); }
-static void dark_disc(s32 x,s32 y,s32 z,int w) { s32 c[3]; seen_(x,-y,z,c); disc(c,w,(w>>2)+2,0,0,HOW_HALF,40); }
-static void shadow_on(s32 x,s32 y,s32 z,int w,int h) { s32 c[3]; seen_(x,y,z,c); c[2]+=30; disc(c,w,h,0x100408,0x100408,HOW_HALF,0); }
-/* see-through things: every second or fourth line of a soft round */
-static void card(s32 x,s32 y,s32 z,int w,int h,int cell,u32 c,int flip_,int near_) { (void)flip_; s32 p[3]; seen_(x,y,z,p);
-	if (cell==16||cell==20) { if (p[2]<250) return; s32 q[4][3]={{p[0],p[1]-h,p[2]},{p[0]-w,p[1]+(h>>2),p[2]},{p[0]+w,p[1]+(h>>2),p[2]},{p[0],p[1]+h,p[2]}}; /* from the red tip to the yellow foot */ static const u32 k[4]={0x1840D8,0x1888FF,0x1888FF,0x80F0FF}; (void)c; vshade((const s32(*)[3])q,k,HOW_BOTH,near_); return; }
-	disc(p,w,h,rgb((c&255)*5,(c>>8&255)*5,(c>>16&255)*5),rgb((c&255)*3,(c>>8&255)*3,(c>>16&255)*3),HOW_QUARTER,near_); }
+/* white light is added to the picture; colored beams keep their color as a quarter of the pixels */
+static void ray(const s32* a,const s32* b,int ra,int rb,u32 c0,u32 c1) { int r=c0&255,g=c0>>8&255,bl_=c0>>16&255,hi=r>g?r:g,lo=r<g?r:g; if (bl_>hi) hi=bl_; if (bl_<lo) lo=bl_; u32 how=hi-lo<32?HOW_ADD:HOW_QUARTER; c0=rgb((c0&255)*3,(c0>>8&255)*3,(c0>>16&255)*3); c1=rgb((c1&255)*3,(c1>>8&255)*3,(c1>>16&255)*3); line2(a,b,ra,rb,cry(c0),cry(c1),how,0); }
+static void dark_disc(s32 x,s32 y,s32 z,int w) { round_(x,-y,z,w,(w>>2)+2,cry(0),cry(0),HOW_HALF,40,0); }
+static void shadow_on(s32 x,s32 y,s32 z,int w,int h) { u16 c=cry(0x100408); round_(x,y,z,w,h,c,c,HOW_HALF,0,30); }
+/* smoke and the like: a round that is added to the picture. The flame: two triangles from the red tip to the yellow foot */
+static u32 flamef[4];
+static void flame_in(void) { face_(flamef,0,1,2,0x1840D8,0x1888FF,0x1888FF); face_(flamef+2,2,1,3,0x1888FF,0x1888FF,0x80F0FF); }
+static void card(s32 x,s32 y,s32 z,int w,int h,int cell,u32 c,int flip_,int near_) { (void)flip_;
+	if (cell==16||cell==20) { u32* r=rec_(6); if (!r) return; *r++=HEAD_(4,HOW_BOTH,near_); *r++=x; *r++=y; *r++=z; *r++=(u32)w<<16|(u16)h; *r=(u32)flamef; return; }
+	round_(x,y,z,w,h,cry(rgb((c&255)*5,(c>>8&255)*5,(c>>16&255)*5)),cry(rgb((c&255)*3,(c>>8&255)*3,(c>>16&255)*3)),HOW_ADD,near_,0); }
 static void cloud(s32 x,s32 y,s32 z,int w,int h,u32 c) { card(x,y,z,w,h,11,c,0,0); }
 static void flame(s32 x,s32 z,int w,int h,int f,u32 c) { card(x,-h/2,z,w,h/2,f&2?16:20,c,f&1,0); }
 /* glows and sparks. size: half of it, in the world. c as on the PlayStation, where 0x808080 is white */
-static void sprite(s32 x,s32 y,s32 z,int size,int cell,u32 c,int abr) { (void)cell; (void)abr; s32 p[3]; seen_(x,y,z,p); if (p[2]<250) return; int r=c&255,g=c>>8&255,b=c>>16&255;
-	if (size>=V80(2)) { disc(p,size*3/4,size*3/4,rgb(r*2,g*2,b*2),rgb(r,g,b),HOW_QUARTER,-60); return; } int s=size>>1; if (s<thin(p[2])) s=thin(p[2]); u32 k=rgb(r*2,g*2,b*2); if (size>=V80(.5f)) { disc(p,size/2,size/2,k,rgb(r,g,b),0,0); return; } diamond(p,s,s,k,0,0); }
+static void sprite(s32 x,s32 y,s32 z,int size,int cell,u32 c,int abr) { (void)cell; (void)abr; int r=c&255,g=c>>8&255,b=c>>16&255;
+	if (size>=V80(2)) { round_(x,y,z,size*3/4,size*3/4,cry(rgb(r*2,g*2,b*2)),cry(rgb(r,g,b)),HOW_QUARTER,-60,0); return; } u16 k=cry(rgb(r*2,g*2,b*2));
+	if (size>=V80(.5f)) { round_(x,y,z,size/2,size/2,k,cry(rgb(r,g,b)),0,0,0); return; } u32* q=rec_(6); if (!q) return; int s=size>>1; *q++=HEAD_(3,HOW_BOTH,0); *q++=x; *q++=y; *q++=z; *q++=(u32)s<<16|s; *q=k; }
 /* a tile of four corners of the world: the finish line's eight fields by three, and the truss with its zigzag */
 static void pane(s32 (*c)[3],int cell,u32 k) { s32 q[4][3]; for (int i=0;i<4;i++) seen_(c[i][0],c[i][1],c[i][2],q[i]); if (q[0][2]<250||q[1][2]<250||q[2][2]<250||q[3][2]<250) return;
 	static const s16 F8[9]={0,512,1024,1536,2048,2560,3072,3584,4096},F12[13]={0,341,683,1024,1365,1707,2048,2389,2731,3072,3413,3755,4096},V6[7]={0,683,1365,2048,2731,3413,4096};
@@ -111,12 +138,13 @@ static void dark(s32 x,s32 y,s32 z,int w,int d) { s32 p[4][3]; for (int k=0;k<4;
 
 /* ---- a board with the tired eye on it. It blinks and looks round as the film of the PlayStation version does (16 pictures, 30 a second) ---- */
 static void screen(s32 x,s32 y,s32 z,int w,int a,int frame) { s32 c=icos(a)*w>>12,s=-isin(a)*w>>12; s32 o[3],ex[3],ey[3],t[3]; seen_(x,y,z,o); if (o[2]<400) return; seen_(x+c,y,z+s,t); for (int i=0;i<3;i++) ex[i]=t[i]-o[i]; seen_(x,y+w,z,t); for (int i=0;i<3;i++) ey[i]=t[i]-o[i]; if (ab(o[0])>o[2]*2+w*2) return;
+	static u16 K[6]; if (!K[0]) { static const u32 k_[6]={0xB8D4F0,0x8894D0,0x709E4F,0x080406,0xFFFFFF,0x2C3C1C}; for (int i=0;i<6;i++) K[i]=cry(k_[i]); }
 	static const signed char LOOK[16]={0,3,7,11,14,16,16,15,12,8,3,-3,-9,-12,-9,-4}; int f=(now>>2)&15,lid=f==14?29:f==15?32:64; int lx=LOOK[f];
 	#define PT_(p,u,v) for (int i_=0;i_<3;i_++) p[i_]=o[i_]+((ms(ex[i_],u)+ms(ey[i_],v))>>6);
 	{ s32 p[4][3]; PT_(p[0],-64,-64) PT_(p[1],64,-64) PT_(p[2],-64,64) PT_(p[3],64,64) u32 k[4]={0x6E62C8,0x6E62C8,0x9080F4,0x9080F4}; vshade((const s32(*)[3])p,k,HOW_BOTH,0); if (frame) { PT_(p[0],-68,-68) PT_(p[1],68,-68) PT_(p[2],-68,68) PT_(p[3],68,68) for (int i=0;i<4;i++) p[i][2]+=w>>3; vquad((const s32(*)[3])p,0x18081A,HOW_BOTH,0); } }
-	{ static const signed char E[8][2]={{-60,0},{-36,-30},{0,-40},{36,-30},{60,0},{36,30},{0,40},{-36,30}}; s32 p[9][3]; u32* fc; V3* v=dyn(9,8,HOW_BOTH,8,&fc); if (!v) return; int n=dnv-9; PT_(p[0],0,0) vset(v,p[0][0],p[0][1],p[0][2]); for (int i=0;i<8;i++) { PT_(p[1+i],E[i][0],E[i][1]*lid>>6) vset(v+1+i,p[1+i][0],p[1+i][1],p[1+i][2]); } for (int i=0;i<8;i++) face_(fc+i*2,n,n+1+i,n+1+((i+1)&7),0xB8D4F0,0x8894D0,0x8894D0); }
+	{ static const signed char E[8][2]={{-60,0},{-36,-30},{0,-40},{36,-30},{60,0},{36,30},{0,40},{-36,30}}; s32 p[9][3]; u32* fc; V3* v=dyn(9,8,HOW_BOTH,8,&fc); if (!v) return; int n=dnv-9; PT_(p[0],0,0) vset(v,p[0][0],p[0][1],p[0][2]); for (int i=0;i<8;i++) { PT_(p[1+i],E[i][0],E[i][1]*lid>>6) vset(v+1+i,p[1+i][0],p[1+i][1],p[1+i][2]); } for (int i=0;i<8;i++) face3_(fc+i*2,n,n+1+i,n+1+((i+1)&7),K[0],K[1],K[1]); }
 	static const signed char R[8][2]={{64,0},{45,45},{0,64},{-45,45},{-64,0},{-45,-45},{0,-64},{45,-45}};
-	for (int q=0;q<3;q++) { int rr=q==0?27:q==1?14:4,ou=q==2?lx+9:lx,ov=q==2?-10:-4; u32* fc; V3* v=dyn(9,8,HOW_BOTH,16+q*8,&fc); if (!v) return; int n=dnv-9; s32 p[3]; int hh=ov*lid>>6; PT_(p,ou,hh) vset(v,p[0],p[1],p[2]); for (int i=0;i<8;i++) { int vv=ov+(R[i][1]*rr>>6); PT_(p,ou+(R[i][0]*rr>>6),vv*lid>>6) vset(v+1+i,p[0],p[1],p[2]); } u32 col=q==0?0x709E4F:q==1?0x080406:0xFFFFFF,edge=q==0?0x2C3C1C:col; for (int i=0;i<8;i++) face_(fc+i*2,n,n+1+i,n+1+((i+1)&7),col,edge,edge); }
+	for (int q=0;q<3;q++) { int rr=q==0?27:q==1?14:4,ou=q==2?lx+9:lx,ov=q==2?-10:-4; u32* fc; V3* v=dyn(9,8,HOW_BOTH,16+q*8,&fc); if (!v) return; int n=dnv-9; s32 p[3]; int hh=ov*lid>>6; PT_(p,ou,hh) vset(v,p[0],p[1],p[2]); for (int i=0;i<8;i++) { int vv=ov+(R[i][1]*rr>>6); PT_(p,ou+(R[i][0]*rr>>6),vv*lid>>6) vset(v+1+i,p[0],p[1],p[2]); } u16 col=K[2+q],edge=q==0?K[5]:col; for (int i=0;i<8;i++) face3_(fc+i*2,n,n+1+i,n+1+((i+1)&7),col,edge,edge); }
 	#undef PT_
 }
 
@@ -150,16 +178,16 @@ static void pipe(const s32* a,const s32* b,const s32* c,int ra,int rb,int rc,int
 	world_job(v,(rings+1)*n,f,nf,0,pipe_near); }
 
 /* ---- FLIGHT: the land. Squares get larger with the distance, 5 by 4 steps of the Dreamcast version near the eye, 20 by 16 far away ---- */
-static V3 lp[3][50][15] __attribute__((aligned(4))); static u8 ll[3][50][16]; static u32 landc[16][32],boxc[16][4];
+static V3 lp[3][50][15] __attribute__((aligned(4))); static u8 ll[3][50][16]; static u16 landc[16][32]; static u32 boxc[16][4];
 static void speakers_in(void);
 static void land_in(void) { for (int l=0;l<3;l++) for (int j=0;j<(l?26:50);j++) { int r=(j<<(l+2))-20; s32 q[3][3]; for (int k=0;k<3;k++) { int w=r+k*4-4; q[k][0]=icos(w*3329>>8); q[k][1]=icos(w*5427>>8); q[k][2]=isin(w*5427>>8); } for (int i=0;i<15;i++) { int x=(i-7)*(5<<l); s32 p[3][3]; for (int k=0;k<3;k++) { int y=x+k*5-5; p[k][0]=ms(isin((y*14995>>10)+163),3328)>>12; p[k][1]=ms(isin(y*35021>>10),1536)>>12; p[k][2]=ms(icos(y*35021>>10),1536)>>12; }
 		#define H_(a,b) ((ms(p[a][0],q[b][0])+ms(p[a][1],q[b][1])+ms(p[a][2],q[b][2]))>>16)
 		V3* v=&lp[l][j][i]; v->x=x*80; v->y=-H_(1,1); v->z=r*80; ll[l][j][i]=cut(19+((ms(H_(0,1)-H_(2,1),28)+ms(H_(1,2)-H_(1,0),35))>>10),0,31); } }
-	sun(FLIGHT_L); for (int f=0;f<16;f++) { for (int i=0;i<32;i++) landc[f][i]=LEATHER(blend(halfc(litc(0xFFFFFF,i*2)),0x4D6C6F,f)); static const u8 e[4]={43,9,38,49}; for (int k=0;k<4;k++) boxc[f][k]=k?blend(litc(0x3C2C3C,e[k]),0x5870C8,f):f<6?blend(halfc(litc(0xFFFFFF,e[0])),0x4D6C6F,f):blend(litc(0x3C2C3C,e[0]),0x5870C8,f); }
+	sun(FLIGHT_L); for (int f=0;f<16;f++) { for (int i=0;i<32;i++) landc[f][i]=cry(LEATHER(blend(halfc(litc(0xFFFFFF,i*2)),0x4D6C6F,f))); static const u8 e[4]={43,9,38,49}; for (int k=0;k<4;k++) boxc[f][k]=k?blend(litc(0x3C2C3C,e[k]),0x5870C8,f):f<6?blend(halfc(litc(0xFFFFFF,e[0])),0x4D6C6F,f):blend(litc(0x3C2C3C,e[0]),0x5870C8,f); }
 	speakers_in(); }
 
-static void land(void) { static const s16 from[4]={6,28,70,154}; int z0=cz/80; for (int l=0;l<3;l++) { int k=l+2,r=(z0+from[l]+20)>>k,e=((z0+from[l+1]+20)>>k)+1; if (e>(l?25:49)) e=l?25:49; if (r<0) r=0; for (;r<e;r++) { const V3* v=lp[l][r]; const u32 *cn=landc[cut((s32)(v[0].z-cz-3200)*16/10400,0,15)],*cf=landc[cut((s32)(v[15].z-cz-3200)*16/10400,0,15)]; const u8 *lb=ll[l][r],*la=ll[l][r+1];
-		s32 t[3]; seen_(0,v[0].y,v[0].z,t); if (t[2]<-700) continue; u32* f=alloc_(28*2*2); if (!f) return; u32* o=f; for (int i=0;i<14;i++,o+=4) { if (l) { u32 c=cf[(la[i]+lb[i+1])>>1]; quad_(o,15+i,16+i,i,i+1,cry(c)); } else { face_(o,15+i,16+i,i,cf[la[i]],cf[la[i+1]],cn[lb[i]]); face_(o+2,i,16+i,i+1,cn[lb[i]],cf[la[i+1]],cn[lb[i+1]]); } } world_job(v,30,f,28,0,-10-l*6); } } }
+static void land(void) { static const s16 from[4]={6,28,70,154}; int z0=cz/80; for (int l=0;l<3;l++) { int k=l+2,r=(z0+from[l]+20)>>k,e=((z0+from[l+1]+20)>>k)+1; if (e>(l?25:49)) e=l?25:49; if (r<0) r=0; for (;r<e;r++) { const V3* v=lp[l][r]; const u16 *cn=landc[cut((s32)(v[0].z-cz-3200)*16/10400,0,15)],*cf=landc[cut((s32)(v[15].z-cz-3200)*16/10400,0,15)]; const u8 *lb=ll[l][r],*la=ll[l][r+1];
+		s32 t[3]; seen_(0,v[0].y,v[0].z,t); if (t[2]<-700) continue; u32* f=alloc_(28*2*2); if (!f) return; u32* o=f; for (int i=0;i<14;i++,o+=4) { if (l) { quad_(o,15+i,16+i,i,i+1,cf[(la[i]+lb[i+1])>>1]); } else { face3_(o,15+i,16+i,i,cf[la[i]],cf[la[i+1]],cn[lb[i]]); face3_(o+2,i,16+i,i+1,cn[lb[i]],cf[la[i+1]],cn[lb[i+1]]); } } world_job(v,30,f,28,0,-10-l*6); } } }
 /* the loudspeakers: boxes that breathe. There is one box with its two cones (size 1024), and a matrix for each place gives it its size, turn, slant and height */
 static V3 spk[22] __attribute__((aligned(4))); static u32 spkf[16][40];
 static void speakers_in(void) { static const signed char R[6][2]={{64,0},{32,55},{-32,55},{-64,0},{-32,-55},{32,-55}};
@@ -170,8 +198,7 @@ static void speakers_in(void) { static const signed char R[6][2]={{64,0},{32,55}
 static void boxes_out(void) { int base=(cz+1360)/480; for (int k=base;k<base+SPEAKER_ROWS&&k<23;k++) { const s16* b=boxes+k*13*8; for (int i=0;i<13;i++,b+=8) { s32 d=b[1]-cz,z=d-1360,x=b[0]; if (x<480&&x>-480&&z<1760) continue; if (d<200||ms(cut(ab(x-cx),0,30000),185)>ms(d+b[3],160)+ms(b[3],200)) continue;
 	int S=b[3],w=isin((s16)(now*2621>>8)+b[4]),h=ms(S,b[6]+(ms(w,205)>>12))>>12,bow=z<1120&&x<1120&&x>-1120?dv(ms(1120-z,43),100):0; s16 sn=isin(b[5]),cs=icos(b[5]); int fg=d<3850?0:dv(ms(d-3200,16),10400); if (fg>15) fg=15;
 	/* the box's own matrix, columns: across, up, deep */ s16 ax=ms(cs,S)>>11,az=ms(-sn,S)>>11,bx=dv(ms(sn,S),3200),bz=dv(ms(cs,S),3200),sk=ms(b[7],S)>>11,hh=h<<2;
-	s16 m[9]; const s16* c=cam.m; for (int r=0;r<9;r+=3) { m[r]=(ms(c[r],ax)-ms(c[r+1],sk)+ms(c[r+2],az))>>12; m[r+1]=ms(c[r+1],hh)>>12; m[r+2]=(ms(c[r],bx)+ms(c[r+2],bz))>>12; }
-	s32 o[3]; seen_(x,b[2]+bow,b[1],o); int cones=fg<9?d<2300?2:1:0; mesh_job(spk,8+cones*7,spkf[fg],8+cones*6,m,o,0,0,0); } } }
+	int cones=fg<9?d<2300?2:1:0; u32* q=thing_own(x,b[2]+bow,b[1],spk,8+cones*7,spkf[fg],8+cones*6,0); if (!q) return; q[0]=ax; q[1]=0; q[2]=bx; q[3]=-sk; q[4]=hh; q[5]=0; q[6]=az; q[7]=0; q[8]=bz; } } }
 
 /* ---- RACE: the road of tongue, nine points across, rows that stand still in the world, further apart far away ---- */
 static s32 bendx(s32 z); static s32 bendy(s32 z); static u16 roadc[16][2]; static u32 jawc[16][8];
@@ -188,49 +215,69 @@ static void tooth_in(void) { for (int n=0;n<3;n++) for (int e=0;e<2;e++) { int h
 	for (int fg=0;fg<16;fg++) for (int e=0;e<2;e++) { const u32* c=jawc[fg]; u32* f=toothf[fg][e]; /* front, inner side, top; then the gum */
 		if (e) quad_(f,3,2,1,0,cry(c[3])); else quad_(f,2,3,0,1,cry(c[3])); if (e) quad_(f+4,7,3,5,1,cry(c[1])); else quad_(f+4,3,7,1,5,cry(c[0])); quad_(f+8,6,7,2,3,cry(c[2])); u32 k2=c[e?5:4],k3=c[e?7:6]; face_(f+12,8,9,10,k2,k2,k3); face_(f+16,10,9,11,k3,k2,k3); } }
 static void jaws(void) { s32 tr_=now*22*80/60; int f0=tr_/200; s32 z=-V80(12)-(tr_-ms(f0,200)); for (int i=0;i<TEETH;i++,z+=200) { if (z-cz<200) continue; int k=i+f0; s32 x0=bendx(z),y0=-bendy(z); int fg=z-cz<3200?0:cut(dv(ms(z-cz-3200,16),8800),0,15); int hn=(k*7)%3; for (int e=0;e<2;e++) { int g=e?1:-1; s32 x=x0+g*688; if (ms(cut(ab(x-cx),0,30000),192)>ms(z-cz,160)+60000) continue; int jt=(dice[(k&63)+64*(e+1)]-128)>>4;
-		s32 t[3]; seen_(x,y0,z,t); if (t[2]<300||ab(t[0])>t[2]+200) continue; /* every tooth a little out of line */ s16 sh=ms(jt,-g*68); s16 m[9]; memcpy(m,cam.m,18); for (int r=0;r<9;r+=3) m[r]+=ms(cam.m[r+2],sh)>>12; mesh_job(toothv[hn][e],12,toothf[fg][e],10,m,t,HOW_BOTH,0,0); } } }
+		if (ab(x-cx)>z-cz+500) continue; /* every tooth a little out of line */ u32* q=thing_own(x,y0,z,toothv[hn][e],12,toothf[fg][e],10,HOW_BOTH); if (!q) return; q[0]=4096; q[1]=0; q[2]=0; q[3]=0; q[4]=4096; q[5]=0; q[6]=ms(jt,-g*68); q[7]=0; q[8]=4096; } } }
 
 /* ---- CROWD: the room ---- */
-static V3 wallp[6][6],topp[4][18],sidep[2][18],curt[3][24]; static u32 wallc[6][6],topc[4][17],sidec[2][17],red[16];
+static V3 wallp[6][6],topp[4][18],sidep[2][18]; static u32 wallc[6][6],topc[4][17],sidec[2][17],red[16]; static u16 redc[16]; static u32 wallf[5*5*4],topf[3*16*4],sidef[1*16*4];
 #define W_(f) ((int)((f)*160))
 static u32 warm(int l) { l=cut(l,0,4096); return (4+(l*124>>12))|(u32)(2+(l*105>>12))<<8|(u32)(4+(l*80>>12))<<16; }
-/* w by h points with a color each, rows of the same length in memory. how 1: one color a square */
-static void mesh(const V3* v,const u32* c,int w,int h,int cw,int how,int bias,u32 (*t)(u32)) { for (int j=1;j<h;j++) { u32* f=alloc_((w-1)*4); if (!f) return; const u32 *cc=c+j*cw,*cb=cc-cw; u32* o=f; for (int i=0;i+1<w;i++,o+=4) { if (how==1) quad_(o,i,i+1,w+i,w+i+1,cry(t(blend(cb[i],cc[i+1],8)))); else { u32 A=t(cb[i]),B=t(cb[i+1]),C=t(cc[i]),D=t(cc[i+1]); face_(o,i,i+1,w+i,A,B,C); face_(o+2,w+i,i+1,w+i+1,C,B,D); } } world_job(v+(j-1)*w,w*2,f,(w-1)*2,HOW_BOTH,bias); } }
+/* w by h points with a color each, rows of the same length in memory. how 1: one color a square. Faces whose colors never change are made once */
+static void mesh_faces(u32* o,const u32* c,int w,int h,int cw,int how,u32 (*t)(u32)) { for (int j=1;j<h;j++) { const u32 *cc=c+j*cw,*cb=cc-cw; for (int i=0;i+1<w;i++,o+=4) { if (how==1) quad_(o,i,i+1,w+i,w+i+1,cry(t(blend(cb[i],cc[i+1],8)))); else { u32 A=t(cb[i]),B=t(cb[i+1]),C=t(cc[i]),D=t(cc[i+1]); face_(o,i,i+1,w+i,A,B,C); face_(o+2,w+i,i+1,w+i+1,C,B,D); } } } }
+static void mesh_out(const V3* v,const u32* f,int w,int h,int bias) { for (int j=1;j<h;j++) world_job(v+(j-1)*w,w*2,f+(j-1)*(w-1)*4,(w-1)*2,HOW_BOTH,bias); }
 static u32 t_brick(u32 c) { return BRICK(c); }
 static u32 t_board(u32 c) { return BOARDS(c); }
 static u32 t_cloth(u32 c) { return LEATHER(c); }
 static void room_in(void) { sun(CROWD_L); for (int j=0;j<6;j++) for (int i=0;i<6;i++) { int x=i*4-10,y=j*3-6; wallp[j][i].x=x*160; wallp[j][i].y=-(y+5)*160; wallp[j][i].z=W_(12); int d=4096-(x*x+y*y)*31; wallc[j][i]=warm(d<205?205:d); }
 	for (int i=0;i<17;i++) { for (int j=0;j<4;j++) { topp[j][i].x=(icos(i*64)*(j*336))>>12; topp[j][i].y=-W_(.45f); topp[j][i].z=W_(8)+((isin(i*64)*(j*336))>>12); topc[j][i]=warm(4096-j*819); } for (int j=0;j<2;j++) { sidep[j][i].x=(icos(i*64)*1024)>>12; sidep[j][i].y=-W_(.45f)+j*W_(1.1f); sidep[j][i].z=W_(8)+((isin(i*64)*1024)>>12); sidec[j][i]=warm(1311-j*410); } }
-	static const u8 a[3]={31,0,10},b[3]={242,41,76}; for (int i=0;i<16;i++) { u32 c=0; for (int k=0;k<3;k++) c|=(u32)((a[k]+(b[k]-a[k])*i/15)*(k?17:29)>>5)<<(k*8); red[i]=c; } }
-static void room(void) { mesh(&wallp[0][0],&wallc[0][0],6,6,6,0,-60,t_brick); mesh(&topp[0][0],&topc[0][0],17,4,17,1,-40,t_board); mesh(&sidep[0][0],&sidec[0][0],17,2,17,1,-20,t_board);
-	static u32 cc[3][23]; for (int g=-1;g<2;g+=2) { V3* v=alloc_(3*23*2); if (!v) return; for (int j=0;j<3;j++) for (int i=0;i<23;i++) { int p=i*301+(now*524>>8)+j*256; s32 w=isin(p); V3* q=&v[j*23+i]; q->x=g*(W_(8.2f)+i*62); q->y=-W_(13)+j*W_(7); q->z=W_(10.3f)+(ms(w,88)>>12)-i*15; int l=1434+(ms(icos(p),1147)>>12)+j*600; cc[j][i]=red[cut(l>>8,0,15)]; } mesh(v,&cc[0][0],23,3,23,0,-10,t_cloth); } }
+	static const u8 a[3]={31,0,10},b[3]={242,41,76}; for (int i=0;i<16;i++) { u32 c=0; for (int k=0;k<3;k++) c|=(u32)((a[k]+(b[k]-a[k])*i/15)*(k?17:29)>>5)<<(k*8); red[i]=c; redc[i]=cry(t_cloth(c)); }
+	mesh_faces(wallf,&wallc[0][0],6,6,6,0,t_brick); mesh_faces(topf,&topc[0][0],17,4,17,1,t_board); mesh_faces(sidef,&sidec[0][0],17,2,17,1,t_board); }
+static void room(void) { mesh_out(&wallp[0][0],wallf,6,6,-60); mesh_out(&topp[0][0],topf,17,4,-40); mesh_out(&sidep[0][0],sidef,17,2,-20);
+	/* the curtains swing: corners and colors new every time */
+	for (int g=-1;g<2;g+=2) { V3* v=alloc_(3*23*2); if (!v) return; u16 cc[3][23]; for (int j=0;j<3;j++) { int p=j*256+(now*524>>8); V3* q=&v[j*23]; int x=W_(8.2f),z=W_(10.3f),y=-W_(13)+j*W_(7); for (int i=0;i<23;i++,q++,p+=301,x+=62,z-=15) { s32 w=isin(p); q->x=g<0?-x:x; q->y=y; q->z=z+(ms(w,88)>>12); int l=1434+(ms(icos(p),1147)>>12)+j*600; cc[j][i]=redc[cut(l>>8,0,15)]; } }
+		for (int j=0;j<2;j++) { u32* f=alloc_(22*4); if (!f) return; u32* o=f; for (int i=0;i<22;i++,o+=4) { face3_(o,i,i+1,23+i,cc[j][i],cc[j][i+1],cc[j+1][i]); face3_(o+2,23+i,i+1,23+i+1,cc[j+1][i],cc[j][i+1],cc[j+1][i+1]); } world_job(v+j*23,46,f,44,HOW_BOTH,-10); } } }
 /* the back of a cat's head: 12 corners */
 static const V3 back[12] __attribute__((aligned(4)))={{0,-18,-138,0},{-168,20,0,0},{168,20,0,0},{-110,112,0,0},{110,112,0,0},{-108,-104,0,0},{0,-144,-20,0},{108,-104,0,0},{-140,-212,10,0},{140,-212,10,0},{-46,-134,0,0},{46,-134,0,0}};
 static u32 backf[7][18]; static u32 lookf[8];
+/* the same for cats far off (a few points of the picture): two four-corner pieces and the ears */
+static const V3 backfar[10] __attribute__((aligned(4)))={{-108,-104,0,0},{108,-104,0,0},{-168,20,0,0},{168,20,0,0},{-110,112,0,0},{110,112,0,0},{-140,-212,10,0},{-46,-134,0,0},{140,-212,10,0},{46,-134,0,0}};
+static u32 backfarf[7][12];
 static void backs(void) { static const u8 L[6]={44,38,17,13,54,46}; static const u8 g[7][4]={{5,6,1,0},{6,7,0,2},{1,0,3,4},{0,2,4,4},{8,10,5,5},{9,7,11,11}};
-	for (int fur=0;fur<7;fur++) { u32* f=backf[fur]; int n=0; static const u8 order[6]={5,4,3,2,1,0}; for (int o=0;o<6;o++) { int k=order[o]; const u8* q=g[k]; u16 c=cry(litc(FURC[fur],L[k])); if (k<3) { quad_(f+n*2,q[0],q[1],q[2],q[3],c); n+=2; } else { flat_(f+n*2,q[0],q[1],q[2],c); n++; } } } }
-static void heads_(int k,M* w) { for (int i=0;i<9;i++) w->m[i]=ms(cam.m[i],k)>>12; }
-static int head_at(const M* w,s32 x,s32 y,s32 z,int fur,s32* o) { seen_(x,y,z,o); if (o[2]<250||ab(o[0])>(ms(o[2],zx)>>8)+200||ab(o[1])>(ms(o[2],zy)>>8)+240) return 0; mesh_job(back,12,backf[fur],9,w->m,o,HOW_BOTH,0,0); return 1; }
-static void seats_out(void) { M w; heads_(2048,&w); u16 white=cry(0xD8F0E8),dot=cry(0x081008); int laugh=(now>192&&now<234)||now>552,eyes=now>474?cut((now-474)*273,0,4096):0; int h=ms(W_(.075f),eyes)>>12; for (int i=0;i<(int)(sizeof seats/8);i++) { const s16* q=seats+i*4; int r=q[3]>>8,n=q[3]>>3&31; if (r>=CAT_ROWS) break; s32 d=q[2]-cz; if (ms(cut(ab(q[0]-cx),0,30000),225)>ms(d,160)+W_(1.7f)*225l) continue; s32 y=q[1]-(gs[n]>>17); if (laugh) y-=ms(ab(isin((now*9612>>8)+n*133)),26)>>12; s32 o[3]; if (!head_at(&w,q[0],y,q[2],q[3]&7,o)) continue;
-		if (eyes&&o[2]>=292) { /* both eyes of one cat in one piece, a white diamond and a dark one in each */ u32* f; V3* v=dyn(16,8,HOW_BOTH,0,&f); if (!v) return; int at=dnv-16; int y0=o[1]-18; for (int s=-26;s<27;s+=52,v+=8) { int x=o[0]+s,z=o[2]-60; v[0].x=x-22; v[0].y=y0; v[1].x=x; v[1].y=y0-h-2; v[2].x=x; v[2].y=y0+h+2; v[3].x=x+22; v[3].y=y0; v[0].z=v[1].z=v[2].z=v[3].z=z; z-=12; v[4].x=x-7; v[4].y=y0; v[5].x=x; v[5].y=y0-h; v[6].x=x; v[6].y=y0+h; v[7].x=x+7; v[7].y=y0; v[4].z=v[5].z=v[6].z=v[7].z=z; }
-			for (int e=0;e<4;e++,at+=4,f+=4) quad_(f,at,at+1,at+2,at+3,e&1?dot:white); } } }
+	for (int fur=0;fur<7;fur++) { u32* f=backf[fur]; int n=0; static const u8 order[6]={5,4,3,2,1,0}; for (int o=0;o<6;o++) { int k=order[o]; const u8* q=g[k]; u16 c=cry(litc(FURC[fur],L[k])); if (k<3) { quad_(f+n*2,q[0],q[1],q[2],q[3],c); n+=2; } else { flat_(f+n*2,q[0],q[1],q[2],c); n++; } } f=backfarf[fur]; quad_(f,2,3,4,5,cry(litc(FURC[fur],L[2]))); quad_(f+4,0,1,2,3,cry(litc(FURC[fur],L[0]))); flat_(f+8,6,7,0,cry(litc(FURC[fur],L[4]))); flat_(f+10,8,1,9,cry(litc(FURC[fur],L[5]))); } }
+/* the eyes that open near the end: pieces that look straight at the eye, so their matrix undoes the camera's turn (the graphics processor turns every thing by it) */
+static V3 eyev[2][16+6]; static u32 eyef[2][8*2+2*2];
+static void eyes_shape(int h) { V3* v=eyev[ab_]; u32* f=eyef[ab_]; u16 white=cry(0xD8F0E8),dot=cry(0x081008); int y0=-18; for (int s=-26;s<27;s+=52,v+=8) { vset(v,s-22,y0,-60); vset(v+1,s,y0-h-2,-60); vset(v+2,s,y0+h+2,-60); vset(v+3,s+22,y0,-60); vset(v+4,s-7,y0,-72); vset(v+5,s,y0-h,-72); vset(v+6,s,y0+h,-72); vset(v+7,s+7,y0,-72); }
+	for (int e=0;e<4;e++) quad_(f+e*4,e*4,e*4+1,e*4+2,e*4+3,e&1?dot:white);
+	/* far away: one triangle an eye, the dot would not be a point */ for (int e=0;e<2;e++,v+=3) { int s=e?26:-26; vset(v,s-22,y0,-60); vset(v+1,s,y0-h-4,-60); vset(v+2,s+22,y0,-60); flat_(f+16+e*2,0+e*3,1+e*3,2+e*3,white); } }
+static void seats_out(void) { shared_(2048); int laugh=(now>192&&now<234)||now>552,eyes=now>474?cut((now-474)*273,0,4096):0; int h=ms(W_(.075f),eyes)>>12; static struct { s16 x,y,z; } seen[260]; int ns=0; for (int i=0;i<(int)(sizeof seats/8);i++) { const s16* q=seats+i*4; int r=q[3]>>8,n=q[3]>>3&31; if (r>=CAT_ROWS) break; s32 d=q[2]-cz; if (ms(cut(ab(q[0]-cx),0,30000),225)>ms(d,160)+W_(1.7f)*225l) continue; s32 y=q[1]-(gs[n]>>17); if (laugh) y-=ms(ab(isin((now*9612>>8)+n*133)),26)>>12;
+		if (d<1600) thing_at(q[0],y,q[2],back,12,backf[q[3]&7],9); else thing_at(q[0],y,q[2],backfar,10,backfarf[q[3]&7],6); if (eyes&&ns<260) { seen[ns].x=q[0]; seen[ns].y=y; seen[ns].z=q[2]; ns++; } }
+	if (ns) { eyes_shape(h); u32* r=rec_(10); if (!r) return; *r++=HEAD_(5,0,0); for (int i=0;i<3;i++) for (int j=0;j<3;j++) *r++=cam.m[j*3+i];
+		for (int i=0;i<ns;i++) if (seen[i].z-cz<1100) thing_at(seen[i].x,seen[i].y,seen[i].z,eyev[ab_],16,eyef[ab_],8); else thing_at(seen[i].x,seen[i].y,seen[i].z,eyev[ab_]+16,6,eyef[ab_]+16,2); } }
 /* ---- BATTLE: the stage ---- */
-static V3 deckp[5][12],frontp[2][12],ampp[28][6]; static u32 deckc[5][11],deckw[5][11],frontc[2][11]; static s8 ampside[28];
-static void candles(void) { for (int i=0;i<7;i++) for (int k=0;k<3;k++) { int h=56+((k*5+i)&3)*16; s32 x=ms(i-3,640)+k*56-72,z=W_(3.2f)+(k&1)*32; s32 a[3]={x+22,-h,z},b[3]={x+22,0,z}; s32 p[3],q[3]; seen_(a[0],a[1],a[2],p); seen_(b[0],b[1],b[2],q); if (p[2]<300||ab(p[0])>p[2]+100) continue; vline(p,q,22,22,0xC0DCE8,0x7088A0,0,0); card(x+22,-h-34,z,30,48,(now>>3)+k+i&1?16:20,0x808080,(i+k)&1,100); } }
-static void pit(void) { M w; heads_(3137,&w); for (int r=0;r<PIT_ROWS;r++) for (int i=-10;i<=10;i++) { int k=(i+10)*13+r*29,n=k%24; s32 x=(i*2+(r&1))*136+((gs[n]>>8)*48>>12),z=-32-r*248,j=ab(isin((now*8738>>8)+n*113)),y=-240+((j*(88*(128+dice[(r&15)*64+((i+20)&63)])/256))>>12)-r*19; if (z-cz<480||ms(cut(ab(x-cx),0,30000),208)>ms(z-cz,160)+40000) continue; s32 o[3]; head_at(&w,x,-y,z,k%5?0:(1+k%6)%7,o); } }
+static V3 deckp[5][12],frontp[2][12],ampp[28][6]; static u32 deckc[5][11],frontc[2][11]; static u32 deckf[9][4*10*4],frontf[10*4]; static s8 ampside[28];
+static void candles(void) { for (int i=0;i<7;i++) for (int k=0;k<3;k++) { int h=56+((k*5+i)&3)*16; s32 x=ms(i-3,640)+k*56-72,z=W_(3.2f)+(k&1)*32; s32 a[3]={x+22,-h,z},b[3]={x+22,0,z}; line2(a,b,22,22,cry(0xC0DCE8),cry(0x7088A0),0,0); card(x+22,-h-34,z,30,48,(now>>3)+k+i&1?16:20,0x808080,(i+k)&1,100); } }
+static void pit(void) { shared_(3137); for (int r=0;r<PIT_ROWS;r++) for (int i=-10;i<=10;i++) { int k=(i+10)*13+r*29,n=k%24; s32 x=(i*2+(r&1))*136+((gs[n]>>8)*48>>12),z=-32-r*248,j=ab(isin((now*8738>>8)+n*113)),y=-240+((j*(88*(128+dice[(r&15)*64+((i+20)&63)])/256))>>12)-r*19; if (z-cz<480||ms(cut(ab(x-cx),0,30000),208)>ms(z-cz,160)+40000) continue; thing_at(x,-y,z,back,12,backf[k%5?0:(1+k%6)%7],9); } }
 #define AMPS 28
 static V3 av[2][AMPS][20] __attribute__((aligned(4))); static u32 af[AMPS][40]; static u8 ann[AMPS];
 static void amps_in(void) { static const signed char R[6][2]={{64,0},{32,55},{-32,55},{-64,0},{-32,-55},{32,-55}}; for (int n=0;n<AMPS;n++) { int g=ampside[n]; V3* v=av[0][n]; u32* f=af[n]; memcpy(v,ampp[n],6*sizeof(V3)); int nf=2,nv=6; quad_(f,0,1,2,3,cry(0x3A3040)); if (g) { quad_(f+4,g>0?0:1,4,g>0?2:3,5,cry(g>0?0x20141E:0x302030)); nf=4; }
 		s32 mx=(v[0].x+v[3].x)>>1,my=(v[0].y+v[3].y)>>1,mz=(v[0].z+v[3].z)>>1; s32 hx=(v[1].x-v[0].x)>>1,hz=(v[1].z-v[0].z)>>1;
 		for (int q=0;q<2;q++) { int rad=q?28:46; s32 py=my+(q?-W_(.85f):W_(.55f)); vset(v+nv,mx,py,mz-10); for (int e=0;e<6;e++) vset(v+nv+1+e,mx+(ms(hx,ms(R[e][0],rad)>>6)>>6),py+(ms(W_(1.1f),ms(R[e][1],rad)>>6)>>6),mz-8+(ms(hz,ms(R[e][0],rad)>>6)>>6)); for (int e=0;e<6;e++,nf++) face_(f+nf*2,nv,nv+1+e,nv+1+(e+1)%6,0x241C28,0x685870,0x685870); nv+=7; }
 		ann[n]=nf; memcpy(av[1][n],v,sizeof av[0][0]); } }
+static V3 trv[12*14*4] __attribute__((aligned(4))); static u32 trf[1][12*14*4];
+static void bar_(V3* v,u32* f,int o,const s32* a,const s32* b,int r,u16 col) { s32 dx=b[0]-a[0],dy=b[1]-a[1]; int l=root(dx*dx+dy*dy); if (!l) l=1; int nx=-dy*r/l,ny=dx*r/l; vset(v,a[0]+nx,a[1]+ny,a[2]); vset(v+1,b[0]+nx,b[1]+ny,b[2]); vset(v+2,a[0]-nx,a[1]-ny,a[2]); vset(v+3,b[0]-nx,b[1]-ny,b[2]); quad_(f,o,o+1,o+2,o+3,col); }
+/* twelve pieces, two beams and a zigzag each (pane() draws the same for the finish line). A job holds 120 corners at most: four pieces make 56 bars, so two bars a job less */
+static void truss_in(void) { int q=0; for (int e=0;e<2;e++) { u16 col=cry(tex(e?0x181418:0x605860,170,166,180)); for (int i=0;i<6;i++) { s32 x0=i*W_(5.36f)-W_(16.1f),w=W_(5.36f),top=-W_(13.85f),h=W_(1.5f),z=W_(7)+e*W_(1.4f); s32 a[3],b[3];
+		#define P_(o,fu,v) o[0]=x0+w*(fu)/12; o[1]=top+h*(v)/6; o[2]=z;
+		for (int k=0;k<14;k++,q++) { int u0,u1,v0,v1; if (k<2) { u0=0; u1=12; v0=v1=k?6:0; } else { u0=k-2; u1=k-1; v0=(k&1)?6:0; v1=(k&1)?0:6; } P_(a,u0,v0) P_(b,u1,v1) bar_(trv+q*4,trf[0]+q*4,(q%18)*4,a,b,k<2?8:6,col); }
+		#undef P_
+	} } }
+static void truss(void) { for (int q=0;q<12*14;q+=18) { int n=12*14-q; if (n>18) n=18; world_job(trv+q*4,n*4,trf[0]+q*4,n*2,HOW_BOTH,0); } }
 static void stage_in(void) { sun(BATTLE_L); for (int j=0;j<5;j++) for (int i=0;i<11;i++) { int x=i*3-15; deckp[j][i].x=x*160; deckp[j][i].y=0; deckp[j][i].z=W_(2.6f)+j*W_(3.25f); int l=50-x*x*22/100; deckc[j][i]=halfc(litc(0xFFFFFF,l)); if (j<2) { frontp[j][i].x=x*160; frontp[j][i].y=j*W_(2.2f); frontp[j][i].z=W_(2.6f); frontc[j][i]=halfc(litc(0xFFFFFF,22-j*8)); } }
 	int n=0; for (int e=0;e<2;e++) for (int i=0;i<4;i++) for (int j=0;j<3;j++,n++) { int g=e?1:-1; s32 x=g*(W_(10.4f)+j*W_(2.7f)),z=W_(9.8f)-j*W_(1.1f),y=-i*W_(3.3f); int a=g*51; s32 c=icos(a),s=isin(a); for (int k=0;k<6;k++) { s32 u=(k&1?1:-1)*W_(1.6f),w=k<4?-W_(1.02f):W_(1.02f); if (k>3) u=-g*W_(1.6f); V3* v=&ampp[n][k]; v->x=x+((ms(c,u)+ms(s,w))>>12); v->z=z+((ms(-s,u)+ms(c,w))>>12); v->y=y-((k<4?k&2:k&1)?0:W_(3.2f)); } ampside[n]=g; }
-	for (int i=0;i<4;i++,n++) { static const s16 bx[4]={-W_(8.25f),-W_(4.95f),W_(4.95f),W_(8.25f)}; for (int k=0;k<6;k++) { V3* v=&ampp[n][k]; v->x=bx[i]+(k&1?W_(1.7f):-W_(1.7f)); v->z=W_(13.4f); v->y=k&2?0:-W_(3.4f); } ampside[n]=0; } amps_in(); sun((Sun){{41,20,46},{204,128,107},{0,0,0}}); backs(); }
-static void stage(void) { shade4(0,0,0,320,130,0x0A0406,0x260C22); fill(0x0C0A14); for (int k=0;k<55;k++) { u32 c=(&deckc[0][0])[k]; if (k&1) c+=(u32)(shake>>9)*0x10101; (&deckw[0][0])[k]=c; } mesh(&deckp[0][0],&deckw[0][0],11,5,11,1,-60,t_board); mesh(&frontp[0][0],&frontc[0][0],11,2,11,1,-30,t_board);
+	for (int i=0;i<4;i++,n++) { static const s16 bx[4]={-W_(8.25f),-W_(4.95f),W_(4.95f),W_(8.25f)}; for (int k=0;k<6;k++) { V3* v=&ampp[n][k]; v->x=bx[i]+(k&1?W_(1.7f):-W_(1.7f)); v->z=W_(13.4f); v->y=k&2?0:-W_(3.4f); } ampside[n]=0; } amps_in(); truss_in(); for (int b=0;b<9;b++) { u32 w[5][11]; for (int k=0;k<55;k++) { u32 c=(&deckc[0][0])[k]; if (k&1) c+=(u32)b*0x10101; (&w[0][0])[k]=c; } mesh_faces(deckf[b],&w[0][0],11,5,11,1,t_board); } mesh_faces(frontf,&frontc[0][0],11,2,11,1,t_board); sun((Sun){{41,20,46},{204,128,107},{0,0,0}}); backs(); }
+static void stage(void) { shade4(0,0,0,320,130,0x0A0406,0x260C22); fill(0x0C0A14); mesh_out(&deckp[0][0],deckf[cut(shake>>9,0,8)],11,5,-60); mesh_out(&frontp[0][0],frontf,11,2,-30);
 	s32 at[3]; seen_(0,0,0,at); for (int n=0;n<AMPS;n++) { s32 o[3]; seen_(ampp[n][0].x,ampp[n][0].y,ampp[n][0].z,o); if (o[2]<200||ab(o[0])>o[2]+700) continue; int in=(ms(shake,n/3&1?7:4)>>12)+1; V3* v=av[ab_][n]; s16 mz=((v[0].z+v[3].z)>>1)-8-in*2; v[6].z=v[13].z=mz; mesh_job(v,20,af[n],ann[n],cam.m,at,HOW_BOTH,0,0); }
-	/* the frame above */ for (int e=0;e<2;e++) for (int i=0;i<6;i++) { s32 c[4][3]; for (int k=0;k<4;k++) { c[k][0]=(i+(k&1))*W_(5.36f)-W_(16.1f); c[k][1]=k&2?-W_(12.35f):-W_(13.85f); c[k][2]=W_(7)+e*W_(1.4f); } pane(c,13,e?0x181418:0x605860); }
+	/* the frame above */ truss();
 	for (int e=0;e<4;e++) { s32 x=(e&2?W_(15.6f):-W_(15.6f))+(e&1)*W_(.9f); s32 a[3]={x,-W_(13.8f),W_(7)},b[3]={x,0,W_(7)}; line(a,b,W_(.08f),0x9C949C); } }
 /* ---- the inside of the mouth ---- */
-static void bowl(void) { static V3 v[7][13],t[3][9]; static u32 c[7][13],k[3][9]; if (!c[0][0]) { for (int j=0;j<7;j++) for (int i=0;i<13;i++) { int a=(i-6)*62+256,b=(j-3)*70; s32 r=W_(10)+(i*7+j*5)%4*12; v[j][i].x=((icos(a)*icos(b)>>12)*r)>>12; v[j][i].y=-((isin(b)*r)>>12); v[j][i].z=(((isin(a)*icos(b)>>12)*r)>>12)-160; c[j][i]=halfc(litc(0xFFFFFF,28+j*2-ab(i-6)*3/2)); } for (int j=0;j<3;j++) for (int i=0;i<9;i++) { int a=i*64; t[j][i].x=-(icos(a)*W_(5.6f))>>12; t[j][i].y=W_(7.6f)-((isin(a)*W_(3.5f))>>12); t[j][i].z=-W_(3)+j*W_(5); k[j][i]=litc(0x7864A8,16+((isin(a)*20)>>12)); } }
-	mesh(&v[0][0],&c[0][0],13,7,13,0,-60,t_cloth); mesh(&t[0][0],&k[0][0],9,3,9,0,-20,t_cloth); }
+static void bowl(void) { static V3 v[7][13],t[3][9]; static u32 c[7][13],k[3][9]; static u32 cf[6*12*4],kf[2*8*4]; if (!c[0][0]) { for (int j=0;j<7;j++) for (int i=0;i<13;i++) { int a=(i-6)*62+256,b=(j-3)*70; s32 r=W_(10)+(i*7+j*5)%4*12; v[j][i].x=((icos(a)*icos(b)>>12)*r)>>12; v[j][i].y=-((isin(b)*r)>>12); v[j][i].z=(((isin(a)*icos(b)>>12)*r)>>12)-160; c[j][i]=halfc(litc(0xFFFFFF,28+j*2-ab(i-6)*3/2)); } for (int j=0;j<3;j++) for (int i=0;i<9;i++) { int a=i*64; t[j][i].x=-(icos(a)*W_(5.6f))>>12; t[j][i].y=W_(7.6f)-((isin(a)*W_(3.5f))>>12); t[j][i].z=-W_(3)+j*W_(5); k[j][i]=litc(0x7864A8,16+((isin(a)*20)>>12)); } mesh_faces(cf,&c[0][0],13,7,13,0,t_cloth); mesh_faces(kf,&k[0][0],9,3,9,0,t_cloth); }
+	mesh_out(&v[0][0],cf,13,7,-60); mesh_out(&t[0][0],kf,9,3,-20); }

@@ -40,9 +40,12 @@ static int pitch_(int n) { return n; }
 
 /* ---- the game's rules run on the sound processor (dsp.s does the sums of logic(), step for step); here its state is asked for and fetched ---- */
 static void rules_reset(void) { for (int i=0;i<48;i++) IL(dsp_code_X_GS+i*4)=0; for (int i=0;i<96*7;i++) IL(dsp_code_X_BITS+i*4)=0; IL(dsp_code_X_SHAKE)=0; }
-static void rules(int part,int first,int n) { IL(dsp_code_X_PART)=part; IL(dsp_code_X_STEP)=first; IL(dsp_code_X_N)=n; IL(dsp_code_X_RS)=rs; IL(dsp_code_X_CMD)=1; while (IL(dsp_code_X_CMD)); rs=IL(dsp_code_X_RS); shake=IL(dsp_code_X_SHAKE);
+static void rules_go(int part,int first,int n) { IL(dsp_code_X_PART)=part; IL(dsp_code_X_STEP)=first; IL(dsp_code_X_N)=n; IL(dsp_code_X_RS)=rs; IL(dsp_code_X_CMD)=1; }
+static void rules_get(void) { while (IL(dsp_code_X_CMD)); rs=IL(dsp_code_X_RS); shake=IL(dsp_code_X_SHAKE);
 	const vu32* g=(const vu32*)dsp_code_X_GS; for (int i=0;i<24;i++) { gs[i]=g[i]; gv[i]=g[24+i]; }
-	const vu32* r=(const vu32*)dsp_code_X_BITS; for (int i=0;i<96;i++,r+=7) { Bit* p=&bits[i]; p->life=r[6]; p->x=r[0]; /* also the dead ones: the SAME RUN CHECK looks at where they were */ p->y=r[1]; p->z=r[2]; p->vx=r[3]; p->vy=r[4]; p->vz=r[5]; } }
+	const vu32* r=(const vu32*)dsp_code_X_BITS; for (int i=0;i<96;i++,r+=7) { Bit* p=&bits[i]; if ((p->life=r[6])>0) { p->x=r[0]; p->y=r[1]; p->z=r[2]; } } } /* the speeds stay on the sound processor: nothing here looks at them */
+/* the SAME RUN CHECK also looks at where the dead sparks were */
+static void rules_all(void) { const vu32* r=(const vu32*)dsp_code_X_BITS; for (int i=0;i<96;i++,r+=7) { Bit* p=&bits[i]; p->x=r[0]; p->y=r[1]; p->z=r[2]; } }
 
 /* ---- the picture: one object over the whole screen; the interrupt writes its list again every picture ---- */
 #define FB0 0x100000
@@ -65,7 +68,7 @@ static void bwait(void) { while (!(IL(0xF02238)&1)); }
 static u32* pp; static void pair(int reg,u32 v) { *pp++=reg; *pp++=v; }
 static void rect(int x,int y,int w,int h,u16 c) { pair(0x04,0x00014261); pair(0x0C,(u32)y<<16|x); pair(0x10,1ul<<16|(u16)-w); pair(0x68,(u32)c<<16|c); pair(0x6C,(u32)c<<16|c); pair(0x3C,(u32)h<<16|w); pair(0x38,0x00010220); }
 static void wide(int y,int h,u16 c) { pair(0x0C,(u32)y<<16); pair(0x68,(u32)c<<16|c); pair(0x6C,(u32)c<<16|c); pair(0x3C,(u32)h<<16|320); pair(0x38,0x00010220); }
-static void head_(void) { pair(0x00,fb); pair(0x04,0x00004261); pair(0x08,0x00F00140); pair(0x0C,0); pair(0x10,1ul<<16|(u16)-320); pair(0x14,0); pair(0x18,0); pair(0x1C,0); pair(0x20,0); pair(0x58,0xFFFFFFFF); pair(0x5C,0xFFFFFFFF); pair(0x70,0); pair(0x74,0); }
+static void head_(void) { pair(0x00,fb); pair(0x04,0x00004261); pair(0x08,0x00F00140); pair(0x0C,0); pair(0x10,1ul<<16|(u16)-320); pair(0x14,0); pair(0x18,0); pair(0x1C,0); pair(0x20,0); pair(0x58,0xFFFEFFFE); pair(0x5C,0xFFFEFFFE); pair(0x70,0); pair(0x74,0); }
 static u32* background(u32* ret) { u32* list=alloc_(1100); if (!list) return ret; pp=list; *pp++=5; u32* count=pp++; u32* first=pp; head_();
 	wide(0,240,cry(back_.fill));
 	if (back_.high) { int n=back_.high>>2; s32 c[3],d[3]; for (int k=0;k<3;k++) { c[k]=(s32)(back_.top>>(k*8)&255)<<8; d[k]=(((s32)(back_.bot>>(k*8)&255)<<8)-c[k])/n; } for (int i=0;i<n;i++) { wide(i*4,4,cry((u32)(c[0]>>8)|(u32)(c[1]>>8)<<8|(u32)(c[2]>>8)<<16)); for (int k=0;k<3;k++) c[k]+=d[k]; } }
@@ -83,9 +86,9 @@ static void logo_(int X,int Y) { vu16* d=(vu16*)fb; const u16* s=logo_img; for (
 /* ---- one picture: the list is made while the picture before it is drawn ---- */
 static Word wsave[2][40]; static int nwsave[2],lsave[2],lysave[2];
 static int bar_w,panel_;
-static u32* list_begin(void) { ab_^=1; jstart=jp=arena[ab_]; jtop=arena[ab_]+ARENA; dnv=dnf=0; fb=ab_?FB1:FB0; njob=ntri=0; memset(&back_,0,sizeof back_); nword=0; logo_x=0; bar_w=-1; panel_=0;
+static u32* list_begin(void) { ab_^=1; jstart=jp=arena[ab_]; jtop=arena[ab_]+ARENA; dnv=dnf=0; dvr=dv_[ab_]; dfr=df_[ab_]; dvend=dvr+DVS-DN; dfend=dfr+DVS*3-DN*4; fb=ab_?FB1:FB0; njob=ntri=0; memset(&back_,0,sizeof back_); nword=0; logo_x=0; bar_w=-1; panel_=0; popen_=0;
 	*jp++=4; *jp++=fb; *jp++=6; *jp++=0; return jp; }
-static void list_end(void) { dyn_flush(); u32* ret=jstart+4;
+static void list_end(void) { dyn_flush(); prim_end(); u32* ret=jstart+4;
 	if ((bar_w>=0||panel_)&&jtop-jp>260) { pp=jp; *pp++=5; u32* count=pp++; u32* first=pp; head_(); if (panel_) { rect(55,33,210,178,cry(0x8C70E0)); rect(55,35,210,174,cry(0x120A1A)); } if (bar_w>=0) { rect(250,13,58,5,cry(0x100814)); if (bar_w) rect(251,14,bar_w,3,cry(GOLD)); } *count=(pp-first)>>1; jp=pp; }
 	*jp++=0; jstart[3]=(u32)background(ret);
 	memcpy(wsave[ab_],word_,sizeof(Word)*nword); nwsave[ab_]=nword; lsave[ab_]=logo_x?logo_x+1:0; lysave[ab_]=logo_y; }
@@ -103,16 +106,16 @@ static void play(int tenths) { IL(dsp_code_X_END)=0; u32 at=(u32)music+((u32)ten
 #define SLOT 630
 #define INTRO 240
 #ifndef PACE0
-#define PACE0 12
+#define PACE0 7
 #endif
 #ifndef PACE1
-#define PACE1 9
+#define PACE1 6
 #endif
 #ifndef PACE2
-#define PACE2 11
+#define PACE2 6
 #endif
 #ifndef PACE3
-#define PACE3 18
+#define PACE3 7
 #endif
 static const u8 PACE[4]={PACE0,PACE1,PACE2,PACE3};
 static const char* const NAME[4]={"FLIGHT","RACE","CROWD","BATTLE"};
@@ -121,11 +124,12 @@ static volatile u8 mark_[5+18];
 static void scene(int k,u32 from) { int pace=PACE[k],npic=0,n=0,done_=0,drawn=0,worst=999; u32 t0=0,win=0;
 	memset(bits,0,sizeof bits); memset(gs,0,sizeof gs); memset(gv,0,sizeof gv); shake=0; rs=k*7919+1; step=now=0; fine_=k>1; cx=cy=cz=0; rules_reset();
 	if (k==2) { sun((Sun){{33,18,43},{158,107,102},{0,0,0}}); backs(); } if (k==3) { sun((Sun){{41,20,46},{204,128,107},{0,0,0}}); backs(); }
-	for (int pic=0;pic*pace<STEPS;pic++) { int target=pic*pace; if (done_<=target) { rules(k,done_,target+1-done_); done_=target+1; step=now=target; }
+	rules_go(k,0,1); done_=1; for (int pic=0;pic*pace<STEPS;pic++) { int target=pic*pace; rules_get(); step=now=target; if (target+pace<STEPS) { rules_go(k,done_,target+pace+1-done_); done_=target+pace+1; }
 		list_begin(); if (k==0) flight(); else if (k==1) race(); else if (k==2) crowd(); else battle(); bar_w=(int)(ms(target,56)/STEPS); list_end();
 		u32 at=from+(u32)target;
 		flip(at-pace,1); if (pic==1) { settle(); t0=shown_at; win=shown_at; if ((s32)(shown_at-from)>2) play(40+k*105+(int)((shown_at-from)/6)); } if (pic>1) { n++; if (shown_at-win>=60) { int f=(int)((u32)(n)*600ul/(shown_at-win)); if (f<worst) worst=f; win=shown_at; n=0; } } npic++; }
-	if (done_<STEPS) { rules(k,done_,STEPS-done_); done_=STEPS; step=now=STEPS-1; }
+	if (done_<STEPS) { rules_go(k,done_,STEPS-done_); rules_get(); done_=STEPS; step=now=STEPS-1; }
+	rules_all();
 	flip(from+(u32)((npic-1)*pace),0); settle(); u32 took=shown_at-t0+pace; drawn=npic; fps[k]=(int)(((u32)drawn*5994ul+took*5)/(took*10)); low[k]=worst>fps[k]?(fps[k]+5)/10:(worst+5)/10;
 	for (int i=0;i<24;i++) { ch=(ch<<1|ch>>31)^gs[i]; ck=(ck<<1|ck>>31)+gv[i]+ch; } for (int i=0;i<96;i++) { ch+=bits[i].x*31+bits[i].y; ck^=(ch<<3)+bits[i].z; } ck+=rs; }
 static void title_picture(int t) { step=now=t; list_begin(); fine_=0; title(); list_end(); }
@@ -144,7 +148,7 @@ int main(void) {
 	letters(); build_ol(0,FB0); build_ol(1,FB0); olshow=0; { for (int i=0;i<16;i++) live[i]=ol[0][i]; } { u32 a=(u32)live; IL(0xF00020)=a<<16|a>>16; } IW(0xF00038)=189; IW(0xF0003A)=189; IW(0xF0003C)=0x670; IW(0xF00028)=0x6C1; /* 320 columns in the middle of the TV */
 	for (u32 i=0;i<sizeof gpu_code/4;i++) IL(gpu_code_at+i*4)=gpu_code[i]; IL(gpu_code_X_LIST)=0; IL(gpu_code_X_DONE)=0; for (u32 i=0;i<sizeof dsp_code/4;i++) IL(dsp_code_at+i*4)=dsp_code[i]; IL(dsp_code_X_POS)=0; IL(dsp_code_X_END)=0; IL(dsp_code_X_CMD)=0; IL(dsp_code_X_SINT)=(u32)sint; IL(dsp_code_X_PUSH)=(u32)push;
 	IL(0xF02110)=gpu_code_at; IL(0xF02114)=1; IL(0xF1A110)=dsp_code_at; IL(0xF1A114)=1; IW(0xF000E0)=0x0101; __asm__ volatile("move.w #0x2000,%sr");
-	land_in(); teeth_in(); room_in(); stage_in();
+	flame_in(); land_in(); teeth_in(); room_in(); stage_in();
 	if (PART>=0) for (;;) { ch=ck=0; scene(PART,ticks+4); }
 	u32 zero=ticks+2; title_picture(0); flip(zero,1); title_picture(4); flip(zero,1); settle(); play(0); zero=shown_at;
 	for (int t=8;t<INTRO-4;t+=4) { title_picture(t); flip(zero+t-4,1); }

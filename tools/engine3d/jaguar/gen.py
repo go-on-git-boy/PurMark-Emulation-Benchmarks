@@ -91,7 +91,7 @@ def emit(name,s,scale,out,light,haze=0,front=0,cells=None,sh=0,flat=0):
         use={}; now=[]; rest=[]
         for f in todo:
             new=[k for k in dict.fromkeys(f[0]) if k not in use]
-            if len(use)+len(new)<=120:
+            if len(use)+len(new)<=72:
                 for k in new: use[k]=len(use)
                 now.append(f)
             else: rest.append(f)
