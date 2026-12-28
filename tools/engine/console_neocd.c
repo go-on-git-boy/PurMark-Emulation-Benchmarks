@@ -3,7 +3,11 @@
    Every scene is 600 steps, a new picture every step. Nothing is read from buttons. -DPART=n repeats one scene, -DCOUNT measures how many sprites stand in one line.
    The picture is made in the half of the sprites that is not shown; in the pause between two pictures the halves change places */
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16; typedef unsigned long u32; typedef long s32;
+#ifdef AES	/* the cartridge for the Neo Geo home console: the tables are in the cartridge (build_neogeo.py) */
+#define assets ((const u8*)0x200000)
+#else
 #define assets ((const u8*)0x120000)	/* BENCHD.PRG, loaded there by the disc */
+#endif
 #include "data.h"
 static s16 sn(u16 a);
 #include "neocd_dust.h"
@@ -210,7 +214,11 @@ static void scene(u16 p) { u16 t0=tick; sc=p; sound_=0x80|(p+2); state(p+1); hid
 static void page(const void* pal,const u16* data,u16 n,u16 cols,u16 rows,s16 x,s16 y) { hide(); colours(pal); layer(0,data,n,cols,rows,x,y,0,20); low_=20; }
 #define PAGE(pal,name) page(pal,name,name##_n,name##_cols,name##_rows,name##_x,name##_y)
 static void page_show(void) { begin(); layer_show(0,0,0,0,0,0); finish(); }
-int main(void) { R8(0x3A001F)=0; R16(0x3C000C)=7; R16(0xFF0004)=0x330; vec_line=(u32)raster; R16(0x3C0004)=1; sound_=0; sent_=0; pushes_fill(); check=0;
+int main(void) { R8(0x3A001F)=0; R16(0x3C000C)=7; 
+#ifndef AES
+	R16(0xFF0004)=0x330;	/* a register of the CD console only */
+#endif
+	vec_line=(u32)raster; R16(0x3C0004)=1; sound_=0; sent_=0; pushes_fill(); check=0;
 	report[0]='P'; report[1]='M'; report[2]='R'; report[3]='K'; report[4]=1; state(0);
 	front_=HALF; hide(); __asm__ volatile("move.w #0x2000,%sr");
 	if (PART<0) { PAGE(PAL4,title); page_show(); middle(5,"EMULATION BENCHMARKS",0); middle(24,CONSOLE,0); middle(26,"YOU ARE BEING MEASURED",2); text(29,24,"VERSION " VERSION,3); { u16 t=tick; waitfor(t+2); sound_=0x81; waitfor(t+TITLE_TICKS); } }
