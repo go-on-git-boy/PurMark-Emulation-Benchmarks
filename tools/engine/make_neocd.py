@@ -20,6 +20,7 @@ def dreamcast():
         if d and os.path.isfile(d+'/scenes.h'): return os.path.abspath(d)
     sys.exit('the Dreamcast source is missing: DC=folder of consoles/dreamcast/source')
 
+DEFS=[]   # another console's screen for the cutter (see SX in neocd_cut/host.c)
 def cut(P):
     """every picture the console needs, drawn by the Dreamcast program. P: a new picture every so many steps, for each figure and layer"""
     D=dreamcast(); C=E+'/neocd_cut'
@@ -30,12 +31,12 @@ def cut(P):
         L[2]=[f'room 2002 0 {P["room"]} 0 599 -1 -1',f'com 2004 80000000 {P["mike"]} 1 599 -1 -1','laugh 2008 80000000 5 180 599 -1 -1',f'cats 810 0 {P["crowd"]} 2 599 -1 -1']
         L[3]=[f'pit 80 0 {P["pit"]} 1 599 -1 -1','back 6c4e 0 50 0 599 -1 -1',f'fire 1000 464e {P["fire"]} 100 {100+23*4} -1 -1']+[f'k{i} {(1<<(20+i))|0x4000:x} 80000000 {P["kittens"]} {i%6} 599 -1 -1' for i in range(7)]+[f'p{i} {(1<<(27+i))|0x4000:x} 80000000 {P["players"]} {i} 599 -1 -1' for i in range(4)]
         return ['\n'.join(x)+'\n' for x in L]
-    L=lists(); key=hashlib.md5(b''.join(open(f'{D}/{n}','rb').read() for n in ('base.h','shapes.h','scenes.h','art.h','models.h','load.h','benchmark.c'))+b''.join(open(f'{C}/{n}','rb').read() for n in ('host.c','marks.py','prep.sh'))+''.join(L).encode()).hexdigest()[:12]
+    L=lists(); key=hashlib.md5(b''.join(open(f'{D}/{n}','rb').read() for n in ('base.h','shapes.h','scenes.h','art.h','models.h','load.h','benchmark.c'))+b''.join(open(f'{C}/{n}','rb').read() for n in ('host.c','marks.py','prep.sh'))+''.join(L).encode()+' '.join(DEFS).encode()).hexdigest()[:12]
     O=os.path.join(os.environ.get('PURMARK_CACHE',os.path.join(tempfile.gettempdir(),'purmark-cache')),'neocd-'+key)
     if os.path.exists(O+'/done'): return O
     say('the Dreamcast program draws every picture (some minutes) ...'); shutil.rmtree(O,ignore_errors=True); W=tempfile.mkdtemp()
     for n in ('host.c','marks.py','prep.sh'): shutil.copy(C+'/'+n,W)
-    subprocess.run(['bash','prep.sh',D],cwd=W,check=True); subprocess.run([sys.executable,'-I','marks.py',D],cwd=W,check=True); subprocess.run(['gcc','-O3','-w','-fno-strict-aliasing','host.c','-o','cutter','-lm'],cwd=W,check=True)
+    subprocess.run(['bash','prep.sh',D],cwd=W,check=True); subprocess.run([sys.executable,'-I','marks.py',D],cwd=W,check=True); subprocess.run(['gcc','-O3','-w','-fno-strict-aliasing',*DEFS,'host.c','-o','cutter','-lm'],cwd=W,check=True)
     for p in range(4): os.makedirs(f'{O}/{p}',exist_ok=True); open(f'{O}/{p}/list','w').write(L[p])
     procs=[subprocess.Popen([W+'/cutter',str(p),f'{O}/{p}',f'{O}/{p}/list']) for p in range(4)]; assert all(x.wait()==0 for x in procs),'the cutter stopped'
     for k in ('4','5','-1'): subprocess.run([W+'/cutter',k,O,'x'],check=True)
