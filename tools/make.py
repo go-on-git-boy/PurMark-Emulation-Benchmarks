@@ -58,11 +58,22 @@ def pages(L,k,a):
         pg=L.get('page',{}); cw=min(W,pg.get('width',24)); n=pg.get('height',14); x=(W-cw)//2; y0=max(0,(Hh-n)//2); a[0][y0*8:(y0+n)*8,x*8:(x+cw)*8]=hexrgb('1a0a12')
         if y0: a[0][y0*8:y0*8+2,x*8:(x+cw)*8]=C['ROSE']; a[0][(y0+n)*8-2:(y0+n)*8,x*8:(x+cw)*8]=C['ROSE']
         L['_text']=(x+pg.get('indent',1 if cw>=24 else 0),y0+1,cw)
+def tones(L,k,steps,a):
+    """[tones] in the limits file, for consoles with very few shades: the light of every point becomes one of the shades by the limits of what it belongs to, so that figures stay apart from what is behind them.
+    For every scene a list of [layers, [from which light the 2nd shade, the 3rd, the 4th]]; layers 0: everything, a later line wins where the layer alone shows the same point as the whole picture"""
+    T=L['tones'][(NAMES+['TITLE','RESULTS'])[k].lower()]; n=L['color']['colors']; o=np.zeros(a.shape[:3],np.uint8); light=(a@np.array([.3,.59,.11])).astype(np.float32)
+    for bits,lim in T:
+        v=np.searchsorted(np.array(lim),light,side='right').astype(np.uint8)
+        if not bits: o=v; continue
+        N=(NAMES+['TITLE','RESULTS'])[k].lower(); b=render({**L,'show':{**L['show'],'draw_'+N:{**L['show'].get('draw_'+N,{}),'LAYERS':bits|65536}}},k,steps); own=(np.abs(b.astype(np.int16)-a).sum(-1)<4)&(b.sum(-1)>30); o[own]=v[own]
+    return np.repeat((o*(255//(n-1)))[...,None],3,-1)
 def scene(job):
     L,k,draft=job; w,h=L['screen']['size']; cw,ch=L['screen']['cell']
     ev=L['show']['every'][k]*(8 if draft else 1) if k<4 else 1; steps=list(range(0,600,ev)) if k<4 else [120] if k==4 else [190]; a=render(L,k,steps)
+    if L.get('tones'): a=tones(L,k,steps,a)
     if k<4: bar(a,steps,w,h)
-    pages(L,k,a); fixed=L['color'].get('palette'); fixed=[fixed] if fixed and not isinstance(fixed[0],list) else fixed; q=F.quantize(a,L['color'],cw,ch,fixed); out=F.Out(L['rom']['bank']); l=L; t={}
+    pages(L,k,a); fixed=L['color'].get('palette'); fixed=[fixed] if fixed and not isinstance(fixed[0],list) else fixed; col={**L['color'],'even':L['page']['even']} if k==5 and 'even' in L.get('page',{}) else L['color'] # the result page may keep its panel black
+    q=F.quantize(a,col,cw,ch,fixed); out=F.Out(L['rom']['bank']); l=L; t={}
     if k==5: # room for the letters
         S=q['S']; P=q['palettes']; d=lambda p,c:[((S[x]-hexrgb(c))**2).sum() for x in p]; pn=int(np.argmin([min(d(p,'f0e4c8'))+min(d(p,'1a0a12')) for p in P])); fg,bg=int(np.argmin(d(P[pn],'f0e4c8'))),int(np.argmin(d(P[pn],'1a0a12')))
         if L['color']['space']=='grey' and L['color']['mode']=='sets': # the greys are spread out: the ground of a letter is the grey the empty panel really became
