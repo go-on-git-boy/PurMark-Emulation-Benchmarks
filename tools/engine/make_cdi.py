@@ -87,6 +87,96 @@ def bar(s,sc):
             rgb=np.array(Image.fromarray(rgb).resize((68,5),Image.NEAREST)); sc.raw[key]=(rgb,np.ones((5,68),bool))
         sc.pics[n][1].append((key,300,14))
 
+# ---------------------------------------------------------------- FLIGHT
+def over(a,b): al=b[...,3:4]/255.; return (a[...,:3]*(1-al)+b[...,:3]*al).astype(np.uint8)
+def wide(a): return np.array(Image.fromarray(a).resize((round(PW*K),a.shape[0]),Image.BICUBIC))[:,X0:X0+BW]
+def hsh(x,y):
+    h=(x*374761393+y*668265263)&0xffffffff; h=((h^(h>>13))*1274126177)&0xffffffff; return ((h^(h>>16))&0xffff)/65536
+def dust(sc,c,D,scene,s,base,haze):
+    """the Dreamcast's sparks, as small round dots"""
+    o=[]
+    for r in range(3):
+        key=('dot',r)
+        if key not in sc.raw:
+            w,h,f=((4,4,.2),(4,3,.45),(2,2,.6))[r]; m=np.ones((h,w),bool)
+            if w==4: m[0,0]=m[0,-1]=m[-1,0]=m[-1,-1]=False
+            rgb=np.zeros((h,w,3),np.uint8); rgb[:]=np.array(base)*(1-f)+np.array(haze)*f; sc.raw[key]=(rgb,m)
+    for x,y,z,life in D[scene,s]:
+        if life<=0: continue
+        p=c.project(s,x/64,y/64,z/64)
+        if not p or not (0<p[0]<316 and 0<p[1]<236): continue
+        k=(1 if life>60 else 2) if scene in (1,2) else 0 if life>80 else 1 if life>40 else 2
+        o.append((('dot',k),round(p[0]*K)&~1,int(p[1])))
+    return o
+def flight():
+    say('FLIGHT'); sc=Scene(); c=V.Cut('0')
+    F=[N.frames(f'0/h{i}') for i in range(6)]+[N.frames('0/screen')]
+    def hill(x): return 2.6*math.sin((x*.0143+.159)*6.2832)+1.2*math.sin(x*.0334*6.2832)
+    Wd=[]
+    for k in range(26):
+        for i in range(13):
+            x=(i-6)*8.5+(hsh(i,k)-.5)*7; wz=k*6+hsh(i+30,k)*4-10
+            Wd.append((round(x*64),round(wz*64),round((3+hsh(i+60,k)*2.6)*64),(i*7+k*3)%3,round((.85+hsh(i+7,k)*.5)*256),int(hsh(i+90,k)*256),round(hill(x)*64)))
+    def seen(s):
+        """(z, near?, x, y, width, kind, depth) of every loudspeaker at step s, as the Dreamcast places them"""
+        travel=s*64//15; base=travel//384; cm=c.cam[s]; o=[]
+        for j in range(17):
+            for x,wz,size,kind,hf,ph,hy in Wd[(base+j)*13:(base+j)*13+13]:
+                z=wz-travel
+                if -384<x<384 and z<22*64: continue
+                if z<-12*64 or z>90*64: continue
+                y=hy-19
+                if z<14*64 and -896<x<896: y-=(14*64-z)*27>>6
+                v=cm@np.array([x/64,y/64,z/64,1.])
+                if v[2]<3: continue
+                sx=int(v[0]//v[2]); sy=int(v[1]//v[2]); w=int(size*746/(v[2]*256))
+                if sx<-24 or sx>344 or sy<50 or sy>290 or w<5: continue
+                o.append((z,v[2]<20,sx,sy,w,kind,v[2]))
+        return o
+    Th=np.fromfile(f'{N.CUT}/things.rgba','u1').reshape(-1,PH,PW,4); imgs=[]
+    for k in (0,2,4):
+        on=Th[k][...,3]>110; ys,xs=np.where(on); imgs.append(Image.fromarray(np.array(Th[k][ys.min():ys.max()+1,xs.min():xs.max()+1])))
+    hz=np.array((200,112,88),np.float32)
+    behind=Image.new('RGBA',(PW,PH))
+    for z,_,sx,sy,w,kind,depth in sorted(seen(300),key=lambda v:-v[0]):
+        if z<=N.FARTHEST*64: continue
+        im=imgs[kind]; hh=max(3,round(w*im.height/im.width)); q=np.array(im.resize((w,hh),Image.BOX)).astype(np.float32); q[...,:3]=q[...,:3]*.55+hz*.45; q[...,3]=np.where(q[...,3]>110,255,0)
+        if 0<=LEFT+sx-w//2 and sy-hh>=0: behind.alpha_composite(Image.fromarray(q.astype(np.uint8),'RGBA'),(LEFT+sx-w//2,sy-hh))
+    behind=np.array(behind); far=np.array(N.frames('0/far')[0]); far=np.where(behind[...,3:4]>0,behind,far); far[:,:LEFT-40,3]=0; far[:,LEFT+360:,3]=0
+    sky=np.array(N.mirror(N.frames('0/sky')[0])); back=over(sky,far)
+    L=[np.array(N.frames(f'0/land{k}')[0]) for k in (0,10,20)]
+    al=L[0][...,3]>127; y0=int(np.argmax(al[:,LEFT:LEFT+320].any(1))); gl=PH-y0
+    S=wide(back[:y0]); Gs=[wide(over(back,l)[y0:]) for l in L]
+    sc.palB=quant(np.concatenate([S.reshape(-1,3)]+[g.reshape(-1,3) for g in Gs]),128)
+    sc.bg=near(S,sc.palB,6).tobytes()+b''.join(near(g,sc.palB,5).tobytes() for g in Gs); sc.wd=[0]*240
+    W_=(7,10,13,16,24,32,40,51)
+    def speaker(kind,q,dist):
+        w=W_[q]; im=imgs[kind]; hh=max(3,round(w*im.height/im.width)); key=('speaker',kind,q,dist)
+        if key not in sc.raw:
+            a=np.array(im.resize((round(w*K)&~1,hh),Image.BOX)).astype(np.float32); h=(.02,.22,.45)[dist]; rgb=(a[...,:3]*(1-h)+hz*h).astype(np.uint8); sc.raw[key]=(rgb,a[...,3]>110)
+        return key,w,hh
+    D=V.dust_run()
+    for s in range(0,600,STEP):
+        near_=[]; dist_=[]
+        for z,isnear,sx,sy,w,kind,depth in sorted(seen(s),key=lambda v:-v[0]):
+            if z>N.FARTHEST*64: continue
+            q=sum(w>=t for t in (9,12,15,21,28,36,46)); key,ww,hh=speaker(kind,q,0 if depth<45 else 1 if depth<75 else 2); x=sx-ww//2; y=sy-hh
+            if -40<x<320 and y<240 and y+hh>0: (near_ if isnear else dist_).append((key,round(x*K)&~1,y))
+        o=dist_+dust(sc,c,D,0,s,(255,208,160),(150,55,80))
+        for i in range(6,-1,-1):
+            first=i if i<6 else 6; every=P['cats'] if i<6 else P['screen']; anchor=i if i<6 else 3
+            n=len(F[i]); k=min(n-1,((s-first)//24*24)//every) if s>first else 0
+            if i<6 and s>=375 and first+k*every<375 and k+1<n: k+=1
+            g=sc.cut((i,k),i,F[i][k])
+            if not g: continue
+            a=c.path[s,anchor]; b=c.path[first+k*every,anchor]; dx=int(a[0]-b[0]+8)>>4; dy=int(a[1]-b[1]+8)>>4
+            if abs(dx)>90 or abs(dy)>90: dx=dy=0
+            o.append((g[0],g[1]+round(dx*K),g[2]+dy))
+        o+=near_
+        ph=((((s%60)+1)>>1)%30)//10; sway=round(-V.wave_(s*1024//900,28)*K)
+        sc.pics.append(([(y0,BW,-sway,0),(gl,BW,y0*BW+ph*gl*BW,0)],o))
+    bar(0,sc); return sc
+
 # ---------------------------------------------------------------- RACE
 def race():
     say('RACE'); sc=Scene(); c=V.Cut('1')
@@ -150,11 +240,11 @@ def plan(chunks,sectors):
     say(f'    disc: the closest thing arrives {worst} sectors before it is needed')
     return [b''.join(s)+BE('I',0) for s in segs]
 
-def main(O,names=('race',)):
+def main(O,names=('flight','race')):
     P_=V.P if hasattr(V,'P') else None
     CUT=N.cut(P); N.CUT=V.CUT=CUT; os.makedirs(O,exist_ok=True)
     start={'title':0,'flight':4.0,'race':14.5,'crowd':25.0,'battle':35.5,'result':46.0}
-    MAKE={'race':race}; scenes=[]; t=4.0
+    MAKE={'flight':flight,'race':race}; scenes=[]; t=4.0
     for name in names:
         sc=MAKE[name](); sc.encode(); sc.name=name; sc.start=int(t*RATE)+16; scenes.append(sc); t+=10.5
     END=int((t+4)*RATE)+16; chunks=[]; ringA=Ring(*A_RING); ringB=Ring(*B_RING)
@@ -167,7 +257,7 @@ def main(O,names=('race',)):
         for key,(a,b) in use.items():
             if key not in sc.things:
                 rgb,m=sc.raw[key]; sc.things[key]=[(enc(near(rgb,sc.palA[1:])+1,m),0,0)]
-            data=b''.join(p[0] for p in sc.things[key]); c=dict(name=(sc.name,key),data=data,need=when(sc,a)-2,free=when(sc,b)+8,ring=ringA); sc.chunk[key]=c; chunks.append(c)
+            data=b''.join(p[0] for p in sc.things[key]); c=dict(name=(sc.name,key),data=data,need=when(sc,a)-2 if not isinstance(key[0],str) or key[0]=='bar' else sc.start-2,free=when(sc,b)+8 if not isinstance(key[0],str) or key[0]=='bar' else when(sc,PICS)+4,ring=ringA); sc.chunk[key]=c; chunks.append(c)
         sc.bgc=dict(name=(sc.name,'background'),data=sc.bg+b'\0'*(-len(sc.bg)%4),need=sc.start-2,free=when(sc,PICS)+8,ring=ringB); chunks.append(sc.bgc)
         assert len(sc.bg)<=(B_RING[1]-B_RING[0])//2,len(sc.bg)
         say(f'  {sc.name}: background {len(sc.bg)//1024} KB, figures {sum(len(c["data"]) for c in sc.chunk.values())//1024} KB in {len(sc.chunk)} pictures')
@@ -199,4 +289,4 @@ def main(O,names=('race',)):
     for f in ('console_cdi.c','start_cdi.s','link_cdi.ld','build_cdi.sh','cdi_disc.py','logic.h'): shutil.copy(E+'/'+f,O)
     say(f'  film {len(film)//1024} KB, disc {END} sectors')
 
-if __name__=='__main__': main(os.path.abspath(sys.argv[1]),sys.argv[2:] or ('race',))
+if __name__=='__main__': main(os.path.abspath(sys.argv[1]),sys.argv[2:] or ('flight','race'))
