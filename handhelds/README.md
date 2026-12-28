@@ -45,7 +45,7 @@
 | [<img src="wonderswan/preview.png" width="110" alt="A scene of the game for: WonderSwan">](wonderswan/) | **WonderSwan**<br>[WonderSwan Benchmark](wonderswan/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/wonderswan/WonderSwan%20Benchmark.ws)<br>Tested on: PC |
 | [<img src="wonderswan-color/preview.png" width="110" alt="A scene of the game for: WonderSwan Color">](wonderswan-color/) | **WonderSwan Color**<br>[WonderSwan Color Benchmark](wonderswan-color/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/wonderswan-color/WonderSwan%20Color%20Benchmark.wsc)<br>Tested on: PC |
 | [<img src="tamagotchi/preview.png" width="110" alt="A scene of the game for: Tamagotchi (1996)">](tamagotchi/) | **Tamagotchi (1996)**<br>[Tamagotchi Benchmark](tamagotchi/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/tamagotchi/Tamagotchi%20Benchmark.b)<br>Tested on: PC, RG35XX SP |
-| [<img src="atari-lynx/preview.png" width="110" alt="A scene of the game for: Atari Lynx">](atari-lynx/) | **Atari Lynx**<br>[Atari Lynx Benchmark](atari-lynx/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/atari-lynx/Atari%20Lynx%20Benchmark.lnx)<br>Tested on: PC, RG35XX SP |
+| [<img src="atari-lynx/preview.png" width="110" alt="A scene of the game for: Atari Lynx">](atari-lynx/) | **Atari Lynx**<br>[Atari Lynx Benchmark](atari-lynx/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/atari-lynx/Atari%20Lynx%20Benchmark.lnx)<br>Tested on: PC |
 
 ## Phones, tablets and pocket computers
 

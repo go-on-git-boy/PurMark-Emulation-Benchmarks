@@ -1,0 +1,39 @@
+# Atari Lynx. 160 x 102, 16 colours out of 4096, 64 KB of memory, a chip that draws scaled and slanted sprites, a cartridge of 512 KB.
+# Far too little for a film of whole pictures, so engine/make_lynx.py takes the Dreamcast program's own drawing apart (neocd_cut/) into backdrops and figures
+name = "Atari Lynx"
+file = "Atari Lynx Benchmark.lnx"
+group = "handhelds/atari-lynx"
+engine = "lynx"                     # engine/make_lynx.py makes the data, engine/console_lynx.c plays it, engine/build_lynx.sh builds the cartridge
+core = "handy"                      # needs no start ROM
+version = 3                         # the old look was version 2
+[show]
+every = [3, 3, 3, 3]                # 20 new pictures a second; the game runs at 60 steps a second
+[screen]
+size = [160, 102]
+cell = [8, 8]
+[tiles]
+format = "lynx"                     # only make_lynx.py knows it
+[every_figure]                      # a new picture of a figure or a layer every so many steps (multiples of 6); in between the program moves it. Raise when the cartridge is full
+cats = 48
+screen = 36
+cars = 42
+gate = 30
+mike = 18
+laugh = 20
+crowd = 75
+room = 300
+stage = 150
+pit = 54
+fire = 6
+kittens = 42
+players = 42
+[frames]                            # pictures of the moving ground that stay in memory
+land = 10
+ground = 7
+[sound]
+chip = "adpcm"                      # the recording (for the credits)
+rate = 5494                         # the recording, 4 bits a sample (tables of 16 steps)
+gain = [3.5, 3.5, 2.6, 3.5]         # loudness of each scene
+# The published game was built with MUSIC= a copy of the recording with the farts 3 dB lower (without-farts + 0.68 * (with - without), from cut.py):
+# the console packs sound so coarsely that they would come out louder than 8 dB under the music otherwise (template/farts.sh)
+[rom]
