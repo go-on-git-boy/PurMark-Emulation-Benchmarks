@@ -1,6 +1,6 @@
 #!/bin/bash
 # build.sh : builds the Atari Lynx game from src/ and data.bin. Needs llvm-mos (LLVM_MOS=its folder) and cc65
-set -e; cd "$(dirname "$0")"; OUT="$PWD/../@NAME@"; L=${LLVM_MOS:-/home/user/llvm/llvm-mos}; B=$(mktemp -d); cp ./* $B/; cd $B
+set -e; A=${1:+$(realpath -m "$1")}; cd "$(dirname "$0")"; OUT=${A:-$PWD/../@NAME@}; L=${LLVM_MOS:?the folder of llvm-mos}; B=$(mktemp -d); cp ./* $B/; cd $B
 "$L/bin/clang" --config "$L/bin/mos-common.cfg" -mcpu=mos65c02 -nostartfiles -Os -fno-lto -mllvm -disable-lsr -w $LYNXFLAGS -T link_lynx.ld start_lynx.s console_lynx.c -Wl,-Map=map -o game.bin
 ca65 -t lynx boot_lynx.s -o boot.o; cp "$(cl65 --print-target-path)/../cfg/lynx.cfg" boot.cfg; sed -i 's/\$BE38 - __STACKSIZE__/$BE00/; s/\(__BANK0BLOCKSIZE__:.*value = \)\$0400/\1$0800/' boot.cfg; ld65 -C boot.cfg boot.o lynx.lib -o boot.lnx
 python3 -I - "$OUT" <<'P'
