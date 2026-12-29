@@ -91,7 +91,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 |---|---|---|
 | [32X](consoles/32x/)<br>version 1 | PicoDrive<br>42.5 of 42 seconds | 47&nbsp;% |
 | [Amiga CD32](consoles/amiga-cd32/version-1/)<br>version 1 | PUAE 2021, with a free start program<br>44.1 of 44 seconds | 97&nbsp;% |
-| [Amiga CDTV](consoles/amiga-cdtv/)<br>version 1 | PUAE 2021, with a free start program<br>42.5 of 42 seconds | 44&nbsp;% |
+| [Amiga CDTV](consoles/amiga-cdtv/version-1/)<br>version 1 | PUAE 2021, with a free start program<br>42.5 of 42 seconds | 44&nbsp;% |
 | [APF MP1000](consoles/apf-mp1000/)<br>version 1 | MAME<br>43.5 of 42 seconds | 38&nbsp;% |
 | [Arcadia 2001](consoles/arcadia2001/)<br>version 1 | AmiArcadia<br>41.4 of 42 seconds | 31&nbsp;% |
 | [Atari 2600](consoles/atari2600/)<br>version 3 | Stella 2014<br>full speed, right check number, 60 pictures a second | not noted |

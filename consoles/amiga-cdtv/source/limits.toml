@@ -1,0 +1,45 @@
+# Commodore CDTV: an Amiga 500 with a disc drive. 68000 of 7 MHz, 1 MB, 320 x 240 with 32 of 4096 colours, single speed disc (150 KB a second)
+name = "Amiga CDTV"
+file = "Amiga CDTV Benchmark.cue"  # with it: the .iso beside it and kick34005.A500, our own start ROM
+group = "consoles/amiga-cdtv"
+engine = "cdtv"                    # engine/make_cdtv.py makes the film (pack_cdtv.c), console_cdtv.c plays it, build_cdtv.sh builds the disc
+core = "puae"
+version = 2                        # the old look was version 1
+[screen]
+size = [320, 240]
+cell = [8, 8]
+[color]
+space = "rgb444"
+mode = "free"
+colors = 31                        # a palette for every scene; number 0 is the frame
+weight = [0.62, 0.62, 0.62, 0.55]  # how much a large area counts more than a small one
+keep = [[], [], [], ["b01020"]]    # colours that have to be there: the red of the big guitar
+[tiles]
+format = "bytes"
+bitmap = true
+[map]
+bytes = 0
+[show]
+every = [5, 3, 5, 6]               # display pictures for each new one: 12, 20, 12 and 10 a second
+camera = "moves"
+sparks = 0
+[budget]
+bytes_a_picture = [14000, 9000, 16000, 21000]
+cycles_a_byte = [60, 60, 32, 20]   # pack_cdtv.c: how many processor cycles a byte less on the disc is worth
+most_work = [440, 270, 440, 535]   # the most thousand processor cycles for a picture; 119 are one of the display
+looks_the_same = [2.0, 2.0, 2.5, 2.0] # colours that are no further apart (see film.lab) count as the same from one picture to the next
+[sound]
+gain = [3.8, 3.8, 3.3, 3.8]        # for each scene, set from what run/check.py measures
+chip = "pcm8"
+rate = 21894
+period = 162
+[rom]
+bank = 0
+most = 681574400
+[page]
+width = 28
+height = 25
+indent = 2
+title_rows = [25.9, 27.4, 29]          # the name below the cat's chin
+note = ["PREPARED PICTURES PLAY", "FROM DISC. MOSTLY TESTS", "DISC AND PICTURE OUTPUT"]
+speed = "FULL SPEED: 42 SECONDS"   # 2520 of its display pictures, at the 59.94 a second that PUAE gives
