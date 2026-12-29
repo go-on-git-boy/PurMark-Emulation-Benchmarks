@@ -26,6 +26,7 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 - Full runs on computers gave the right number and full picture rate in Gambatte (x86 and arm64), SameBoy, Gearboy, mGBA and VBA-M.
 - **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-25: full speed, with the right check number, 59.7 pictures a second.
 - mGBA plays it much louder than the others, so turn it down there.
+- **Sound repaired on 2026-12-29:** in mGBA, noise as loud as the music played along. Pictures, times and the check number stay the same, so it is still version 3. Since then it has run in Gambatte and mGBA (0.10.2 and commit 0756cfb) on a computer; the other runs above were made before.
 
 ## License
 

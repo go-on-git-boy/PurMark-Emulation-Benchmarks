@@ -16,6 +16,11 @@ def sample(a,col): # 27 cycles. One byte: volume of the two square channels (4 b
 def spark(a,n): a.order.append(n); a('pop de;ld a,e;ld [$%04X],a;ld a,d;ld [$%04X],a'%(SP_[n][1],SP_[n][1]+1))
 def clock(a): # how long did this picture take? 35 cycles and a few
     a('ldh a,[$05];ld l,a;ldh a,[$%02X];ld h,a;ld a,l;ldh [$%02X],a;sub h;ld l,a;ld h,$%02X;ldh a,[$%02X];add l;ldh [$%02X],a;ldh a,[$%02X];adc 0;ldh [$%02X],a'%(PREV,PREV,0,ACC,ACC,ACC+1,ACC+1))
+def clock_pieces(): # the same in five short pieces that only use a, d and e, for the Game Boy
+    return ['ldh a,[$05];ld e,a;ldh a,[$%02X];ld d,a;ld a,e;ldh [$%02X],a;sub d;ldh [$%02X],a'%(PREV,PREV,TMP),
+     'ldh a,[$%02X];ld d,a;ldh a,[$%02X];add d;ldh [$%02X],a;sbc a;ldh [$%02X],a'%(TMP,ACC,ACC,CB)]+[
+     'ldh a,[$%02X];rra;ldh a,[$%02X];adc 0;ldh [$%02X],a;sbc a;ldh [$%02X],a'%(CB,ACC+i,ACC+i,CB) for i in (1,2)]+[
+     'ldh a,[$%02X];ld d,a;ldh a,[$%02X];cp d;jr nc,_worst;ld a,d;_worst:;ldh [$%02X],a'%(TMP,WORST,WORST)]
 def clock2(a):
     n=a.new(); a('ldh a,[$%02X];adc 0;ldh [$%02X],a;ldh a,[$%02X];cp l;jr nc,%s;ld a,l;%s:;ldh [$%02X],a'%(ACC+2,ACC+2,WORST,n,n,WORST))
 def header(a,col):
@@ -23,69 +28,92 @@ def header(a,col):
     if col: a('ld a,[bc];inc bc;ldh [$52],a;ld a,[bc];inc bc;ldh [$51],a')
     a('ld a,[bc];inc bc;ld l,a;ld a,[bc];inc bc;ld h,a;ld sp,hl;ld a,[bc];inc bc;ld e,a;ld a,[bc];inc bc;ld d,a;ld a,[bc];inc bc;ld h,a;cp $FF;jp z,done;ld a,[bc];ld [$2000],a;ld a,h;ld [$3000],a;ld c,e;ld b,d')
 # ---- Game Boy: 8 lines... every line takes 12 bytes, 3 cells in 4 lines
-def two(a): a('pop de;ld a,e;ld [hl+],a;ld a,d;ld [hl+],a')
+def two(a): a.order.append('d'); a('pop de;ld a,e;ld [hl+],a;ld a,d;ld [hl+],a')
+# Nothing here waits for the display: every cycle of the 17556 of a picture is counted, so each volume is written at an exact moment.
+# Channel 1 and 2 run at 131072 Hz, far above hearing, and only their volume is heard. mGBA looks at a channel a moment late, just after a write, and then a write in the low part of that wave is heard as noise.
+# The wave has 8 parts, one a cycle, 2 of them low; a line is 114 cycles, 2 more than 14 waves. With channel 2 exactly 40 cycles after channel 1, and two cycles more in every even line, no write ever meets the low part (voice sets where it begins).
+BEGIN=((1,1),(2,3)) # Game Boy, Color: how much later the waves of channel 1 and 2 begin
+HALF=41; LINE0=15+10*114 # from the start of line 144 to the first volume: 15 cycles into line 0. The tiles then come in the pause between two lines
+def other(a): # 19 cycles: channel 1 and the wave channel. The channels take turns, so the sound changes 18396 times a second
+    a('ld a,[bc];inc bc;ld d,a;ldh [$12],a;ld a,$87;ldh [$14],a;ld a,d;swap a;ldh [$1C],a')
+def half(a): # 12 cycles: channel 2
+    a('ld a,[bc];inc bc;ldh [$17],a;ld a,$87;ldh [$19],a')
 def frame_gb(a):
-    a.label('first'); k=0; LINE0=None
-    for y in range(144):
-        a('halt;nop'); a.t=0; w=0
-        if y==71: a('ld a,$83;ldh [$40],a'); w=5
-        for i in range(6):
-            if (y*6+i)%8==0: a.order.append('t'); a('pop hl')
-            two(a)
-        a.pad(58+w); sample(a,0); a('xor a;ldh [$0F],a')
-    # ten pieces of 87 cycles without a picture, a sample after each
-    a.t=4; clock(a); clock2(a); [spark(a,n) for n in range(2)]; a.pad(87); sample(a,0)
-    for r in ((2,8),(8,14),(14,20)): a.t=0; [spark(a,n) for n in range(*r)]; a.pad(87); sample(a,0)
-    for i in range(5):
-        a.t=0; a.order.append('t'); a('pop hl'); [two(a) for _ in range(8)]
-        if i==3: n=a.new(); a(f'{n}:;ldh a,[$44];cp 152;jr nz,{n}'); a.pad(84)
-        else: a.pad(87)
-        sample(a,0)
-    a.t=0; header(a,0); a('ld a,$93;ldh [$40],a'); a.pad(87); sample(a,0); a('xor a;ldh [$0F],a;jp first')
+    a.label('first'); k=0; a.t=0; CP=clock_pieces()
+    def tiles(n): # n lines of points
+        nonlocal k
+        for _ in range(n):
+            if k==K_*8: return
+            if k%8==0: a.order.append('t'); a('pop hl')
+            two(a); k+=1
+    K_=113
+    for y in range(154):
+        o=114*y+2*(1-y%2); a.pad(o); other(a)
+        if 139<=y<144: a(CP[y-139])
+        if y>=144: tiles(2)
+        a.pad(o+HALF); half(a)
+        if y<144:
+            if y==71: a('ld a,$83;ldh [$40],a')
+            tiles(6)
+        elif y<149: [spark(a,n) for n in range((y-144)*4,(y-143)*4)]
+        elif y<153: tiles(6)
+        else: header(a,0); a('ld a,$93;ldh [$40],a')
+    assert k==K_*8,k; a.pad(114*154-4+1-1); a('jp first'); assert a.t==114*154,a.t
 # ---- Game Boy Color
 def prep(a): a.order.append('t'); a('pop hl;pop de;ld [hl],e;set 2,h;ld [hl],d;ld a,d;rra;rra;rra;ldh [$4F],a;ld a,e;swap a;ld e,a;and $0F;ldh [$53],a;ld a,e;ldh [$54],a')
 OP,ROW,PS=0x90,0x91,0x92 # quick memory: next spark, rows left, which half of the palettes
 def spark2(a): a.order.append('s'); a('pop de;ldh a,[$%02X];ld l,a;add 4;ldh [$%02X],a;ld h,$FE;ld [hl],e;inc l;ld [hl],d'%(OP,OP))
 def start(a): a('xor a;ldh [$%02X],a;ld a,17;ldh [$%02X],a;ld a,$80;ldh [$%02X],a'%(OP,ROW,PS))
+# Every line begins with a halt that ends when the display starts the line, so a volume is always written at the same moment of a line, however many sparks stand in it.
+# A line is 228 cycles, the wave of channel 1 and 2 (see above) 16, and 4 of them low. Two volumes a line, 112 and 116 cycles apart, and both 4 cycles later in every other line: no write ever meets the low part.
+WAKE,VOL=3,11 # the time in the line after the halt, and of the first volume. The second one comes 112 later
+def sample2(a): # 27 cycles, both square channels and the wave channel at once
+    a('ld a,[bc];inc bc;ld d,a;or 15;ldh [$12],a;ldh [$17],a;ld a,d;swap a;ldh [$1C],a;ld a,$87;ldh [$14],a;ldh [$19],a')
+SWAP=lambda x,y:'ld [$C7F%d],sp;ld hl,$C7F%d;ld a,[hl+];ld h,[hl];ld l,a;ld sp,hl'%(x,y) # the pictures' place in sp for the palettes' one, or back
 def frame_gbc(a):
-    a.label('first'); a.t=0; prep(a); before=len(a.order); a.label('row')
-    for y in range(8,24): # one row of cells that is gone through 17 times, and the last one
-        last=y>=16; l=y&7; pal=l==7 and not last
-        if y==16: one=a.order[before:]; a.order[before:]=one*17
-        a('halt;nop'); a.t=1
-        if pal: # four palettes for the next row
-            [a('pop de;ld [hl],e;ld [hl],d') for _ in range(16)]
-            a.pad(114); sample(a,1); a('ld [$C7F2],sp;ld hl,$C7F0;ld a,[hl+];ld h,[hl];ld l,a;ld sp,hl'); a.pad(156)
+    CP=clock_pieces()
+    def sync(l): a('halt;nop'); a.t=WAKE; a.pad(VOL+4*(l&1)); sample2(a)
+    def second(l): a.pad(VOL+112+4*(l&1)); sample2(a)
+    dma1=lambda:(a.pad(176),a('xor a;ldh [$55],a'),setattr(a,'t',a.t+16)) # 176: even with nine sparks in the line the display is done with it
+    def counted(later,copies): a.pad(228+VOL+later+copies); sample2(a); a.t-=228+copies # no halt before this line: its first volume comes one or two whole waves later. mGBA counts one cycle less for each copy
+    clear=lambda:a('xor a;ldh [$0F],a')
+    a.label('first'); sync(0); clear(); prep(a); second(0); dma1(); sync(1)
+    a.pad(VOL+4+27+8); before=len(a.order); a.label('row')
+    for l in (1,2,3,4,5,6,7,0): # one row of cells and the first line of the next, gone through 17 times
+        clear()
+        if l==7: a('ldh a,[$%02X];ldh [$68],a;xor $20;ldh [$%02X],a;'%(PS,PS)+SWAP(0,2)+';ld hl,$FF69')
         else:
-            a('nop;nop;nop;xor a;ldh [$55],a'); a.t+=16
-            if l==1 and not last: prep(a); a('xor a;ldh [$55],a'); a.t+=16; a.pad(80)
-            a.pad(25) if a.t<=25 else 0; sample(a,1)
-            if l in(2,3) and not last: spark2(a)
-            if l==4 and not last: a('ldh a,[$%02X];dec a;ldh [$%02X],a'%(ROW,ROW))
-            if l==4 and last: clock(a); clock2(a)
-            a.pad(139)
-        sample(a,1); a('xor a;ldh [$0F],a')
-        if l==6 and not last: a('ldh a,[$%02X];ldh [$68],a;xor $20;ldh [$%02X],a;ld [$C7F0],sp;ld hl,$C7F2;ld a,[hl+];ld h,[hl];ld l,a;ld sp,hl;ld hl,$FF69'%(PS,PS))
-        elif pal: prep(a); a('ldh a,[$%02X];or a;jp nz,row'%ROW)
-        elif not(last and l==7): prep(a)
-    # the 20 pieces of the time without picture; one sample ends each
-    U=87; first=[1]; cnt=[0]
-    def slot(f,wait=0):
-        a.t=4 if first[0] else 0; first[0]=0; f()
-        if wait: n=a.new(); a(f'{n}:;ldh a,[$44];cp 152;jr nz,{n}'); a.t=0; a.pad(26)
-        else: a.pad(U)
-        sample(a,1); cnt[0]+=1
-    def dma(n): a('ld a,%d;ldh [$55],a'%(n-1)); a.t+=n*16
+            if l==0: a(SWAP(2,0))
+            prep(a)
+        if l==1: a('ldh a,[$%02X];dec a;ldh [$%02X],a'%(ROW,ROW))
+        second(l)
+        if l==7: [a('pop de;ld [hl],e;ld [hl],d') for _ in range(16)]; assert a.t<=267,a.t; counted(32,0); continue # four palettes, all in the pause between two rows
+        dma1()
+        if l==1: prep(a); clear(); a('ldh [$55],a'); a.t+=16; counted(16,2); continue # two cells in this line
+        if l in (2,3): spark2(a)
+        assert a.t<=226,(l,a.t); sync(l+1)
+    one=a.order[before:]; a.order[before:]=one*17
+    a('ldh a,[$%02X];or a;jp nz,row'%ROW)
+    for l in range(1,8): # the last row
+        clear(); prep(a)
+        if l<=5: a(CP[l-1])
+        second(l); dma1()
+        if l<7: sync(l+1)
+    counted(0,1) # line 144: from here on counted, no halt until line 0
+    # the 19 pieces of the time without picture, one volume ends each
+    cnt=[0]
+    def slot(f):
+        f(); k=cnt[0]; cnt[0]+=1; y=k//2; o=228*y+VOL+4*(y&1)+112 if k%2==0 else 228*(y+1)+VOL+4*(y+1&1)
+        a.pad(o); sample2(a)
+    def dma(n): a('ld a,%d;ldh [$55],a'%(n-1)); a.t+=n*16-1 # one less: so mGBA counts it. In the others the volumes of this pause come up to 14 cycles later, which is not heard
     def setup(bank,src): a('ld a,%d;ldh [$4F],a;ld a,$%02X;ldh [$51],a;xor a;ldh [$52],a;ldh [$54],a;ld a,$98;ldh [$53],a'%(bank,src))
-    slot(lambda:(setup(0,0xC0),dma(3)))
-    for _ in range(6): slot(lambda:dma(5))
-    slot(lambda:(dma(3),))
-    slot(lambda:(setup(1,0xC4),dma(3)))
-    for _ in range(6): slot(lambda:dma(5))
-    slot(lambda:(dma(3),),1)
+    for b,src in ((0,0xC0),(1,0xC4)):
+        slot(lambda:(setup(b,src),dma(3)))
+        for _ in range(6): slot(lambda:dma(5))
+        slot(lambda:dma(3))
     slot(lambda:(a('ld a,$A0;ldh [$68],a;ld sp,$D020;ld hl,$FF69'),[a('pop de;ld [hl],e;ld [hl],d') for _ in range(8)]))
     slot(lambda:([a('pop de;ld [hl],e;ld [hl],d') for _ in range(8)],a('ld [$C7F2],sp')))
-    slot(lambda:header(a,1)); slot(lambda:start(a)); assert cnt[0]==20,cnt
+    slot(lambda:header(a,1)); start(a); assert cnt[0]==19,cnt
     a('xor a;ldh [$0F],a;jp first')
 # ---- between the scenes
 def rest(a,col,I):
@@ -94,7 +122,7 @@ def rest(a,col,I):
     def vsync(): n=a.new(); a(f'{n}:;ldh a,[$44];cp 144;jr nz,{n}')
     def off(): vsync(); a('xor a;ldh [$40],a')
     def bank(b): a('ld a,$%02X;ld [$2000],a;ld a,$%02X;ld [$3000],a'%(b&255,b>>8))
-    a.label('boot'); a('di;ld sp,$DFF0;xor a;ldh [$26],a;ldh [$0F],a;ldh [$FF],a')
+    a.label('boot'); a('di;ld sp,$DFF0;ld a,$80;ldh [$26],a;ld a,$FF;ldh [$13],a;ldh [$18],a;ld a,7;ldh [$14],a;ldh [$19],a;xor a;ldh [$25],a;ldh [$0F],a;ldh [$FF],a') # the pitch of channel 1 and 2 comes first of all, and the sound is never switched off: then every version of mGBA counts their waves alike
     n=a.new(); a(f'ldh a,[$40];rlca;jr nc,{n}'); off(); a(n+':')
     if col: a('ldh a,[$4D];rlca;jr c,fast;ld a,$30;ldh [$00],a;ld a,1;ldh [$4D],a;stop;fast:')
     # empty memory
@@ -117,18 +145,18 @@ def rest(a,col,I):
     else:
         a('ld hl,$9800;ld de,cells;ld b,18;_m1:;ld c,20;_m2:;ld a,[de];ld [hl+],a;inc de;dec c;jr nz,_m2;push de;ld de,12;add hl,de;pop de;dec b;jr nz,_m1')
     # sound: two channels stand still on the high part of their wave, their volume is the sound
-    a('ld a,$04;ldh [$07],a;ld a,8;ldh [$41],a')
+    a('ld a,$04;ldh [$07],a;ld a,%d;ldh [$41],a'%(32 if col else 8))
     if not col: a('ld a,$E4;ldh [$48],a;ld a,$1B;ldh [$48],a;ld a,$FF;ldh [$47],a')
     a('ld a,4;ldh [$%02X],a;xor a;ldh [$0F],a;ld a,1;ldh [$FF],a;ld a,$91;ldh [$40],a;ei'%SCN)
     if col: a('call black')
+    a('di;xor a;ldh [$0F],a;halt;nop;call voice;ei')
     a('jp load')
     # the sound channels are set to the high part of their wave again before every scene
     a.label('voice')
-    a('xor a;ldh [$25],a;ldh [$26],a;ld a,$80;ldh [$26],a;ld a,$77;ldh [$24],a;xor a;ldh [$25],a;ld a,$C0;ldh [$11],a;ldh [$16],a;xor a;ldh [$10],a')
-    a('ld a,$B8;ldh [$12],a;ldh [$17],a;ld a,$C0;ldh [$13],a;ldh [$18],a;ld a,$87;ldh [$14],a;ldh [$19],a') # one step of the wave takes 64 cycles
-    n=a.new(); a.t=0; a(f'ld b,{(58*(2 if col else 1))};{n}:;dec b;jr nz,{n}') # 3.6 steps on
-    a('xor a;ldh [$13],a;ldh [$18],a;ld a,$80;ldh [$14],a;ldh [$19],a')
-    n=a.new(); a(f'ld c,$30;ld a,$FF;{n}:;ldc;inc c;bit 6,c;jr z,{n};ld a,$80;ldh [$1A],a;xor a;ldh [$1C],a;ld a,$F0;ldh [$1D],a;ld a,$87;ldh [$1E],a;ldh a,[$%02X];cp 4;jr z,_silent;ld a,$77;ldh [$25],a;_silent:'%SCN) # the wave channel plays a straight line
+    # once, at the start: both square channels at the highest pitch, and never stopped again
+    a('ld a,$77;ldh [$24],a;xor a;ldh [$25],a;ldh [$10],a;ld a,$C0;ldh [$11],a;ldh [$16],a;ld a,$FF;ldh [$12],a;ldh [$17],a;ld a,$87;ldh [$14],a;ldh [$19],a')
+    for r,k in (('$13',BEGIN[col][0]),('$18',BEGIN[col][1])): [a('ld a,$FE;ldh [%s],a;ld a,$FF;ldh [%s],a'%(r,r)) for _ in range(k)] # a moment at half that pitch: the wave is one part later now, so that all writes meet its high part
+    n=a.new(); a(f'ld c,$30;ld a,$FF;{n}:;ldc;inc c;bit 6,c;jr z,{n};ld a,$80;ldh [$1A],a;ld a,$20;ldh [$1C],a;ld a,$F0;ldh [$1D],a;ld a,$87;ldh [$1E],a') # the wave channel plays a straight line
     a('ret')
     # black pictures
     if col:
@@ -177,11 +205,11 @@ def rest(a,col,I):
     a('ld hl,$FE00;ld de,4;ld b,40;xor a;_s1:;ld [hl],a;add hl,de;dec b;jr nz,_s1')
     if col: a('ld a,$80;ldh [$68],a;ld hl,$D000;ld b,64;_p1:;ld a,[hl+];ldh [$69],a;dec b;jr nz,_p1;ld a,$80;ldh [$6A],a;ld b,8;_p2:;ld a,[hl+];ldh [$6B],a;dec b;jr nz,_p2'.replace('ld a,$80;ldh [$6A],a;','ld a,$40;ld [$C7F2],a;ld a,$D0;ld [$C7F3],a;ld hl,$D260;ld a,$80;ldh [$6A],a;'))
     else: a('ld a,$1B;ldh [$47],a')
-    a('call voice;pop bc;xor a;ldh [$%02X],a;ldh [$%02X],a;ldh [$%02X],a;ldh [$%02X],a'%(ACC,ACC+1,ACC+2,WORST))
-    a('ld a,2;ldh [$FF],a;_v1:;ldh a,[$44];cp 152;jr nz,_v1;ld a,$93;ldh [$40],a;ldh a,[$05];ldh [$%02X],a'%PREV)
-    header(a,col)
-    if col: start(a)
-    a('xor a;ldh [$0F],a;jp first')
+    a('pop bc;xor a;ldh [$%02X],a;ldh [$%02X],a;ldh [$%02X],a;ldh [$%02X],a'%(ACC,ACC+1,ACC+2,WORST))
+    if col:
+        a('ld a,2;ldh [$FF],a;_v1:;ldh a,[$44];cp 152;jr nz,_v1;ld a,$93;ldh [$40],a;ldh a,[$05];ldh [$%02X],a'%PREV); header(a,col); start(a); a('ldh a,[$%02X];cp 4;ld a,0;jr z,_mute;ld a,$77;_mute:;ldh [$25],a;xor a;ldh [$0F],a;jp first'%SCN)
+    else: # from the start of line 144 on, counted
+        a('ld a,1;ldh [$FF],a;xor a;ldh [$0F],a;halt;nop'); a.t=3; a('ldh a,[$%02X];ld h,$77;cp 4;JRNZ1;ld h,0'%SCN); a.t-=2; a('ld a,h;ldh [$25],a;ld a,$93;ldh [$40],a;ldh a,[$05];ldh [$%02X],a'%PREV); header(a,col); a.pad(LINE0-4); a('jp first')
     a.label('again'); a('jr again')
     # ---- the numbers of the last page: b = character, c = colours, de = place on the screen (pointer into the table)
     a.label('numbers'); a('ld hl,fields;xor a;ldh [$%02X],a'%CNT)

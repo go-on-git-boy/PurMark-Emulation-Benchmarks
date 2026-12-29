@@ -27,6 +27,7 @@ class Asm:
         if op in ONE: c,t=ONE[op] if not a else (0xC0|CC[a[0]]<<3,5); s.b(c); s.t+=t; return
         if op=='ldc': s.b(0xE2); s.t+=2; return
         if op=='JRNC1': s.b(0x30,1); s.t+=3; return
+        if op=='JRNZ1': s.b(0x20,2); s.t+=3; return # over the next two bytes: jump taken 3 cycles, else 2 and the 2 of what it passes: one more
         if op=='stop': s.b(0x10,0); s.t+=2; return
         if op=='ldh':
             if a[1]=='a': s.b(0xE0); s.val(a[0][1:-1],1)
@@ -39,7 +40,7 @@ class Asm:
             if d=='a' and r in IND: s.b(IND[r]|8); s.t+=2; return
             if d=='sp' and r=='hl': s.b(0xF9); s.t+=2; return
             if d in R16: s.b(1|R16[d]<<4); s.val(r,2); s.t+=3; return
-            if d in R8: s.b(6|R8.index(d)<<3); s.val(r,1); s.t+=2+(d=='[hl]'); return
+            if d in R8 and r[0]!='[': s.b(6|R8.index(d)<<3); s.val(r,1); s.t+=2+(d=='[hl]'); return
             if r=='a': s.b(0xEA); s.val(d[1:-1],2); s.t+=4; return
             if r=='sp': s.b(8); s.val(d[1:-1],2); s.t+=5; return
             if d=='a': s.b(0xFA); s.val(r[1:-1],2); s.t+=4; return

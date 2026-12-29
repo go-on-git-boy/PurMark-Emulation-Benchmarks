@@ -52,12 +52,13 @@ class Bank:
     def put(s,b,al=1):
         while len(s.d)%al: s.d.append(0)
         p=0x4000+len(s.d); s.d+=b; assert len(s.d)<=16384,(s.n,len(s.d)); return p
-AU=308 if col else 154 # bytes of sound for one picture
+AU=308 # bytes of sound for one picture
 Z=np.zeros((NS,2),np.uint8)
 def record(cells,data,sp): # what the program takes from the stack, in its order
-    o=bytearray(); k=0
+    o=bytearray(); k=j=0
     for e in order:
-        if e=='t': o+=cells[k]; o+=b'' if col else data[k]; k+=1
+        if e=='t': o+=cells[k]; k+=1; j=0
+        elif e=='d': o+=data[k-1][j:j+2]; j+=2 # Game Boy: one line of points
         else: o+=bytes(sp[e])
     return bytes(o)
 snd=sound.make(col); LOAD={}; n8=0
@@ -99,10 +100,10 @@ def scene(p):
             for j in range(rep): fr.append(dict(b=b,bank=b.n,data=pd[k],str=ps[k],au=b.put(bytes(AU+6+2*col))))
     if p!=6: # the last picture is loaded again and again while it stays
         for j in range(prog.HOLD): fr.append(dict(fr[-1],au=fr[-1]['b'].put(bytes(AU+6+2*col))))
-    A=b''.join(snd.get(p,[]))+sound.quiet(col)*(2+prog.HOLD); A=A[:2-(not col)]+A if p!=6 else A # the last two bytes of a picture's sound are played after the change to the next picture's place
+    A=b''.join(snd.get(p,[]))+sound.quiet(col)*(2+prog.HOLD); A=A[:2]+A if p!=6 and col else A # the last two bytes of a picture's sound are played after the change to the next picture's place
     for i,f in enumerate(fr):
         o=f['au']-0x4000; x=A[i*AU:i*AU+AU] if p!=6 else sound.quiet(col); f['b'].d[o:o+AU]=x; f['b'].d[o+AU:o+AU+6+2*col]=hdr(fr[i+1]) if i+1<len(fr) else hdr(fr[0]) if p==6 else END
-    LOAD[p]=load+hdr(dict(fr[0],au=fr[0]['au']+1+col)); print('scene',p,len(fr),'pictures, bank',len(banks)); return fr
+    LOAD[p]=load+hdr(dict(fr[0],au=fr[0]['au']+col)); print('scene',p,len(fr),'pictures, bank',len(banks)); return fr
 for p in (4,0,1,2,3,6): scene(p)
 cur=None; w=bytearray(18)
 for k,p in enumerate((0,1,2,3,6,4)):
