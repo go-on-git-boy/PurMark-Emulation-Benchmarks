@@ -1,6 +1,6 @@
 #!/bin/bash
-# build.sh OUT.bin : makes the game (and the same for EmuSCV beside it, OUT.cart). Needs only Python 3. BOOT=scv.zip makes the start file too
+# build.sh OUT.bin : makes the game (and the same for EmuSCV beside it, OUT.cart). Needs Python 3 with numpy. BOOT=scv.zip makes the start file too
 set -e
-O=$(realpath -m "$1"); cd "$(dirname "$0")"
-python3 build.py "$O"
-if [ -n "$BOOT" ]; then python3 mkstart.py "$BOOT"; fi
+S=$(cd "$(dirname "$0")" && pwd); export PYTHONDONTWRITEBYTECODE=1
+python3 "$S/build.py" "$1" 38E01A80
+if [ -n "$BOOT" ]; then python3 "$S/mkstart.py" "$BOOT"; fi
