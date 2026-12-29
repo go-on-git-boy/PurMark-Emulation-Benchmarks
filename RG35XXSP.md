@@ -40,7 +40,7 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 | [Uzebox](consoles/uzebox/)<br>version 1 | Uzem<br>98&nbsp;% speed | up to 47&nbsp;% |
 | [MicroW8](engines/microw8/)<br>version 2 | uw8<br>99&nbsp;% speed | up to 74&nbsp;% |
 | [Dingoo A320](handhelds/dingoo-a320/version-2/)<br>version 2 | DingooEmu<br>99&nbsp;% speed | up to 30&nbsp;% |
-| [P/ECE](handhelds/p-ece/)<br>version 2 | piece-emu<br>99&nbsp;% speed | up to 24&nbsp;% |
+| [P/ECE](handhelds/p-ece/version-2/)<br>version 2 | piece-emu<br>99&nbsp;% speed | up to 24&nbsp;% |
 | [Cassette Vision](consoles/cassette-vision/)<br>version 1 | PD777<br>99&nbsp;% speed | up to 21&nbsp;% |
 | [Sega Saturn](consoles/saturn/)<br>version 2 | YabaSanshiro<br>**too slow, about 34&nbsp;% speed**: about 126 seconds, full speed is 42. Timed from the progress bar; check number not read | 96&nbsp;% † |
 | [Philips P2000T](computers/p2000t/)<br>version 2 | M2000<br>full speed: 41.7 seconds instead of 42. The original calculates wrong, this one right | up to 12&nbsp;% |

@@ -1,4 +1,4 @@
-# s1c33.py: the processor of the P/ECE (Epson S1C33000) for asm.py and mini.py
+# s1c33.py: the processor of the P/ECE (Epson S1C33000) for asm.py
 # Operands: r0-r15, #n, [rb], [rb]+, [rb+n]; add/sub/and/or/xor/cmp also as "add rd,rs,#n"; psr sp alr ahr with ld.w
 from asm import Err
 import re
@@ -60,41 +60,3 @@ def enc(op,a,pc,ev,long):
         return out
     if op in MUL: w(MUL[op]|reg(a[1])<<4|reg(a[0])); return out
     raise Err("unknown "+op+" "+str(a))
-class Cpu:
-    """r0 is the accumulator and always holds a byte, r15 stays 0: variables lie below 8192, so that one step more reaches them; r14 is the place of the tables"""
-    extern={}; N={"+":"add","-":"sub","&":"and","|":"or","^":"xor"}
-    def q(s,m,q,r="r1"):
-        if q[0]=="#": return f"#{q[1]}"
-        m.e(f"\tld.ub {r},[r15+{q[1]}]"); return r
-    def ld(s,m,q): m.e(f"\tld.w r0,#{q[1]}" if q[0]=="#" else f"\tld.ub r0,[r15+{q[1]}]")
-    def st(s,m,v): m.e(f"\tld.b [r15+{v}],r0")
-    def op(s,m,o,q):
-        x=s.q(m,q); m.e(f"\t{s.N[o]} r0,{x}")
-        if o in "+-": m.e("\tld.ub r0,r0")
-    def neg(s,m): m.e("\tld.w r1,r0\n\tld.w r0,#0\n\tsub r0,r1\n\tld.ub r0,r0")
-    def shift(s,m,k): m.e(f"\tsll r0,#{k}\n\tld.ub r0,r0" if k>0 else f"\tsrl r0,#{-k}")
-    def asr(s,m,k): m.e(f"\tld.b r0,r0\n\tsra r0,#{k}\n\tld.ub r0,r0")
-    def lda(s,m,n): m.e(f"\tld.ub r0,[r0+{n}]")
-    def ldt(s,m,n): m.e(f"\tadd r0,r14\n\tld.ub r0,[r0+{n}-TABS]")
-    def sta(s,m,n,k): m.e(f"\tld.ub r1,[r15+{k}]\n\tld.b [r0+{n}],r1")
-    def ldi(s,m,n,q):
-        if q[0]=="#": m.e(f"\tld.ub r0,[r14+{n}-TABS+{q[1]}]"); return
-        m.e(f"\tld.ub r1,[r15+{q[1]}]"); m.e(f"\tadd r1,r14\n\tld.ub r0,[r1+{n}-TABS]" if n in m.tab else f"\tld.ub r0,[r1+{n}]")
-    def sti(s,m,n,q): m.e(f"\tld.ub r1,[r15+{q[1]}]\n\tld.b [r1+{n}],r0")
-    def br(s,m,k,q,l): x=s.q(m,q); m.e(f"\tcmp r0,{x}\n\t{dict(eq='jreq',ne='jrne',lt='jrult',ge='jruge')[k]} {l}")
-    def brn(s,m,w,l): m.e(f"\tcmp r0,#128\n\t{'jruge' if w else 'jrult'} {l}")
-    def jmp(s,m,l): m.e(f"\tjp {l}")
-    def label(s,m,l): m.e(f"{l}:")
-    def func(s,m,n): m.e(f"{n}:")
-    def call(s,m,n): m.e(f"\tcall {n}")
-    def ret(s,m): m.e("\tret")
-    def inc(s,m,n,up): m.e(f"\tld.ub r0,[r15+{n}]\n\t{'add' if up else 'sub'} r0,#1\n\tld.ub r0,r0\n\tld.b [r15+{n}],r0")
-    def loopdown(s,m,i,l): s.inc(m,i,False); m.e(f"\tcmp r0,#255\n\tjrne {l}")
-    def add2(s,m,ah,al,bh,bl):
-        m.e(f"\tld.ub r0,[r15+{al}]\n\tld.ub r1,[r15+{bl}]\n\tadd r0,r1\n\tld.b [r15+{al}],r0\n\tsrl r0,#8\n\tld.ub r1,[r15+{ah}]\n\tadd r0,r1\n\tld.ub r1,[r15+{bh}]\n\tadd r0,r1\n\tld.b [r15+{ah}],r0")
-    def do_mulh(s,m,x): # the upper byte of a product
-        a,b=x.args; q=m.simple(b)
-        if q: m.ex(a); k=s.q(m,q); m.e(f"\tld.w r1,{k}" if k!="r1" else "")
-        elif m.simple(a): m.ex(b); k=s.q(m,m.simple(a)); m.e(f"\tld.w r1,{k}" if k!="r1" else "")
-        else: m.ex(a); t=m.temp(); m.c.st(m,t); m.ex(b); m.e(f"\tld.ub r1,[r15+{t}]"); m.free()
-        m.e("\tmltu.h r0,r1\n\tld.w r0,alr\n\tsrl r0,#8")
