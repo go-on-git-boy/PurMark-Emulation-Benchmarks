@@ -98,7 +98,7 @@
 | [<img src="pokitto/preview.png" width="110" alt="A scene of the game for: Pokitto">](pokitto/) | **Pokitto**<br>[Pokitto Benchmark](pokitto/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/pokitto/pokitto-benchmark.bin)<br>Tested on: PC |
 | [<img src="spmp8000/preview.png" width="110" alt="A scene of the game for: Sunplus SPMP8000">](spmp8000/) | **Sunplus SPMP8000**<br>[SPMP8000 Benchmark](spmp8000/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/spmp8000/SPMP8000%20Benchmark.bin)<br>Tested on: PC |
 | [<img src="supervision/preview.png" width="110" alt="A scene of the game for: Supervision">](supervision/) | **Supervision**<br>[Supervision Benchmark](supervision/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/supervision/Supervision%20Benchmark.sv)<br>Tested on: PC, RG35XX SP (version 2) |
-| [<img src="gameking/preview.png" width="110" alt="A scene of the game for: TimeTop GameKing">](gameking/) | **TimeTop GameKing**<br>[GameKing Benchmark](gameking/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/gameking/GameKing%20Benchmark.zip)<br>Tested on: PC, RG35XX SP |
+| [<img src="gameking/preview.png" width="110" alt="A scene of the game for: TimeTop GameKing">](gameking/) | **TimeTop GameKing**<br>[GameKing Benchmark](gameking/) · [download](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/handhelds/gameking/GameKing%20Benchmark.zip)<br>Tested on: PC, RG35XX SP (version 1) |
 
 ## What "Tested on" means
 
