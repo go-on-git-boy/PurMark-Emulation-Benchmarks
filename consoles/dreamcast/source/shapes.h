@@ -95,7 +95,7 @@ static APART void shadows(void) { static const u8 t[36]={0,1,2,1,3,2, 4,6,5,5,6,
 	for (int n=0;n<nshadow;n++) { const Shadow* s=shadows_+n; P3 e[2]={s->a,s->b}; float p[8][3],q[8][3]; float dx=e[1].x-e[0].x+(e[1].y-e[0].y)*(-LX/LY),dz=e[1].z-e[0].z+(e[1].y-e[0].y)*(-LZ/LY),l=s->r/fsqrt_(dx*dx+dz*dz+1e-4f),wx=-dz*l,wz=dx*l,gx=dx*l,gz=dz*l; int bad=0;
 		for (int i=0;i<2;i++) for (int j=0;j<2;j++) { float S=j?1:-1,E=i?1:-1,X=e[i].x+wx*S+gx*E,Z=e[i].z+wz*S+gz*E,h=e[i].y-s->ground; float* o=p[i*2+j]; o[0]=X; o[1]=e[i].y; o[2]=Z; o=p[4+i*2+j]; o[0]=X-h*(LX/LY); o[1]=s->ground; o[2]=Z-h*(LZ/LY); }
 		for (int i=0;i<8;i++) { RP r=moved(p[i][0],p[i][1],p[i][2]); if (r.iz<0) { bad=1; break; } q[i][0]=r.x; q[i][1]=r.y; q[i][2]=r.iz; }
-		if (bad) continue; for (int i=0;i<12;i++) { if (i==0||i==11) { vu32* h=sq2(); h[0]=0x81000000; h[1]=i?1u<<29:0; h[2]=h[3]=0; PREF(h); } tri3(q[t[i*3]],q[t[i*3+1]],q[t[i*3+2]]); } } }
+		if (bad) continue; for (int i=0;i<12;i++) { if (i==0||i==11) { vu32* h=sq2(); h[0]=i?0x81000040:0x81000000; h[1]=i?1u<<29:0; h[2]=h[3]=0; PREF(h); } tri3(q[t[i*3]],q[t[i*3+1]],q[t[i*3+2]]); } } }
 
 /* ---- models from lists (model.py, or tubes that were written down): one matrix for the places, the light with one more instruction for each corner ---- */
 typedef struct { const MV* v; const u8* s; int n; float at[3]; } Part;

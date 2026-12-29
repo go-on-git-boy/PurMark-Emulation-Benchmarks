@@ -29,11 +29,13 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 If GAME FPS is below 60, look at Flycast's option "auto SH4 clock". It slows the board's processor down when the device is too slow.
 
+**Changed on 2026-12-29:** a setting on the last triangle of each shadow was missing, so Flycast drew extra dark wedges that a real console very likely would not. They are gone. The version number, the check number and the amount drawn stay the same.
+
 ## Where it runs
 
 Full runs on a computer gave the right number and 60 pictures a second in the x86 cores of Flycast and MAME (0.289).
 
-**Version 3 ran on an Anbernic RG35XX SP** on 2026-12-25: full speed, with the right check number, 59.7 to 60 pictures a second.
+**Version 3 ran on an Anbernic RG35XX SP** (before the shadow change) on 2026-12-25: full speed, with the right check number, 59.7 to 60 pictures a second.
 
 It has not been run on a real board.
 
