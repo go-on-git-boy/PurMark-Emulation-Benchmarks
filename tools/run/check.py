@@ -95,7 +95,7 @@ def check(A,T):
         if X and (any(x in ram for x in (X,X[::-1])) or halves(X[:2],X[2:]) or halves(X[1::-1],X[:1:-1])): num,how=A.expect,'memory'
         else:
             g=[m for s in words for m in re.findall(r'\b[0-9A-F]{8}\b',s)]
-            if g: num,how=(A.expect if A.expect in g else g[-1]),'page'
+            if g: num,how=(A.expect if g.count(A.expect)>1 or g==[A.expect] else [x for x in g if x!=A.expect][-1]),'page' # SHOULD BE stands there too, so it has to be read twice
     R['check'],R['check_from']=num,how
     if not num: bad.append('check number not found, read it in result.png')
     elif A.expect and num!=A.expect.upper(): bad.append(f'check number {num}, should be {A.expect}')
@@ -110,7 +110,7 @@ def check(A,T):
     if not A.quick:
         O=os.path.abspath(A.out or 'check-'+re.sub(r'\W+','-',name.rsplit('.',1)[0]).lower()); os.makedirs(O,exist_ok=True); lead=int(round(START[0]*fps))-q[0]; first=max(0,-lead); sh=first/fps
         big=max(1,round(480/h)); pad=f',tpad=start={lead}:color=black' if lead>0 else ''; aud=['-af',f'adelay={int(lead/fps*1000)}:all=1'] if lead>0 else []
-        subprocess.run(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',f'{fps:.5f}','-ss',f'{sh:.4f}','-i',T+'/r.rgb','-f','s16le','-ar',str(int(round(r))),'-ac','2','-ss',f'{sh:.4f}','-i',T+'/r.pcm','-vf',f'scale=iw*{big}:ih*{big}:flags=neighbor{pad}',*aud,'-c:v','libx264','-preset','veryfast','-crf','14','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-t','51',O+'/run.mp4'],check=True)
+        subprocess.run(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',f'{fps:.5f}','-ss',f'{sh:.4f}','-i',T+'/r.rgb','-f','s16le','-ar',str(int(round(r))),'-ac','2','-ss',f'{sh:.4f}','-i',T+'/r.pcm','-vf',f'scale=iw*{big}:ih*{big}:flags=neighbor{pad}',*aud,'-c:v','libx264','-preset','veryfast','-crf','14','-pix_fmt','yuv420p','-c:a','aac','-b:a','320k','-ar','48000','-t','51',O+'/run.mp4'],check=True)
         at=lambda t:int(np.clip(q[0]+(t-START[0])*fps,0,n-1)); pic=[2.5,8,19,29.5,42,50]
         for k,t in enumerate(pic): Image.fromarray(np.asarray(V[at(t)])).save(O+f'/still-{k}.png')
         Image.fromarray(np.asarray(V[n-2])).save(O+'/result.png')
