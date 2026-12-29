@@ -24,5 +24,7 @@ begin:	la $sp,stack_top
 	call waveout_open
 	call waveout_can_write
 	call waveout_write
-	.section .art,"a"
-	.incbin "build/data.bin"
+	call fsys_fopen
+	call fsys_fread
+	call fsys_fwrite
+	call fsys_fclose

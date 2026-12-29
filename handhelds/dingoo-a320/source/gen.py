@@ -1,186 +1,112 @@
-# gen.py OUTDIR : draws everything for the game: textures (128 x 128 and four smaller sizes, 32 colours each), models, land, track, the pictures behind, tables, notes
-import sys,re,math,random,subprocess
-import numpy as np
+# gen.py > data.h : tables, pictures, music, models and the little film. Our own ones are made by the lines below, the music lies in music.wav. Needs numpy and Pillow
+import math,re,sys,numpy as np
 from PIL import Image
-from art import *
-OUT=sys.argv[1]; HERE=sys.path[0]
-def noise(w,h,cx,cy,seed):
-    q=np.random.default_rng(seed).random((cy,cx)); y,x=np.mgrid[0:h,0:w].astype(float); x=x*cx/w; y=y*cy/h; xi,yi=x.astype(int),y.astype(int); f=lambda t:t*t*(3-2*t); u,v=f(x-xi),f(y-yi); X=(xi+1)%cx; Y=(yi+1)%cy
-    return (q[yi,xi]*(1-u)+q[yi,X]*u)*(1-v)+(q[Y,xi]*(1-u)+q[Y,X]*u)*v
-def fbm(w,h,cx,cy,seed,n=5): return sum(noise(w,h,min(w,cx<<i),min(h,cy<<i),seed+i)*.5**(i+1) for i in range(n))/(1-.5**n)
-# ---- textures: name, picture, kind (0 whole, 1 with holes, 2 see-through)
-S=128; Q=S//64; yy,xx=np.mgrid[0:S,0:S].astype(float)/Q; T=[] # places are counted in 64ths, a picture has S points
-def at(y0,y1,x0=0,x1=64): return slice(y0*Q,y1*Q),slice(x0*Q,x1*Q)
-def tex(name,rgbf,kind=0,mask=None):
-    a=np.clip(np.asarray(rgbf,float),0,255); T.append((name,a,kind,np.ones((S,S),bool) if mask is None else mask))
-def C(h): return np.array(rgb(h),float)
-def mix(a,b,t): t=np.asarray(t)[...,None]; return C(a)*(1-t)+C(b)*t
-def lit(c,l): return np.broadcast_to(c,(S,S,3))*np.asarray(l)[...,None] if np.ndim(l) else np.broadcast_to(c,(S,S,3))*l
-def edge(n): return np.minimum(np.minimum(xx,yy),np.minimum(63-xx,63-yy))<n
-def bevel(c,n=3): m=np.ones((S,S)); m[yy<n]=1.35; m[xx<n]=np.maximum(m[xx<n],1.2); m[yy>=64-n]=.6; m[xx>=64-n]=np.minimum(m[xx>=64-n],.7); return np.asarray(c)*m[...,None]
-N1=fbm(S,S,8,8,1,6); N2=fbm(S,S,4,4,2,6); N3=fbm(S,S,16,16,3,6); g=np.random.default_rng(5); W=g.random((S,S))
-grass=mix("2c6824","6cae44",np.clip(N1*.7+W*.4-.05,0,1)); tex("GRASS",grass); tex("GRASS2",mix("3c7a2c","90bc50",np.clip(N2*.8+W*.35-.1,0,1)))
-rows=(np.sin(yy*2*np.pi/8)*.5+.5); tex("FIELD",mix("8c7430","d8c058",np.clip(rows*.7+W*.35,0,1))); tex("SOIL",mix("5c3c20","94683c",np.clip(rows*.6+N3*.5,0,1)))
-tex("ROCK",lit(C("8c8478"),.45+N1*.9)); tex("SNOW",mix("a8b4c8","ffffff",np.clip(N1*1.6-.2,0,1)))
-wv=np.sin(xx*2*np.pi/32+np.sin(yy*2*np.pi/64*3)*1.5)+np.sin(yy*2*np.pi/16+np.sin(xx*2*np.pi/64*2)*2); tex("WATER",mix("1c5494","68b0e4",np.clip(.35+wv*.17+(wv>1.35)*.5,0,1))); tex("SAND",mix("b89c64","e8d49c",np.clip(N1*.6+W*.5,0,1)))
-def road(marks):
-    a=lit(C("585860"),.85+W*.2+N1*.12); 
-    if marks: a=np.where((((xx>59))&(yy%64<34))[...,None],C("e8e8e0"),a)
-    return a
-tex("ROADL",road(1)); tex("ROADR",road(1)[:,::-1]); tex("KERB",np.where((yy<32)[...,None],lit(C("d83028"),.9+W*.15),lit(C("f0f0ec"),.88+W*.12)))
-tex("ASPH",np.where(((xx<4)|(yy<4))[...,None],lit(C("70707c"),.9+W*.1),lit(C("44444e"),.8+N1*.5)))
-tile=((xx//32+yy//32)%2); gr=((xx%32<2)|(yy%32<2)); tex("TILE",np.where(gr[...,None],C("6c5c80"),np.where((tile>0)[...,None],lit(C("e8d8b8"),.9+N1*.2),lit(C("a888c8"),.85+N1*.3))))
-tex("STAR",np.where((np.abs(((np.hypot(xx-31.5,yy-31.5)/30)-(.62+.3*np.cos(np.arctan2(yy-31.5,xx-31.5)*5))))<.09)[...,None],C("ffe070"),lit(C("4c6cb8"),.85+N1*.3)))
-br=((yy//8).astype(int)); bx=(xx+(br%2)*8)%16; tex("BRICK",np.where(((yy%8<1.5)|(bx<1.5))[...,None],C("b0a090"),lit(C("a84c38"),.75+((br*7+((xx+(br%2)*8)//16)*5)%4)*.1+W*.12)))
-def windows(base,litc,seed):
-    a=lit(C(base),.85+N1*.25).copy(); r=np.random.default_rng(seed)
-    for j in range(4):
-        for i in range(4):
-            c=C(litc) if r.random()<.45 else C("202c48"); a[at(j*16+3,j*16+13,i*16+3,i*16+13)]=c*(np.linspace(1.1,.75,10*Q)[:,None,None]); a[at(j*16+3,j*16+13,i*16+8,i*16+9)]=C(base)*.6
-    return a
-tex("BLDG",windows("5c5878","ffd878",4)); tex("BLDG2",windows("84604c","a8e0ff",9)); tex("ROOF",bevel(lit(C("50505c"),.8+N1*.4),4))
-def plate(c,seed):
-    a=bevel(lit(C(c),.9+N2*.2),3); a[at(30,32)]*=.55; a[at(32,33)]*=1.25; 
-    for (y,x) in ((7,7),(7,56),(56,7),(56,56)): a[at(y-2,y+2,x-2,x+2)]*=.5; a[at(y-2,y-1,x-2,x+2)]*=2.2
-    return a
-tex("STEEL",plate("8898b4",1)); tex("DARK",plate("48506c",2)); a=plate("788498",3); 
-for k in range(8): a[at(14+k*5,16+k*5,14,50)]*=.35
-tex("VENT",a); rr=np.hypot(xx-31.5,yy-31.5); tex("CORE",np.where((rr<26)[...,None],mix("fff0a0","ff3010",np.clip(rr/24,0,1)),plate("586074",4))); a=np.array(plate("98a8c0",5)); a[at(20,42,6,58)]=C("181820"); a[at(24,38,10,28)]=C("ffd840"); a[at(24,38,36,54)]=C("ffd840"); a[at(27,31,12,18)]=255; a[at(27,31,38,44)]=255; tex("EYES",a)
-tex("HULL",plate("b0c0dc",6)); a=np.array(plate("b0c0dc",7)); a[at(0,64,24,40)]=C("c83040")*np.clip(.8+N1[at(0,64,24,40)][...,None]*.4,0,2); tex("HULLR",a); tex("GLASS",mix("183878","a8e8ff",np.clip((63-yy)/64*.8+(np.abs(xx+yy-50)<7)*.4,0,1))); tex("JET",np.where((rr<22)[...,None],mix("ffffff","ff8020",np.clip(rr/22,0,1)),C("303848")))
-PAINT=["d83030","3058d8","f0c030","30a850"]
-for i,c in enumerate(PAINT): # side and top of the cars
-    a=bevel(lit(C(c),.95+N2*.1),4); a[at(40,46)]*=.6; a[at(10,12)]*=1.4; tex("SIDE%d"%i,a)
-a=np.array(lit(C("303038"),1.)); a[at(4,44,3,61)]=mix("203050","b8e8ff",np.clip((xx+63-yy)/126,0,1))[at(4,44,3,61)]; tex("WIND",a)
-a=np.array(lit(C("404048"),1.)); a[at(16,44,3,16)]=C("fff0a0"); a[at(16,44,48,61)]=C("fff0a0"); a[(xx>=18)&(xx<46)&(yy>=20)&(yy<48)&(yy%4<1)]=C("101014"); tex("NOSE",a); a=np.array(lit(C("404048"),1.)); a[at(14,40,3,18)]=C("ff3020"); a[at(14,40,46,61)]=C("ff3020"); a[at(24,50,22,42)]=C("f0f0f0"); a[at(34,38,25,39)]=C("202020"); tex("TAIL",a)
-tex("TYRE",np.where((rr<13)[...,None],C("c8c8d0"),np.where((rr<30)[...,None],C("202024"),C("38383e"))))
-FUR=["f08028","e83078","38b0f0","a0e030","9048e8","30d8a0"]
-for i,c in enumerate(FUR): tex("FUR%d"%i,lit(C(c),.72+N3*.5+W*.08))
-for i,c in enumerate(FUR):
-    a=np.array(lit(C(c),.85+N3*.3)); 
-    for ex in (17,46):
-        r=np.hypot(xx-ex,(yy-22)*.85); a=np.where((r<14)[...,None],C("ffffff"),a); r=np.hypot(xx-ex-(3 if ex<32 else -3),(yy-24)*.85); a=np.where((r<7)[...,None],C("101018"),a); r=np.hypot(xx-ex,yy-19); a=np.where((r<2.6)[...,None],C("ffffff"),a)
-    r=np.hypot((xx-31.5)*.6,yy-44); a=np.where((r<13)[...,None],C("ffe8b8"),a); a=np.where(((r<9)&(yy>45))[...,None],C("a02030"),a); a=np.where((np.hypot(xx-31.5,(yy-37)*1.3)<5)[...,None],C("302028"),a); tex("FACE%d"%i,a)
-tex("BELLY",mix("f0c888","fff4d8",np.clip(1.2-rr/32,0,1))); tex("SHOE",bevel(lit(C("6c4028"),.8+W*.3),5)); tex("MARBLE",lit(C("d8d4e0"),.72+N2*.45)); tex("BANNER",np.where(((xx//16+yy//16)%2>0)[...,None],C("f4f4f4"),C("181818")))
-NWHOLE=len(T)
-def cut(name,im): a=np.asarray(im.resize((S,S),Image.LANCZOS)).astype(float); tex(name,a[...,:3],1,a[...,3]>127)
-t=tree(); cut("TREE",t); b=np.asarray(t).copy(); b=Image.fromarray(np.dstack([np.where(b[...,1]>b[...,0],np.minimum(255,b[...,1]*1.05),b[...,0]).astype(np.uint8),np.where(b[...,1]>b[...,0],b[...,1]*.5,b[...,1]).astype(np.uint8),b[...,2],b[...,3]])); cut("TREE2",b)
-im,d=canvas()
-for k in range(6): w=25-k*3.4; y0=2+(5-k)*8.6; d.polygon(sc([(32,y0),(32+w,y0+17),(32-w,y0+17)]),fill=rgb(("0c4030","105038","146040","187048","208050","30a068")[k])); d.polygon(sc([(32,y0),(32-w*.3,y0+17),(32-w,y0+17)]),fill=rgb(("186048","207050","288058","309060","38a068","50c080")[k]))
-d.rectangle((29*8,56*8,35*8,64*8),fill=rgb("604020")); cut("FIR",im); cut("GEM",crystal(0))
-NCUT=len(T)
-def soft(name,c0,c1,r0,pw,ragged=0):
-    an=np.arctan2(yy-31.5,xx-31.5); r=rr/(r0*(1+ragged*(np.sin(an*7)*.5+np.sin(an*4+1)*.5))); tex(name,mix(c0,c1,np.clip(r,0,1)),2,r<1)
-soft("GLOW","ffffff","ffa020",28,1); soft("BOLT","ffffff","30a0ff",24,1); soft("FIRE","fff8b0","e03808",28,1,.14); soft("SMOKE","705848","302c34",29,1,.1); soft("SHADE","101018","101018",30,1)
-# ---- each texture: a row of 32 colours, the picture in 128, 64, 32, 16 and 8 points across. Point 0 is a hole
-DATA=0x80A20000
-SH=bytearray(); H=["/* made by gen.py */",f"#define DATA 0x{DATA:x}"]
-def put(n,b,al=4):
-    while len(SH)%al: SH.append(0)
-    H.append(f"#define {n} (DATA+0x{len(SH):x})"); SH.extend(b)
-c15=lambda a:(lambda q:q[...,0]<<11|q[...,1]<<6|q[...,1]>>4<<5|q[...,2])(np.clip(np.round(np.asarray(a)/255*31),0,31).astype(int)) # red 5 bits, green 6, blue 5
-w16=lambda l:np.array([int(x)&0xffff for x in np.ravel(l)],"<u2").tobytes(); w32=lambda l:np.array([int(x)&0xffffffff for x in np.ravel(l)],"<u4").tobytes()
-def colours(px,n):
-    q=Image.fromarray(np.clip(px,0,255).astype(np.uint8).reshape(1,-1,3)).quantize(n,Image.MEDIANCUT,kmeans=3); return np.array((q.getpalette()+[0]*96)[:n*3]).reshape(n,3).astype(float)
-wt=np.array([.9,1.2,.7])
-def nearest(a,p): return (((a[...,None,:]-p)*wt)**2).sum(-1).argmin(-1)
-tx=[]
-for n,a,k,m in T:
-    lv=[]; w=m[...,None].astype(float)
-    for s in (128,64,32,16,8):
-        f=S//s; r=lambda z:z.reshape(s,f,s,f,-1).mean((1,3)); ww=r(w); lv.append((r(a*w)/np.maximum(ww,1e-6),ww[...,0]>=.45))
-    first=0 if k==0 else 1; p=colours(np.concatenate([c[o] for c,o in lv]),32-first); v=c15(p); v[v==0]=0x40
-    if first: v=np.r_[0,v]
-    b=w16(v)
-    for c,o in lv: b+=np.where(o,nearest(c,p)+first,0).astype(np.uint8).tobytes()
-    assert len(b)==64+21824; tx.append(b)
-put("TEX",b"".join(tx)); H.append("#define TEXBYTES 21888")
-for i,(n,_,_,_) in enumerate(T): H.append(f"#define T_{n} {i}")
-H.append(f"#define NWHOLE {NWHOLE}\n#define NCUT {NCUT}"); K={n:i for i,(n,*_) in enumerate(T)}
-for n,c in [("WHITE","f8f8f8"),("GREY","98a0b0"),("GOLD","f8d040"),("CYAN","58c8f8"),("NIGHT","101828"),("GREEN","60e080"),("RED","f85050")]: H.append(f"#define C_{n} 0x{int(c15(C(c))):x}")
-# ---- numbers
-put("SINE",w32([min(16383,round(16384*math.sin(i*2*math.pi/256))) for i in range(320)])); put("INVERSE",w32([0]+[(256<<15)//z for z in range(1,2048)]+[(256<<15)//(z*8+4) for z in range(256,4096)]))
-F=[list(map(int,x.split(","))) for x in re.findall(r"\{((?:\d+,){11}\d+)\}",subprocess.run([sys.executable,HERE+"/letters.py"],capture_output=True,text=True).stdout)]; assert len(F)==64; put("FONT",bytes(sum(F,[])))
-# ---- models: boxes that may be narrower at one end
-def box(x,y,z,w,h,d,t,top=1,front=1,skip=""):
-    """middle, half sizes, textures: one or front back left right top bottom; top/front: how wide the upper/front end is"""
-    t=[t]*6 if isinstance(t,str) else t; p=lambda a,b,c:(x+a*w*(top if b<0 else 1)*(front if c<0 else 1),y+b*h*(front if c<0 else 1),z+c*d*(top if b<0 else 1)); Fc=[[(-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1)],[(1,-1,1),(-1,-1,1),(-1,1,1),(1,1,1)],[(-1,-1,1),(-1,-1,-1),(-1,1,-1),(-1,1,1)],[(1,-1,-1),(1,-1,1),(1,1,1),(1,1,-1)],[(-1,-1,1),(1,-1,1),(1,-1,-1),(-1,-1,-1)],[(-1,1,-1),(1,1,-1),(1,1,1),(-1,1,1)]]
-    return [([p(*c) for c in f],t[i]) for i,f in enumerate(Fc) if "fblrtu"[i] not in skip]
-def model(name,*parts):
-    v=[]; q=[]; 
-    for f,t in sum(parts,[]):
-        ix=[]
-        for c in f:
-            c=tuple(round(k) for k in c)
-            if c not in v: v.append(c)
-            ix.append(v.index(c))
-        a=np.array(f[1])-np.array(f[3]); b=np.array(f[2])-np.array(f[0]); n=-np.cross(a,b).astype(float); n=n/max(1e-6,np.linalg.norm(n)); mid=np.mean(f,0)
-        tint=t.endswith("#"); q.append((ix,K[t[:-1]+"0"]|0x8000 if tint else K[t],n))
-    rad=max(int(math.sqrt(sum(k*k for k in c)))+1 for c in v); b=w32([len(v),len(q),rad])+b"".join(w32(list(c)) for c in v)
-    b+=b"".join(bytes(ix)+w32([t])+w32(np.round(n*63)) for ix,t,n in q); put("M_"+name,b); print(name,len(v),"corners",len(q),"faces"); assert len(v)<=100
-model("SHIP",box(0,0,-60,40,26,150,["GLASS","JET","HULL","HULL","HULLR","HULL"],.7,.35),box(0,10,40,170,7,60,"HULLR",1,.45,"u"),box(-150,-22,70,6,40,40,"HULLR",.6),box(150,-22,70,6,40,40,"HULLR",.6),box(0,-34,-20,20,16,50,"GLASS",.5,.6,"u"))
-model("SHIPL",box(0,0,0,44,26,140,["GLASS","JET","HULL","HULL","HULLR","HULL"],.7,.4),box(0,10,40,160,7,60,"HULLR",1,.45,"u"))
-model("CAR",box(0,-34,0,80,24,170,["NOSE","TAIL","SIDE#","SIDE#","SIDE#","DARK"],.94,.94,"u"),box(0,-76,20,64,22,86,["WIND","WIND","WIND","WIND","SIDE#","DARK"],.76,1,"u"),*[box(x*76,-26,z*104,14,26,28,"TYRE",1,1,"tu") for x in (-1,1) for z in (-1,1)],box(0,-84,160,84,5,16,"SIDE#",1,1,"u"))
-model("CARL",box(0,-36,0,80,26,170,["NOSE","TAIL","SIDE#","SIDE#","SIDE#","DARK"],.94,.94,"u"),box(0,-76,20,64,22,86,["WIND","WIND","WIND","WIND","SIDE#","DARK"],.76,1,"u"))
-model("ARCH",box(-760,-300,0,40,300,40,"BRICK",1,1,"tu"),box(760,-300,0,40,300,40,"BRICK",1,1,"tu"),*[box(-600+i*400,-640,0,200,70,40,"BANNER",1,1,"lr") for i in range(4)])
-model("HEAD",box(0,-34,0,44,40,40,["FACE#","FUR#","FUR#","FUR#","FUR#","FUR#"],.86),box(-34,-86,4,12,20,8,"FUR#",.2,1,"u"),box(34,-86,4,12,20,8,"FUR#",.2,1,"u"))
-model("BODY",box(0,-44,0,38,46,30,["BELLY","FUR#","FUR#","FUR#","FUR#","FUR#"],.72)); model("LIMB",box(0,28,0,12,30,12,"FUR#",.8,1,"t"),box(0,62,-8,16,10,22,"SHOE",.8,1,"u")); model("CRITL",box(0,-74,0,42,74,36,["FACE#","FUR#","FUR#","FUR#","FUR#","FUR#"],.8,1,"u"))
-model("PILLAR",box(0,-24,0,120,24,120,"MARBLE",1,1,"u"),box(0,-320,0,70,272,70,"MARBLE",.9,1,"tu"),box(0,-620,0,120,30,120,"MARBLE",1,1))
-for n,h,t in (("HOUSE",700,"BLDG"),("HOUSE2",1100,"BLDG2")): model(n,*[box(0,-h/3*k-h/6,0,340,h/6,340,[t,t,t,t,"ROOF","ROOF"],1,1,"u" if k==2 else "tu") for k in range(3)])
-model("RCHEST",box(0,-90,0,130,100,84,["CORE","VENT","STEEL","STEEL","DARK","DARK"],1.15),box(-190,-150,0,54,56,64,"STEEL",.8),box(190,-150,0,54,56,64,"STEEL",.8),box(0,40,0,90,34,64,"DARK",1,1,"t")); model("RHEAD",box(0,-46,0,56,48,54,["EYES","DARK","STEEL","STEEL","STEEL","DARK"],.8),box(-30,-116,0,5,26,5,"DARK",.4,1,"u"),box(30,-116,0,5,26,5,"DARK",.4,1,"u"))
-model("RLIMB",box(0,90,0,44,96,46,"STEEL",.8,1,"t"),box(0,220,0,54,60,56,["VENT","VENT","DARK","DARK","DARK","DARK"],.8,1)); model("RLEG",box(0,80,0,50,84,54,"DARK",1,1,"t"),box(0,220,0,62,76,66,"STEEL",.8,1,"t"),box(0,312,-20,76,20,110,"DARK",.8,1,"u"))
-model("RSMALL",box(0,-150,0,52,50,40,["CORE","VENT","STEEL","STEEL","DARK","DARK"],1.1),box(0,-222,0,28,22,28,["EYES","DARK","STEEL","STEEL","STEEL","DARK"],.8,1,"u"),box(-70,-150,-10,14,46,16,"DARK"),box(70,-150,-10,14,46,16,"DARK"),box(-26,-50,0,18,50,22,"STEEL"),box(26,-50,0,18,50,22,"STEEL"))
-# ---- land for FLIGHT: 64 by 64 cells that go on around the edges; height and texture of each
-hh=fbm(64,64,4,4,31,4); hh=(hh-hh.min())/(hh.max()-hh.min()); riv=np.abs(((np.arange(64)[None,:]-32-14*np.sin(np.arange(64)[:,None]*2*np.pi/64))+32)%64-32); hh=np.where(riv<2,0,hh*np.clip((riv-1)/9,0,1)); alt=(hh**1.6*2900).astype(int)
-fld=noise(64,64,16,16,8); r=np.random.default_rng(12); tt=np.zeros((64,64),int)
-for j in range(64):
-    for i in range(64):
-        c=[alt[j,i],alt[j,(i+1)&63],alt[(j+1)&63,i],alt[(j+1)&63,(i+1)&63]]; m=max(c); s=m-min(c); tt[j,i]=K["WATER"] if m<8 else K["SAND"] if min(c)<8 else K["SNOW"] if min(c)>1500 else K["ROCK"] if s>430 or min(c)>1150 else K["FIELD"] if fld[j,i]>.7 and m<500 else K["SOIL"] if fld[j,i]<.25 and m<500 else K["GRASS2"] if (i+j)&1 else K["GRASS"]
-put("LANDH",w32(alt)); put("LANDT",tt.astype(np.uint8).tobytes())
-flat=np.zeros((64,64),int); fl=np.where((np.add.outer(np.arange(64),np.arange(64))%4==0)&(np.arange(64)[:,None]%2==0),K["STAR"],K["TILE"]); put("FLATH",w32(flat)); put("PLAZAT",fl.astype(np.uint8).tobytes()); put("CITYT",np.full((64,64),K["ASPH"],np.uint8).tobytes())
-# ---- track for RACE: 128 places on a closed curve
-pt=[]
-for i in range(128): a=i*2*math.pi/128; rr_=17500+3600*math.sin(2*a+1)+2300*math.sin(3*a)+1200*math.sin(5*a+2); pt.append((rr_*math.cos(a),-(500+420*math.sin(3*a+1)+260*math.sin(7*a)),rr_*math.sin(a)))
-# places at equal distances
-q=np.array(pt+[pt[0]]); d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(q[:,[0,2]],axis=0),axis=1))]; s=np.linspace(0,d[-1],129)[:-1]; q=np.stack([np.interp(s,d,q[:,k]) for k in range(3)],1); print("track, places of",round(d[-1]/128))
-tn=np.roll(q,-1,0)-np.roll(q,1,0); tn/=np.linalg.norm(tn[:,[0,2]],axis=1)[:,None]; put("TRACK",w32([v for i in range(128) for v in (*np.round(q[i]).astype(int),round(tn[i,0]*16383),round(tn[i,2]*16383),0)])); H.append(f"#define TRACKSTEP {round(d[-1]/128)}")
-# ---- the pictures behind: 512 points round, 128 high, the horizon at 104; made of pieces of 128 x 64 with 32 colours each
-def bnoise(w,h,cx,cy,seed):
-    q=np.random.default_rng(seed).random((cy+1,cx)); q[cy]=q[0]; y,x=np.mgrid[0:h,0:w].astype(float); x=x*cx/w; y=y*cy/h; xi,yi=x.astype(int),y.astype(int); f=lambda t:t*t*(3-2*t); u,v=f(x-xi),f(y-yi); X=(xi+1)%cx
-    return (q[yi,xi]*(1-u)+q[yi,X]*u)*(1-v)+(q[yi+1,xi]*(1-u)+q[yi+1,X]*u)*v
-def fbm(w,h,cx,cy,seed,n=5): return sum(bnoise(w,h,cx<<i,cy<<i,seed+i)*.5**(i+1) for i in range(n))
-def sky():
-    W,HH=1024,160; y,x=np.mgrid[0:HH,0:W].astype(float); t=np.clip(y/130,0,1)[...,None]; im=(1-t)*np.array([30,70,170])+t*np.array([200,225,250]); c=np.clip((fbm(W,HH,6,3,11)-.47+.0006*(70-y))*4.2,0,1); li=np.clip(.75+(fbm(W,HH,6,3,11)-np.roll(np.roll(fbm(W,HH,6,3,11),6,0),4,1))*3.5,.55,1.1); im=im*(1-c[...,None])+(np.array([255,252,248])*li[...,None])*c[...,None]
-    for base,amp,sd,cx,cc,sn in ((104,62,40,5,(126,146,192),1),(124,46,50,8,(88,108,146),1),(141,30,60,11,(48,80,80),0)):
-        r=fbm(W,2,cx,1,sd,6)[0]; top=base-(r-.3)*amp*1.6; d=y-top[None]; q=fbm(W,HH,cx*4,6,sd+3,5); rid=np.abs(q-.48)*2; lx=(np.roll(q,-2,1)-np.roll(q,2,1))*9; f=np.clip(.92+lx-rid*.35,.45,1.3)[...,None]; m=np.array(cc)*f; k=np.clip((20-d*.8+(q-.5)*70-np.maximum(0,top[None]-base+38)*1.3)/7,0,1)[...,None]*sn; m=m*(1-k)+np.array([236,241,250])*np.clip(f*.35+.66,.6,1.05)*k; h=np.clip(d/90,0,.5)[...,None]; m=m*(1-h)+np.array([170,195,220])*h; im=np.where(d[...,None]>0,m,im)
-    return Image.fromarray(np.clip(im,0,255).astype(np.uint8))
-def space():
-    """a planet with rings over a nebula, larger than on the other consoles"""
-    a=np.asarray(picture(3).convert('RGB').resize((608,480),Image.LANCZOS).crop((0,60,608,316))).astype(float); k=np.arange(96)[None,:,None]/96; b=a[:,:512].copy(); b[:,:96]=a[:,:96]*k+a[:,512:]*(1-k); return Image.fromarray(b.astype(np.uint8)) # its end goes over into its beginning
-def city():
-    W,HH=512,256; y,x=np.mgrid[0:HH,0:W].astype(float); t=np.clip(y/200,0,1)[...,None]; im=(1-t)*np.array([28,12,52])+t*np.array([250,110,50]); c=np.clip((fbm(W,HH,4,4,5)-.42)*3,0,1)[...,None]; im=im*(1-c*.65)+np.array([120,40,70])*c*.65; s=np.hypot(x-350,(y-120))/44; im=np.where((s<1)[...,None],np.array([255,225,140]),im+np.exp(-np.clip(s-1,0,9)*1.5)[...,None]*np.array([90,60,20]))
-    g=np.random.default_rng(8)
-    for layer,(cc,lo,hi) in enumerate((((88,44,84),80,150),((56,30,64),110,190),((26,18,40),150,215))):
-        X=0
-        while X<W:
-            w=int(g.integers(18,46)); top=int(g.integers(lo,hi)); b=(x>=X)&(x<X+w)&(y>=top); f=.8+.4*((x-X)/w); im=np.where(b[...,None],np.array(cc)*f[...,None],im); win=b&(((x-X)%6)<3)&(((y-top)%9)<4)&(y>top+5)&(x>X+3)&(x<X+w-3); lit=np.random.default_rng(int(X)*7+layer).random((40,16))[np.clip(((y-top)//9).astype(int),0,39),np.clip(((x-X)//6).astype(int),0,15)]<.36; im=np.where((win&lit)[...,None],np.array([255,200,100])*(.45+.2*layer),im); X+=w+int(g.integers(0,5))
-    return Image.fromarray(np.clip(im,0,255).astype(np.uint8))
-
-def ground(im,c0,c1,hy=104):
-    """the lower part: land in the haze"""
-    a=np.asarray(im.convert("RGB")).astype(float).copy(); n=a.shape[0]-hy; t=np.linspace(0,1,n)[:,None,None]**.6; a[hy:]=np.array(c0)*(1-t)+np.array(c1)*t; return Image.fromarray(a.astype(np.uint8))
-def behind(im,name,_):
-    a=np.asarray(im.convert("RGB")).astype(float); assert a.shape==(128,512,3); k=np.linspace(0,1,28)[:,None,None]; a[:28]=a[:28]*k+a[0].mean(0)*(1-k) # above it stands one colour only
-    by=np.tile((np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]])/16-.47),(16,32))[...,None]*9; b=b""
-    for j in range(2):
-        for i in range(4): c=a[j*64:j*64+64,i*128:i*128+128]; p=colours(c,32); v=c15(p); v[v==0]=0x40; b+=w16(v)+nearest(c+by,p).astype(np.uint8).tobytes()
-    put(name,b); H.append(f"#define {name}_TOP 0x{int(c15(a[0].mean(0))):x}\n#define {name}_LOW 0x{int(c15(a[-1].mean(0))):x}")
-s=sky().crop((0,10,512,202)); a=np.asarray(sky()).astype(float); k=np.linspace(0,1,128)[None,:,None]; w=a[:,:512].copy(); w[:,:128]=a[:,512:640]*(1-k)+a[:,:128]*k; s=Image.fromarray(w.astype(np.uint8)).resize((512,140),Image.LANCZOS); f=Image.new("RGB",(512,128)); f.paste(s.crop((0,0,512,104)),(0,0)); f.paste(s.crop((0,104,512,140)),(0,104))
-behind(ground(f,(176,200,224),(180,190,186)),"BACK0",1); behind(ground(f.transpose(Image.FLIP_LEFT_RIGHT),(176,200,224),(172,188,176)),"BACK1",1)
-b=np.asarray(picture(3).convert("RGB").resize((608,240),Image.LANCZOS).crop((0,13,608,141))).astype(float); k=np.arange(96)[None,:,None]/96; o=b[:,:512].copy(); o[:,:96]=b[:,:96]*k+b[:,512:]*(1-k); behind(Image.fromarray(o.astype(np.uint8)),"BACK2",0)
-behind(city().resize((512,143),Image.LANCZOS).crop((0,15,512,143)),"BACK3",0)
-# ---- the tune
-TUNE=[0,7,12,7,15,12,7,3, -4,3,8,3,12,8,3,0, -2,5,10,5,14,10,5,2, -5,2,7,2,11,7,2,-1]; BASS=[-24,-24,-28,-28,-26,-26,-29,-29]; f=lambda v:round(261.6*2**(v/12)*65536/24000)
-put("TUNE",w32([f(v) for v in TUNE])); put("BASS",w32([f(v) for v in BASS]))
-while len(SH)&3: SH.append(0)
-open(OUT+"/data.bin","wb").write(SH); print("data",len(SH))
-open(OUT+"/gen.h","w").write("\n".join(H)+"\n")
+import models
+GAIN=int(__import__('os').environ.get('GAIN','288'))
+R=np.random.RandomState(7); o=[]
+def arr(n,t,v): o.append(f"static const {t} {n}[] __attribute__((aligned(4)))={{"+",".join(str(int(x)) for x in v)+"};")
+arr("sint","s16",[round(4096*math.sin(i*2*math.pi/1024)) for i in range(1280)])
+def noise(w,h,px,py,seed): # goes on at the edges
+    r=np.random.RandomState(seed).rand(py,px); y,x=np.mgrid[0:h,0:w]; a=x*px/w; b=y*py/h; i=a.astype(int); j=b.astype(int); a=a-i; b=b-j; a=a*a*(3-2*a); b=b*b*(3-2*b)
+    g=lambda p,q:r[q%py,p%px]; return (g(i,j)*(1-a)+g(i+1,j)*a)*(1-b)+(g(i,j+1)*(1-a)+g(i+1,j+1)*a)*b
+def fr(w,h,p,s,n=3):
+    v=0; k=0
+    for i in range(n): v=v+noise(w,h,p<<i,p<<i,s+i)*.55**i; k+=.55**i
+    return v/k
+def c15(c,stp=0): r,g,b=[min(31,max(0,int(v*31.99))) for v in c]; return (r|g<<5|b<<10|stp<<15) or 0x8000
+def ramp(a,b,stp=0,hole=False): return [0 if hole and i==0 else c15([a[k]+(b[k]-a[k])*i/15 for k in range(3)],stp) for i in range(16)]
+# ---- 24 pictures of 128 by 128 with 16 colours each: 12 at the top right of the picture memory, 12 below the font and the skies
+B=np.zeros((256,1536),int); PAL=[[0]*16 for _ in range(24)]
+def cell(n,v,p): x,y=n%2*128+n//4*256,n//2%2*128; B[y:y+128,x:x+128]=np.clip(v,0,15).astype(int); PAL[n]=p
+Y,X=np.mgrid[0:128,0:128]; n1=fr(128,128,4,20,4); n2=fr(128,128,16,30,3)
+def lum(v,lo,hi): return np.clip((v-lo)/(hi-lo),0,1)
+def pic(n,rgb,holes=None,blend=0): # a picture of 256 or 128 points with real colours: made smaller, then the 15 or 16 best colours for it. holes: where nothing is drawn. blend: may be see-through
+    rgb=np.clip(rgb,0,1); f=rgb.shape[0]//128; rgb=rgb.reshape(128,f,128,f,3).mean((1,3)); N=16 if holes is None else 15; q=Image.fromarray((rgb*255).astype('uint8')).quantize(N,Image.Quantize.MEDIANCUT,kmeans=2); i=np.asarray(q).astype(int); pal=(q.getpalette()+[0]*48)[:N*3]; P=[c15([pal[k*3+j]/255 for j in range(3)],blend) for k in range(N)]
+    if holes is not None: i=np.where(holes,0,i+1); P=[0]+P
+    cell(n,i,P)
+YY,XX=np.mgrid[0:256,0:256]; nz=noise(256,256,16,16,11)*.5+noise(256,256,64,64,12)*.5; col=lambda k,r,g,b:np.stack([k*r,k*g,k*b],-1)
+k=np.abs(noise(256,256,32,32,13)-noise(256,256,32,32,14)); k=np.where(k<.03,.74,np.where(k<.06,.86,.92))*(.8+nz*.32); pic(0,col(k,1.02,.58,.64))                       # leather: the land, the road, the gums, the curtains
+fur=np.full((128,128,3),.86); r=np.random.RandomState(77)
+for _ in range(1500):
+    x,y,l,dx=r.randint(128),r.randint(128),r.randint(8,22),r.randint(-2,3); c=(.56,.53,.50) if r.randint(2) else (1.,1.,1.)
+    for q in range(l): fur[(y+q)%128,(x+dx*q//l)%128]=(fur[(y+q)%128,(x+dx*q//l)%128]+c)/2
+pic(2,fur)                                                                                                                     # fur, gets its colour from the thing
+k=.16+nz*.08; im=col(k,1.1,.8,1.1)
+for cy,rr in ((64,38),(176,66)): dx=XX-128; dy=YY-cy; d=np.hypot(dx,dy)/rr; l=np.where(d>.9,.75,np.where(d>.8,.2,np.where(d>.35,.30+.12*((d*30).astype(int)&1),np.where(d>.3,.1,.55-d)))); l=l*(1+.25*(dx-dy)/rr*.5); im=np.where((d<1)[...,None],col(l,.95,.85,1.),im)
+im[(XX<6)|(YY<6)|(XX>249)|(YY>249)]=(.42,.32,.38); pic(3,im)                                                                     # a loudspeaker
+ry=YY[:,:1]*0+(np.arange(256)[:,None]*24//256); yy=np.arange(256)[:,None]*24%256; xx=XX+(ry&1)*8; j=(yy<30)|((xx&15)<2); hh=np.random.RandomState(5).rand(24,16)[ry,(xx>>4)&15]; k=np.where(j,.62,.6+hh*.3+nz*.25); pic(4,np.where(j[...,None],col(k,.6,.42,.42),col(k,.72,.34,.30)))     # bricks, 8 by 6 steps of the wall
+q=(YY>>5)*37; j=((YY&31)<2)|(((XX+q)&127)<2); g=noise(256,256,7,128,21)*.5+nz*.5; k=np.where(j,.42,.55+g*.5); pic(6,col(k,.72,.46,.36))   # boards
+g=np.clip(1-d_(63.5,63.5)/63,0,1) if 0 else np.clip(1-np.hypot(X-63.5,Y-63.5)/63,0,1); cell(7,g*g*15.9,ramp((0,0,0),(1,1,1),1,True))                                      # a glow
+def eye(cx,cy,big): # stoned: red veins from the edge, a wide pupil, a wet light
+    q=np.hypot((X-63.5)/63,(Y-63.5)/63); a=np.arctan2(Y-63.5,X-63.5); v=np.where(q<1,13+(n2>.45)*1.-(q>.86),0); v=np.where((q>.5+.12*np.sin(a*5))&(q<1)&(np.abs(np.sin(a*8+q*4+n1*5))<.2*q),11,v); i=np.hypot(X-cx,Y-cy); v=np.where(i<big+3,7,v); v=np.where(i<big,8+3*np.abs(np.sin(np.arctan2(Y-cy,X-cx)*11+n1*3)),v); v=np.where(i<big*.6,1,v); return np.where(np.hypot(X-cx-big*.36,Y-cy+big*.3)<6,15,v)
+EP=[0,c15((.02,.0,.03))]+[c15((.1,.1,.1))]*5+[c15((.05,.2,.18)),c15((.2,.5,.42)),c15((.3,.66,.52)),c15((.42,.78,.6)),c15((.86,.28,.32)),c15((.93,.56,.56)),c15((.96,.72,.70)),c15((1,.82,.79)),c15((1,1,1))]
+cell(9,eye(63,63,34),EP)
+pic(10,np.where(((X%16<4)|(Y%16<4))[...,None],col(np.full((128,128),.22),.95,1.,1.1),col(.56+n2*.12,.95,1.,1.1)))                    # the grid of a microphone
+cell(11,np.clip((fr(128,128,4,50,4)-.36)*2.6,0,1)*np.clip(g*2.2,0,1)*15.9,ramp((.0,.0,.0),(1,1,1),1,True))                                  # a cloud
+src=open("letters.py").read(); L={m.group(1) or m.group(2):m.group(3) for m in re.finditer(r"(?:'(.)'|\"(.)\"):\"([0-9A-F ]+)\"",src)}
+v=np.where(((X//8+Y//42)&1)==1,1,14); v=np.where((Y//42==1)&(X>=24)&(X<104),1,v); cell(12,v,[0x8000,c15((.23,.08,.13))]+[c15((.5,.4,.2))]*12+[c15((.94,.9,.78))]*2)   # the finish line: 8 fields wide, 3 high
+zig=np.minimum(np.abs((X%64)-Y/2),np.abs((X%64)-(64-Y/2)))<4; bar=(Y<12)|(Y>115); cell(13,np.where(bar|zig,8+4*np.sin(Y*.3)+n2*3,0),[0]+ramp((.25,.24,.27),(.85,.85,.9))[1:]) # a truss with holes
+v=3+n2*3; v[(Y%32)<3]=12
+for i in range(7): v[:,10+i*17:12+i*17+(i<3)]=15 if i else 13
+p=ramp((.05,.02,.03),(.9,.85,.9)); p[13]=c15((1,.8,.25)); cell(14,v,p)                                              # the neck of the guitar, seven strings
+v=np.full((128,128),12.)
+for i in range(0,128,8): v[0:(90 if i%64==0 else 60 if i%32==0 else 36),i:i+2+(i%64==0)]=1
+cell(15,v,ramp((.13,.02,.06),(1,.85,.3)))                                                                  # a measuring tape
+def flame(sd): return np.clip(1-np.hypot((X-63.5)/(10+50*(Y/127)**1.1+1),np.maximum(0,(Y-96)/32)),0,1)*np.clip(1.7*fr(128,128,8,sd,3)+.15,0,1)
+FP=[0]+[c15((min(1,.15+i*.095),max(0,i-4)*.095,max(0,i-11)*.15),1) for i in range(1,16)]; cell(16,flame(70)**.75*18,FP); cell(20,flame(75)**.75*18,FP) # two flames
+rl=(Y%32-15.5)/16; ph=((X+np.sqrt(np.clip(1-rl**2,0,1))*5+Y%32*.35)%8)/8; cell(17,(3+9*np.sqrt(np.clip(1-(rl+.25)**2*.8,0,1)))*(.42+.75*np.sin(ph*math.pi)**.8)+1,ramp((.07,.05,.08),(1,1,1))) # a wound string
+import logo; lg=logo.picture(); q=np.zeros((128,128),int); hh,ww=lg.shape; q[:hh,:ww]=lg; cell(18,q,logo.PAL(c15))   # the name
+u=(X-63.5)/64; v=(Y-63.5)/64; o_=u*u+v*v*1.5; q=np.hypot(u,v-.12); w=noise(128,128,42,14,9); L2=np.where(o_>.86,0,np.where(v<-.12,2+(n2>.5),np.where(q<.2,1,np.where(q<.4,10,np.where((w>.62)&(q>.5),11,14))))); L2=np.where((X-74)**2+(Y-64)**2<30,15,L2); S=L2[1::2,1::2]; two=np.zeros((128,128),int); two[32:96,:64]=S; two[32:96,64:]=S; cell(19,two,[0,0x8000,c15((.36,.27,.2)),c15((.5,.27,.2))]+[c15((.5,.5,.5))]*6+[c15((.27,.64,.47)),c15((.86,.27,.27))]+[c15((.94,.72,.67))]*3+[c15((1,1,1))])  # two little eyes
+def cells(n): return (n%2*128,n//2%2*128,(480+(n>>4))<<6|(20+(n&15)),(13+(n>>2)) if n<12 else 16+10+((n-12)>>2))
+F=np.zeros((64,256),int)
+for c in range(32,96):
+    v=[int(x,16) for x in L[chr(c)].split()] if chr(c) in L else [0]*7
+    k=c-32; x0=k%32*8; y0=k//32*10
+    for sh in (1,0):
+        for y,r in enumerate(v):
+            for x in range(5):
+                if r>>(4-x)&1:
+                    F[y0+y+1+sh,x0+x+1+sh]=1 if sh else 15
+                    if not sh: F[y0+y+1,x0+x+2]=15
+pack=lambda A:[sum(int(A[y,x+k])<<(4*k) for k in range(4)) for y in range(A.shape[0]) for x in range(0,A.shape[1],4)]
+arr("letters","u16",pack(F)); arr("large","u16",pack(B[:,:768])); arr("large2","u16",pack(B[:,768:])); arr("large_pal","u16",sum(PAL,[])); arr("font_pal","u16",[0,c15((.04,.01,.03))]+[c15((1,1,1))]*14)
+# ---- two skies of 256 by 128, 128 steps of colour each
+bay=np.tile(np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]])/16-.47,(32,64)); YY,XX=np.mgrid[0:128,0:256]
+def sky(a,b,c,k): # the same colours and clouds as in the Dreamcast version, only what the picture shows of it; 128 steps of colour from the top to the horizon
+    P=[tuple(a[j]+(b[j]-a[j])*i/64 if i<64 else b[j]+(c[j]-b[j])*(i-64)/63 for j in range(3)) for i in range(128)]; v=.08+.84*YY/127; t=np.where(v<.55,v/.55*.5,.5+(v-.55)/.9); n=(noise(256,128,8,13,60+k)*.6+noise(256,128,32,32,61+k)*.4-.5)*.22; br=np.array([sum(p)+.02 for p in P]); want=np.interp(t*127,np.arange(128),br)*(1+n*1.25); return np.clip(np.minimum(np.interp(want,br,np.arange(128)),np.maximum(t*127+3,50))+bay*2,0,127).astype(int),[c15(p) for p in P]
+s1,p1=sky((.165,.047,.18),(.63,.235,.314),(.91,.63,.41),0); s2,p2=sky((.08,.03,.094),(.353,.11,.267),(.94,.44,.376),3); I=np.vstack([s1,s2+128]); arr("sky_pic","u16",[int(I[y,x])|int(I[y,x+1])<<8 for y in range(256) for x in range(0,256,2)]); arr("sky_pal","u16",p1+p2)
+# ---- places that the Dreamcast version throws with the same dice
+def hsh(x,y): M=0xffffffff; h=(x*374761393+y*668265263)&M; h=((h^(h>>13))*1274126177)&M; return ((h^(h>>16))&0xffff)/65536
+T=[]
+for k in range(40):
+    for i in range(13):
+        x=(i-6)*8.5+(hsh(i,k)-.5)*7; wz=k*6+hsh(i+30,k)*4-10; s_=3+hsh(i+60,k)*2.6; gy=2.6*math.sin((x*.0143+.159)*2*math.pi)*math.cos(wz*.0127*2*math.pi)+1.2*math.sin((x*.0334+wz*.0207)*2*math.pi)
+        T+=[round(v) for v in (x*80,wz*80,-(gy-.3)*80,s_*80,hsh(i+90,k)*1024,(hsh(i,k+50)-.5)*.17*1024,(.85+hsh(i+7,k)*.5)*4096,(hsh(i+3,k)-.5)*.3*4096)]
+arr("grow","s16",[4096*2**(i/64*.73697) for i in range(66)]); arr("push","s16",[(i-127)/16*.0004/(((i-127)/16)**2+.2)*2**20 for i in range(255)]); arr("boxes","s16",T); arr("dice","u8",[int(hsh(i,j)*256) for j in range(16) for i in range(64)])
+T=[]; n=0
+for r in range(13):
+    for i in range(-16,17):
+        x=(i+(r&1)*.5)*1.02; z=r*1.05-7.4; d=z-8
+        if x*x+d*d<49 or z>10: continue
+        if abs(x)>(z+11.2)*.711+4.7: continue
+        k=(i+20)*31+r*17; T+=[round(x*160),round((.05+r*.03-(.2 if r==0 else 0))*-160),round(z*160),(1+k%6 if (k*7>>3)%5==0 else 0)|(k%24)<<3|r<<8]
+arr("seats","s16",T)
+# ---- the film: 16 pictures of 160 by 112 for the video unit, in blocks of 8 by 8. An eye that looks for you
+def mix(a,b,t): return a*(1-t[...,None])+np.array(b,float)*t[...,None]
+sk=fr(160,112,8,90,4); IM=[]
+LOOK=[0,3,7,11,14,16,16,15,12,8,3,-3,-9,-12,-9,-4]; LID=[1]*14+[.45,.5]
+vein=np.abs(noise(160,112,20,14,31)-noise(160,112,20,14,32))<.045; bars=.9+.16*noise(160,112,22,8,33)
+for f in range(16):
+    Y,X=np.mgrid[0:112,0:160]; u=(X-79.5)/80; v=(Y-55.5)/56; e=np.abs(v)-.62*LID[f]*(1-u*u*1.1); im=np.array((244,134,152.))*np.where(e<.06,.45,np.where((e<.2)&(e>.15),.7,.92+.16*(sk-.5)))[...,None]*bars[...,None]
+    w=np.ones((112,160,3))*np.array((240,184,172.))*bars[...,None]; w=np.where((vein&(np.abs(u)>.2))[...,None],(204,69,64),w); q=np.hypot(u-LOOK[f]/62,v+.08)*2.5; a=np.arctan2(v+.08,u-LOOK[f]/62)
+    w=np.where((q<1)[...,None],np.stack([79*(.8+.3*np.sin(a*13)),158*(.85+.2*np.sin(a*13)),112*(.85+.2*np.sin(a*17))],-1),w); w=np.where(((q>.9)&(q<1))[...,None],(28,60,44),w); w=np.where((q<.56)[...,None],(6,4,8),w); w=np.where((np.hypot(u-LOOK[f]/62-.12,v+.17)<.07)[...,None],(255,255,255),w)
+    im=np.where((e<0)[...,None],w,im); im=np.clip(im,0,255); IM.append(im)
+# one list of 256 colours for all of them; every picture lies in rows 256 apart
+q=Image.fromarray(np.vstack(IM).astype('uint8')).quantize(256,Image.Quantize.MEDIANCUT,kmeans=2); idx=np.asarray(q).reshape(16,112,160); pal=(q.getpalette()+[0]*768)[:768]
+whole=np.zeros((16,112,256),int); whole[:,:,:160]=idx
+arr("film_pal","u16",[c15([pal[k*3+j]/255 for j in range(3)]) for k in range(256)]); arr("film8","u8",whole.ravel())
+defs="typedef struct { u8 nv,g4,g3,t4,t3,f4,f3,u4,u3; const V3* v; const u32* f; } Part; typedef struct { u8 n,sh; u16 reach; const Part* p; } Thing;"
+print("/* made by gen.py */\ntypedef struct { s16 x,y,z,pad; } V3;\n"+defs+"\n"+"\n".join(o)+"\n"+models.everything(cells))
+import wave
+w=wave.open('music.wav'); assert w.getparams()[:3]==(1,2,24000); pcm=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(int)
+print("static const s16 music[]={"+",".join(map(str,(pcm*GAIN+128>>8).tolist()))+"};\n#define MUSIC_LEN %d"%len(pcm))
