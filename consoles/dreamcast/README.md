@@ -29,10 +29,12 @@ It starts by itself, needs no button and stays on its result page. A run takes *
 
 If GAME FPS is below 60, look at Flycast's option "auto SH4 clock". It is on by default and slows the console's processor down when the device is too slow. Then a scene takes longer, and the music waits in silence for the next one.
 
+**Changed on 2026-12-29:** a setting on the last triangle of each shadow was missing, so Flycast drew extra dark wedges that a real console very likely would not. They are gone. The version number, the check number and the amount drawn stay the same.
+
 ## Where it runs
 
 - Run so far only on computers, in Flycast: RetroArch's official x86 core, and an arm64 build with "auto SH4 clock" off. Every run gave the right SAME RUN CHECK and 60.0 GAME FPS in all scenes.
-- **Version 3 ran on an Anbernic RG35XX SP** on 2026-12-28 with our faster core: score 993 of 1000 (mean of three runs), 59 to 60 pictures a second, with the right check number. The original core scored 806.
+- **Version 3 ran on an Anbernic RG35XX SP** (before the shadow change) on 2026-12-28 with our faster core: score 993 of 1000 (mean of three runs), 59 to 60 pictures a second, with the right check number. The original core scored 806.
 - About one in 30 cold starts of Flycast for x86 stopped before the title page. Starting again helps.
 - A real console would only start it from a device that reads .gdi images. That has not been tried.
 - A program compared the sound with the recording.

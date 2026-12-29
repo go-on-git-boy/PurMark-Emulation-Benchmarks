@@ -61,7 +61,7 @@ s=s[:a]+r'''		float m[16]; for (int i=0;i<3;i++) { const float* v=LP+i*4; m[i]=(
 '''+s[b:]
 # shadows: the same closed solids, kept for the chip
 a=s.index('static void tri3('); b=s.index('/* each shadow is a closed solid',a); s=s[:a]+s[b:]
-s=sub(s,'if (bad) continue; for (int i=0;i<12;i++) { if (i==0||i==11) { vu32* h=sq2(); h[0]=0x81000000; h[1]=i?1u<<29:0; h[2]=h[3]=0; PREF(h); } tri3(q[t[i*3]],q[t[i*3+1]],q[t[i*3+2]]); } } }',
+s=sub(s,'if (bad) continue; for (int i=0;i<12;i++) { if (i==0||i==11) { vu32* h=sq2(); h[0]=i?0x81000040:0x81000000; h[1]=i?1u<<29:0; h[2]=h[3]=0; PREF(h); } tri3(q[t[i*3]],q[t[i*3+1]],q[t[i*3+2]]); } } }',
  'if (bad) continue; for (int i=0;i<36;i++) shadow_point(q[t[i]][0],q[t[i]][1],q[t[i]][2]); } }')
 # models
 a=s.index('static APART void model('); b=s.index('/* ---- pictures that always look at the camera',a)
