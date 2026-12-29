@@ -1,0 +1,10 @@
+
+fend: skvb ; jp fend                  # wait for the blank lines, then music and scene time
+  @MT ; m-=#1 ; jp fe5
+  =19 ; @MS ; m+=#1 ; NOP
+  a=m ; B=#31 ; a&=b ; @TI ; m=a ; js sin ; fl a       # the riff, and softer a fourth above it
+  @TMP ; m=a ; shr m ; shr m ; b=m ; a-=b ; nop ; fr a
+fe5: @MT ; A=#1 ; skb m,#9 ; jp fe4 ; fl a
+fe4: @T0 ; m+=#1 ; nop ; skb m,#21 ; jp fe6 ; ret
+fe6: =0 ; @T1 ; m+=#1 ; nop ; skb m,#30 ; jp fe7 ; ret
+fe7: =0 ; retskip
