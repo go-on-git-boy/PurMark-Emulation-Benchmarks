@@ -126,7 +126,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [SNES](consoles/snes/)<br>version 2 | Snes9x<br>42.4 of 42 seconds | 72&nbsp;% |
 | [Super A'can](consoles/super-acan/)<br>version 1 | Funacan<br>42.2 of 42.2 seconds | average 47&nbsp;% |
 | [Super Cassette Vision](consoles/super-cassette-vision/)<br>version 1 | EmuSCV<br>full speed, the seconds weren't noted | 16&nbsp;% |
-| [Super Game Boy](consoles/sgb/)<br>version 1 | mGBA<br>44.0 of 42.8 seconds | 30&nbsp;% |
+| [Super Game Boy](consoles/sgb/version-1/)<br>version 1 | mGBA<br>44.0 of 42.8 seconds | 30&nbsp;% |
 | [SuperGrafx](consoles/supergrafx/)<br>version 3 | Beetle SuperGrafx<br>full speed, right check number, 60 pictures a second | 22&nbsp;% † |
 | [TurboGrafx-16](consoles/turbografx-16/)<br>version 3 | Beetle PCE Fast<br>full speed, right check number, 60 pictures a second | 17&nbsp;% † |
 | [TurboGrafx-CD](consoles/turbografx-cd/)<br>version 2 | Beetle PCE Fast<br>full speed, right check number, 60 pictures a second | 19&nbsp;% † |
