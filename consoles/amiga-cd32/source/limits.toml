@@ -1,0 +1,42 @@
+# Commodore Amiga CD32. 68020 of 14 MHz, 2 MB, 320 x 240 with 256 of 16 million colours, a chip (Akiko) that turns points into bit planes, double speed disc (300 KB a second)
+name = "Amiga CD32"
+file = "Amiga CD32 Benchmark.cue"  # with it: the .bin beside it and kick40060.CD32, our own start ROM
+group = "consoles/amiga-cd32"
+engine = "cd32"                    # engine/make_cd32.py makes the film (pack_cd32.c), console_cd32.c plays it, build_cd32.sh builds the disc
+core = "puae"
+version = 2                        # the old look was version 1
+[screen]
+size = [320, 240]
+cell = [8, 8]
+[color]
+space = "rgb888"
+mode = "free"
+colors = 255                       # a palette for every scene; number 0 is the frame
+[tiles]
+format = "bytes"
+bitmap = true
+[map]
+bytes = 0
+[show]
+every = [3, 3, 3, 4]               # display pictures for each new one: 20 a second, 15 in BATTLE, where the most changes
+camera = "moves"
+sparks = 0
+[budget]
+bytes_a_picture = [13500, 13500, 15500, 18500]
+cycles_a_byte = [12, 12, 5, 6]     # pack_cd32.c: how many processor cycles a byte less on the disc is worth
+most_work = [725, 725, 690, 970]   # the most time for a picture, in lines of the display: one of its pictures is 263
+looks_the_same = [2.0, 2.0, 2.5, 2.0] # colours that are no further apart (see film.lab) count as the same from one picture to the next
+[sound]
+gain = [3.2, 3.2, 3.2, 3.2]        # for each scene, set from what run/check.py measures
+chip = "pcm8"
+rate = 22031                       # Paula with period 161
+[rom]
+bank = 0
+most = 681574400
+[page]
+width = 28
+height = 25
+indent = 2
+title_rows = [25.9, 27.4, 29]          # the name below the cat's chin
+note = ["PREPARED PICTURES PLAY", "FROM DISC. MOSTLY TESTS", "DISC AND PICTURE OUTPUT"]
+speed = "FULL SPEED: 42 SECONDS"   # 2520 of its display pictures, at the 59.94 a second that PUAE gives

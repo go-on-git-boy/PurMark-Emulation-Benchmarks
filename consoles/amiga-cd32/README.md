@@ -1,18 +1,18 @@
-# Amiga CD32 Benchmark, version 1
+# Amiga CD32 Benchmark, version 2
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Amiga CD32 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/amiga-cd32/Amiga%20CD32%20Benchmark.zip)** (2.1 MB, a disc with our own start file, for a Commodore Amiga CD32)
+**[Download Amiga CD32 Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/amiga-cd32/Amiga%20CD32%20Benchmark.zip)** (9.1 MB, a disc with our own start file, for the Commodore Amiga CD32)
 
-Unpack it. In RetroArch with the core PUAE, use a system folder of its own and put `cd32/kick40060.CD32` into it. Set the core option for the model to CD32 and open the `.cue`.
+Unpack it, copy `Amiga CD32 Benchmark.cue` and `Amiga CD32 Benchmark.bin` to your CD32 games, and open the `.cue`. Don't rename them. In RetroArch use the core PUAE or PUAE 2021 and set its model option to CD32.
 
-**If you already have files with these names, keep them, and don't put ours in their place.** Ours are made by us, with nothing of Commodore's in them. Our file starts only discs of this simple kind, no ordinary games.
+**It needs our own start file:** copy `kick40060.CD32`, in the folder `start-rom` of the download, to RetroArch's system folder. It has nothing of Commodore's in it and starts only discs of this simple kind, no ordinary games. **If you already have a `kick40060.CD32` there, keep a copy and put it back afterwards.**
 
-**A real CD32 won't start the disc,** because it looks for a trademark file of Commodore's, which we left out. The disc also holds the game as an ordinary program called `BENCH`, which runs on an Amiga 1200 too, but slower.
+This version plays prepared pictures from the disc, so it mostly tests disc and picture output.
 
-It plays by itself, needs no button, and stays on its result page. A run takes **about 51 seconds** at full speed, from the title page to the results.
+It plays by itself, needs no button and stays on its result page.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 44 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
@@ -20,27 +20,31 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 | Name | Meaning |
 |---|---|
-| SCORE = 44000 / seconds | Divide 44000 by your measured seconds. 44 seconds are full speed and a score of 1000. |
-| GAME FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. Full speed shows 6.2, 12.5, 16.6 and 7.1. |
-| SAME RUN CHECK | A number made from everything that moves. **Version 1 has to show `695BDDA0`** and "as it should be". Another number means that the emulator calculated something differently. |
+| FULL SPEED: 42 SECONDS | **Speed in per cent = 4200 / your measured seconds.** |
+| PICTURES, LOWEST | New pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. 20 is right for FLIGHT, RACE and CROWD, 15 for BATTLE. Less means that the emulated console itself couldn't keep up. |
+| SAME RUN CHECK | **Version 2 has to show `22DCF01F`**, and "as it should be". Another number means that the emulator calculated something differently. |
 
-The scenes stay the same within a version. **Compare only results of the same version.**
-
-It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
-
-They don't mean that the emulator is slow.**
+**Compare only results of the same version.** It can't show the real speed without a watch, pictures that the emulator leaves out, or faults in the picture itself.
 
 ## Where it runs
 
-Full runs on a computer gave the right number in RetroArch's official x86 core of PUAE (5.3.1), and in PUAE 2021. If a run there takes clearly less than 44 seconds, switch on VSync or "Sync to Exact Content Framerate". In MAME the screen stays black, we don't know why.
+- A full run on a computer in PUAE 2021 (2.6.1, commit 7a985e9) gave the right number and all pictures.
+- PUAE 5.3.1 (commit 5f08f5b) gave the right number too, but its CD32 is slower: it showed about 14, 20, 12 and 10 pictures a second, and the show took about 58 seconds. Don't compare results between the two.
+- **A real CD32 won't start the disc,** because it looks for a trademark file of Commodore's, which we left out.
+- Version 2 has not been run on a handheld yet.
 
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 44.1 seconds from the first scene to the result page, full speed is 44, with at most 97 % of one processor core, in the core PUAE 2021, with a free start program. It has not been run on a real console.
+## Versions
+
+- **2:** the new PurMark show. Results of version 1 can't be compared.
+- **1:** [the earlier game](version-1/).
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
-The program, pictures, models, music, sounds and letters were all made for our benchmark games. The start file was made for this game too. It isn't made or approved by Commodore or its successors.
+The program, start file, scenes, cat, band, pictures and letters were made for this game. No logo or program of the console's maker was copied, and the game isn't made or approved by Commodore or its successors.
 
-Parts by others that are linked into it:
+- **Music:** "RIFFAGE" by go-on-git-boy (guitar recorded, drums programmed), under the same license.
+- **Sounds in CROWD:** [Gastric Distress](https://opengameart.org/content/gastric-distress) by LFA, public domain (CC0).
+- **Cars:** drawn from the models of [Starter Kit Racing](https://github.com/KenneyNL/Starter-Kit-Racing) by Kenney, public domain (CC0).
 
-- helper routines of the gcc compiler (libgcc, GPL with the runtime exception, which allows using them in programs with any license)
+One part by others is linked into it: helpers of libgcc, under the GPL with the GCC Runtime Library Exception, which frees programs from it.
