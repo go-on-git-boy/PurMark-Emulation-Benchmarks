@@ -116,7 +116,7 @@ def check(A,T):
         Image.fromarray(np.asarray(V[n-2])).save(O+'/result.png')
         ref=H+'/../reference'
         if os.path.exists(ref+'/dreamcast-stills.tgz'):
-            subprocess.run(['bash',ref+'/compare.sh',O+'/run.mp4',O+'/side-by-side.jpg'],check=True); S=T+'/dc'; os.mkdir(S); subprocess.run(['tar','xzf',ref+'/dreamcast-stills.tgz','-C',S],check=True); m={}
+            subprocess.run(['bash',ref+'/compare.sh',O+'/run.mp4',O+'/side-by-side.jpg'],check=True); S=T+'/dc-stills'; os.mkdir(S); subprocess.run(['tar','xzf',ref+'/dreamcast-stills.tgz','-C',S],check=True); m={}
             for t in range(1,50):
                 f=f'{S}/dreamcast-{t:02d}.png'
                 if os.path.exists(f) and START[0]<t<START[4] and all(not -.4<t-x<.9 for x in START): m[t]=like(small[at(t)].reshape(12,16,3),np.asarray(Image.open(f).convert('RGB').resize((16,12),Image.BOX)))

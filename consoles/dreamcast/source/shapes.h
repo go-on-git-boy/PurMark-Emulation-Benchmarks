@@ -9,7 +9,7 @@ static APART void view(float cx,float cy,float cz,float yaw,float pitch,float ro
 	float a1=1/fsqrt_(zoom*zoom+320*320),b1=1/fsqrt_(zoom*zoom+240*240); edge[0]=zoom*a1; edge[1]=320*a1; edge[2]=zoom*b1; edge[3]=240*b1; }
 #define FTRV(x,y,z,w) __asm__ volatile("ftrv xmtrx,fv4":"+f"(x),"+f"(y),"+f"(z),"+f"(w))
 #define PREF(q) __asm__ volatile("pref @%0"::"r"(q):"memory")
-static vu32* sq2(void) { vu32* q=sq; sq=(vu32*)(0xE0000000|(((u32)sq+32)&0x3f)); return q; } /* the two store queues take turns */
+static vu32* sq2(void) { vu32* q=sq; sq=NEXTSQ; return q; } /* the two store queues take turns */
 static void xmtrx(const float* p) { __asm__ volatile("frchg\n fmov.s @%0+,fr0\n fmov.s @%0+,fr1\n fmov.s @%0+,fr2\n fmov.s @%0+,fr3\n fmov.s @%0+,fr4\n fmov.s @%0+,fr5\n fmov.s @%0+,fr6\n fmov.s @%0+,fr7\n fmov.s @%0+,fr8\n fmov.s @%0+,fr9\n fmov.s @%0+,fr10\n fmov.s @%0+,fr11\n fmov.s @%0+,fr12\n fmov.s @%0+,fr13\n fmov.s @%0+,fr14\n fmov.s @%0+,fr15\n frchg\n":"+r"(p)::"memory"); }
 static u32 shorts(float u,float v) { W a,b; a.f[0]=u; b.f[0]=v; return (a.u[0]&0xffff0000)|b.u[0]>>16; } /* two short floats: saves memory in the console's list of points */
 
@@ -44,7 +44,7 @@ static inline void give(const RP* p,int end) { vu32* w=sq2(); volatile float* f=
 static u32 fogged=2u<<22; /* 0: into the haze, 2: never */
 /* haze from near to far in one color: the console's own table, by depth */
 static void haze(float from,float to,u32 color) { P(0xB0)=color; int e=0; float f=to; while (f>=2) { f*=.5f; e++; } P(0xB8)=((int)(f*128)<<8)|e; P(0xBC)=0xffffffff; P(0xC0)=0; for (int i=0;i<128;i++) { int a[2]; for (int k=0;k<2;k++) { int j=i+k; float d=to/((float)(1<<(j>>4))*(16+(j&15))/16.f),t=(d-from)/(to-from); a[k]=t<0?0:t>1?255:(int)(t*255); } P(0x200+i*4)=a[0]<<8|a[1]; } fogged=0; }
-static void solid(u32 tcw,int us,int vs,int shadowed) { vu32* h=sq2(); h[0]=0x8000000B|(shadowed?0x80:0); h[1]=6u<<29; h[2]=1u<<29|fogged|1<<13|1<<6|us<<3|vs; h[3]=tcw; PREF(h); }
+static void solid(u32 tcw,int us,int vs,int shadowed) { LIST(OPAQUE); vu32* h=sq2(); h[0]=0x8000000B|(shadowed?0x80:0); h[1]=6u<<29; h[2]=1u<<29|fogged|1<<13|1<<6|us<<3|vs; h[3]=tcw; PREF(h); }
 /* a strip of n pairs; pairs that are too close are left out */
 static void band(const RP* a,const RP* b,int n,int step) { int run=0; for (int i=0;i<n;i+=step) { int ok=a[i].iz>0&&b[i].iz>0; if (!ok) { run=0; continue; } int next=i+step<n&&a[i+step].iz>0&&b[i+step].iz>0; if (!run&&!next) continue; give(b+i,0); give(a+i,!next); npts+=2; if (run) npoly+=2; run++; } }
 
@@ -95,7 +95,7 @@ static APART void shadows(void) { static const u8 t[36]={0,1,2,1,3,2, 4,6,5,5,6,
 	for (int n=0;n<nshadow;n++) { const Shadow* s=shadows_+n; P3 e[2]={s->a,s->b}; float p[8][3],q[8][3]; float dx=e[1].x-e[0].x+(e[1].y-e[0].y)*(-LX/LY),dz=e[1].z-e[0].z+(e[1].y-e[0].y)*(-LZ/LY),l=s->r/fsqrt_(dx*dx+dz*dz+1e-4f),wx=-dz*l,wz=dx*l,gx=dx*l,gz=dz*l; int bad=0;
 		for (int i=0;i<2;i++) for (int j=0;j<2;j++) { float S=j?1:-1,E=i?1:-1,X=e[i].x+wx*S+gx*E,Z=e[i].z+wz*S+gz*E,h=e[i].y-s->ground; float* o=p[i*2+j]; o[0]=X; o[1]=e[i].y; o[2]=Z; o=p[4+i*2+j]; o[0]=X-h*(LX/LY); o[1]=s->ground; o[2]=Z-h*(LZ/LY); }
 		for (int i=0;i<8;i++) { RP r=moved(p[i][0],p[i][1],p[i][2]); if (r.iz<0) { bad=1; break; } q[i][0]=r.x; q[i][1]=r.y; q[i][2]=r.iz; }
-		if (bad) continue; for (int i=0;i<12;i++) { if (i==0||i==11) { vu32* h=sq2(); h[0]=i?0x81000040:0x81000000; h[1]=i?1u<<29:0; h[2]=h[3]=0; PREF(h); } tri3(q[t[i*3]],q[t[i*3+1]],q[t[i*3+2]]); } } }
+		if (bad) continue; for (int i=0;i<12;i++) { if (i==0||i==11) { LIST(1); vu32* h=sq2(); h[0]=i?0x81000040:0x81000000; h[1]=i?1u<<29:0; h[2]=h[3]=0; PREF(h); } tri3(q[t[i*3]],q[t[i*3+1]],q[t[i*3+2]]); } } }
 
 /* ---- models from lists (model.py, or tubes that were written down): one matrix for the places, the light with one more instruction for each corner ---- */
 typedef struct { const MV* v; const u8* s; int n; float at[3]; } Part;

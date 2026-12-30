@@ -282,7 +282,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 
 These aren't counted as run.
 
-- **Naomi 2** in Flycast: far too slow, the first scene alone took 86 seconds.
+- **Naomi 2, version 1** in Flycast: far too slow, the first scene alone took 86 seconds. Version 3 has not been tried.
 - **Epoch Game Pocket Computer** and **KIM-1** in MAME: with a repaired MAME they now start, but a whole run hasn't been made.
 
 ## Original cores, to compare

@@ -40,7 +40,11 @@ static void begin(int part) { step=0; rs=7; memset(&g,0,sizeof g); for (int i=0;
 #define ROSE 0xffe0708c
 static void middle(float y,float s,u32 c,const char* t) { int n=0; while (t[n]) n++; text(320-n*3.5f*s+2,y+2,s,0xa0000000,t); text(320-n*3.5f*s,y,s,c,t); }
 static void fontlist(void) { hdr(SEETHROUGH,4,5,6,0,T4444(TX_FONT),4,4,0); }
-static APART void show(int part) { float T=(int)step/60.f; fogged=2u<<22; ambient=24; nshadow=0; sq=(vu32*)0xE0000000; step_=step; if (!(step&1)) liveside^=1; if (part==FLIGHT) flight(T); else if (part==RACE) race(T); else if (part==CROWD) crowd(T); else battle(T); eol(); MARK(8); if (nshadow) { shadows(); eol(); } MARK(9); glass(part,T); MARK(10);
+static APART void show(int part) { float T=(int)step/60.f; fogged=2u<<22; ambient=24; nshadow=0;
+#ifndef ELAN
+	sq=(vu32*)0xE0000000;
+#endif
+	 step_=step; if (!(step&1)) liveside^=1; if (part==FLIGHT) flight(T); else if (part==RACE) race(T); else if (part==CROWD) crowd(T); else battle(T); eol(); MARK(8); if (nshadow) { shadows(); eol(); } MARK(9); glass(part,T); MARK(10);
 	hdr(SEETHROUGH,4,5,6,0,0,0,0,0); quad(500,26,116,10,80,0,0,0,0,0xc0140810,0xc0140810); quad(502,28,(int)step*112/600.f,6,81,0,0,0,0,GOLD_,GOLD_);
 #ifdef COUNT
 	fontlist(); { char t[8]; num(t,npts,6); text(240,2,1.5f,0xffffffff,t); num(t,npoly,6); text(340,2,1.5f,0xffffffff,t); }
@@ -80,7 +84,11 @@ int main(void) { for (vu32* p=bss0;p<bss1;) *p++=0; /* a real console starts wit
 	P(0x5C)=(1<<20)|(479<<10)|319; P(0x44)=0x00800005; P(0x48)=1; P(0x4C)=160; P(0x68)=639<<16; P(0x6C)=479<<16; P(0x80)=7; P(0x78)=0x3f800000; P(0x84)=0; P(0x98)=0; P(0xE4)=0; P(0x30)=0x101; P(0x7C)=0x0027DF77; P(0x74)=0x100|120; /* the light that is left in a shadow */
 	for (int k=0;k<4;k++) { int d=k>1?0x4B00:0; u32 o=opb[k&1]; vu32* rg=(vu32*)(0xA5000000+reg[k&1]+(k>>1)*0x2000); for (int y=0;y<15;y++) for (int x=0;x<20;x++) { *rg++=(y<<8)|(x<<2)|((x==19&&y==14)?0x80000000:0); *rg++=o+(y*20+x)*64; *rg++=d?o+d+(y*20+x)*64:0x80000000; *rg++=o+0x4B00+d+(y*20+x)*64; *rg++=0x80000000; *rg++=k>1?o+0x9600+d+(y*20+x)*64:0x80000000; } if (k>1) continue;
 		vu32* q=(vu32*)(0xA5000000+prm[k]+bkg); volatile float* qf=(volatile float*)q; q[0]=(7u<<29); q[1]=(1u<<29)|(2<<22); q[2]=0; static const float bx[3][2]={{0,0},{640,0},{0,480}}; for (int i=0;i<3;i++) { qf[3+i*4]=bx[i][0]; qf[4+i*4]=bx[i][1]; qf[5+i*4]=0.0001f; q[6+i*4]=0xff302860; } }
+#ifdef ELAN
+	R(0xFF000038)=8; R(0xFF00003C)=8; R(0xA8800008)=1; R(0xA8800008)=0;
+#else
 	R(0xFF000038)=0x10; R(0xFF00003C)=0x10;
+#endif
 	textures(); clay_start(); sound7();
 	R(0xA05F6C14)=1; R(0xA05F6C10)=0; R(0xA05F6C80)=0xC3500000; R(0xA05F6C8C)=0x6155404F; R(0xA05F6900)=0xffffffff; R(0xA05F6930)=0x200008|4; /* lists done, vertical blank, picture done: level 6 */
 	__asm__ volatile("ldc %0,sr"::"r"(0x40000000));
@@ -96,7 +104,13 @@ int main(void) { for (vu32* p=bss0;p<bss1;) *p++=0; /* a real console starts wit
 		int move=!first&&!done&&step<STEPS; if (move) { logic(part); if (part==BATTLE) fire(step&1); }
 		/* picture b is made while the last one is being drawn */
 		P(0x13C)=(14<<16)|19; P(0x124)=opb[b]; P(0x12C)=opb[b]+0x50000; P(0x128)=prm[b]; P(0x130)=prm[b]+0xFE000; P(0x140)=0x222; P(0x164)=opb[b]+0x12C00; irqs&=~0x280u; P(0x144)=0x80000000; (void)P(0x144); npoly=npts=0; MARK(0);
+#ifdef ELAN
+		ebegin(b);
+#endif
 		if (first) intro(v-zero); else if (done) results(v-over); else show(part);
+#ifdef ELAN
+		ekick();
+#endif
 #ifdef STAT
 		{ static struct { char name[8]; u32 part,n,sum,worst,steps,first; } st={"DCBUSY##"}; u32 c=(0xffffffffu-R(0xFFD8000C))*2/25; /* 50 MHz/4 -> 1/100 of 16 us */ if (move) { if (st.part!=part+1) { st=(__typeof__(st)){"DCBUSY##",part+1,0,0,0,0,ticks}; } else { st.n++; st.sum+=c; if (c>st.worst) st.worst=c; st.steps=ticks-st.first; { static u32 snd7[8]={0x374d5241,0x374d5241}; vu32* o=(vu32*)((u32)snd7|0x20000000); R(0xA070280C)=8<<8; o[0]=o[1]=0x374d5241; o[2]=BOX7[0]; o[3]=BOX7[2]; o[4]=R(0xA0702814); o[5]=R(0xA0702C00); o[6]=*(vu32*)0xA0808100; o[7]=R(0xA0700400); } vu32* o=(vu32*)(((u32)&st)|0x20000000); u32* q=(u32*)&st; for (int i=0;i<8;i++) o[i]=q[i]; { static u32 shown[16] __attribute__((aligned(32))); o=(vu32*)((u32)shown|0x20000000); } q=(u32*)&prof; for (int i=0;i<16;i++) o[i]=q[i]; for (int i=0;i<12;i++) prof.t[i]=0; mark_=0; } } }
 #endif

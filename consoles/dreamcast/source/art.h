@@ -32,7 +32,15 @@ static APART void fire(int show_) { static u16 color[256]; if (!show_) { u32 r=f
 
 /* nothing stands still: a picture of 256x256 is bent and laid over itself, the upper half in one step, the lower half in the next. Two pictures at most in a scene */
 static int liveside; static u32 step_;
-static APART void living(int slot,int from,float T,float drift,float bend) { static int by[128]; const u16* s=whole[from]; for (int i=0;i<128;i++) by[i]=(int)((fsin(i/64.f+T*.09f)+fsin(i/128.f*5+T*.05f)*.5f)*bend*256);
+static APART void living(int slot,int from,float T,float drift,float bend) { static int by[128];
+#ifdef ELAN
+	R(0xFF000038)=0x10; R(0xFF00003C)=0x10; /* Naomi 2: the queues point at the geometry chip, for this picture they go to picture memory */
+#endif
+ const u16* s=whole[from]; for (int i=0;i<128;i++) by[i]=(int)((fsin(i/64.f+T*.09f)+fsin(i/128.f*5+T*.05f)*.5f)*bend*256);
 	int d1=(int)(T*drift),d2=-(int)(T*drift*.6f); int half=(int)(step_&1)*128; vu32* q=(vu32*)(0xE1000000|(TX_LIVE(slot*2+(liveside^1))+half*512)); for (int y=half;y<half+128;y++) { int sx=(int)((fsin(y/64.f+T*.11f)+fsin(y/128.f*3-T*.07f)*.6f)*bend),u=sx+d1&255,w=d2-sx&255; const char* a=(const char*)(s+((u&1)<<16)),*b=(const char*)(s+((w&1)<<16)); u=(u&254)*2; w=(w&254)*2; int sy=y*256; const int* p=by;
-		for (int x=0;x<128;x+=8,q+=8) { for (int k=0;k<8;k++) { int m=*p++,v=(sy+m&0xff00)*2,v2=(sy-m&0xff00)*2; q[k]=((*(const u32*)(a+(v|u))&0xF7DEF7DE)>>1)+((*(const u32*)(b+(v2|w))&0xF7DEF7DE)>>1); u=u+4&508; w=w+4&508; } PREF(q); } } }
+		for (int x=0;x<128;x+=8,q+=8) { for (int k=0;k<8;k++) { int m=*p++,v=(sy+m&0xff00)*2,v2=(sy-m&0xff00)*2; q[k]=((*(const u32*)(a+(v|u))&0xF7DEF7DE)>>1)+((*(const u32*)(b+(v2|w))&0xF7DEF7DE)>>1); u=u+4&508; w=w+4&508; } PREF(q); } }
+#ifdef ELAN
+	R(0xFF000038)=8; R(0xFF00003C)=8;
+#endif
+}
 static u32 live(int slot) { return (1u<<27)|(1u<<26)|(TX_LIVE(slot*2+liveside)>>3); }

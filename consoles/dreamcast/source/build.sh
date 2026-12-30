@@ -1,7 +1,8 @@
 #!/bin/bash
 # build.sh [FOLDER] [-DPART=n] : needs gcc-sh4-linux-gnu, binutils-sh4-linux-gnu, gcc-arm-none-eabi and python3. PART=0 to 3 repeats one scene without end.
 # build.sh FOLDER naomi|atomiswave : the same game for the arcade boards with these chips
-set -e; cd "$(dirname "$0")"; T=$(mktemp -d); O=$(realpath -m "${1:-../Dreamcast Benchmark}"); [ $# = 0 ] || shift; BOARD=; case "$1" in naomi|atomiswave) BOARD=$1; shift; set -- "-DBOARD=\"${BOARD^^}\"" "$@";; esac
+set -e; cd "$(dirname "$0")"; T=$(mktemp -d); O=$(realpath -m "${1:-../Dreamcast Benchmark}"); [ $# = 0 ] || shift; BOARD=; case "$1" in naomi|atomiswave) BOARD=$1; shift; set -- "-DBOARD=\"${BOARD^^}\"" "$@";;
+ naomi2) BOARD=$1; shift; set -- "-DBOARD=\"NAOMI 2\"" -DELAN "$@";; esac
 arm-none-eabi-gcc -marm -march=armv4 -O2 -ffreestanding -fno-builtin -nostdlib -static -w -Wl,-T,a.ld -Wl,--build-id=none sound7.c -o "$T/s7.elf" -lgcc; arm-none-eabi-objcopy -O binary "$T/s7.elf" "$T/s7.bin"
 python3 -c "import sys,struct; d=open(sys.argv[1],'rb').read(); d+=bytes(-len(d)%4); print('static const unsigned prog7[]={'+','.join(hex(x[0]) for x in struct.iter_unpack('<I',d))+'};')" "$T/s7.bin" > "$T/sound7.h"
 # The compiler can only be told that functions start in double precision. The game uses single precision and its 4x4 instructions only,

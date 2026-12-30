@@ -11,8 +11,15 @@ void* memcpy(void* d,const void* s,u32 n) { u8* p=d; const u8* q=s; while (n--) 
 __asm__(".section .text.start\n.globl _start\n_start:\n mov.l 1f,r15\n mov.l 4f,r0\n ldc r0,sr\n mov.l 2f,r0\n lds r0,fpscr\n mov.l 5f,r0\n ldc r0,vbr\n mov.l 3f,r0\n jmp @r0\n nop\n.align 2\n"
 "1: .long 0x8cff0000\n2: .long 0x00040001\n3: .long main\n4: .long 0x400000f0\n5: .long vbase\n"
 ".align 8\nvbase:\n .org vbase+0x100\n bra .\n nop\n .org vbase+0x400\n bra .\n nop\n .org vbase+0x600\n"
+#ifdef ELAN
+" mov.l 10f,r0\n mov.l @r0,r1\n mov.l r1,@r0\n" /* Naomi 2: the second picture chip reports the ends of lists too, else the interrupt never ends */
+#endif
 " mov.l 6f,r0\n mov.l @r0,r1\n mov.l r1,@r0\n mov.l 7f,r2\n mov.l @r2,r3\n or r1,r3\n mov.l r3,@r2\n mov #8,r3\n tst r3,r1\n bt 8f\n mov.l 9f,r2\n mov.l @r2,r3\n add #1,r3\n mov.l r3,@r2\n8: rte\n nop\n"
-".align 2\n6: .long 0xA05F6900\n7: .long irqs\n9: .long ticks\n.text\n");
+".align 2\n6: .long 0xA05F6900\n7: .long irqs\n9: .long ticks\n"
+#ifdef ELAN
+"10: .long 0xA25F6900\n"
+#endif
+".text\n");
 volatile u32 irqs, ticks;
 static vu32* sq = (vu32*)0xE0000000;
 typedef union { u32 u[8]; float f[8]; } W;
@@ -28,15 +35,32 @@ static float rn(void) { return (rnd()&0xffff)*(1/65536.f); }
 
 /* ---- tile accelerator ---- */
 static u32 npoly,npts;
-static inline void send(const u32* d) { for (int i=0;i<8;i++) sq[i]=d[i]; __asm__ volatile("pref @%0"::"r"(sq)); sq=(vu32*)(0xE0000000|(((u32)sq+32)&0x3f)); }
+/* Naomi 2: what goes to the picture chip goes through the geometry chip. The frame is written as a list into that chip's memory, then one command runs it */
+#ifdef ELAN
+#define NEXTSQ ((vu32*)((u32)sq+32))
+static u32 elist,ending=0x80;
+#define LIST(n) (ending=(n)==4?0x200000u:0x80u<<(n))
+#else
+#define NEXTSQ ((vu32*)(0xE0000000|(((u32)sq+32)&0x3f)))
+#define LIST(n) (void)0
+#endif
+static inline void send(const u32* d) { for (int i=0;i<8;i++) sq[i]=d[i]; __asm__ volatile("pref @%0"::"r"(sq)); sq=NEXTSQ; }
 enum { OPAQUE=0, SEETHROUGH=2, CUTOUT=4 };
 static void hdr(int list,int src,int dst,int depth,int write,u32 tcw,int us,int vs,int cull) {
-	W w; w.u[0]=0x80000002|(list<<24)|(tcw?8:0); w.u[1]=((u32)depth<<29)|(cull<<27)|(write?0:1<<26);
+	LIST(list); W w; w.u[0]=0x80000002|(list<<24)|(tcw?8:0); w.u[1]=((u32)depth<<29)|(cull<<27)|(write?0:1<<26);
 	w.u[2]=((u32)src<<29)|(dst<<26)|(2<<22)|(list!=OPAQUE?1<<20:0)|(1<<13)|((list==OPAQUE?1:3)<<6)|(us<<3)|vs; w.u[3]=tcw; w.u[4]=w.u[5]=w.u[6]=w.u[7]=0; send(w.u); }
 static void vtx(float x,float y,float z,float u,float v,u32 c,int end) { W w; w.u[0]=end?0xF0000000:0xE0000000; w.f[1]=x;w.f[2]=y;w.f[3]=z;w.f[4]=u;w.f[5]=v;w.u[6]=c;w.u[7]=0; send(w.u); }
 static void quad(float x,float y,float w,float h,float z,float u0,float v0,float u1,float v1,u32 a,u32 b) {
 	vtx(x,y+h,z,u0,v1,b,0); vtx(x,y,z,u0,v0,a,0); vtx(x+w,y+h,z,u1,v1,b,0); vtx(x+w,y,z,u1,v0,a,1); npoly+=2; }
-static void eol(void) { W w={{0}}; send(w.u); }
+static void eol(void) { W w={{0}}; send(w.u);
+#ifdef ELAN
+	w.u[0]=0x08000E00; w.u[3]=ending; send(w.u); /* the chip waits here until the picture chip has the whole list */
+#endif
+}
+#ifdef ELAN
+static void ebegin(int b) { elist=b*0x400000; sq=(vu32*)(0xE2000000+elist); }
+static void ekick(void) { u32 n=((u32)sq-0xE2000000)-elist; vu32* c=(vu32*)0xA9000000; c[0]=0x08000F00; c[1]=elist; c[2]=0x09000000; c[3]=n; c[4]=c[5]=c[6]=0; c[7]=0; }
+#endif
 
 /* ---- textures: all calculated at the start ---- */
 #define VR 0xA4000000u /* 64-bit area */
