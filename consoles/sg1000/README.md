@@ -25,7 +25,8 @@ It plays by itself, needs no button and no BIOS, and stays on its result page.
 ## Where it runs
 
 - Full runs on a computer gave the right number at full speed in PicoDrive 2.05 (with the setting above), Genesis Plus GX 1.7.4 and Gearsystem (commit 5df4bb3). Gearsystem plays it about 10 dB louder.
-- Version 3 has not been run on a handheld or a real console yet. The game is much bigger than the console's own cartridges and switches its parts the way Sega's later ones do.
+- On an Anbernic RG35XX SP (2026-12-29), PicoDrive with "Master System ROM Mapping" set to "Sega": right check number, full speed (59.5 pictures a second, none late), busiest processor core 7 %. Without the setting it shows the "needs a setting" page.
+- Not run on a real console yet. The game is much bigger than the console's own cartridges and switches its parts the way Sega's later ones do.
 
 ## Versions
 

@@ -33,7 +33,8 @@ The scenes are stored as pictures. 20 times a second the console loads what chan
 ## Where it runs
 
 - A full run on a computer gave the right number at full speed in MAME 0.264. A few thin lines show where the colors change.
-- Version 2 has not been run on a handheld or a real console yet.
+- On an Anbernic RG35XX SP (2026-12-29), MAME: right check number, full speed (59.5 pictures a second, 3 late), busiest processor core 58 %.
+- Not run on a real console yet.
 
 ## Versions
 

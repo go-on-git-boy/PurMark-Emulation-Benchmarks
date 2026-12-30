@@ -25,7 +25,8 @@ The console's screen is 16 signs wide and 26 high, in eight colors. The game bui
 ## Where it runs
 
 - Full runs on a computer gave the right number at full speed in RetroArch's AmiArcadia 4.60 (PAL and NTSC) and in MAME 0.264. In MAME the small figures move one picture of the screen earlier than the blocks. In a few spots a row shows a wrong color for a moment.
-- Version 2 has not been run on a handheld or a real console yet.
+- On an Anbernic RG35XX SP (2026-12-29), AmiArcadia: right check number, full speed (50 pictures a second, none late), busiest processor core 29 %.
+- Not run on a real console yet.
 
 ## Versions
 

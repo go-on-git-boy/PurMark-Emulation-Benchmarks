@@ -6,6 +6,7 @@ Measured with these games on an Anbernic RG35XX SP (Allwinner H700 at 1512 MHz, 
 Compare only results of the same version.
 † = run on the evening of 2026-12-27 with performance mode on (processor fixed at 1512 MHz).
 ‡ = run in the night of 2026-12-27 to 28.
+§ = run on 2026-12-29 on the charger with the processor fixed at 1512 MHz. The speed is the pictures a second that the core delivered, not timed with a watch; the handheld's screen shows 59.5 a second.
 
 - [Sped-up cores](#sped-up-cores)
 - Games with the usual cores: [consoles](#home-consoles), [handhelds and calculators](#handhelds-and-calculators), [computers](#home-computers), [arcade](#arcade), [engines](#game-engines)
@@ -41,7 +42,7 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 | [MicroW8](engines/microw8/)<br>version 2 | uw8<br>99&nbsp;% speed | up to 74&nbsp;% |
 | [Dingoo A320](handhelds/dingoo-a320/version-2/)<br>version 2 | DingooEmu<br>99&nbsp;% speed | up to 30&nbsp;% |
 | [P/ECE](handhelds/p-ece/version-2/)<br>version 2 | piece-emu<br>99&nbsp;% speed | up to 24&nbsp;% |
-| [Cassette Vision](consoles/cassette-vision/version-1/)<br>version 1 | PD777<br>99&nbsp;% speed | up to 21&nbsp;% |
+| [Cassette Vision](consoles/cassette-vision/)<br>version 2 | PD777 (our faster one)<br>full speed, right check number, 59.5 pictures a second | 20&nbsp;% § |
 | [Sega Saturn](consoles/saturn/)<br>version 2 | YabaSanshiro<br>**too slow, about 34&nbsp;% speed**: about 126 seconds, full speed is 42. Timed from the progress bar; check number not read | 96&nbsp;% † |
 | [Philips P2000T](computers/p2000t/)<br>version 2 | M2000<br>full speed: 41.7 seconds instead of 42. The original calculates wrong, this one right | up to 12&nbsp;% |
 | [Commodore 128](computers/c64-c128/)<br>version 2 | VICE x128<br>99&nbsp;% speed | up to 53&nbsp;% |
@@ -93,11 +94,11 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Amiga CD32](consoles/amiga-cd32/version-1/)<br>version 1 | PUAE 2021, with a free start program<br>44.1 of 44 seconds | 97&nbsp;% |
 | [Amiga CDTV](consoles/amiga-cdtv/version-1/)<br>version 1 | PUAE 2021, with a free start program<br>42.5 of 42 seconds | 44&nbsp;% |
 | [APF MP1000](consoles/apf-mp1000/)<br>version 1 | MAME<br>43.5 of 42 seconds | 38&nbsp;% |
-| [Arcadia 2001](consoles/arcadia2001/version-1/)<br>version 1 | AmiArcadia<br>41.4 of 42 seconds | 31&nbsp;% |
+| [Arcadia 2001](consoles/arcadia2001/)<br>version 2 | AmiArcadia<br>full speed, right check number, 50 of 50 pictures a second | 29&nbsp;% § |
 | [Atari 2600](consoles/atari2600/)<br>version 3 | Stella 2014<br>full speed, right check number, 60 pictures a second | not noted |
 | [Atari 5200](consoles/atari5200/)<br>version 3 | a5200<br>right check number, no slowdown reported | 8&nbsp;% † |
 | [Atari 7800](consoles/atari7800/)<br>version 3 | ProSystem<br>full speed, right check number, 60 pictures a second | not noted |
-| [Bally Astrocade](consoles/astrocade/version-1/)<br>version 1 | MAME<br>42.9 of 42.5 seconds | 99&nbsp;% |
+| [Bally Astrocade](consoles/astrocade/)<br>version 2 | MAME<br>full speed, right check number, 59.5 pictures a second | 58&nbsp;% § |
 | [Bandai Super Vision 8000](consoles/super-vision-8000/)<br>version 1 | MAME<br>42.8 of 42 seconds | 63&nbsp;% |
 | [Casio Loopy](consoles/casio-loopy/version-1/)<br>version 1 | Gloopy<br>42.6 of 42.2 seconds | 63&nbsp;% |
 | [Casio PV-1000](consoles/pv-1000/)<br>version 1 | MAME<br>43.1 of 42.5 seconds | 41&nbsp;% |
@@ -109,7 +110,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [GameTank](consoles/gametank/)<br>version 2 | GameTank<br>41.8 of 42 seconds | 28&nbsp;% |
 | [Genesis](consoles/genesis/)<br>version 3 | PicoDrive<br>full speed, right check number, 60 pictures a second | not noted |
 | [Intellivision](consoles/intellivision/)<br>version 3 | FreeIntv, with our own start program<br>full speed, right check number, 60 pictures a second | 12&nbsp;% † |
-| [Interton VC 4000](consoles/vc4000/version-1/)<br>version 1 | MAME<br>41.7 of 42 seconds | 35&nbsp;% |
+| [Interton VC 4000](consoles/vc4000/)<br>version 2 | MAME<br>full speed, right check number, 50 of 50 pictures a second. AmiArcadia set to Interton and PAL too (load 32&nbsp;%) | 35&nbsp;% § |
 | [LJN VideoArt](consoles/videoart/)<br>version 1 | MAME<br>42.8 of 42 seconds. It starts only two times in three | 100&nbsp;% |
 | [Master System](consoles/sms/)<br>version 3 | PicoDrive<br>full speed, right check number, 60 pictures a second | not noted |
 | [My Vision](consoles/my-vision/)<br>version 1 | JollyCV<br>43.2 of 42.2 seconds | 22&nbsp;% |
@@ -121,12 +122,12 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [RCA Studio II](consoles/studio2/)<br>version 1 | MAME<br>42.8 of 42.4 seconds | 37&nbsp;% |
 | [Sega CD](consoles/sega-cd/)<br>version 1 | PicoDrive<br>42.9 of 42.1 seconds | 38&nbsp;% |
 | [Sega Pico](consoles/sega-pico/version-1/)<br>version 1 | PicoDrive<br>42.2 of 42 seconds | 31&nbsp;% |
-| [SG-1000](consoles/sg1000/version-2/)<br>version 2 | PicoDrive<br>42.6 of 42.2 seconds | 13&nbsp;% |
+| [SG-1000](consoles/sg1000/)<br>version 3 | PicoDrive, with "Master System ROM Mapping" set to "Sega"<br>full speed, right check number, 59.5 pictures a second | 7&nbsp;% § |
 | [SNES](consoles/snes/)<br>version 4 | Snes9x, not our sped-up one<br>full speed, right check number, 60 pictures a second | not noted |
 | [SNES](consoles/snes/)<br>version 2 | Snes9x<br>42.4 of 42 seconds | 72&nbsp;% |
 | [Super A'can](consoles/super-acan/)<br>version 1 | Funacan<br>42.2 of 42.2 seconds | average 47&nbsp;% |
-| [Super Cassette Vision](consoles/super-cassette-vision/version-1/)<br>version 1 | EmuSCV<br>full speed, the seconds weren't noted | 16&nbsp;% |
-| [Super Game Boy](consoles/sgb/version-1/)<br>version 1 | mGBA<br>44.0 of 42.8 seconds | 30&nbsp;% |
+| [Super Cassette Vision](consoles/super-cassette-vision/)<br>version 2 | EmuSCV<br>full speed, right check number, 59.5 pictures a second | 15&nbsp;% § |
+| [Super Game Boy](consoles/sgb/)<br>version 2 | mGBA, the build that comes with NextUI<br>full speed, right check number, 59.5 pictures a second | not noted |
 | [SuperGrafx](consoles/supergrafx/)<br>version 3 | Beetle SuperGrafx<br>full speed, right check number, 60 pictures a second | 22&nbsp;% † |
 | [TurboGrafx-16](consoles/turbografx-16/)<br>version 3 | Beetle PCE Fast<br>full speed, right check number, 60 pictures a second | 17&nbsp;% † |
 | [TurboGrafx-CD](consoles/turbografx-cd/)<br>version 2 | Beetle PCE Fast<br>full speed, right check number, 60 pictures a second | 19&nbsp;% † |

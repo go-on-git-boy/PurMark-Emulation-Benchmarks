@@ -25,7 +25,8 @@ It can't show the real speed without a watch, pictures that the emulator leaves 
 - **It runs only in emulators that start without the console's own start program (boot ROM).** That program looks for the maker's logo in the cartridge, and this file leaves the logo out on purpose, because it isn't ours. A real console refuses it for the same reason.
 - Full runs on a computer gave the right number and full picture rate in mGBA 0.10.2 and in a newer mGBA (libretro, commit 0756cfb). The newer one runs a Super Game Boy at 61.2 pictures a second, so there a run at full speed takes about 41 seconds.
 - The border and the colors show only in an emulator that knows the Super Game Boy, such as mGBA. Gambatte gave the right number too, but it plays the game as a plain Game Boy, without border and colors, and more quietly.
-- Version 2 has not been run on a handheld or on a real console yet.
+- On an Anbernic RG35XX SP (2026-12-29), the mGBA that comes with NextUI: right check number, full speed (59.5 pictures a second, none late).
+- Not run on a real console yet.
 
 ## Versions
 

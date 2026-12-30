@@ -26,7 +26,8 @@ The program, all pictures and the tune fit in the cartridge's 5.5 KB. So each sc
 
 - Full runs on a computer gave the right number at full speed in MAME 0.264 and in RetroArch's AmiArcadia 4.60. In AmiArcadia the colors of the ground are darker than those of the figures.
 - Start it in MAME with `mame vc4000 -cart "Interton VC 4000 Benchmark.bin"`. AmiArcadia needs the core settings `amiarcadia_machine` = `Interton` and `amiarcadia_region` = `PAL`.
-- Version 2 has not been run on a handheld or a real console yet.
+- On an Anbernic RG35XX SP (2026-12-29): right check number and full speed (50 pictures a second, none late) in MAME, busiest processor core 35 %, and in AmiArcadia with the two settings above, 32 %.
+- Not run on a real console yet.
 
 ## Versions
 

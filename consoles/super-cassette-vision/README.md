@@ -30,7 +30,8 @@ It plays by itself, needs no button, and stays on its result page.
 ## Where it runs
 
 - Full runs on a computer gave the right number at full speed in EmuSCV 0.15 (commit 33900ce) and MAME 0.264. MAME plays it about 5 dB quieter.
-- Version 2 has not been run on a handheld or a real console yet.
+- On an Anbernic RG35XX SP (2026-12-29), EmuSCV: right check number, full speed (59.5 pictures a second, none late), busiest processor core 15 %.
+- Not run on a real console yet.
 
 ## Versions
 

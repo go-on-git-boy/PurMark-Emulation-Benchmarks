@@ -28,8 +28,9 @@ It plays by itself, needs no button and no BIOS, and stays on its result page.
 - That core works through about four pictures at a time. In a player that doesn't wait for the display, the game can run about four times too fast.
 - It gives its sound in a way that not every player supports ("audio callback"). Without it the game is silent.
 - Sound and speed were measured in a copy of the core that we changed to hand out one picture at a time.
-- The original core may be too slow on an Anbernic RG35XX SP. Version 1 ran there in our [faster core](https://github.com/go-on-git-boy/h700-core-pack).
-- Version 2 has not been run on a handheld or a real console yet.
+- The original core may be too slow on an Anbernic RG35XX SP. The run there below used our [faster core](https://github.com/go-on-git-boy/h700-core-pack).
+- On an Anbernic RG35XX SP (2026-12-29), our faster PD777 core: right check number, full speed (59.5 pictures a second, none late), busiest processor core 20 %.
+- Not run on a real console yet.
 
 ## Versions
 
