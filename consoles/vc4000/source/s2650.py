@@ -9,8 +9,8 @@ def enc(op,a,pc,ev,long):
     if op in IN: return [IN[op]]
     if op in PS: return [PS[op],ev(a[0])]
     if op in("rrl","rrr"): return [(0xD0 if op=="rrl" else 0x50)|R(a[0])]
-    if op in("retc","rete"): return [(0x14 if op=="retc" else 0x34)|CC[a[0]]]
-    if op=="dar": return [0x94|R(a[0])]
+    if op=="zbsr": return [0xBB,ev(a[0])&127]
+    if op=="retc": return [0x14|CC[a[0]]]
     if op=="tmi": return [0xF4|R(a[0]),ev(a[1])]
     b,m=op[:-1],op[-1]
     if b in B:
@@ -72,7 +72,7 @@ class Cpu:
     def jmp(s,m,l): m.e(f"\tbctx un,{l}")
     def label(s,m,l): m.e(f"{l}:")
     def func(s,m,n): s.f=n; s.calls.setdefault(n,set()); m.e(f";;; {n}\n{n}:")
-    def call(s,m,n): s.calls[s.f].add(n); m.e(f"\tbstx un,{n}")
+    def call(s,m,n): s.calls[s.f].add(n); m.e(f"\tbsta un,{n}")
     def ret(s,m): m.e("\tretc un")
     def inc(s,m,n,up):
         if n in s.w: m.e(f"\t{'addi' if up else 'subi'} {s.w[n]},1")
@@ -80,19 +80,3 @@ class Cpu:
     def loopdown(s,m,i,l):
         if i in s.w: m.e(f"\tsubi {s.w[i]},1\n\tcomi {s.w[i]},$FF\n\tbcfx eq,{l}")
         else: s.ld(m,("v",i)); m.e("\tsubi r0,1"); s.st(m,i); m.e(f"\tcomi r0,$FF\n\tbcfx eq,{l}")
-
-def tidy(text):
-    # takes out what is not needed: loading what was just stored, comparing with 0 or masking what already set the signs
-    L=text.split("\n"); o=[]
-    sets=lambda l:l.startswith("\t") and (l.split()[0][:3] in("lod","add","sub","and","ior","eor","rrl","rrr") and (l.split()[0] in("rrl","rrr") and l.split()[1]=="r0" or l.split()[0][-1]=="z" or l.split()[1].startswith("r0")))
-    for l in L:
-        p=o[-1] if o else ""
-        if l.startswith("\tloda r0,") and p=="\tstra"+l[5:]: continue
-        q=p
-        if p.startswith("\tstra r0,") and len(o)>1: q=o[-2]
-        if l=="\tandi r0,$FF" and sets(q): continue
-        if l.startswith(("\tbctx eq,","\tbcfx eq,")) and p=="\tcomi r0,0":
-            q=o[-2]; q=o[-3] if q.startswith("\tstra r0,") else q
-            if sets(q): o.pop()
-        o.append(l)
-    return "\n".join(o)

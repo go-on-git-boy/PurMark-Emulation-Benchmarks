@@ -109,7 +109,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [GameTank](consoles/gametank/)<br>version 2 | GameTank<br>41.8 of 42 seconds | 28&nbsp;% |
 | [Genesis](consoles/genesis/)<br>version 3 | PicoDrive<br>full speed, right check number, 60 pictures a second | not noted |
 | [Intellivision](consoles/intellivision/)<br>version 3 | FreeIntv, with our own start program<br>full speed, right check number, 60 pictures a second | 12&nbsp;% † |
-| [Interton VC 4000](consoles/vc4000/)<br>version 1 | MAME<br>41.7 of 42 seconds | 35&nbsp;% |
+| [Interton VC 4000](consoles/vc4000/version-1/)<br>version 1 | MAME<br>41.7 of 42 seconds | 35&nbsp;% |
 | [LJN VideoArt](consoles/videoart/)<br>version 1 | MAME<br>42.8 of 42 seconds. It starts only two times in three | 100&nbsp;% |
 | [Master System](consoles/sms/)<br>version 3 | PicoDrive<br>full speed, right check number, 60 pictures a second | not noted |
 | [My Vision](consoles/my-vision/)<br>version 1 | JollyCV<br>43.2 of 42.2 seconds | 22&nbsp;% |

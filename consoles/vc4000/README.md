@@ -1,14 +1,12 @@
-# Interton VC 4000 Benchmark, version 1
+# Interton VC 4000 Benchmark, version 2
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Interton VC 4000 Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/vc4000/Interton%20VC%204000%20Benchmark.bin)** (6 KB, a cartridge for the Interton VC 4000 and its relatives)
+**[Download Interton VC 4000 Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/vc4000/Interton%20VC%204000%20Benchmark.bin)** (5.5 KB, a cartridge for the Interton VC 4000 and its relatives)
 
-No system file is needed.
+It plays by itself, needs no button, and stays on its result page. No system file is needed.
 
-It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
-
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
@@ -16,27 +14,31 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 | Name | Meaning |
 |---|---|
-| Speed in per cent | 4200 / your measured seconds. 42 seconds are full speed. |
-| FPS | 18, 18, 18 and 8. These numbers are fixed, because the program has no room left to count. |
-| SAME RUN CHECK | A number made from everything that moves. **Version 1 has to show `69F54119`** and RIGHT. Another number means that the emulator calculated something differently. |
+| 42S=100% | 42 seconds are full speed. **Speed in per cent = 4200 / your measured seconds.** |
+| The numbers behind FLIGHT, RACE, CROWD and BATTLE | The fewest pictures in one second, in the console's own time, **not the speed of the emulator**. They should be 10. |
+| The number of eight signs | Made from the picture memory. **Version 2 has to show `FFB3310F`** and RIGHT. Another number means that the emulator calculated something differently. |
 
-The scenes stay the same within a version. **Compare only results of the same version.**
+**Compare only results of the same version.** It can't show the real speed without a watch, pictures that the emulator leaves out, or faults in the picture itself.
 
-It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
+The program, all pictures and the tune fit in the cartridge's 5.5 KB. So each scene is a short movement that plays forward and back, in 32 by 50 big squares. The console has no memory for a picture: the game sets the colors and squares of every row while the picture is being drawn. 10 times a second it loads what changes.
 
 ## Where it runs
 
-Full runs in MAME 0.289 and 0.264 on a computer gave the right number. Start it with:
+- Full runs on a computer gave the right number at full speed in MAME 0.264 and in RetroArch's AmiArcadia 4.60. In AmiArcadia the colors of the ground are darker than those of the figures.
+- Start it in MAME with `mame vc4000 -cart "Interton VC 4000 Benchmark.bin"`. AmiArcadia needs the core settings `amiarcadia_machine` = `Interton` and `amiarcadia_region` = `PAL`.
+- Version 2 has not been run on a handheld or a real console yet.
 
-```sh
-mame vc4000 -cart "Interton VC 4000 Benchmark.bin"
-```
+## Versions
 
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 41.7 seconds from the first scene to the result page, full speed is 42, with at most 35 % of one processor core, in the core MAME. It has not been run on a real console. On slower handhelds MAME may be too heavy.
+- **2:** the new PurMark show. Results of version 1 can't be compared.
+- **1:** [the earlier game](version-1/).
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
-The program, pictures, letters, maze, sounds and tune were all made for our benchmark games. No logo or program of the maker is in it, and the game isn't made or approved by Interton.
+The program, letters, scenes, cats, band and pictures were made for this game. No logo or program of the console's maker was copied, and the game isn't made or approved by Interton.
+
+- **Music:** a riff of "RIFFAGE" by go-on-git-boy, written as notes, under the same license.
+- **Trucks in RACE:** drawn from the models of [Starter Kit Racing](https://github.com/KenneyNL/Starter-Kit-Racing) by Kenney, public domain (CC0).
 
 No library is linked in.
