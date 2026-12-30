@@ -51,7 +51,7 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 | [LaserActive](consoles/laseractive/)<br>version 1 | Geargrafx<br>full speed, right check number | not noted ‡ |
 | [V.Smile](consoles/v-smile/)<br>version 1 | veesem<br>full speed, right check number | not noted ‡ |
 | [HyperScan](consoles/hyperscan/)<br>version 1 | our faster core (not in the pack yet)<br>full speed, right check number | not noted ‡ |
-| [Vircon32](engines/vircon32/)<br>version 1 | our core (not in the pack yet)<br>full speed, right check number | not noted ‡ |
+| [Vircon32](engines/vircon32/version-1/)<br>version 1. Version 2 has not been tried | our core (not in the pack yet)<br>full speed, right check number | not noted ‡ |
 
 <details>
 <summary><b>Older versions of cores and games</b></summary>

@@ -1,0 +1,33 @@
+# Vircon32 (a free fantasy console). 640 x 360, pictures of 1024 x 1024 points, no layers and no sprites of its own: everything is drawn anew each picture, at most nine screens full.
+# The picture is 480 x 360 in the middle, 4:3 as the Dreamcast's. engine/make_vircon32.py cuts the Dreamcast's own drawing into layers and figures
+name = "Vircon32"
+file = "Vircon32 Benchmark.v32"
+group = "engines/vircon32"
+engine = "vircon32"                 # engine/make_vircon32.py, console_vircon32.c, build_vircon32.sh
+core = "vircon32"
+version = 2                         # the old look was version 1
+[screen]
+size = [640, 360]
+cell = [8, 8]
+[tiles]
+format = "vircon32"
+[show]
+every = [1, 1, 1, 1]                # 60 new pictures a second
+camera = "moves"
+[every_figure]                      # a new picture of a figure or a layer every so many steps (as the Neo Geo CD and the V.Smile)
+cats = 12
+screen = 12
+cars = 5                            # the green cars tumble: at 10 they would turn in jerks
+mike = 8
+crowd = 24
+room = 48
+kittens = 12
+players = 10
+pit = 12
+fire = 4
+[sound]
+chip = "pcm16"
+gain = [1.6, 1.6, 1.6, 1.6]         # the console plays at full loudness: this brings the recording to -20 LUFS
+[rom]
+bank = 0
+most = 268435456

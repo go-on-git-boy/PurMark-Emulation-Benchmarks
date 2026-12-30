@@ -13,6 +13,9 @@ float trav=-1; int rowpick=-1; int sect; float hz0,hz1; unsigned hzc;
 #define OFF 8
 #define SH 224
 #endif
+#ifndef PW
+#define PW 512
+#endif
 #include "src/base.h"
 static float power(float x,int up) { return up?powf(2,x):log2f(x); }
 #include "src/shapes.h"
@@ -46,7 +49,7 @@ static void one(int part,float T) { sq=(vu32*)0xE0000000u; if (part==FLIGHT) fli
 #define D 3
 static void out(FILE* f) { int w=W0/D,h=H0/D; for (int y=0;y<h;y++) for (int x=0;x<w;x++) { float o[4]={0}; for (int j=0;j<D;j++) for (int i=0;i<D;i++) { float* p=fb+((y*D+j)*W0+x*D+i)*4; for (int e=0;e<3;e++) o[e]+=p[e]*p[3]; o[3]+=p[3]; } unsigned char q[4]; for (int e=0;e<3;e++) q[e]=o[3]>0?fminf(255,o[e]/o[3]*255+.5f):0; q[3]=fminf(255,o[3]/(D*D)*255+.5f); fwrite(q,1,4,f); } }
 static void clear(void) { memset(fb,0,W0*H0*16); memset(zb,0,W0*H0*4); nglass=0; }
-int main(int c,char** v) { map(0xE0000000u,0x2000000); map(0xA4000000u,0x800000); map(0xA05F0000u,0x20000); W0=1536; H0=SH*3; fb=calloc(W0*H0,16); zb=calloc(W0*H0,4); textures(); clay_start(); ambient=24; fogged=2u<<22; int part=atoi(v[1]); char n[300];
+int main(int c,char** v) { map(0xE0000000u,0x2000000); map(0xA4000000u,0x800000); map(0xA05F0000u,0x20000); W0=PW*3; H0=SH*3; fb=calloc(W0*H0,16); zb=calloc(W0*H0,4); textures(); clay_start(); ambient=24; fogged=2u<<22; int part=atoi(v[1]); char n[300];
 	if (part>3) { snprintf(n,300,"%s/page%d.rgba",v[2],part); FILE* f=fopen(n,"wb"); mask=~0u; nowords=1; skin=SKIN_T(7); if (part==4) intro(0); else results(400); done(); out(f); fclose(f); return 0; }
 	if (part==-1) { /* seats, and figures that the game places itself: 5 loudspeakers, 4 cats from behind, a tooth */
 		snprintf(n,300,"%s/things.rgba",v[2]); FILE* f=fopen(n,"wb"); mask=~0u; ambient=24; for (int k=0;k<11;k++) { clear(); sq=(vu32*)0xE0000000u; if (k<5) { nofog=1; LX=.42f; LY=.72f; LZ=-.55f; lights(.42f,.26f,.40f,1,.86f,.72f); zoom=1600; view(0,2.2f,-12,0,.02f,0); Pose p=placed(0,0,0,(k-2)*.042f,2.4f); p.m[4]=((k*2)%5-2)*.055f*2.4f; amp(&p,.42f,1); } else { zoom=1600; LX=.2f; LY=.78f; LZ=-.6f; int pit=k<9; if (pit) lights(.16f,.08f,.18f,.8f,.5f,.42f); else lights(.13f,.07f,.17f,.62f,.42f,.40f); view(0,1.5f,-6,0,.03f,0); Pose p=placed(0,-.2f,0,.5f+(k&1?.04f:-.04f),.72f),q; turned(&q,&p,0,0,0,.04f,0,0,1); q.m[0]=-q.m[0]; q.m[4]=-q.m[4]; q.m[8]=-q.m[8]; model(back1,&q,SKIN_T(k<7?0:k-6),5,0); } out(f); } fclose(f);
