@@ -66,6 +66,6 @@ def assemble(text,enc,unit=8,big=True,syms=None):
         S=new
     else: raise SystemExit("assembler: does not settle "+str(missing))
     if missing: raise SystemExit("assembler: "+missing)
-    if bad: raise SystemExit("assembler:\n"+"\n".join(bad[:20]))
+    if bad: raise SystemExit("assembler:\n"+"\n".join(b[:90] for b in bad[:6]))
     return out,S
 def image(out,a,b,fill=0xFF): return bytes(out.get(i,fill)&255 for i in range(a,b))

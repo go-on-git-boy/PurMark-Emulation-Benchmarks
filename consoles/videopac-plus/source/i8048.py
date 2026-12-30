@@ -33,6 +33,7 @@ def enc(op,a,pc,ev,long):
         return [0xB8|r(a[0]),im(a[1])] if A[1][0]=="#" else [0xA8|r(a[0])]
     if op=="movx": return [0x80|r(a[1][1:])] if A[0]=="a" else [0x90|r(a[0][1:])]
     if op=="movp": return [0xA3]
+    if op=="jmpp": return [0xB3]
     if op=="xch": return [0x20|r(a[1][1:])] if A[1][0]=="@" else [0x28|r(a[1])]
     if op=="movd": return [0x3C|"p4p5p6p7".index(A[0])//2]
     if op=="in": return [0x09]
