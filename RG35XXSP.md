@@ -99,7 +99,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Atari 7800](consoles/atari7800/)<br>version 3 | ProSystem<br>full speed, right check number, 60 pictures a second | not noted |
 | [Bally Astrocade](consoles/astrocade/version-1/)<br>version 1 | MAME<br>42.9 of 42.5 seconds | 99&nbsp;% |
 | [Bandai Super Vision 8000](consoles/super-vision-8000/)<br>version 1 | MAME<br>42.8 of 42 seconds | 63&nbsp;% |
-| [Casio Loopy](consoles/casio-loopy/)<br>version 1 | Gloopy<br>42.6 of 42.2 seconds | 63&nbsp;% |
+| [Casio Loopy](consoles/casio-loopy/version-1/)<br>version 1 | Gloopy<br>42.6 of 42.2 seconds | 63&nbsp;% |
 | [Casio PV-1000](consoles/pv-1000/)<br>version 1 | MAME<br>43.1 of 42.5 seconds | 41&nbsp;% |
 | [Channel F](consoles/channelf/)<br>version 1 | FreeChaF<br>42.2 of 42 seconds | 7&nbsp;% |
 | [ColecoVision](consoles/colecovision/)<br>version 3 | not noted, with a start file<br>full speed, right check number, 60 pictures a second | 15&nbsp;% † |
