@@ -10,7 +10,7 @@ Unpack this zip, but not the two zips in it. In RetroArch with the core Flycast,
 
 It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is about 42 seconds (42.5 in Flycast, see below).
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
@@ -18,8 +18,8 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 | Name | Meaning |
 |---|---|
-| YOUR SPEED 4200 / SECONDS | Divide the number shown (4248 in Flycast) by your measured seconds to get the speed in per cent. |
-| GAME FPS, LOWEST | Pictures a second in the board's own time, and the fewest in one second, **not the speed of the emulator**. **In Flycast at full speed, RACE shows 54.6 (lowest 43)** and the other scenes 60: the emulated board itself takes longer to make that scene. |
+| YOUR SPEED 4200 / SECONDS | Divide 4200 by your measured seconds to get the speed in per cent. 42 seconds are 100 %. |
+| GAME FPS, LOWEST | Pictures a second in the board's own time, and the fewest in one second, **not the speed of the emulator**. Full speed shows 60 everywhere. |
 | SAME RUN CHECK | A number made from everything that moves. **Version 3 has to show `D4CAB48B`.** Another number means that the emulator calculated something differently. |
 
 **Compare only results of the same version.** [Version 1](version-1/) is a different benchmark.
@@ -28,7 +28,7 @@ The geometry chip only passes the picture on. It doesn't calculate any points it
 
 ## Where it runs
 
-A full run on a computer gave the right number in the x86 core of Flycast (2026-12-30), with RACE at 54.6 pictures a second.
+A full run on a computer gave the right number in the x86 core of Flycast (2026-12-30), and 60 pictures a second in all four scenes. A copy downloaded earlier on 2026-12-30 shows about 54 in RACE; take this one instead.
 
 It has not been run on an Anbernic RG35XX SP or a real board.
 

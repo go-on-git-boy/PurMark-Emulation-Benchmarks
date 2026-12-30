@@ -91,6 +91,9 @@ int main(void) { for (vu32* p=bss0;p<bss1;) *p++=0; /* a real console starts wit
 #endif
 	textures(); clay_start(); sound7();
 	R(0xA05F6C14)=1; R(0xA05F6C10)=0; R(0xA05F6C80)=0xC3500000; R(0xA05F6C8C)=0x6155404F; R(0xA05F6900)=0xffffffff; R(0xA05F6930)=0x200008|4; /* lists done, vertical blank, picture done: level 6 */
+#ifdef ELAN
+	R(0xA05F6930)=0x200008|4|0x280; /* Naomi 2: also wake at the end of the other lists. Without it the wait below ends only at the next vertical blank, and a picture that took a little long lost a whole one */
+#endif
 	__asm__ volatile("ldc %0,sr"::"r"(0x40000000));
 	findcard(); load(); u32 lastp=0;
 	int part=PART<0?0:PART,cur=-1,done=0,b=0,rendering=0,sec=-1,e0=0; if (PART<0) play(0); u32 over=0,began=0,zero=ticks,start=0,ep=0,et=0;
