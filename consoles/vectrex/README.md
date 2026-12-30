@@ -1,4 +1,4 @@
-# Vectrex Benchmark, version 2
+# Vectrex Benchmark, version 3
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
@@ -17,26 +17,27 @@ No system file is needed: the emulator has the console's start program built in.
 ## The result page
 
 - **Speed in per cent = 4200 / your measured seconds.**
-- **FPS:** fixed numbers. They are left out if a picture was late.
-- **Check number:** made from everything that moves. **Version 2 has to show `EAA1D1A8`**, and "as it should be". Another number means that the emulator calculated something differently.
+- **FLIGHT, RACE, CROWD, BATTLE:** fixed numbers, the pictures a second the game makes. "--" means a picture was late.
+- **Check number:** made from everything that moves. **Version 3 has to show `EAA1D1A8`**, and "as it should be". Another number means that the emulator calculated something differently.
 
-The scenes stay the same within a version. **Compare only results of the same version.**
-
-It can't show the real speed without a watch, pictures that the emulator leaves out, or faults in the picture itself.
-
-They don't mean that the emulator is slow.
+**Compare only results of the same version.** It can't show the real speed without a watch, pictures that the emulator leaves out, or faults in the picture itself.
 
 ## Where it runs
 
-Full runs in RetroArch's official x86 cores on a computer gave the right check number: VecX 1.2.
+- Full runs in VecX 1.2 on a computer, on x86 and on emulated ARM, gave the right check number.
+- Version 3 has not been run on a handheld or on a real console yet.
 
-On one handheld, an Anbernic RG35XX SP with our own system, it ran to its result page in VecX, with the right check number and at most 19 % of one processor core. The time wasn't noted.
+## Versions
 
-It has not been run on a real console yet.
+- **3:** the new PurMark show. Results of version 2 can't be compared.
+- **2:** [the earlier game](version-2/).
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
-The pictures, letters, tune and program were all made for this game. No start program or logo of the console's maker is in it, and the game isn't made or approved by the owners of the Vectrex.
+The program, scenes, cats, band and pictures were made for this game. The letters on the title and result pages are the console's own, from its start program, which isn't in the file. No logo of the console's maker is in it, and the game isn't made or approved by the owners of the Vectrex.
+
+- **Music:** "RIFFAGE" by go-on-git-boy (guitar recorded, drums programmed), under the same license.
+- **Sounds in CROWD:** pitch and loudness taken from [Gastric Distress](https://opengameart.org/content/gastric-distress) by LFA, public domain (CC0).
 
 No library is linked in. The compiler and assembler in `source` were made for these games too.
