@@ -115,7 +115,7 @@ def static_objects(layers):
         groups={}
         for pl in polys:
             L=max(max(abs(a[0]-b[0]),abs(a[1]-b[1])) for a,b in zip(pl,pl[1:]))
-            sc=12 if L<=12 else 24 if L<=24 else 44 if L<=44 else 100
+            sc=8 if L<=8 else 12 if L<=12 else 24 if L<=24 else 44 if L<=44 else 100
             groups.setdefault(sc,[]).append(pl)
         for sc,rest in groups.items():
             while rest:
@@ -165,13 +165,21 @@ art.JOKEOPEN=[int(v) for v in re.search(r"WIDE_OPEN\[300\]=\{([^}]*)\}",open("jo
 SCENES=[]
 for make in (art.flight,art.race,art.crowd,art.battle):
     st,act=make(); SCENES.append((static_objects(st),actors(act)))
-st,title_texts=art.title(); SCENES.append((static_objects(st),[]))
-CW=8.6                                               # a letter's width in the console's units with the size set below
-def text(s,px,py): X,Y=U(px,py); return (round(Y)+3,clamp(round(X-len(s)*CW/2),-126,100),s)
-TEXTS=[text(s,px,py) for s,px,py,h in title_texts]
-RES=[text("YOU HAVE BEEN MEASURED",320,100),text("FLIGHT 33  RACE 33",320,160),text("CROWD 33  BATTLE 33",320,195),
-     text("SPEED = 4200/SECONDS",320,250),text("CHECK 00000000",320,305),text("AS IT SHOULD BE",320,340),text("PURMARK VERSION 3",320,395)]
-RESULT=static_objects(art.results_frame()); SCENES.append((RESULT,[]))
+st,title_texts=art.title()
+TY={"EMULATION BENCHMARKS":(92,20.0),"VECTREX":(422,19.0),"YOU ARE BEING MEASURED":(447,19.0),"VERSION 3":(470,19.0)}
+for s,px,py,h in title_texts: y,h=TY[s]; st.append((100,art.letters(s,px,y,19.0,21.0,14.0)))
+SCENES.append((static_objects(st),[]))
+def line_of(s,px,py): return static_objects([(100,art.letters(s,px,py,19.0,22.0,14.0))])
+fixed=[]
+for s,py in (("YOU HAVE BEEN MEASURED",100),("SPEED = 4200/SECONDS",250),("CHECK",305),("VERSION 3",395)):
+    fixed+=line_of(s,320 if s!="CHECK" else 320-22*9/2,py)
+RESULT=static_objects(art.results_frame())+fixed; SCENES.append((RESULT,[]))
+DYN={"row1":line_of("FLIGHT 33  RACE 33",320,160),"row1l":line_of("FLIGHT --  RACE --",320,160),"row2":line_of("CROWD 33  BATTLE 33",320,195),
+     "row2l":line_of("CROWD --  BATTLE --",320,195),"right":line_of("AS IT SHOULD BE",320,340),"wrong":line_of("NOT AS IT SHOULD BE",320,340)}
+# the eight figures of the check number, each a list of its own
+GLYPH=[blob(encode([[(a*2.8,-b*2.0) for a,b in q] for q in art.FONT[c]],8)) for c in "0123456789ABCDEF"]
+CHKX=[round((22*(i-1.0)-7)*.4) for i in range(8)]     # places after "CHECK "
+CHKY=round((240-(305-10))*.4)
 print("actors",[len(a) for s,a in SCENES],"static",[len(s) for s,a in SCENES])
 assert max(len(a) for s,a in SCENES)<=NACT
 
@@ -314,6 +322,8 @@ obj:	jsr $F354
 	beq @1
 	lda obj_s
 	sta $D004
+	cmpa #9		; short lines: the timer is done before it is asked
+	blo @f
 @2:	pulu a,b
 	cmpa #$80
 	beq @4
@@ -358,6 +368,45 @@ obj:	jsr $F354
 	clr $D00A
 	bra @2
 @4:	rts
+@f:	pulu a,b
+	cmpa #$80
+	beq @4
+@g:	sta $D001
+	clr $D000
+	stb $D00A
+	pulu a
+	inc $D000
+	sta $D001
+	clr $D005
+	pulu a,b
+	cmpa #$80
+	beq @8
+	clr $D00A
+	sta $D001
+	clr $D000
+	stb $D00A
+	pulu a
+	inc $D000
+	sta $D001
+	clr $D005
+	pulu a,b
+	cmpa #$80
+	beq @8
+	clr $D00A
+	sta $D001
+	clr $D000
+	stb $D00A
+	pulu a
+	inc $D000
+	sta $D001
+	clr $D005
+	pulu a,b
+	cmpa #$80
+	beq @8
+	clr $D00A
+	bra @g
+@8:	clr $D00A
+	rts
 bright:	cmpa lastint
 	beq @1
 	sta lastint
@@ -492,68 +541,73 @@ bar:	clr lastint
 	beq @3
 	clr $D00A
 @1:	rts
-; U: the text, obj_y, obj_x where
-say:	jsr $F354
-	ldd #$F830
-	std $C82A
-	lda #$7F
-	sta $D004
-	lda obj_y
-	ldb obj_x
-	jmp $F37A
-words:	lda #90
-	clr lastint
-	jsr bright
-	ldy #titles
-@1:	ldd ,y
-	beq @2
-	sta obj_y
-	stb obj_x
-	ldu 2,y
+words:	rts
+; a line of text: Y points to the number of its parts, then the parts
+group:	lda ,y+
+	sta cnt
+@s:	lda ,y
 	pshs y
-	jsr say
-	puls y
-	leay 4,y
-	bra @1
-@2:	rts
-; the result page
-table:	lda #100
-	clr lastint
 	jsr bright
-	ldy #results
-@1:	ldd ,y
-	beq @2
-	sta obj_y
-	stb obj_x
-	ldu 2,y
-	pshs y
-	jsr say
 	puls y
-	leay 4,y
-	bra @1
-@2:	ldu #row1
+	ldd 1,y
+	sta obj_s
+	stb obj_y
+	lda 3,y
+	sta obj_x
+	ldu 4,y
+	pshs y
+	jsr obj
+	puls y
+	leay 6,y
+	dec cnt
+	bne @s
+	rts
+; the result page: the lines that depend on the run
+table:	clr lastint
+	ldy #row1
 	lda late
 	ora late+1
 	beq @3
-	ldu #row1l
-@3:	ldd #ROW1
-	std obj_y
-	jsr say
-	ldu #row2
+	ldy #row1l
+@3:	jsr group
+	ldy #row2
 	lda late+2
 	ora late+3
 	beq @4
-	ldu #row2l
-@4:	ldd #ROW2
-	std obj_y
-	jsr say
-	ldd #CHKYX
-	std obj_y
-	ldu #chk
-	jsr say
-	ldd #OKYX
-	std obj_y
-	ldu #wrong
+	ldy #row2l
+@4:	jsr group
+	lda #100
+	jsr bright
+	clr an
+@7:	ldb an		; figure an of the eight
+	lsrb
+	ldx #chk
+	lda b,x
+	ldb an
+	bitb #1
+	bne @8
+	lsra
+	lsra
+	lsra
+	lsra
+@8:	anda #15
+	lsla
+	ldx #glyphs
+	ldu a,x
+	ldb an
+	ldx #chkx
+	lda b,x
+	sta obj_x
+	lda #CHKY
+	sta obj_y
+	lda #8
+	sta obj_s
+	jsr obj
+	inc an
+	lda an
+	cmpa #8
+	blo @7
+	ldy #wrong
 	lda c0
 	cmpa #E0
 	bne @5
@@ -566,40 +620,18 @@ table:	lda #100
 	lda c3
 	cmpa #E3
 	bne @5
-	ldu #right
-@5:	jmp say
-; the check number as letters, made once before the result page is shown
+	ldy #right
+@5:	jmp group
+; (the check number needs no preparing any more)
 hex:	ldx #chk
-	ldd #$4348		; CH
-	std ,x++
-	ldd #$4543		; EC
-	std ,x++
-	ldd #$4B20		; K and a space
-	std ,x++
 	lda c0
-	bsr @two
+	sta ,x+
 	lda c1
-	bsr @two
+	sta ,x+
 	lda c2
-	bsr @two
+	sta ,x+
 	lda c3
-	bsr @two
-	lda #$80
 	sta ,x
-	rts
-@two:	pshs a
-	lsra
-	lsra
-	lsra
-	lsra
-	bsr @one
-	puls a
-	anda #15
-@one:	adda #48
-	cmpa #58
-	blo @6
-	adda #7
-@6:	sta ,x+
 	rts
 ; rays_k rays from column rays_n on (of version 2)
 '''%",".join(f"'{c}'" for c in "PURMARK")
@@ -608,7 +640,7 @@ v2=open("rays.s").read()
 ASM+=v2
 def pair(y,x): return ((y&255)<<8)|(x&255)
 def at(r): return pair(r[0],r[1])
-consts={"NACT":NACT,"ROW1":at(RES[1]),"ROW2":at(RES[2]),"CHKYX":at(RES[4]),"OKYX":at(RES[5]),
+consts={"NACT":NACT,"CHKY":CHKY&255,
         "E0":EXP>>24,"E1":EXP>>16&255,"E2":EXP>>8&255,"E3":EXP&255,"NCOL":NCOL}
 for v,l in (("yp",2),("cellp",2),("sx",1),("ddx",1),("ddy",1),("fx",1),("fxr",1),("fy",1),("fyr",1),("dep",1),("cell",1),("col",1),("cole",1),
             ("mptr",2),("mleft",1),("mwait",1),("sptr",2),("aptr",2),("nstat",1),("nact",1),("cnt",1),("an",1),("obj_y",1),("obj_x",1),("obj_s",1),("lastint",1),("chk",15),("mreg",1),("mcnt",1)):
@@ -628,13 +660,8 @@ for k,(s,a) in enumerate(SCENES):
     t+=f"s{k}:\n"+"".join(f"\tdb {i},{sc},{y&255},{x&255}\n\tdw {l}\n" for i,sc,y,x,l in s)
     t+=f"a{k}:\n"+"".join(f"\tdb {i}\n\tdw {l},{tr}\n" for i,l,tr in a)
 t+="rail:\n"+db([0,255,127,0x80,0,0])
-def strz(s): return db([ord(c) for c in s]+[128])
-def texttable(name,items):
-    o=name+":\n"+"".join(f"\tdb {y&255},{x&255}\n\tdw {name}{i}\n" for i,(y,x,s) in enumerate(items))+"\tdw 0\n"
-    return o+"".join(f"{name}{i}:\n{strz(s)}" for i,(y,x,s) in enumerate(items))
-t+=texttable("titles",TEXTS)+texttable("results",[RES[0],RES[3],RES[6]])
-t+="row1:\n"+strz("FLIGHT 33  RACE 33")+"row1l:\n"+strz("FLIGHT --  RACE --")+"row2:\n"+strz("CROWD 33  BATTLE 33")+"row2l:\n"+strz("CROWD --  BATTLE --")
-t+="right:\n"+strz("AS IT SHOULD BE")+"wrong:\n"+strz("NOT AS IT SHOULD BE")
+for k,r in DYN.items(): t+=f"{k}:\n\tdb {len(r)}\n"+"".join(f"\tdb {i},{sc},{y&255},{x&255}\n\tdw {l}\n" for i,sc,y,x,l in r)
+t+="glyphs:\n\tdw "+",".join(GLYPH)+"\nchkx:\n"+db(CHKX)
 t+="starts:\tdw "+",".join(map(str,STARTS))+"\ncounts:\n"+db(COUNTS)
 t+="".join(f"{k}:\n{db(v)}" for k,v in DATA.items())+"music:\n"+db(MUS)+"romend:\n"
 t+="\torg $C880\n"+"".join(f"{n}:\tds {l}\n" for n,l in m.vars)+"varend:\n"

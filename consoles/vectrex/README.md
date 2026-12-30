@@ -35,7 +35,7 @@ No system file is needed: the emulator has the console's start program built in.
 ## License
 
 [PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
-The program, scenes, cats, band and pictures were made for this game. The letters on the title and result pages are the console's own, from its start program, which isn't in the file. No logo of the console's maker is in it, and the game isn't made or approved by the owners of the Vectrex.
+The program, scenes, cats, band, pictures and letters were made for this game. No logo of the console's maker is in it, and the game isn't made or approved by the owners of the Vectrex.
 
 - **Music:** "RIFFAGE" by go-on-git-boy (guitar recorded, drums programmed), under the same license.
 - **Sounds in CROWD:** pitch and loudness taken from [Gastric Distress](https://opengameart.org/content/gastric-distress) by LFA, public domain (CC0).
