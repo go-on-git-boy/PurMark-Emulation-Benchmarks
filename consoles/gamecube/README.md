@@ -16,6 +16,7 @@ It plays by itself, needs no button and stays on its result page. A run takes ab
 
 - A full run in Dolphin (as a RetroArch core) on a computer gave the right number.
 - **Version 2 ran on an Anbernic RG35XX SP** on 2026-12-27, in performance mode, in a test build of Dolphin, and was too slow: about 43 % speed, about 97 seconds where full speed is 42, with the right check number.
+- **On 2026-12-29 a newer build of ours** (now in the [core pack](https://github.com/go-on-git-boy/h700-core-pack)) showed about 42 of 60 new pictures a second there. That is still too slow.
 - It has not been run on a real GameCube.
 
 ## License

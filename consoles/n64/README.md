@@ -34,7 +34,7 @@ It can't show pictures that the emulator leaves out.
 - Full runs on computers gave the right number and 60.0 GAME FPS in Mupen64Plus-Next: the official x86 build, and our faster arm64 build from the [H700 core pack](https://github.com/go-on-git-boy/h700-core-pack).
 - **It doesn't start in ParaLLEl N64**, which doesn't accept our own start program.
 - How long the graphics chip takes isn't in this number.
-- **Version 5 ran on an Anbernic RG35XX SP** on 2026-12-28, with release 6 of our faster core, at a bit over half speed: score 556 of 1000 (mean of three runs), with the right check number.
+- **Version 5 ran on an Anbernic RG35XX SP** on 2026-12-28, with release 8 of our faster core, at about two thirds speed: score 695 of 1000 with "Split Driver: Run Ahead" on and 626 with it off, with the right check number. The original core scored 272.
 
 ## License
 

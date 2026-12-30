@@ -23,7 +23,7 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 | [SNES](consoles/snes/)<br>version 4 | Snes9x<br>full speed, right check number, 60 pictures a second | 46&nbsp;% † |
 | [Game Boy Advance](handhelds/gba/)<br>version 4 | mGBA<br>full speed, right check number, 60 pictures a second | 48&nbsp;% † |
 | [PSP](handhelds/psp/)<br>version 4 | PPSSPP (release 3)<br>score 978 of 1000, 56.5 to 60 pictures a second, right check number | not noted ‡ |
-| [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next (release 6)<br>**a bit over half speed**: score 556 of 1000, right check number | not noted ‡ |
+| [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next (release 8), "Split Driver: Run Ahead" on<br>**about two thirds speed**: score 695 of 1000 (626 with Run Ahead off), right check number | not noted § |
 | [Dreamcast](consoles/dreamcast/)<br>version 3 | Flycast<br>score 993 of 1000, 59 to 60 pictures a second, right check number | not noted ‡ |
 | [Neo Geo CD](consoles/neo-geo-cd/version-2/)<br>version 2 | NeoCD<br>full speed: 42.4 seconds instead of 42.3 | up to 27&nbsp;% |
 | [3DO](consoles/3do/)<br>version 1 | Opera<br>99&nbsp;% speed | up to 51&nbsp;% |
@@ -106,7 +106,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [ColecoVision](consoles/colecovision/)<br>version 3 | not noted, with a start file<br>full speed, right check number, 60 pictures a second | 15&nbsp;% † |
 | [CreatiVision](consoles/creativision/)<br>version 3 | JollyCV, with our fix and a speed repair ([its page](consoles/creativision/) says more)<br>right check number, no slowdown reported | 21&nbsp;% † |
 | [Entex Adventure Vision](consoles/adventure-vision/)<br>version 1 | MAME<br>42.5 of 42 seconds | 60&nbsp;% |
-| [GameCube](consoles/gamecube/)<br>version 2 | Dolphin<br>**too slow, about 43&nbsp;% speed**: about 97 seconds, full speed is 42. Right check number. Dolphin, our test build, not in the core pack | 89&nbsp;% † |
+| [GameCube](consoles/gamecube/)<br>version 2 | Dolphin, the one in the core pack with three options on<br>**too slow**: about 42 of 60 new pictures a second (a build a few fixes older), right check number. An earlier build of ours reached about 43&nbsp;% speed | not noted § |
 | [GameTank](consoles/gametank/)<br>version 2 | GameTank<br>41.8 of 42 seconds | 28&nbsp;% |
 | [Genesis](consoles/genesis/)<br>version 3 | PicoDrive<br>full speed, right check number, 60 pictures a second | not noted |
 | [Intellivision](consoles/intellivision/)<br>version 3 | FreeIntv, with our own start program<br>full speed, right check number, 60 pictures a second | 12&nbsp;% † |
@@ -296,7 +296,7 @@ These aren't counted as run.
 | [Super Nintendo](consoles/snes/)<br>version 4 | Snes9x, original<br>full speed, 60 pictures a second, right check number | not noted † |
 | [Super Nintendo](consoles/snes/)<br>version 4 | Snes9x, the build that comes with NextUI<br>full speed, right check number, 60 pictures a second | 56&nbsp;% † |
 | [PSP](handhelds/psp/)<br>version 4 | PPSSPP, original<br>score 880 of 1000, right check number. Ours: 978 | not noted ‡ |
-| [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next, original<br>about 32&nbsp;% speed; not run to the end. Ours: 556 | not noted † |
+| [Nintendo 64](consoles/n64/)<br>version 5 | Mupen64Plus-Next, original<br>score 272 of 1000, right check number. Ours: 695 | not noted § |
 | [Sega Saturn](consoles/saturn/)<br>version 2 | YabaSanshiro, original<br>about 150 seconds, full speed is 42 (28&nbsp;% speed). Ours: about 126 | 99&nbsp;% and 96&nbsp;% † |
 | [PSP](handhelds/psp/)<br>version 1 | PPSSPP, original<br>score 995, 59.2 to 60 of 60 pictures a second | 57 to 72&nbsp;% of one, 36 to 46&nbsp;% of another |
 | [PSP](handhelds/psp/)<br>version 2 | PPSSPP, before our work, with our own player<br>score 755: 30.0, 51.0, 53.8 and 51.0 of 60 pictures a second | up to 100&nbsp;% |
