@@ -1,16 +1,16 @@
-# Socrates Benchmark, version 1
+# Socrates Benchmark, version 2
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Socrates Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/socrates/Socrates%20Benchmark.zip)** (21 KB, for the VTech Socrates (1988), a cartridge and our own start file)
+**[Download Socrates Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/socrates/Socrates%20Benchmark.zip)** (1.3 MB, for the VTech Socrates (1988), a cartridge and our own start file)
 
 Unpack the download, but not the zip in it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `socrates.zip`, which does nothing but start our game.
 
-**Put it into MAME's rom folder only if you have no `socrates.zip` there, and don't replace a real one with it.** MAME warns about wrong check sums and missing speech files, and starts it all the same. The cartridge should start with the real file too, which is untested.
+**Put it into MAME's rom folder only if you have no `socrates.zip` there, or the one from version 1. Don't replace a real one with it.** MAME warns about wrong check sums and starts it all the same. The start file of version 1 doesn't work in newer versions of MAME, so take the new one. The cartridge should start with the real file too, which is untested.
 
-It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
+It plays by itself, needs no button, and stays on its result page.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
@@ -18,32 +18,36 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 | Name | Meaning |
 |---|---|
-| SCORE = 42000 / seconds | Divide 42000 by your measured seconds. 42 seconds are full speed and a score of 1000. |
-| GAME FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. Full speed shows 3.3, 2.5, 2.5 and 2.6. |
-| SAME RUN CHECK | A number made from everything that moves. **Version 1 has to show `CDD47F6D`** and "as it should be". Another number means that the emulator calculated something differently. |
+| FULL SPEED: 42 SECONDS | **Speed in per cent = 4200 / your measured seconds.** |
+| GAME FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. It should be 9.9 and 9 in the first two scenes, 11.9 and 11 in the others. |
+| SAME RUN CHECK | A number made from the pictures in the console's memory. **Version 2 has to show `7F94DC04`** and "AS IT SHOULD BE". Another number means that the emulator calculated something differently. |
 
-The scenes stay the same within a version. **Compare only results of the same version.**
+**Compare only results of the same version.** It can't show the real speed without a watch, pictures that the emulator leaves out, or faults in the picture itself.
 
-It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
-
-**The few pictures a second are what the original console can draw. They don't mean that the emulator is slow.**
+The scenes are the ones of our [Dreamcast Benchmark](../dreamcast/), 240 by 200 points, with 16 colors in every line, 8 of them chosen for each pair of lines. The cartridge holds what changes from picture to picture. **The console has no dark reds, browns or purples**, so these are mixed from fine dots. The camera stands still in FLIGHT, CROWD and BATTLE, because it couldn't redraw everything in time. With 2 MB it's far bigger than a cartridge of its time.
 
 ## Where it runs
-
-Full runs in MAME 0.264 on a computer gave the right number. Start it with:
 
 ```sh
 mame socrates -cart "Socrates Benchmark.bin"
 ```
 
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number, **but too slow:** 44.6 seconds from the first scene to the result page, full speed is 42. That is 94 % speed, with at most 41 % of one processor core, in MAME.
+- Full runs in MAME 0.264 and 0.289 on a computer gave the right number, and every picture was as planned.
+- Version 2 has not been run on a handheld or a real console yet. MAME slows its processor down to come close to the real one, which is a guess, so a real console may run it a little differently.
+- Version 1 ran on an Anbernic RG35XX SP with our own system, but too slow, at 94 % speed. MAME is too heavy for slower handhelds.
 
-It has not been run on a real console. MAME is too heavy for slower handhelds.
+## Versions
+
+- **2:** the new PurMark show, with music. Results of version 1 can't be compared.
+- **1:** [the earlier game](version-1/).
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
-The program, pictures, letters, maze, sounds and tune were all made for our benchmark games. No logo or program of the maker is in it, and the game isn't made or approved by VTech.
+The program, start file, letters, scenes, cats, band and pictures were made for this game. No logo or program of the console's maker is in it, and the game isn't made or approved by VTech.
+
+- **Music:** a riff of "RIFFAGE" by go-on-git-boy, written as notes, under the same license.
+- **Trucks in RACE:** drawn from the models of [Starter Kit Racing](https://github.com/KenneyNL/Starter-Kit-Racing) by Kenney, public domain (CC0).
 
 Parts by others that are linked into it:
 

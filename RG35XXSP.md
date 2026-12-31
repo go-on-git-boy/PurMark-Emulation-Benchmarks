@@ -135,7 +135,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Vectrex](consoles/vectrex/version-2/)<br>version 2 | VecX<br>time not noted, full speed is 42 | 19&nbsp;% |
 | [VideoBrain](consoles/videobrain/)<br>version 1 | MAME<br>43.0 of 42.6 seconds | 55&nbsp;% |
 | [Videopac+ G7400](consoles/videopac-plus/version-1/)<br>version 1 | O2EM, with our own start program<br>42.3 of 42 seconds | 19&nbsp;% |
-| [VTech Socrates](consoles/socrates/)<br>version 1 | MAME<br>**too slow, 94&nbsp;% speed**: 44.6 of 42 seconds | 41&nbsp;% |
+| [VTech Socrates](consoles/socrates/version-1/)<br>version 1 | MAME<br>**too slow, 94&nbsp;% speed**: 44.6 of 42 seconds | 41&nbsp;% |
 
 ### Handhelds and calculators
 
