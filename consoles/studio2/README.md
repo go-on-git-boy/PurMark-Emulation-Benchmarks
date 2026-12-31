@@ -1,16 +1,16 @@
-# Studio II Benchmark, version 1
+# Studio II Benchmark, version 2
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
-**[Download Studio II Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/studio2/Studio%20II%20Benchmark.zip)** (4 KB, a cartridge for the RCA Studio II (1977), with our own start file)
+**[Download Studio II Benchmark.zip](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/studio2/Studio%20II%20Benchmark.zip)** (5 KB, a cartridge for the RCA Studio II (1977), with our own start file)
 
-Unpack it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `studio2.zip`. Thirteen bytes in it start our game.
+Unpack the download, but not the zip in it. The console starts through a program of its own, which is copyrighted and not in this download. In its place we made `studio2.zip`. Thirteen bytes in it start our game. It's the same file as in version 1.
 
 **Put it into MAME's rom folder only if you have no `studio2.zip` there, and don't replace a real one with it.** MAME warns about wrong check sums and starts it all the same. It is untested with the real file.
 
-It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
+It plays by itself, needs no button, and stays on its result page.
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42.4 seconds.
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
@@ -18,27 +18,35 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 | Name | Meaning |
 |---|---|
-| Speed in per cent | 4240 / your measured seconds. 42.4 seconds are full speed. |
-| FPS | Pictures a second in the console's own time, **not the speed of the emulator**. Full speed shows 8.5, 5, 8.5 and 8.5. |
-| The number of 8 digits | A number made from everything that moves. **Version 1 has to show `ECEB4351`** and "RIGHT". Another number means that the emulator calculated something differently. |
+| 42 SECONDS | Full speed. **Speed in per cent = 4200 / your measured seconds.** The game can't measure this itself. |
+| The number of 8 digits | A number made from the pictures in the console's memory. **Version 2 has to show `7A19258C`** and "RIGHT". Another number, with "WRONG", means that the emulator calculated something differently. |
 
-The scenes stay the same within a version. **Compare only results of the same version.**
+**Compare only results of the same version.** It can't show the real speed without a watch, pictures that the emulator leaves out, or faults in the picture itself.
 
-It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
+The scenes are the ones of our [Dreamcast Benchmark](../dreamcast/), drawn anew for this console: 64 by 42 points in black and white. Program and pictures fit into the 2 KB of a cartridge of its time. That leaves room for one drawing of each scene and two or three steps of movement, 7.5 steps a second. The camera stands still. The console can only make one beep at one loudness, so it plays the rhythm of the riff in very short beeps.
+
+The pictures above leave out a part of the black border.
 
 ## Where it runs
-
-Full runs in MAME 0.289 and 0.264 on a computer gave the right number. Start it with:
 
 ```sh
 mame studio2 -cart "Studio II Benchmark.st2"
 ```
 
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 42.8 seconds from the first scene to the result page, full speed is 42.4, with at most 37 % of one processor core, in the core MAME. It has not been run on a real console. On slower handhelds MAME may be too heavy.
+- Full runs in MAME 0.264 and 0.289 on a computer gave the right number, and every picture was as planned.
+- Version 2 has not been run on a handheld or a real console yet.
+- Version 1 ran on an Anbernic RG35XX SP with our own system at full speed, with at most 37 % of one processor core, in the core MAME. On slower handhelds MAME may be too heavy.
+
+## Versions
+
+- **2:** the new PurMark show. Results of version 1 can't be compared.
+- **1:** [the earlier game](version-1/).
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
-The program, pictures, letters, maze, sounds and tune were all made for our benchmark games. No logo or program of the maker is in it, and the game isn't made or approved by RCA.
+The program, start file, letters, scenes, cats, band and pictures were made for this game. No logo or program of the console's maker is in it, and the game isn't made or approved by RCA.
+
+- **Rhythm:** from a riff of "RIFFAGE" by go-on-git-boy, under the same license.
 
 No library is linked in.

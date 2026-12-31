@@ -119,7 +119,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Odyssey 2](consoles/odyssey2/)<br>version 3 | O2EM, with our own start program<br>right check number, no slowdown reported | 13&nbsp;% † |
 | [Playdia](consoles/playdia/version-1/)<br>version 1 | PlaydiaEmu<br>about 42 of 42 seconds | 12&nbsp;% |
 | [PlayStation](consoles/ps1/)<br>version 6 | PCSX ReARMed<br>full speed, right check number, 60 pictures a second | 20&nbsp;% |
-| [RCA Studio II](consoles/studio2/)<br>version 1 | MAME<br>42.8 of 42.4 seconds | 37&nbsp;% |
+| [RCA Studio II](consoles/studio2/version-1/)<br>version 1 | MAME<br>42.8 of 42.4 seconds | 37&nbsp;% |
 | [Sega CD](consoles/sega-cd/)<br>version 1 | PicoDrive<br>42.9 of 42.1 seconds | 38&nbsp;% |
 | [Sega Pico](consoles/sega-pico/version-1/)<br>version 1 | PicoDrive<br>42.2 of 42 seconds | 31&nbsp;% |
 | [SG-1000](consoles/sg1000/)<br>version 3 | PicoDrive, with "Master System ROM Mapping" set to "Sega"<br>full speed, right check number, 59.5 pictures a second | 7&nbsp;% § |
