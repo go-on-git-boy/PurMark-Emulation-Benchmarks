@@ -1,14 +1,18 @@
-# Casio PV-1000 Benchmark, version 1
+# Casio PV-1000 Benchmark, version 2
 
 [All games of this group](../README.md) · [How to run a benchmark](../../README.md#how-to-run-a-benchmark)
 
 **[Download Casio PV-1000 Benchmark.bin](https://github.com/go-on-git-boy/PurMark-Emulation-Benchmarks/raw/main/consoles/pv-1000/Casio%20PV-1000%20Benchmark.bin)** (32 KB, a cartridge for the Casio PV-1000)
 
-No BIOS is needed. **It needs a new MAME:** 0.289 works, and 0.264 crashes with every cartridge of this size.
+No BIOS is needed. **It needs a new MAME:** 0.289 works, and 0.264 crashes with every cartridge of this size. Start it with:
 
-It plays by itself, needs no button, and stays on its result page. A run takes **about 46 seconds** at full speed, from the title page to the results.
+```sh
+mame pv1000 -cart "Casio PV-1000 Benchmark.bin"
+```
 
-**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** The game knows only the emulated machine's own time, so it can't know how long a run really took. At full speed it is 42.5 seconds.
+It plays by itself, needs no button, and stays on its result page.
+
+**Take the time with a watch, from the start of the first scene (FLIGHT) to the result page.** At full speed it takes 42 seconds.
 
 ![The title page, the four scenes and the result page](pictures.png)
 
@@ -16,33 +20,30 @@ It plays by itself, needs no button, and stays on its result page. A run takes *
 
 | Name | Meaning |
 |---|---|
-| SPEED | 4250 / your measured seconds, in per cent. |
-| GAME FPS, LOWEST | Pictures a second in the console's own time, and the fewest in one second, **not the speed of the emulator**. Full speed shows 3.9, 3.9, 3.8 and 2. |
-| SAME RUN CHECK | A number made from everything that moves. **Version 1 has to show `B5E3BB7B`** and "as it should be". Another number means that the emulator calculated something differently. |
+| FULL SPEED 42 SECONDS | **Speed in per cent = 4200 / your measured seconds.** |
+| LOWEST PICTURES | The fewest new pictures in one second of the console's own time, **not the speed of the emulator**. It should be 14 in every scene. |
+| RUN CHECK | A number made from everything that the program read for its pictures and from the picture that stands in the console's memory. **Version 2 has to show `0FD37054`** and "AS IT SHOULD BE". Another number means that the emulator calculated something differently. |
 
-The scenes stay the same within a version. **Compare only results of the same version.**
+**Compare only results of the same version.** It can't show the real speed without a watch, pictures that the emulator leaves out, or faults in the picture itself.
 
-It can't show pictures that the emulator leaves out, or wrong pictures of a right calculation.
-
-**The few pictures a second are what the console can draw. They don't mean that the emulator is slow.**
+The scenes are made of squares of 8 by 8 points in the console's 8 colors, up to 223 different ones for each scene. The parts that move get other squares, nearly 15 times a second. The stars, sparks and small cats are drawn point by point into the console's 1 KB of picture memory.
 
 ## Where it runs
 
-A full run in MAME 0.289 (RetroArch's official x86 core) on a computer gave the right number. Start it with:
+- Full runs in MAME 0.289 on a computer gave the right number at full speed, with every picture right. No other emulator was tried.
+- Version 2 has not been run on a handheld or a real console yet. On slower handhelds MAME may be too heavy.
 
-```sh
-mame pv1000 -cart "Casio PV-1000 Benchmark.bin"
-```
+## Versions
 
-On slower handhelds MAME may be too heavy.
-
-Version 1 ran on an Anbernic RG35XX SP with our own system, with the right check number: 43.1 seconds from the first scene to the result page, full speed is 42.5, with at most 41 % of one processor core, in the core MAME. It has not been run on a real console.
+- **2:** the new PurMark show, with music. Results of version 1 can't be compared.
+- **1:** [the earlier game](version-1/).
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](../../LICENSE): free for any noncommercial use, not for sale. [Bundling](../../BUNDLING.md) with consoles and games is allowed.
-The program, pictures, letters and sounds were all made for our benchmark games. It isn't made or approved by Casio.
+The program, letters, scenes, cats, band and pictures were made for this game. No logo or program of the console's maker is in it, and the game isn't made or approved by Casio.
 
-Parts by others that are linked into it:
+- **Music:** a riff of "RIFFAGE" by go-on-git-boy, written as notes, under the same license.
+- **Trucks in RACE:** drawn from the models of [Starter Kit Racing](https://github.com/KenneyNL/Starter-Kit-Racing) by Kenney, public domain (CC0).
 
-- the multiply and divide helpers of the SDCC compiler, under the GPL with a linking exception, which allows using them in programs with any license ([SDCC](https://sdcc.sourceforge.net/))
+No library is linked in.

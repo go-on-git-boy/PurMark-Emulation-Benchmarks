@@ -1,0 +1,3 @@
+RIFFAGE. Music by go-on-git-boy (guitar recorded, drums programmed).
+License: PolyForm Noncommercial 1.0.0, the same as the benchmarks: free to share, change and reuse, never for money.
+The console plays one tone at a time, so only a riff of it, written as notes, is in music.py.

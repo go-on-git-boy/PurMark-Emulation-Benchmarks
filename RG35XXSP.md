@@ -101,7 +101,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Bally Astrocade](consoles/astrocade/)<br>version 2 | MAME<br>full speed, right check number, 59.5 pictures a second | 58&nbsp;% § |
 | [Bandai Super Vision 8000](consoles/super-vision-8000/)<br>version 1 | MAME<br>42.8 of 42 seconds | 63&nbsp;% |
 | [Casio Loopy](consoles/casio-loopy/version-1/)<br>version 1 | Gloopy<br>42.6 of 42.2 seconds | 63&nbsp;% |
-| [Casio PV-1000](consoles/pv-1000/)<br>version 1 | MAME<br>43.1 of 42.5 seconds | 41&nbsp;% |
+| [Casio PV-1000](consoles/pv-1000/version-1/)<br>version 1 | MAME<br>43.1 of 42.5 seconds | 41&nbsp;% |
 | [Channel F](consoles/channelf/version-1/)<br>version 1 | FreeChaF<br>42.2 of 42 seconds | 7&nbsp;% |
 | [ColecoVision](consoles/colecovision/)<br>version 3 | not noted, with a start file<br>full speed, right check number, 60 pictures a second | 15&nbsp;% † |
 | [CreatiVision](consoles/creativision/)<br>version 3 | JollyCV, with our fix and a speed repair ([its page](consoles/creativision/) says more)<br>right check number, no slowdown reported | 21&nbsp;% † |
