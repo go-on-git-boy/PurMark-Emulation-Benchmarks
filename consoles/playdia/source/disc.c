@@ -97,6 +97,7 @@ int main(int c,char**v){
 		if(fread(rgb,sizeof rgb,1,P)!=1) return 2;
 		if(n==nt+nf) loop=lba;
 		split(); int room=2013; for(int i=0;i<4;i++) if(!is_sound(lba+i)) room+=2047;
+		if(n<nt||n>=nt+nf) room=2013+3*2047; // the same picture again and again: always the same steps, so that nothing shimmers
 		int a=9,b=255; while(a<b){ int m=(a+b)/2; if(picture(m)&&nb/8<=room) b=m; else a=m+1; } // the finest steps that fit
 		if(!picture(a)||nb/8>room){ fprintf(stderr,"picture %d does not fit\n",n); return 3; }
 		if(n>=nt&&n<nt+nf){ sum+=a; if(a<lo) lo=a; if(a>hi) hi=a; }

@@ -117,7 +117,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [Neo Geo AES](consoles/neo-geo/version-1/)<br>version 1 | Geolith, with our own start files<br>42.6 of 42.3 seconds | 77&nbsp;% |
 | [NES](consoles/nes/)<br>version 5 | FCEUmm<br>full speed, right check number, 60 pictures a second | not noted |
 | [Odyssey 2](consoles/odyssey2/)<br>version 3 | O2EM, with our own start program<br>right check number, no slowdown reported | 13&nbsp;% † |
-| [Playdia](consoles/playdia/)<br>version 1 | PlaydiaEmu<br>about 42 of 42 seconds | 12&nbsp;% |
+| [Playdia](consoles/playdia/version-1/)<br>version 1 | PlaydiaEmu<br>about 42 of 42 seconds | 12&nbsp;% |
 | [PlayStation](consoles/ps1/)<br>version 6 | PCSX ReARMed<br>full speed, right check number, 60 pictures a second | 20&nbsp;% |
 | [RCA Studio II](consoles/studio2/)<br>version 1 | MAME<br>42.8 of 42.4 seconds | 37&nbsp;% |
 | [Sega CD](consoles/sega-cd/)<br>version 1 | PicoDrive<br>42.9 of 42.1 seconds | 38&nbsp;% |

@@ -1,5 +1,5 @@
 # Build
 
-`bash source/build.sh PCSX-REARMED-CORE "PlayStation Benchmark.cue" "Playdia Benchmark.cue"` on Ubuntu 24.04 with gcc 13, python3, numpy, Pillow 13.0.0, the PCSX ReARMed
-core of RetroArch for computers (December 2026) and version 3 of our PlayStation Benchmark. This gives exactly the files in the download. Another version of the core
-can give a slightly different film.
+Prepare [tools](../../../tools/README.md) first: it makes the drawing tool from the Dreamcast version and puts the song in its place. Then `bash source/build.sh "Playdia Benchmark.cue"` on Ubuntu 24.04 with gcc 13, ffmpeg, python3, numpy, scipy and Pillow gives exactly the files of the download. On another processor the film can come out a little differently.
+
+`film.py` draws the film and prepares the sound, `disc.c` packs both into the console's own format.
