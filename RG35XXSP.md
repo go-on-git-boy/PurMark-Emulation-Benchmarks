@@ -125,7 +125,7 @@ which makes most runs about 0.4 seconds longer. **Too slow** means below 97&nbsp
 | [SG-1000](consoles/sg1000/)<br>version 3 | PicoDrive, with "Master System ROM Mapping" set to "Sega"<br>full speed, right check number, 59.5 pictures a second | 7&nbsp;% § |
 | [SNES](consoles/snes/)<br>version 4 | Snes9x, not our sped-up one<br>full speed, right check number, 60 pictures a second | not noted |
 | [SNES](consoles/snes/)<br>version 2 | Snes9x<br>42.4 of 42 seconds | 72&nbsp;% |
-| [Super A'can](consoles/super-acan/)<br>version 1 | Funacan<br>42.2 of 42.2 seconds | average 47&nbsp;% |
+| [Super A'can](consoles/super-acan/version-1/)<br>version 1 | Funacan<br>42.2 of 42.2 seconds | average 47&nbsp;% |
 | [Super Cassette Vision](consoles/super-cassette-vision/)<br>version 2 | EmuSCV<br>full speed, right check number, 59.5 pictures a second | 15&nbsp;% § |
 | [Super Game Boy](consoles/sgb/)<br>version 2 | mGBA, the build that comes with NextUI<br>full speed, right check number, 59.5 pictures a second | not noted |
 | [SuperGrafx](consoles/supergrafx/)<br>version 3 | Beetle SuperGrafx<br>full speed, right check number, 60 pictures a second | 22&nbsp;% † |

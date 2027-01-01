@@ -1,1 +1,1 @@
-SECTIONS { . = 0; .text : { *(.text.start) *(.text*) *(.rodata*) *(.data*) . = ALIGN(4); } . = 0xFC0000; _bss = .; .bss (NOLOAD) : { *(.bss*) *(COMMON) } . = ALIGN(4); _ebss = .; }
+SECTIONS { . = 0; .text : { *(.text.start) decode.o(.text) *(.text*) *(.rodata .rodata.str* .rodata.cst*) *(.data*) *(.rodata.film) . = ALIGN(4); } . = 0xFC0000; _bss = .; .bss (NOLOAD) : { *(.bss*) *(COMMON) } . = ALIGN(4); _ebss = .; }

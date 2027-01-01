@@ -1,0 +1,3 @@
+#!/bin/bash
+# pack_acan.sh FOLDER : packs every scene, about four minutes on four processors
+mkdir -p $1; export OMP_NUM_THREADS=1; for a in "0 4096 ${B0:-738000} $1/f0 90000 17 ${P:-5} 0 ${C0:-415000}" "1 4096 ${B1:-612000} $1/f1 90000 30 ${P:-5} 0 ${C1:-272000}" "2 4096 ${B2:-805000} $1/f2 90000 7 ${P:-5} 0 ${C2:-415000}" "3 4096 ${B3:-935000} $1/f3 90000 19 ${P:-5} 0 ${C3:-548000}"; do set -- $a; python3 film_acan.py $a > $4.txt 2>&1 & done; wait; tail -qn 1 $(dirname $4)/f?.txt; for k in 4 5; do python3 film_acan.py $k 1024 30000 $(dirname $4)/f$k 90000 2 3 > $(dirname $4)/f$k.txt 2>&1; done

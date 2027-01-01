@@ -16,14 +16,29 @@ start:	move.w #0x2700,%sr
 1:	clr.w (%a0)+
 	cmp.l %a0,%a1
 	bhi 1b
-	jmp cmain
+	jmp main
 none:	rte
 vblank:	movem.l %d0-%d7/%a0-%a6,-(%sp)
 	move.w 0xF00000,%d0
 	jsr vblank_c
 	movem.l (%sp)+,%d0-%d7/%a0-%a6
 	rte
-	.section .rodata
-	.globl datafile
+	.globl __udivsi3	| the compiler's own division, for divisors of 16 bits, all that is needed here
+__udivsi3: move.l %d2,-(%sp)
+	move.l 8(%sp),%d0
+	move.l 12(%sp),%d1
+	moveq #0,%d2
+	swap %d0
+	move.w %d0,%d2
+	divu %d1,%d2
+	move.w %d2,%d0
+	swap %d0
+	move.w %d0,%d2
+	divu %d1,%d2
+	move.w %d2,%d0
+	move.l (%sp)+,%d2
+	rts
+	.section .rodata.film,"a"
+	.globl film
 	.balign 2
-datafile: .incbin "data.bin"
+film:	.incbin "film.bin"
