@@ -50,7 +50,7 @@ These cores are from our [H700 core pack](https://github.com/go-on-git-boy/h700-
 | [WASM-4](engines/wasm4/)<br>version 2 | WASM-4, our faster one<br>42.3 of 42 seconds | average 14&nbsp;% |
 | [LaserActive](consoles/laseractive/version-1/)<br>version 1 | Geargrafx<br>full speed, right check number | not noted ‡ |
 | [V.Smile](consoles/v-smile/)<br>version 1 | veesem<br>full speed, right check number | not noted ‡ |
-| [HyperScan](consoles/hyperscan/)<br>version 1 | our faster core (not in the pack yet)<br>full speed, right check number | not noted ‡ |
+| [HyperScan](consoles/hyperscan/version-1/)<br>version 1 | our faster core (not in the pack yet)<br>full speed, right check number | not noted ‡ |
 | [Vircon32](engines/vircon32/version-1/)<br>version 1. Version 2 has not been tried | our core (not in the pack yet)<br>full speed, right check number | not noted ‡ |
 
 <details>
