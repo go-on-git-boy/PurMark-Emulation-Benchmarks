@@ -15,6 +15,11 @@ static float power(float x,int up) { float l=0,y; if (up) { int n=(int)x; if (x<
 #undef VERSION_TEXT
 #define VERSION 2
 #define VERSION_TEXT "VERSION 2"
+/* load.h still says VERSION 3 because the Dreamcast files are shared. This
+   GameCube build overrides that on purpose. The shipped result text is VERSION 2. */
+#if VERSION != GC_VERSION
+#error "GameCube PurMark VERSION must match GC_VERSION (2)"
+#endif
 #include "scenes.h"
 #include "gcsound.h"
 /* the results, as the Dreamcast keeps them on its memory card; here they are not kept */
@@ -81,4 +86,9 @@ int main(void) {
 		draw_picture(zoom);
 		while (ticks==lastp) VIDEO_WaitVSync(); lastp=ticks;
 		if (move) { step++; Result* q=&res[part]; u32 cv=ticks; if (step==1) { *q=(Result){0,0,0,0,999,0}; et=begun; ep=0; } if (++ep==30) { u32 n=(1800+(cv-et)/2)/(cv-et); if (n<q->low) q->low=n; ep=0; et=cv; }
-			if (step==STEPS) { q->ticks=ticks-begun; q->check=mixin(2166136261u,&g,sizeof g); if (q->low==999) q->low=0; } } } }
+			if (step==STEPS) { q->ticks=ticks-begun; q->check=mixin(2166136261u,&g,sizeof g); if (q->low==999) q->low=0;
+#ifdef PURMARK_SCORE_FIX
+				/* Default build leaves pics/secs at 0, so finish() keeps score 0. This flag fills them from the scene ticks. Scene order, resolution and the SAME RUN CHECK inputs are unchanged. */
+				q->pics=STEPS; q->secs=q->ticks/WANTED; if (!q->secs) q->secs=1;
+#endif
+			} } } }
